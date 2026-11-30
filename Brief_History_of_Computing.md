@@ -1,0 +1,388 @@
+# A Brief History of Computing
+
+- **Fichier source** : `Brief_History_of_Computing.pdf`
+- **Auteur** : Gerard O’Regan
+- **Édition** : Fourth Edition
+- **Maison d'édition** : Springer Nature Switzerland AG
+- **Année** : 2026 *(© 2008, 2012, 2021, 2026)*
+- **ISBN** : 978-3-032-04254-5 (imprimé) / 978-3-032-04255-2 (eBook)
+- **DOI** : https://doi.org/10.1007/978-3-032-04255-2
+- **Pages (PDF)** : 449
+
+## Abstract
+
+> *Note : Ce PDF ne contient pas de section « Abstract » formelle. Les extraits ci-dessous proviennent des sous-sections `Overview` (p. vii) et `Audience` (p. x) de la `Preface`.*
+
+### Overview
+
+The objective of this book is to provide a brief introduction to the history of computing. The computing field is a vast area and a comprehensive account of its history would require several volumes. The goals of this book are more modest, and it aims to give the reader a flavour of some of the important events in the history of computing, and to stimulate the reader to study the more advanced articles and books that are available.
+
+### Audience
+
+The main audience of this book are computer science students who are interested in learning about the history of computing field. The book will also be of interest to the general reader.
+
+## Table des matières
+
+- Preface *(p. vii)*
+  - Overview *(p. vii)*
+  - Organisation and Features *(p. vii)*
+  - Audience *(p. vii)*
+- Contents *(p. xiii)*
+- Abbreviations *(p. xxiii)*
+- List of Figures *(p. xxix)*
+- 1 What Is a Computer? *(p. 1)*
+  - 1.1 Introduction *(p. 1)*
+  - 1.2 Analog Computers *(p. 2)*
+  - 1.3 Digital Computers *(p. 3)*
+    - 1.3.1 Vacuum Tubes *(p. 4)*
+    - 1.3.2 Transistors *(p. 4)*
+    - 1.3.3 Integrated Circuits *(p. 6)*
+    - 1.3.4 Microprocessors *(p. 7)*
+  - 1.4 Von Neumann Architecture *(p. 8)*
+  - 1.5 Hardware and Software *(p. 10)*
+  - 1.6 Review Questions *(p. 10)*
+  - 1.7 Summary *(p. 10)*
+  - Reference *(p. 11)*
+- 2 Computing in Early Civilisations *(p. 13)*
+  - 2.1 Introduction *(p. 13)*
+  - 2.2 The Babylonians *(p. 16)*
+  - 2.3 The Egyptians *(p. 18)*
+  - 2.4 The Greek and Hellenistic Contribution *(p. 20)*
+  - 2.5 The Romans *(p. 28)*
+  - 2.6 Islamic Influence *(p. 31)*
+  - 2.7 Chinese and Indian Mathematics *(p. 34)*
+  - 2.8 Review Questions *(p. 35)*
+  - 2.9 Summary *(p. 35)*
+  - References *(p. 36)*
+- 3 Foundations of Computing *(p. 37)*
+  - 3.1 Introduction *(p. 37)*
+  - 3.2 Step Reckoner Calculating Machine *(p. 38)*
+  - 3.3 Binary Numbers *(p. 40)*
+  - 3.4 The Difference Engine *(p. 42)*
+  - 3.5 The Analytic Engine—Vision of a Computer *(p. 44)*
+    - 3.5.1 Applications of Analytic Engine *(p. 46)*
+  - 3.6 Boole’s Symbolic Logic *(p. 47)*
+    - 3.6.1 Switching Circuits and Boolean Algebra *(p. 49)*
+  - 3.7 Application of Boole’s Logic to Digital Computing *(p. 51)*
+  - 3.8 Review Questions *(p. 53)*
+  - 3.9 Summary *(p. 53)*
+  - References *(p. 53)*
+- 4 The First Digital Computers *(p. 55)*
+  - 4.1 Introduction *(p. 55)*
+  - 4.2 Harvard Mark 1 *(p. 56)*
+  - 4.3 Atanasoff-Berry Computer *(p. 58)*
+  - 4.4 ENIAC and EDVAC *(p. 60)*
+    - 4.4.1 EDVAC *(p. 62)*
+    - 4.4.2 Controversy Between the ABC and ENIAC *(p. 63)*
+  - 4.5 Bletchley Park and Colossus *(p. 63)*
+    - 4.5.1 Colossus *(p. 65)*
+  - 4.6 Zuse’s Machines *(p. 66)*
+    - 4.6.1 Z1, Z2 and Z3 Machines *(p. 67)*
+  - 4.7 University of Manchester *(p. 68)*
+    - 4.7.1 Manchester Mark I *(p. 69)*
+  - 4.8 Review Questions *(p. 71)*
+  - 4.9 Summary *(p. 72)*
+  - References *(p. 72)*
+- 5 The First Commercial Computers *(p. 73)*
+  - 5.1 Introduction *(p. 73)*
+  - 5.2 Univac *(p. 74)*
+  - 5.3 LEO I Computer *(p. 75)*
+  - 5.4 The Z4 Computer *(p. 77)*
+  - 5.5 Ferranti Mark I *(p. 78)*
+  - 5.6 CSIRAC Computer *(p. 79)*
+  - 5.7 Review Questions *(p. 80)*
+  - 5.8 Summary *(p. 80)*
+  - References *(p. 81)*
+- 6 Early Commercial Computers and the Invention of the Transistor *(p. 83)*
+  - 6.1 Introduction *(p. 83)*
+  - 6.2 Early IBM Computers *(p. 84)*
+  - 6.3 The SAGE System *(p. 86)*
+  - 6.4 Invention of the Transistor *(p. 88)*
+  - 6.5 Early Transistor Computers *(p. 89)*
+  - 6.6 Review Questions *(p. 89)*
+  - 6.7 Summary *(p. 90)*
+  - References *(p. 90)*
+- 7 Integrated Circuit and Silicon Valley *(p. 91)*
+  - 7.1 Introduction *(p. 91)*
+  - 7.2 Invention of Integrated Circuit *(p. 92)*
+    - 7.2.1 Moore’s Law *(p. 94)*
+  - 7.3 Early Integrated Circuit Computers *(p. 95)*
+  - 7.4 Birth of Silicon Valley *(p. 96)*
+  - 7.5 Review Questions *(p. 98)*
+  - 7.6 Summary *(p. 98)*
+  - References *(p. 98)*
+- 8 The IBM System/360 *(p. 99)*
+  - 8.1 Introduction *(p. 99)*
+  - 8.2 Background to the Development of System/360 *(p. 100)*
+  - 8.3 The IBM System 360 *(p. 101)*
+  - 8.4 Review Questions *(p. 104)*
+  - 8.5 Summary *(p. 104)*
+  - References *(p. 105)*
+- 9 Minicomputers and Later Mainframes *(p. 107)*
+  - 9.1 Introduction *(p. 107)*
+  - 9.2 DEC’s Minicomputers *(p. 108)*
+    - 9.2.1 PDP-11 *(p. 110)*
+    - 9.2.2 The VAX 11/780 *(p. 111)*
+  - 9.3 The War Between IBM and Amdahl *(p. 112)*
+  - 9.4 Review Questions *(p. 114)*
+  - 9.5 Summary *(p. 114)*
+  - References *(p. 115)*
+- 10 The Microprocessor Revolution *(p. 117)*
+  - 10.1 Introduction *(p. 117)*
+  - 10.2 Invention of the Microprocessor *(p. 118)*
+  - 10.3 Early Microprocessors *(p. 120)*
+  - 10.4 A Selection of Semiconductor Companies *(p. 121)*
+  - 10.5 Review Questions *(p. 122)*
+  - 10.6 Summary *(p. 123)*
+- 11 Home Computers *(p. 125)*
+  - 11.1 Introduction *(p. 125)*
+  - 11.2 Xerox Alto Personal Computer *(p. 126)*
+  - 11.3 MITS Altair 8800 *(p. 127)*
+  - 11.4 Apple I and II Home Computers *(p. 128)*
+  - 11.5 Commodore PET *(p. 129)*
+  - 11.6 Atari 400 and 800 *(p. 131)*
+  - 11.7 Commodore 64 *(p. 132)*
+  - 11.8 Sinclair ZX 81 and ZX Spectrum *(p. 133)*
+  - 11.9 Apple Macintosh *(p. 135)*
+  - 11.10 Later Commodore and Atari Machines *(p. 136)*
+  - 11.11 Atari Video Machines *(p. 138)*
+  - 11.12 Review Questions *(p. 141)*
+  - 11.13 Summary *(p. 142)*
+  - References *(p. 142)*
+- 12 The IBM Personal Computer *(p. 143)*
+  - 12.1 Introduction *(p. 143)*
+  - 12.2 The IBM Personal Computer *(p. 144)*
+  - 12.3 Operating System for IBM PC *(p. 146)*
+  - 12.4 Review Questions *(p. 148)*
+  - 12.5 Summary *(p. 148)*
+  - Reference *(p. 149)*
+- 13 History of Operating Systems *(p. 151)*
+  - 13.1 Introduction *(p. 151)*
+  - 13.2 Fundamentals of Operating Systems *(p. 153)*
+  - 13.3 OS/360 and MVS *(p. 155)*
+  - 13.4 VM *(p. 156)*
+  - 13.5 VMS *(p. 157)*
+  - 13.6 UNIX *(p. 158)*
+  - 13.7 MS/DOS *(p. 159)*
+  - 13.8 Microsoft Windows *(p. 160)*
+  - 13.9 Mobile Operating Systems *(p. 160)*
+  - 13.10 Review Questions *(p. 162)*
+  - 13.11 Summary *(p. 162)*
+  - References *(p. 163)*
+- 14 Birth of Software Industry and Human–Computer Interaction *(p. 165)*
+  - 14.1 Introduction *(p. 165)*
+  - 14.2 Birth of Software Industry *(p. 166)*
+    - 14.2.1 Software Contractors Industry *(p. 167)*
+    - 14.2.2 Corporate Software Products *(p. 168)*
+    - 14.2.3 Personal Computer Software Industry *(p. 169)*
+    - 14.2.4 Software as a Service *(p. 170)*
+    - 14.2.5 Open Source Software *(p. 170)*
+    - 14.2.6 App Stores *(p. 172)*
+  - 14.3 Microsoft Office Software *(p. 172)*
+    - 14.3.1 Microsoft Excel *(p. 173)*
+    - 14.3.2 Microsoft PowerPoint *(p. 174)*
+    - 14.3.3 Microsoft Word *(p. 175)*
+    - 14.3.4 Microsoft Access and Outlook *(p. 175)*
+  - 14.4 Human–Computer Interaction *(p. 176)*
+    - 14.4.1 HCI Principles *(p. 179)*
+    - 14.4.2 Software Usability *(p. 180)*
+    - 14.4.3 User-Centred Design *(p. 180)*
+  - 14.5 The Mouse *(p. 182)*
+  - 14.6 Review Questions *(p. 184)*
+  - 14.7 Summary *(p. 184)*
+  - References *(p. 185)*
+- 15 History of Programming Languages *(p. 187)*
+  - 15.1 Introduction *(p. 187)*
+  - 15.2 Plankalkül *(p. 190)*
+  - 15.3 Imperative Programming Languages *(p. 190)*
+    - 15.3.1 FORTRAN and COBOL *(p. 191)*
+    - 15.3.2 ALGOL *(p. 193)*
+    - 15.3.3 Pascal and C *(p. 194)*
+  - 15.4 Object-Oriented Languages *(p. 198)*
+    - 15.4.1 C++ and Java *(p. 199)*
+  - 15.5 Functional Programming Languages *(p. 201)*
+    - 15.5.1 Miranda *(p. 202)*
+    - 15.5.2 Lambda Calculus *(p. 204)*
+  - 15.6 Logic Programming Languages *(p. 205)*
+  - 15.7 Syntax and Semantics *(p. 207)*
+    - 15.7.1 Programming Language Semantics *(p. 208)*
+  - 15.8 Review Questions *(p. 209)*
+  - 15.9 Summary *(p. 209)*
+  - References *(p. 210)*
+- 16 History of Software Engineering *(p. 211)*
+  - 16.1 Introduction *(p. 211)*
+  - 16.2 What is Software Engineering? *(p. 214)*
+  - 16.3 Challenges in Software Engineering *(p. 217)*
+  - 16.4 Software Processes and Lifecycles *(p. 218)*
+    - 16.4.1 Waterfall Lifecycle *(p. 220)*
+    - 16.4.2 Spiral Lifecycles *(p. 220)*
+    - 16.4.3 Rational Unified Process *(p. 222)*
+    - 16.4.4 Agile Development *(p. 222)*
+  - 16.5 Activities in Waterfall Lifecycle *(p. 224)*
+    - 16.5.1 Business Requirements Definition *(p. 225)*
+    - 16.5.2 Specification of System Requirements *(p. 226)*
+    - 16.5.3 Design *(p. 226)*
+    - 16.5.4 Implementation *(p. 227)*
+    - 16.5.5 Software Testing *(p. 227)*
+    - 16.5.6 Maintenance *(p. 229)*
+  - 16.6 Software Inspections *(p. 230)*
+  - 16.7 Software Project Management *(p. 230)*
+  - 16.8 CMMI Maturity Model *(p. 232)*
+  - 16.9 Formal Methods *(p. 232)*
+  - 16.10 Open Source Software *(p. 233)*
+  - 16.11 Ethical Software Design and Development *(p. 234)*
+    - 16.11.1 Volkswagen Emissions Scandal *(p. 238)*
+  - 16.12 Safety and Ethics *(p. 240)*
+    - 16.12.1 Therac-25 Disaster *(p. 241)*
+    - 16.12.2 Space Shuttle Challenger Disaster *(p. 242)*
+  - 16.13 Review Questions *(p. 245)*
+  - 16.14 Summary *(p. 245)*
+  - References *(p. 246)*
+- 17 A Short History of Telecommunications *(p. 247)*
+  - 17.1 Introduction *(p. 247)*
+  - 17.2 AXE System *(p. 249)*
+  - 17.3 Development of Mobile Phone Standards *(p. 251)*
+  - 17.4 Development of Mobile Phone Technology *(p. 252)*
+  - 17.5 The Iridium Satellite System *(p. 254)*
+  - 17.6 Review Questions *(p. 256)*
+  - 17.7 Summary *(p. 256)*
+  - References *(p. 257)*
+- 18 The Internet Revolution *(p. 259)*
+  - 18.1 Introduction *(p. 259)*
+  - 18.2 The ARPANET *(p. 261)*
+    - 18.2.1 Email *(p. 262)*
+    - 18.2.2 Gmail *(p. 263)*
+  - 18.3 TCP/IP *(p. 264)*
+  - 18.4 Birth of the Internet *(p. 265)*
+  - 18.5 Birth of the World Wide Web *(p. 266)*
+    - 18.5.1 Applications of the World Wide Web *(p. 267)*
+  - 18.6 Dot Com Companies *(p. 269)*
+    - 18.6.1 Dot Com Failures *(p. 270)*
+    - 18.6.2 Business Models *(p. 272)*
+    - 18.6.3 Bubble and Burst *(p. 272)*
+    - 18.6.4 Advantages of E-Commerce *(p. 275)*
+    - 18.6.5 Disadvantages of E-Commerce *(p. 275)*
+    - 18.6.6 E-Commerce Security *(p. 276)*
+  - 18.7 Internet of Things *(p. 277)*
+  - 18.8 Internet of Money *(p. 278)*
+  - 18.9 Review Questions *(p. 279)*
+  - 18.10 Summary *(p. 279)*
+  - References *(p. 280)*
+- 19 The Smartphone and Social Media *(p. 281)*
+  - 19.1 Introduction *(p. 281)*
+  - 19.2 Evolution of the Smartphone *(p. 282)*
+  - 19.3 Social Media *(p. 284)*
+  - 19.4 The Facebook Revolution *(p. 285)*
+    - 19.4.1 The Arab Spring *(p. 287)*
+    - 19.4.2 Social Media Campaigns *(p. 291)*
+    - 19.4.3 Facebook and Privacy *(p. 292)*
+    - 19.4.4 The Cambridge Analytica Affair *(p. 292)*
+  - 19.5 The Tweet *(p. 294)*
+  - 19.6 Social Media and Fake News *(p. 296)*
+  - 19.7 Ethical Social Media *(p. 298)*
+  - 19.8 Review Questions *(p. 299)*
+  - 19.9 Summary *(p. 299)*
+  - References *(p. 300)*
+- 20 A Miscellany of Innovation *(p. 301)*
+  - 20.1 Introduction *(p. 301)*
+  - 20.2 Distributed Systems *(p. 303)*
+  - 20.3 Service-Oriented Architecture *(p. 304)*
+  - 20.4 Software as a Service *(p. 305)*
+  - 20.5 Cloud Computing *(p. 305)*
+  - 20.6 Embedded Systems *(p. 307)*
+  - 20.7 WiFi *(p. 308)*
+    - 20.7.1 WiFi Security *(p. 309)*
+  - 20.8 Quantum Computing *(p. 310)*
+  - 20.9 GPS Technology *(p. 313)*
+    - 20.9.1 Applications of GPS *(p. 316)*
+  - 20.10 Wikipedia *(p. 316)*
+    - 20.10.1 Wikipedia Quality Controls *(p. 319)*
+  - 20.11 Nanotechnology *(p. 320)*
+  - 20.12 Bitcoin *(p. 321)*
+  - 20.13 Review Questions *(p. 325)*
+  - 20.14 Summary *(p. 325)*
+  - References *(p. 326)*
+- 21 History of Databases *(p. 327)*
+  - 21.1 Introduction *(p. 327)*
+  - 21.2 Hierarchical and Network Models *(p. 328)*
+  - 21.3 The Relational Model *(p. 330)*
+  - 21.4 Structured Query Language (SQL) *(p. 333)*
+  - 21.5 Oracle Database *(p. 334)*
+  - 21.6 Review Questions *(p. 335)*
+  - 21.7 Summary *(p. 335)*
+  - References *(p. 336)*
+- 22 History of Artificial Intelligence *(p. 337)*
+  - 22.1 Introduction *(p. 337)*
+  - 22.2 Descartes *(p. 338)*
+  - 22.3 The Field of Artificial Intelligence *(p. 342)*
+    - 22.3.1 Turing Test and Strong AI *(p. 344)*
+    - 22.3.2 AI and Human Dignity *(p. 346)*
+  - 22.4 Philosophy and AI *(p. 348)*
+    - 22.4.1 Philosophical Questions in AI *(p. 351)*
+  - 22.5 Cognitive Psychology *(p. 352)*
+  - 22.6 Computational Linguistics *(p. 353)*
+  - 22.7 Cybernetics *(p. 354)*
+  - 22.8 Logic and AI *(p. 355)*
+  - 22.9 Ethical Issues in AI *(p. 356)*
+    - 22.9.1 Biometric Technology *(p. 357)*
+    - 22.9.2 AI Algorithms and Discrimination *(p. 358)*
+    - 22.9.3 AI and Disinformation *(p. 359)*
+  - 22.10 Robots *(p. 360)*
+  - 22.11 Neural Networks *(p. 361)*
+  - 22.12 Expert Systems *(p. 363)*
+  - 22.13 Driverless Car *(p. 365)*
+  - 22.14 AI and Autonomous Weapon Systems *(p. 368)*
+  - 22.15 Super-Intelligent Machines *(p. 369)*
+    - 22.15.1 Rights of Intelligent Machines *(p. 370)*
+  - 22.16 ChatGPT *(p. 372)*
+  - 22.17 Risks and Issues with AI *(p. 373)*
+  - 22.18 Review Questions *(p. 374)*
+  - 22.19 Summary *(p. 374)*
+  - References *(p. 375)*
+- 23 Ethics and Professional Responsibility *(p. 377)*
+  - 23.1 Introduction *(p. 377)*
+  - 23.2 Business Ethics *(p. 378)*
+  - 23.3 What Is Computer Ethics? *(p. 380)*
+    - 23.3.1 Ethical Problems in Computing *(p. 381)*
+    - 23.3.2 The Digital Divide *(p. 381)*
+    - 23.3.3 Ethics and Artificial Intelligence *(p. 384)*
+    - 23.3.4 Robots and Ethics *(p. 384)*
+  - 23.4 Parnas on Professional Responsibility *(p. 385)*
+  - 23.5 ACM Code of Ethics and Professional Conduct *(p. 386)*
+  - 23.6 British Computer Society Code of Conduct *(p. 386)*
+  - 23.7 Review Questions *(p. 386)*
+  - 23.8 Summary *(p. 388)*
+  - Reference *(p. 388)*
+- 24 Legal Aspects of Computing *(p. 389)*
+  - 24.1 Introduction *(p. 389)*
+  - 24.2 Intellectual Property *(p. 390)*
+    - 24.2.1 Patent Law *(p. 391)*
+    - 24.2.2 Copyright Law *(p. 393)*
+    - 24.2.3 Trademarks *(p. 395)*
+  - 24.3 Software Licensing *(p. 397)*
+    - 24.3.1 Software Licensing and Failure *(p. 398)*
+  - 24.4 Software Outsourcing *(p. 398)*
+    - 24.4.1 Ethical Software Outsourcing *(p. 399)*
+    - 24.4.2 Legal Breach of Contract *(p. 401)*
+  - 24.5 E-Commerce and the Law *(p. 402)*
+  - 24.6 Free Speech and Censorship *(p. 404)*
+  - 24.7 Computer Privacy in the Workplace *(p. 405)*
+  - 24.8 Dark Side of the Internet *(p. 406)*
+  - 24.9 Review Questions *(p. 407)*
+  - 24.10 Summary *(p. 407)*
+  - References *(p. 407)*
+- 25 Computer Crime and Cybersecurity *(p. 409)*
+  - 25.1 Introduction *(p. 409)*
+  - 25.2 Types of Computer Crime *(p. 411)*
+    - 25.2.1 Scams *(p. 411)*
+    - 25.2.2 Malware *(p. 413)*
+    - 25.2.3 Credit Card Fraud *(p. 414)*
+    - 25.2.4 Cyberextortion and Ransomware *(p. 415)*
+  - 25.3 Hacking *(p. 416)*
+  - 25.4 Cybersecurity *(p. 418)*
+  - 25.5 Review Questions *(p. 423)*
+  - 25.6 Summary *(p. 423)*
+  - References *(p. 423)*
+- Epilogue *(p. 425)*
+- References *(p. 429)*
+- Index *(p. 431)*
