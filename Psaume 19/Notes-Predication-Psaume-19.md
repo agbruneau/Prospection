@@ -14,6 +14,17 @@
 
 ---
 
+## Références au début des notes de prédication
+
+1. **2 Timothée 3.16-17** : inspiration divine et pleine suffisance de toute l'Écriture, utile pour enseigner, convaincre, corriger et instruire dans la justice afin que l'homme de Dieu soit accompli et propre à toute bonne œuvre.
+2. **Genèse 1.26-27** : création de l'être humain — homme et femme — à l'image et à la ressemblance de Dieu (*« Faisons l'homme à notre image »*), établi pour dominer sur la création.
+3. **1 Timothée 3.16** : le grand mystère de la piété centré sur Christ — manifesté en chair, justifié par l'Esprit, vu des anges, prêché aux nations, cru dans le monde et élevé dans la gloire.
+4. **Psaume 148** : appel universel adressé aux cieux, au soleil, à la lune, aux étoiles et à toute la terre à louer l'Éternel, dont la parole a créé et affermi l'ordre du cosmos pour toujours.
+5. **Psaume 8** : célébration de la majesté de l'Éternel dans les cieux, la lune et les étoiles, et de la dignité conférée à l'être humain, couronné de gloire et de magnificence sur les œuvres de ses mains.
+6. **Psaume 19** : texte principal de la prédication — autorévélation unifiée de Dieu dans le gouvernement souverain des cieux (v. 1-7), dans la suffisance parfaite de sa Parole (v. 8-11), et dans la garde rédemptrice qui conduit son serviteur à l'offrande de la bouche et du cœur devant son Rocher et son Rédempteur (v. 12-15).
+
+---
+
 ## Fiche de chaire
 
 **Proposition centrale.** Le même Dieu qui gouverne fidèlement le cosmos sans relâche se révèle avec une pleine suffisance dans sa Parole écrite, afin de restaurer, d'instruire et de garder son serviteur jusqu'à recevoir son adoration : une providence une que le Nouveau Testament dévoile comme l'œuvre conjointe du Père, du Fils et du Saint-Esprit.

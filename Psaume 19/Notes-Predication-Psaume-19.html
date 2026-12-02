@@ -1,0 +1,1739 @@
+<!doctype html>
+<html lang="fr-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Notes de prédication expositive : Psaume 19.1-15 — La providence divine de la Trinité dans le monde et la Parole</title>
+<meta name="description" content="Notes de prédication expositive verset par verset sur le Psaume 19.1-15 (NEG79) : La providence divine de la Trinité dans le monde et la Parole.">
+<meta name="author" content="André-Guy Bruneau">
+<style>
+/* ==========================================================================
+   NOTES DE PRÉDICATION EXPOSITIVE — PSAUME 19.1-15 (PAGE AUTONOME DE LUTRIN)
+   Palette harmonisée avec Notes-Predication-Psaume-19.pdf :
+     Bleu marine #1a2a40 · Or/Ocre #b8893a · Encre #1b1b1b · Papier chaud
+   Mode sombre optionnel inspiré de Recherche-MacArthur-Psaume-19.html
+   100 % hors-ligne · Couverture Unicode complète (Cambria + Segoe UI)
+   ========================================================================== */
+
+:root {
+  --navy: #1a2a40;
+  --navy-deep: #121e30;
+  --gold: #b8893a;
+  --gold-text: #8c6320;
+  --gold-soft: #e2cfa9;
+  --ink: #1b1b1b;
+  --ink-soft: #3a3f46;
+  --muted: #525860;
+  --page-bg: #f4f1ea;
+  --sheet-bg: #ffffff;
+  --surface-tint: #f8f6f1;
+  --rule: #d8dce2;
+  --rule-warm: #e2d7c3;
+
+  --note-bg: #f2f4f9;
+  --note-border: #1a2a40;
+  --scripture-bg: #f6f2e9;
+  --scripture-border: #b8893a;
+  --apply-bg: #fbf8f0;
+  --apply-border: #b8893a;
+  --prayer-bg: #f3f6f4;
+  --prayer-border: #2c5545;
+  --prayer-title: #214537;
+  --transition-bg: #fcfaf5;
+  --heb-ink: #1a2a40;
+  --badge-bg: #f7efe0;
+  --badge-border: #dfcaa1;
+  --badge-ink: #7f5719;
+  --shadow-sheet: 0 2px 14px rgba(26, 42, 64, 0.06);
+  --shadow-bar: 0 1px 8px rgba(26, 42, 64, 0.08);
+
+  --font-serif: "Cambria", "Charter", "Iowan Old Style", "Times New Roman", "DejaVu Serif", serif;
+  --font-sans: "Segoe UI", -apple-system, BlinkMacSystemFont, "Helvetica Neue", "DejaVu Sans", sans-serif;
+  --scale: 1;
+  --topbar-h: 54px;
+  --sidebar-w: 286px;
+}
+
+/* Thème sombre optionnel (sanctuaire peu éclairé — harmonisé avec Recherche-MacArthur-Psaume-19.html) */
+html[data-theme="dark"] {
+  --navy: #e5c687;
+  --navy-deep: #f0d7a3;
+  --gold: #d99b43;
+  --gold-text: #e6b15c;
+  --gold-soft: rgba(217, 155, 67, 0.35);
+  --ink: #efece6;
+  --ink-soft: #ccc6bc;
+  --muted: #a6a097;
+  --page-bg: #0f1114;
+  --sheet-bg: #171a1f;
+  --surface-tint: #1e2228;
+  --rule: #2d333d;
+  --rule-warm: #3b3429;
+
+  --note-bg: #1c222e;
+  --note-border: #6c8bb8;
+  --scripture-bg: #221e17;
+  --scripture-border: #d99b43;
+  --apply-bg: #231f16;
+  --apply-border: #d99b43;
+  --prayer-bg: #18231f;
+  --prayer-border: #5ba086;
+  --prayer-title: #86ccb1;
+  --transition-bg: #1c1a16;
+  --heb-ink: #f0c97e;
+  --badge-bg: #272116;
+  --badge-border: #594423;
+  --badge-ink: #ebbc6c;
+  --shadow-sheet: 0 4px 20px rgba(0, 0, 0, 0.45);
+  --shadow-bar: 0 2px 12px rgba(0, 0, 0, 0.5);
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+  background: var(--page-bg);
+}
+
+body {
+  margin: 0;
+  background: var(--page-bg);
+  color: var(--ink);
+  font-family: var(--font-serif);
+  font-size: calc(18px * var(--scale));
+  line-height: 1.66;
+  overflow-x: clip;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.ic {
+  width: 1.05em;
+  height: 1.05em;
+  flex: none;
+  display: inline-block;
+  vertical-align: -0.16em;
+}
+.ic-sm {
+  width: 0.92em;
+  height: 0.92em;
+}
+
+a {
+  color: var(--navy);
+  text-decoration: none;
+}
+a:focus-visible,
+button:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+/* ---- Barre d'outils fixe de lutrin ---- */
+.lutrin-bar {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  height: var(--topbar-h);
+  background: var(--sheet-bg);
+  border-bottom: 1px solid var(--rule);
+  box-shadow: var(--shadow-bar);
+  font-family: var(--font-sans);
+}
+.lutrin-bar__inner {
+  max-width: 1320px;
+  height: 100%;
+  margin: 0 auto;
+  padding: 0 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.lutrin-bar__left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+.lutrin-bar__brand {
+  font-weight: 700;
+  font-size: 14.5px;
+  color: var(--navy);
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.lutrin-bar__sub {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--gold-text);
+  border-left: 1px solid var(--rule);
+  padding-left: 10px;
+  white-space: nowrap;
+}
+.lutrin-bar__tools {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.tool-group {
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid var(--rule);
+  border-radius: 6px;
+  overflow: hidden;
+  background: var(--surface-tint);
+}
+.tool-btn {
+  appearance: none;
+  border: 1px solid var(--rule);
+  background: var(--surface-tint);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1;
+  padding: 7px 10px;
+  border-radius: 6px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+.tool-group .tool-btn {
+  border: 0;
+  border-radius: 0;
+  padding: 7px 9px;
+}
+.tool-group .tool-btn + .tool-btn {
+  border-left: 1px solid var(--rule);
+}
+.tool-btn:hover {
+  border-color: var(--gold);
+  background: var(--scripture-bg);
+  color: var(--navy);
+}
+.tool-btn[aria-pressed="true"] {
+  background: var(--navy);
+  color: #ffffff;
+  border-color: var(--navy);
+}
+html[data-theme="dark"] .tool-btn[aria-pressed="true"] {
+  color: #14171c;
+}
+.tool-btn--toc {
+  display: none;
+}
+.tool-btn--scripture {
+  border-color: var(--badge-border);
+  background: var(--badge-bg);
+  color: var(--badge-ink);
+}
+.tool-btn--scripture:hover {
+  border-color: var(--gold);
+  background: var(--scripture-bg);
+}
+
+/* Icône soleil / lune et libellé selon thème */
+.ic-sun, .lbl-light { display: none; }
+html[data-theme="dark"] .ic-moon,
+html[data-theme="dark"] .lbl-dark { display: none; }
+html[data-theme="dark"] .ic-sun,
+html[data-theme="dark"] .lbl-light { display: inline-block; }
+.nowrap { white-space: nowrap; }
+
+/* Barre de progression discrète */
+.read-progress {
+  position: absolute;
+  left: 0;
+  bottom: -1px;
+  height: 2.5px;
+  width: 0;
+  background: linear-gradient(90deg, var(--gold), var(--navy));
+  transition: width 0.08s linear;
+  pointer-events: none;
+}
+
+/* ---- Mise en page à deux colonnes (sommaire sticky + feuille de lutrin) ---- */
+.layout {
+  max-width: 1320px;
+  margin: 0 auto;
+  padding: 24px 20px 56px;
+  display: grid;
+  grid-template-columns: var(--sidebar-w) minmax(0, 1fr);
+  gap: 28px;
+  align-items: start;
+}
+
+/* ---- Sommaire latéral sticky ---- */
+.sidebar {
+  position: sticky;
+  top: calc(var(--topbar-h) + 18px);
+  max-height: calc(100vh - var(--topbar-h) - 36px);
+  overflow-y: auto;
+  scrollbar-width: thin;
+  background: var(--sheet-bg);
+  border: 1px solid var(--rule);
+  border-top: 3px solid var(--navy);
+  border-radius: 8px;
+  padding: 14px 12px 16px;
+  box-shadow: var(--shadow-sheet);
+  font-family: var(--font-sans);
+}
+.sidebar__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 6px 10px;
+  margin-bottom: 8px;
+  border-bottom: 1px solid var(--rule);
+}
+.sidebar__title {
+  margin: 0;
+  font-size: 11.5px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--gold-text);
+}
+.sidebar__close {
+  display: none;
+  appearance: none;
+  border: 1px solid var(--rule);
+  background: transparent;
+  color: var(--ink);
+  border-radius: 5px;
+  padding: 4px;
+  cursor: pointer;
+}
+.toc-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.toc-group + .toc-group {
+  margin-top: 6px;
+  padding-top: 6px;
+  border-top: 1px solid var(--rule);
+}
+.toc-link {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 6px;
+  padding: 5px 8px;
+  border-left: 2.5px solid transparent;
+  border-radius: 0 5px 5px 0;
+  color: var(--ink-soft);
+  transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+.toc-link:hover {
+  background: var(--surface-tint);
+  color: var(--navy);
+}
+.toc-link--major {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--navy);
+  line-height: 1.32;
+}
+.toc-time {
+  flex: none;
+  font-size: 11px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: var(--gold-text);
+}
+.toc-sub {
+  list-style: none;
+  margin: 2px 0 0;
+  padding: 0 0 0 8px;
+}
+.toc-link--sub {
+  font-size: 12.2px;
+  font-weight: 500;
+  line-height: 1.35;
+  padding: 3.5px 8px;
+  color: var(--muted);
+}
+.toc-sub--trinity {
+  color: var(--navy);
+  font-weight: 600;
+}
+.toc-sub--application {
+  color: var(--gold-text);
+  font-weight: 600;
+}
+.toc-sub--prayer {
+  color: var(--prayer-title);
+  font-weight: 600;
+}
+.toc-link.is-active {
+  border-left-color: var(--gold);
+  background: var(--scripture-bg);
+  color: var(--navy);
+  font-weight: 700;
+}
+
+.toc-backdrop {
+  display: none;
+}
+
+/* ---- Feuille principale de lutrin ---- */
+.sheet {
+  background: var(--sheet-bg);
+  border: 1px solid var(--rule);
+  border-radius: 8px;
+  box-shadow: var(--shadow-sheet);
+  padding: clamp(26px, 4vw, 52px) clamp(22px, 4.5vw, 58px);
+  min-width: 0;
+}
+
+/* En-tête du document (harmonisé avec page 1 du PDF) */
+.doc-header {
+  margin-bottom: 20px;
+}
+.doc-topbar {
+  height: 3.5px;
+  background: var(--navy);
+  border-radius: 2px;
+  margin-bottom: 14px;
+}
+.doc-kicker {
+  margin: 0 0 6px;
+  font-family: var(--font-sans);
+  font-size: 0.68em;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--gold-text);
+}
+.doc-title {
+  margin: 0 0 8px;
+  font-family: var(--font-serif);
+  font-size: clamp(1.55em, 2.5vw, 2.05em);
+  font-weight: 700;
+  line-height: 1.16;
+  color: var(--navy);
+  letter-spacing: -0.01em;
+}
+.doc-subtitle {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 1.12em;
+  line-height: 1.4;
+  color: var(--muted);
+}
+.doc-subtitle strong {
+  font-weight: 600;
+  color: inherit;
+}
+.doc-rule {
+  height: 1.5px;
+  background: var(--gold);
+  margin-top: 16px;
+  opacity: 0.85;
+}
+
+/* ---- Tableaux (Métadonnées, Plan et minutage, Six facettes) ---- */
+.table-wrap {
+  margin: 14px 0 20px;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+.tbl {
+  width: 100%;
+  border-collapse: collapse;
+  font-family: var(--font-sans);
+  font-size: 0.84em;
+  line-height: 1.45;
+  border-top: 2px solid var(--navy);
+  border-bottom: 2px solid var(--navy);
+}
+.tbl thead th {
+  text-align: left;
+  font-weight: 700;
+  color: var(--navy);
+  padding: 9px 11px;
+  border-bottom: 1.5px solid var(--navy);
+  background: var(--surface-tint);
+  white-space: nowrap;
+}
+.tbl tbody td {
+  padding: 8px 11px;
+  border-bottom: 1px solid var(--rule);
+  vertical-align: top;
+  color: var(--ink);
+}
+.tbl tbody tr:last-child td {
+  border-bottom: none;
+}
+.tbl tbody tr:hover td {
+  background: var(--surface-tint);
+}
+.tbl .col-key {
+  width: 24%;
+  white-space: nowrap;
+  color: var(--navy);
+}
+.tbl .col-num {
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink-soft);
+}
+.tbl .col-ref {
+  white-space: nowrap;
+  color: var(--muted);
+}
+.tbl .col-vref {
+  white-space: nowrap;
+  color: var(--navy);
+}
+.plan-link {
+  color: inherit;
+  border-bottom: 1px dashed transparent;
+  transition: color 0.15s ease, border-color 0.15s ease;
+}
+.plan-link:hover {
+  color: var(--gold-text);
+  border-bottom-color: var(--gold);
+}
+
+/* ---- Sections majeures (H2) ---- */
+.sermon-section {
+  margin-top: 34px;
+  scroll-margin-top: calc(var(--topbar-h) + 18px);
+}
+.section-fiche {
+  margin-top: 26px;
+}
+.section-refs {
+  margin-top: 24px;
+  padding: 18px 22px 20px;
+  background: var(--surface-tint);
+  border: 1px solid var(--rule-warm);
+  border-top: 3px solid var(--gold);
+  border-radius: 6px;
+}
+.section-refs .sec-head {
+  margin-bottom: 14px;
+  padding-bottom: 7px;
+  border-bottom: 1.5px solid var(--rule-warm);
+}
+.section-refs .sec-title {
+  font-size: 1.2em;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.sec-ic {
+  color: var(--gold-text);
+  display: inline-flex;
+  align-items: center;
+}
+.ref-list {
+  list-style: none;
+  counter-reset: ref-counter;
+  margin: 0;
+  padding: 0;
+}
+.ref-list > li {
+  position: relative;
+  counter-increment: ref-counter;
+  padding: 7px 0 7px 2.15em;
+  border-bottom: 1px solid var(--rule);
+  line-height: 1.56;
+  font-size: 0.96em;
+}
+.ref-list > li:first-child {
+  padding-top: 2px;
+}
+.ref-list > li:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+.ref-list > li::before {
+  content: counter(ref-counter);
+  position: absolute;
+  left: 0;
+  top: 0.48em;
+  width: 1.55em;
+  height: 1.55em;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 4px;
+  background: var(--navy);
+  color: #ffffff;
+  font-family: var(--font-sans);
+  font-size: 0.76em;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+.ref-list > li:first-child::before {
+  top: 0.16em;
+}
+html[data-theme="dark"] .ref-list > li::before {
+  color: #14171c;
+}
+.ref-list > li > strong:first-child {
+  color: var(--navy);
+}
+.sec-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  padding-bottom: 8px;
+  margin-bottom: 18px;
+  border-bottom: 2px solid var(--gold);
+}
+.sec-title {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: 1.38em;
+  font-weight: 700;
+  line-height: 1.24;
+  color: var(--navy);
+  flex: 1 1 260px;
+}
+.timing-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--font-sans);
+  font-size: 0.72em;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  font-variant-numeric: tabular-nums;
+  color: var(--badge-ink);
+  background: var(--badge-bg);
+  border: 1px solid var(--badge-border);
+  border-radius: 999px;
+  padding: 4px 11px;
+  white-space: nowrap;
+}
+
+/* ---- Sous-sections (H3) ---- */
+.sub-head {
+  margin: 26px 0 10px;
+  font-family: var(--font-serif);
+  font-size: 1.12em;
+  font-weight: 700;
+  line-height: 1.3;
+  color: var(--navy);
+  scroll-margin-top: calc(var(--topbar-h) + 20px);
+}
+.sub-head--synthesis {
+  color: var(--navy);
+}
+
+/* ---- Paragraphes & listes ---- */
+.body-para,
+.fiche-para {
+  margin: 0 0 13px;
+}
+.fiche-para strong:first-child {
+  color: var(--navy);
+}
+.table-caption {
+  margin: 18px 0 6px;
+  font-family: var(--font-sans);
+  font-size: 0.92em;
+  color: var(--navy);
+}
+
+.notes-list {
+  list-style: none;
+  margin: 8px 0 16px;
+  padding: 0;
+}
+.notes-list > li {
+  position: relative;
+  padding-left: 1.25em;
+  margin-bottom: 10px;
+}
+.notes-list > li:last-child {
+  margin-bottom: 0;
+}
+.notes-list > li::before {
+  content: "";
+  position: absolute;
+  left: 0.18em;
+  top: 0.66em;
+  width: 0.36em;
+  height: 0.36em;
+  border-radius: 50%;
+  background: var(--navy);
+}
+.sub-list {
+  list-style: none;
+  margin: 8px 0 4px;
+  padding: 0;
+}
+.sub-list > li {
+  position: relative;
+  padding-left: 1.15em;
+  margin-bottom: 7px;
+  color: var(--ink-soft);
+}
+.sub-list > li:last-child {
+  margin-bottom: 0;
+}
+.sub-list > li::before {
+  content: "";
+  position: absolute;
+  left: 0.15em;
+  top: 0.68em;
+  width: 0.3em;
+  height: 0.3em;
+  border-radius: 50%;
+  background: var(--gold);
+}
+
+/* ---- Translittérations hébraïques (100 % Unicode serif) ---- */
+.heb {
+  font-family: var(--font-serif);
+  font-style: italic;
+  color: var(--heb-ink);
+  white-space: nowrap;
+}
+.inline-code {
+  font-family: var(--font-sans);
+  font-size: 0.86em;
+  font-weight: 600;
+  color: var(--badge-ink);
+  background: var(--badge-bg);
+  border-radius: 4px;
+  padding: 1px 6px;
+}
+
+/* ---- Encadré Texte biblique NEG79 (sections I, II, III) ---- */
+.scripture-box {
+  margin: 0 0 22px;
+  padding: 16px 20px 18px;
+  background: var(--scripture-bg);
+  border: 1px solid var(--rule-warm);
+  border-left: 4px solid var(--scripture-border);
+  border-radius: 0 6px 6px 0;
+}
+.scripture-head {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin-bottom: 10px;
+  font-family: var(--font-sans);
+  font-size: 0.68em;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--gold-text);
+}
+.scripture-lines .verse-line {
+  margin: 0 0 7px;
+  line-height: 1.58;
+  color: var(--ink);
+}
+.scripture-lines .verse-line:last-child {
+  margin-bottom: 0;
+}
+.scripture-lines .vnum {
+  color: var(--gold-text);
+  font-family: var(--font-sans);
+  font-size: 0.84em;
+  font-weight: 700;
+  margin-right: 4px;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Citation d'un seul verset (facettes 8a à 11) */
+.verse-excerpt {
+  margin: 8px 0 14px;
+  padding: 9px 15px;
+  background: var(--scripture-bg);
+  border-left: 3.5px solid var(--scripture-border);
+  border-radius: 0 5px 5px 0;
+  color: var(--ink);
+  line-height: 1.56;
+}
+
+/* ---- Encadrés Note de numérotation & Transition ---- */
+.callout {
+  display: flex;
+  align-items: flex-start;
+  gap: 11px;
+  margin: 16px 0 20px;
+  padding: 13px 16px;
+  border-radius: 0 6px 6px 0;
+}
+.callout-ic {
+  flex: none;
+  margin-top: 2px;
+}
+.callout-body {
+  flex: 1;
+  min-width: 0;
+}
+.callout--note {
+  background: var(--note-bg);
+  border: 1px solid var(--rule);
+  border-left: 4px solid var(--note-border);
+  font-size: 0.92em;
+  line-height: 1.56;
+}
+.callout--note .callout-ic {
+  color: var(--navy);
+}
+.callout--transition {
+  background: var(--transition-bg);
+  border: 1px solid var(--rule-warm);
+  border-left: 4px solid var(--gold);
+  margin-top: 20px;
+  font-size: 0.97em;
+  line-height: 1.6;
+}
+.callout--transition .callout-ic {
+  color: var(--gold-text);
+}
+
+/* Repère Lecture publique dans l'Introduction */
+.pulpit-cue {
+  display: flex;
+  align-items: flex-start;
+  gap: 11px;
+  margin: 16px 0;
+  padding: 12px 16px;
+  background: var(--scripture-bg);
+  border: 1px dashed var(--gold);
+  border-radius: 6px;
+}
+.pulpit-cue .cue-ic {
+  color: var(--gold-text);
+  margin-top: 3px;
+}
+.pulpit-cue p {
+  margin: 0;
+}
+
+/* ---- Panneaux structurants : Trinité, Application, Prière ---- */
+.panel {
+  margin: 22px 0 18px;
+  padding: 16px 20px 18px;
+  border-radius: 0 6px 6px 0;
+  scroll-margin-top: calc(var(--topbar-h) + 20px);
+}
+.panel-title {
+  margin: 0 0 12px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-sans);
+  font-size: 0.8em;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  line-height: 1.35;
+}
+.panel .notes-list {
+  margin: 0;
+}
+.panel--trinity {
+  background: var(--note-bg);
+  border: 1px solid var(--rule);
+  border-left: 4px solid var(--note-border);
+}
+.panel--trinity .panel-title {
+  color: var(--navy);
+}
+.panel--application {
+  background: var(--apply-bg);
+  border: 1px solid var(--rule-warm);
+  border-left: 4px solid var(--apply-border);
+}
+.panel--application .panel-title {
+  color: var(--gold-text);
+}
+.panel--prayer {
+  background: var(--prayer-bg);
+  border: 1px solid var(--rule);
+  border-left: 4px solid var(--prayer-border);
+}
+.panel--prayer .panel-title {
+  color: var(--prayer-title);
+}
+.panel--prayer .notes-list > li::before {
+  background: var(--prayer-border);
+}
+
+/* Mode masquage optionnel des repères méta (tableau méta, note numérotation, transitions) */
+html[data-compact="true"] .callout--note,
+html[data-compact="true"] .callout--transition {
+  display: none;
+}
+
+/* Pied de feuille discret */
+.sheet-footer {
+  margin-top: 36px;
+  padding-top: 14px;
+  border-top: 1px solid var(--rule);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  font-family: var(--font-sans);
+  font-size: 0.74em;
+  color: var(--muted);
+}
+
+/* ---- Modale de lecture publique (Psaume 19.1-15 complet) ---- */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  background: rgba(15, 22, 34, 0.58);
+  backdrop-filter: blur(3px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+.modal-overlay[hidden] {
+  display: none;
+}
+.modal-card {
+  width: min(760px, 100%);
+  max-height: 88vh;
+  display: flex;
+  flex-direction: column;
+  background: var(--sheet-bg);
+  border: 1px solid var(--rule);
+  border-top: 4px solid var(--gold);
+  border-radius: 10px;
+  box-shadow: 0 18px 48px rgba(0, 0, 0, 0.3);
+  overflow: hidden;
+}
+.modal-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 20px;
+  background: var(--surface-tint);
+  border-bottom: 1px solid var(--rule);
+  font-family: var(--font-sans);
+}
+.modal-head h2 {
+  margin: 0;
+  font-size: 15.5px;
+  font-weight: 700;
+  color: var(--navy);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.modal-head h2 .ic {
+  color: var(--gold-text);
+}
+.modal-body {
+  padding: 22px 26px 26px;
+  overflow-y: auto;
+  font-family: var(--font-serif);
+  font-size: calc(19px * var(--scale));
+  line-height: 1.72;
+}
+.modal-stanza + .modal-stanza {
+  margin-top: 18px;
+  padding-top: 16px;
+  border-top: 1px dashed var(--rule-warm);
+}
+.modal-body .verse-line {
+  margin: 0 0 8px;
+}
+.modal-body .vnum {
+  color: var(--gold-text);
+  font-family: var(--font-sans);
+  font-size: 0.8em;
+  font-weight: 700;
+  margin-right: 6px;
+}
+
+/* Bouton retour en haut discret */
+.back-top {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  z-index: 35;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 1px solid var(--rule);
+  background: var(--sheet-bg);
+  color: var(--navy);
+  box-shadow: var(--shadow-bar);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(8px);
+  transition: opacity 0.2s ease, transform 0.2s ease, border-color 0.15s ease;
+}
+.back-top.is-visible {
+  opacity: 1;
+  pointer-events: auto;
+  transform: none;
+}
+.back-top:hover {
+  border-color: var(--gold);
+  background: var(--scripture-bg);
+}
+
+/* ---- Responsive Tablette (iPad portrait/paysage) et Mobile ---- */
+@media (max-width: 1079px) {
+  .layout {
+    grid-template-columns: 1fr;
+    padding: 16px 14px 48px;
+    gap: 0;
+  }
+  .tool-btn--toc {
+    display: inline-flex;
+  }
+  .lutrin-bar__sub {
+    display: none;
+  }
+  .sidebar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    z-index: 55;
+    width: min(320px, 86vw);
+    max-height: 100vh;
+    border-radius: 0 10px 10px 0;
+    transform: translateX(-105%);
+    transition: transform 0.24s cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+  .sidebar.is-open {
+    transform: translateX(0);
+  }
+  .sidebar__close {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .toc-backdrop.is-open {
+    display: block;
+    position: fixed;
+    inset: 0;
+    z-index: 50;
+    background: rgba(15, 22, 34, 0.45);
+  }
+}
+
+@media (max-width: 640px) {
+  body {
+    font-size: calc(16.5px * var(--scale));
+  }
+  .lutrin-bar__inner {
+    padding: 0 10px;
+    gap: 6px;
+  }
+  .lutrin-bar__brand {
+    font-size: 13.5px;
+  }
+  .tool-btn {
+    padding: 6px 8px;
+    font-size: 12px;
+  }
+  .tool-btn .btn-txt-hide-sm {
+    display: none;
+  }
+  .sheet {
+    padding: 20px 16px 28px;
+    border-radius: 6px;
+  }
+  .scripture-box,
+  .panel {
+    padding: 13px 14px;
+  }
+  .tbl {
+    font-size: 0.8em;
+  }
+  .tbl thead th,
+  .tbl tbody td {
+    padding: 7px 8px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *, *::before, *::after {
+    transition: none !important;
+  }
+}
+
+/* ==========================================================================
+   IMPRESSION — FORMAT LETTRE US (harmonisé avec Notes-Predication-Psaume-19.pdf)
+   ========================================================================== */
+@page {
+  size: letter;
+  margin: 0.7in 0.7in 0.74in 0.7in;
+
+  @top-left {
+    content: "Psaume 19.1-15 · La providence divine de la Trinité dans le monde et la Parole";
+    font-family: "Cambria", serif;
+    font-style: italic;
+    font-size: 8.2pt;
+    color: #525860;
+    border-bottom: 0.5pt solid #d1d4da;
+    padding-bottom: 4pt;
+    margin-bottom: 8pt;
+    vertical-align: bottom;
+    white-space: nowrap;
+  }
+  @top-right {
+    content: "NEG79";
+    font-family: "Segoe UI", sans-serif;
+    font-size: 8.2pt;
+    font-weight: 700;
+    color: #b8893a;
+    border-bottom: 0.5pt solid #d1d4da;
+    padding-bottom: 4pt;
+    margin-bottom: 8pt;
+    vertical-align: bottom;
+    white-space: nowrap;
+  }
+  @bottom-left {
+    content: "André-Guy Bruneau · Notes de prédication expositive (lutrin)";
+    font-family: "Cambria", serif;
+    font-size: 8.3pt;
+    color: #525860;
+    border-top: 0.5pt solid #d1d4da;
+    padding-top: 5pt;
+    margin-top: 8pt;
+    vertical-align: top;
+    white-space: nowrap;
+  }
+  @bottom-right {
+    content: "Page " counter(page) " / " counter(pages);
+    font-family: "Segoe UI", sans-serif;
+    font-size: 8.3pt;
+    font-weight: 700;
+    color: #1a2a40;
+    border-top: 0.5pt solid #d1d4da;
+    padding-top: 5pt;
+    margin-top: 8pt;
+    vertical-align: top;
+    white-space: nowrap;
+  }
+}
+
+@page :first {
+  margin-top: 0.56in;
+  @top-left { content: none; border: none; }
+  @top-right { content: none; border: none; }
+}
+
+@media print {
+  * {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+  html, html[data-theme="dark"] {
+    --navy: #1a2a40;
+    --gold: #b8893a;
+    --gold-text: #8c6320;
+    --ink: #1b1b1b;
+    --ink-soft: #2d3136;
+    --muted: #525860;
+    --page-bg: #ffffff;
+    --sheet-bg: #ffffff;
+    --surface-tint: #f8f6f1;
+    --rule: #d1d4da;
+    --rule-warm: #dfd2bc;
+    --note-bg: #f2f4f9;
+    --note-border: #1a2a40;
+    --scripture-bg: #f6f2e9;
+    --scripture-border: #b8893a;
+    --apply-bg: #fbf8f0;
+    --apply-border: #b8893a;
+    --prayer-bg: #f3f6f4;
+    --prayer-border: #2c5545;
+    --prayer-title: #214537;
+    --transition-bg: #ffffff;
+    --heb-ink: #1a2a40;
+    --badge-bg: transparent;
+    --badge-border: transparent;
+    --badge-ink: #8c6320;
+    --scale: 1;
+    background: #ffffff !important;
+  }
+  html[data-compact="true"] .callout--note,
+  html[data-compact="true"] .callout--transition {
+    display: flex !important;
+  }
+  body {
+    background: #ffffff !important;
+    color: #1b1b1b;
+    font-size: 10.6pt;
+    line-height: 1.46;
+  }
+  .lutrin-bar,
+  .sidebar,
+  .toc-backdrop,
+  .modal-overlay,
+  .back-top,
+  .sheet-footer {
+    display: none !important;
+  }
+  .layout {
+    display: block;
+    max-width: none;
+    padding: 0;
+    background: #ffffff !important;
+  }
+  .sheet {
+    border: none;
+    border-radius: 0;
+    box-shadow: none;
+    padding: 0;
+    background: #ffffff !important;
+  }
+  .sermon-section {
+    margin-top: 0;
+  }
+  .section-intro,
+  .section-movement,
+  .section-conclusion {
+    break-before: page;
+  }
+  .section-refs {
+    padding: 9pt 13pt 10pt;
+    margin-top: 11pt;
+    break-inside: avoid;
+  }
+  .section-refs .sec-head {
+    margin-bottom: 6pt;
+    padding-bottom: 4pt;
+  }
+  .ref-list > li {
+    padding: 3.2pt 0 3.2pt 2em;
+    font-size: 9.7pt;
+    line-height: 1.4;
+  }
+  .ref-list > li::before {
+    top: 0.4em;
+    background: #1a2a40;
+    color: #ffffff;
+  }
+  .ref-list > li:first-child::before {
+    top: 0.16em;
+  }
+  .section-fiche {
+    break-before: page;
+    margin-top: 0;
+  }
+  .sec-head {
+    margin-bottom: 12pt;
+    padding-bottom: 5pt;
+  }
+  .sub-head {
+    margin: 15pt 0 6pt;
+  }
+  .scripture-box {
+    margin: 0 0 13pt;
+    padding: 11pt 14pt 12pt;
+  }
+  .panel {
+    margin: 13pt 0 11pt;
+    padding: 11pt 14pt 12pt;
+  }
+  .callout {
+    margin: 11pt 0 12pt;
+    padding: 9pt 13pt;
+  }
+  .notes-list {
+    margin: 5pt 0 10pt;
+  }
+  .notes-list > li {
+    margin-bottom: 6pt;
+    orphans: 3;
+    widows: 3;
+  }
+  .notes-list > li.has-sub {
+    break-inside: avoid;
+  }
+  p {
+    orphans: 3;
+    widows: 3;
+  }
+  .sec-head,
+  .sub-head,
+  .panel-title,
+  .lead-to-table,
+  .table-caption {
+    break-after: avoid;
+  }
+  .table-wrap,
+  .scripture-box,
+  .verse-excerpt,
+  .callout,
+  .pulpit-cue,
+  .panel {
+    break-inside: avoid;
+  }
+  .timing-badge {
+    padding: 0;
+    border: none;
+  }
+  .plan-link {
+    text-decoration: none;
+    color: inherit;
+  }
+}
+</style>
+</head>
+<body>
+
+<header class="lutrin-bar" role="banner">
+  <div class="lutrin-bar__inner">
+    <div class="lutrin-bar__left">
+      <button type="button" class="tool-btn tool-btn--toc" id="btnTocOpen" aria-controls="sidebar" aria-expanded="false" aria-label="Ouvrir le sommaire">
+        <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="4" y1="6" x2="20" y2="6"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="18" x2="15" y2="18"/></svg><span>Sommaire</span>
+      </button>
+      <a class="lutrin-bar__brand" href="#en-tete">Psaume 19.1-15</a>
+      <span class="lutrin-bar__sub">Notes de lutrin · NEG79 · 40 min</span>
+    </div>
+    <div class="lutrin-bar__tools" role="toolbar" aria-label="Outils de lutrin">
+      <div class="tool-group" role="group" aria-label="Taille de police">
+        <button type="button" class="tool-btn" id="btnFontDown" aria-label="Réduire la taille du texte" title="Réduire le texte">A&#8722;</button>
+        <button type="button" class="tool-btn" id="btnFontReset" aria-label="Rétablir la taille normale" title="Taille normale">A</button>
+        <button type="button" class="tool-btn" id="btnFontUp" aria-label="Agrandir la taille du texte" title="Agrandir le texte">A+</button>
+      </div>
+      <button type="button" class="tool-btn tool-btn--scripture" id="btnScripture" title="Ouvrir le texte complet de Psaume 19.1-15 (NEG79) pour la lecture publique">
+        <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 5.5A2.5 2.5 0 0 1 4.5 3H10a2 2 0 0 1 2 2v15a2 2 0 0 0-2-2H4.5A2.5 2.5 0 0 0 2 20.5V5.5Z"/><path d="M22 5.5A2.5 2.5 0 0 0 19.5 3H14a2 2 0 0 0-2 2v15a2 2 0 0 1 2-2h5.5a2.5 2.5 0 0 1 2.5 2.5V5.5Z"/></svg><span class="btn-txt-hide-sm">Texte 19.1-15</span>
+      </button>
+      <button type="button" class="tool-btn" id="btnTheme" aria-pressed="false" title="Basculer entre le mode clair et le mode sombre">
+        <svg class="ic ic-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A8.5 8.5 0 1 1 11.2 3a6.8 6.8 0 0 0 9.8 9.8Z"/></svg><svg class="ic ic-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2.5 12h2M19.5 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><span class="btn-txt-hide-sm"><span class="lbl-dark">Nuit</span><span class="lbl-light">Clair</span></span>
+      </button>
+      <button type="button" class="tool-btn" id="btnPrint" title="Imprimer les notes (Lettre US)">
+        <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 6 3 18 3 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="7"/></svg><span class="btn-txt-hide-sm">Imprimer</span>
+      </button>
+    </div>
+  </div>
+  <div class="read-progress" id="readProgress" aria-hidden="true"></div>
+</header>
+
+<div class="toc-backdrop" id="tocBackdrop" aria-hidden="true"></div>
+
+<div class="layout">
+  <aside class="sidebar" id="sidebar" aria-label="Sommaire de la prédication">
+    <div class="sidebar__head">
+      <h2 class="sidebar__title">Plan au lutrin</h2>
+      <button type="button" class="sidebar__close" id="btnTocClose" aria-label="Fermer le sommaire"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="6" y1="6" x2="18" y2="18"/><line x1="18" y1="6" x2="6" y2="18"/></svg></button>
+    </div>
+    <nav aria-label="Sections de la prédication">
+<ol class="toc-list">
+<li class="toc-group">
+<a class="toc-link toc-link--major" href="#references-debut" data-target="references-debut"><span class="toc-label">Références d&#x27;ouverture (1–6)</span></a>
+</li>
+<li class="toc-group">
+<a class="toc-link toc-link--major" href="#fiche-de-chaire" data-target="fiche-de-chaire"><span class="toc-label">Fiche de chaire</span></a>
+</li>
+<li class="toc-group">
+<a class="toc-link toc-link--major" href="#introduction" data-target="introduction"><span class="toc-label">Introduction</span><span class="toc-time">0:00–0:04</span></a>
+</li>
+<li class="toc-group">
+<a class="toc-link toc-link--major" href="#section-1" data-target="section-1"><span class="toc-label">I. Providence créatrice (19.1‑7)</span><span class="toc-time">0:04–0:14</span></a>
+<ul class="toc-sub">
+<li><a class="toc-link toc-link--sub" href="#verset-1-une-louange-inspiree-ancree-dans-l-histoire" data-target="verset-1-une-louange-inspiree-ancree-dans-l-histoire">v. 1 · Louange inspirée</a></li>
+<li><a class="toc-link toc-link--sub" href="#verset-2-les-cieux-sont-un-predicateur-qui-ne-se-tait-jamais" data-target="verset-2-les-cieux-sont-un-predicateur-qui-ne-se-tait-jamais">v. 2 · Cieux prédicateurs</a></li>
+<li><a class="toc-link toc-link--sub" href="#versets-3-a-4-un-temoignage-incessant-et-sans-mots" data-target="versets-3-a-4-un-temoignage-incessant-et-sans-mots">v. 3-4 · Témoignage sans mots</a></li>
+<li><a class="toc-link toc-link--sub" href="#verset-5a-b-une-portee-qui-embrasse-toute-la-terre" data-target="verset-5a-b-une-portee-qui-embrasse-toute-la-terre">v. 5a-b · Toute la terre</a></li>
+<li><a class="toc-link toc-link--sub" href="#versets-5c-a-7-le-soleil-serviteur-joyeux-d-un-dieu-souverain" data-target="versets-5c-a-7-le-soleil-serviteur-joyeux-d-un-dieu-souverain">v. 5c-7 · Le soleil serviteur</a></li>
+<li><a class="toc-link toc-link--sub toc-sub--trinity" href="#limite-de-la-creation-et-devoilement-trinitaire" data-target="limite-de-la-creation-et-devoilement-trinitaire">Limite &amp; Trinité (v. 1-7)</a></li>
+<li><a class="toc-link toc-link--sub toc-sub--application" href="#application-19-1-7" data-target="application-19-1-7">Application (19.1-7)</a></li>
+</ul>
+</li>
+<li class="toc-group">
+<a class="toc-link toc-link--major" href="#section-2" data-target="section-2"><span class="toc-label">II. Providence révélatrice (19.8‑11)</span><span class="toc-time">0:14–0:27</span></a>
+<ul class="toc-sub">
+<li><a class="toc-link toc-link--sub" href="#vue-d-ensemble-des-versets-8-a-10-le-psaume-119-en-miniature" data-target="vue-d-ensemble-des-versets-8-a-10-le-psaume-119-en-miniature">Vue d&#x27;ensemble · 6 facettes</a></li>
+<li><a class="toc-link toc-link--sub" href="#1-verset-8a-une-instruction-complete-qui-transforme-l-ame" data-target="1-verset-8a-une-instruction-complete-qui-transforme-l-ame">1. v. 8a · Loi parfaite</a></li>
+<li><a class="toc-link toc-link--sub" href="#2-verset-8b-un-temoignage-sur-qui-rend-sage-le-naif" data-target="2-verset-8b-un-temoignage-sur-qui-rend-sage-le-naif">2. v. 8b · Témoignage véritable</a></li>
+<li><a class="toc-link toc-link--sub" href="#3-verset-9a-des-ordonnances-droites-qui-donnent-une-vraie-joie" data-target="3-verset-9a-des-ordonnances-droites-qui-donnent-une-vraie-joie">3. v. 9a · Ordonnances droites</a></li>
+<li><a class="toc-link toc-link--sub" href="#4-verset-9b-des-commandements-limpides-qui-eclairent-les-yeux" data-target="4-verset-9b-des-commandements-limpides-qui-eclairent-les-yeux">4. v. 9b · Commandements purs</a></li>
+<li><a class="toc-link toc-link--sub" href="#5-verset-10a-une-parole-sans-souillure-qui-ne-vieillira-jamais" data-target="5-verset-10a-une-parole-sans-souillure-qui-ne-vieillira-jamais">5. v. 10a · Crainte pure</a></li>
+<li><a class="toc-link toc-link--sub" href="#6-verset-10b-des-verdicts-vrais-qui-produisent-une-justice-entiere" data-target="6-verset-10b-des-verdicts-vrais-qui-produisent-une-justice-entiere">6. v. 10b · Jugements vrais</a></li>
+<li><a class="toc-link toc-link--sub" href="#verset-11-la-valeur-insurpassable-et-la-douceur-de-la-parole" data-target="verset-11-la-valeur-insurpassable-et-la-douceur-de-la-parole">v. 11 · Or fin et miel</a></li>
+<li><a class="toc-link toc-link--sub toc-sub--trinity" href="#revelation-progressive-la-trinite-a-l-uvre-dans-la-parole" data-target="revelation-progressive-la-trinite-a-l-uvre-dans-la-parole">Trinité dans la Parole</a></li>
+<li><a class="toc-link toc-link--sub toc-sub--application" href="#application-19-8-11" data-target="application-19-8-11">Application (19.8-11)</a></li>
+</ul>
+</li>
+<li class="toc-group">
+<a class="toc-link toc-link--major" href="#section-3" data-target="section-3"><span class="toc-label">III. Providence gardienne (19.12‑15)</span><span class="toc-time">0:27–0:37</span></a>
+<ul class="toc-sub">
+<li><a class="toc-link toc-link--sub" href="#verset-12-protection-et-recompense-pour-le-serviteur-attentif" data-target="verset-12-protection-et-recompense-pour-le-serviteur-attentif">v. 12 · Serviteur averti</a></li>
+<li><a class="toc-link toc-link--sub" href="#verset-13-la-grace-qui-pardonne-les-fautes-cachees" data-target="verset-13-la-grace-qui-pardonne-les-fautes-cachees">v. 13 · Fautes cachées</a></li>
+<li><a class="toc-link toc-link--sub" href="#verset-14-la-providence-restrictive-qui-freine-l-arrogance" data-target="verset-14-la-providence-restrictive-qui-freine-l-arrogance">v. 14 · Garde restrictive</a></li>
+<li><a class="toc-link toc-link--sub" href="#verset-15-l-offrande-de-la-bouche-et-du-c-ur-au-rocher-et-au-redempteur" data-target="verset-15-l-offrande-de-la-bouche-et-du-c-ur-au-rocher-et-au-redempteur">v. 15 · Rocher et Rédempteur</a></li>
+<li><a class="toc-link toc-link--sub toc-sub--trinity" href="#revelation-progressive-la-trinite-dans-la-redemption-et-l-adoration" data-target="revelation-progressive-la-trinite-dans-la-redemption-et-l-adoration">Trinité &amp; adoration</a></li>
+<li><a class="toc-link toc-link--sub toc-sub--application" href="#application-19-12-15" data-target="application-19-12-15">Application (19.12-15)</a></li>
+</ul>
+</li>
+<li class="toc-group">
+<a class="toc-link toc-link--major" href="#conclusion" data-target="conclusion"><span class="toc-label">Conclusion et prière</span><span class="toc-time">0:37–0:40</span></a>
+<ul class="toc-sub">
+<li><a class="toc-link toc-link--sub" href="#synthese-finale" data-target="synthese-finale">Synthèse finale</a></li>
+<li><a class="toc-link toc-link--sub toc-sub--prayer" href="#canevas-de-priere-de-cloture" data-target="canevas-de-priere-de-cloture">Canevas de prière</a></li>
+</ul>
+</li>
+</ol>
+    </nav>
+  </aside>
+
+  <main class="sheet" id="sermonMain">
+<header class="doc-header" id="en-tete"><div class="doc-topbar" aria-hidden="true"></div><p class="doc-kicker" aria-hidden="true">Prédication expositive verset par verset · Notes de lutrin</p><h1 class="doc-title">Notes de prédication expositive : Psaume 19.1-15</h1><p class="doc-subtitle"><strong>La providence divine de la Trinité dans le monde et la Parole</strong></p><div class="doc-rule" aria-hidden="true"></div></header>
+<div class="table-wrap table-wrap--meta"><table class="tbl tbl--meta"><thead><tr><th scope="col">Repère</th><th scope="col">Détail</th></tr></thead><tbody><tr><td class="col-key"><strong>Texte</strong></td><td>Psaume 19.1-15 (NEG79)</td></tr><tr><td class="col-key"><strong>Prédicateur</strong></td><td>André-Guy Bruneau</td></tr><tr><td class="col-key"><strong>Date</strong></td><td>2 décembre 2026</td></tr><tr><td class="col-key"><strong>Durée visée</strong></td><td>40 minutes (plage 35 à 45 minutes)</td></tr><tr><td class="col-key"><strong>Base exégétique</strong></td><td><em>Recherche-MacArthur-Psaume-19.md</em> (niveau 1 : sermons GTY 80-18, 80-19, 90-340, 90-341, 80-420, 45-81)</td></tr></tbody></table></div>
+<aside class="callout callout--note" role="note"><span class="callout-ic"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><line x1="12" y1="10.5" x2="12" y2="16.5"/><circle cx="12" cy="7.5" r="0.7" fill="currentColor"/></svg></span><div class="callout-body"><strong>Note de numérotation au lutrin.</strong> Dans la NEG79 (comme en hébreu, S21 et NBS), la suscription forme le <strong>verset 1</strong> (19.1-15). Dans les Bibles anglaises et la Darby, elle n&#x27;est pas numérotée (19.1-14) : nos versets 2 à 7 correspondent à leurs versets 1 à 6, et nos versets 8 à 15 à leurs versets 7 à 14.</div></aside>
+<section class="sermon-section section-refs" id="references-debut">
+<div class="sec-head sec-head--plain"><h2 class="sec-title"><span class="sec-ic"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3.5h12a1 1 0 0 1 1 1V21l-7-4-7 4V4.5a1 1 0 0 1 1-1Z"/></svg></span>Références au début des notes de prédication</h2></div>
+<ol class="ref-list"><li data-ref-num="1"><strong>2 Timothée 3.16-17</strong> : inspiration divine et pleine suffisance de toute l&#x27;Écriture, utile pour enseigner, convaincre, corriger et instruire dans la justice afin que l&#x27;homme de Dieu soit accompli et propre à toute bonne œuvre.</li><li data-ref-num="2"><strong>Genèse 1.26-27</strong> : création de l&#x27;être humain — homme et femme — à l&#x27;image et à la ressemblance de Dieu (<em>« Faisons l&#x27;homme à notre image »</em>), établi pour dominer sur la création.</li><li data-ref-num="3"><strong>1 Timothée 3.16</strong> : le grand mystère de la piété centré sur Christ — manifesté en chair, justifié par l&#x27;Esprit, vu des anges, prêché aux nations, cru dans le monde et élevé dans la gloire.</li><li data-ref-num="4"><strong>Psaume 148</strong> : appel universel adressé aux cieux, au soleil, à la lune, aux étoiles et à toute la terre à louer l&#x27;Éternel, dont la parole a créé et affermi l&#x27;ordre du cosmos pour toujours.</li><li data-ref-num="5"><strong>Psaume 8</strong> : célébration de la majesté de l&#x27;Éternel dans les cieux, la lune et les étoiles, et de la dignité conférée à l&#x27;être humain, couronné de gloire et de magnificence sur les œuvres de ses mains.</li><li data-ref-num="6"><strong>Psaume 19</strong> : texte principal de la prédication — autorévélation unifiée de Dieu dans le gouvernement souverain des cieux (v. 1-7), dans la suffisance parfaite de sa Parole (v. 8-11), et dans la garde rédemptrice qui conduit son serviteur à l&#x27;offrande de la bouche et du cœur devant son Rocher et son Rédempteur (v. 12-15).</li></ol>
+</section>
+<section class="sermon-section section-fiche" id="fiche-de-chaire">
+<div class="sec-head sec-head--plain"><h2 class="sec-title">Fiche de chaire</h2></div>
+<p class="fiche-para"><strong>Proposition centrale.</strong> Le même Dieu qui gouverne fidèlement le cosmos sans relâche se révèle avec une pleine suffisance dans sa Parole écrite, afin de restaurer, d&#x27;instruire et de garder son serviteur jusqu&#x27;à recevoir son adoration : une providence une que le Nouveau Testament dévoile comme l&#x27;œuvre conjointe du Père, du Fils et du Saint-Esprit.</p>
+<p class="fiche-para"><strong>Visée pastorale.</strong> Amener l&#x27;assemblée à quitter la vision séculière d&#x27;un monde autonome et d&#x27;une Bible insuffisante, pour se confier entièrement dans la Parole vivante de Dieu et s&#x27;offrir à son Rocher et Rédempteur par la grâce de Christ et la puissance de l&#x27;Esprit.</p>
+<p class="table-caption"><strong>Plan et minutage (40 minutes)</strong></p>
+<div class="table-wrap table-wrap--plan"><table class="tbl tbl--plan"><thead><tr><th scope="col">Temps</th><th scope="col">Repère</th><th scope="col">Section</th><th scope="col">Passage</th></tr></thead><tbody><tr><td class="col-num">4 min</td><td class="col-num">0:00 à 0:04</td><td><a class="plan-link" href="#introduction">Introduction et lecture du texte</a></td><td class="col-ref">Psaume 19.1-15</td></tr><tr><td class="col-num">10 min</td><td class="col-num">0:04 à 0:14</td><td><a class="plan-link" href="#section-1"><strong>I. La providence créatrice de Dieu dans le monde</strong></a></td><td class="col-ref">Psaume 19.1-7</td></tr><tr><td class="col-num">13 min</td><td class="col-num">0:14 à 0:27</td><td><a class="plan-link" href="#section-2"><strong>II. La providence révélatrice de Dieu dans sa Parole</strong></a></td><td class="col-ref">Psaume 19.8-11</td></tr><tr><td class="col-num">10 min</td><td class="col-num">0:27 à 0:37</td><td><a class="plan-link" href="#section-3"><strong>III. La providence gardienne et rédemptrice dans le cœur du serviteur</strong></a></td><td class="col-ref">Psaume 19.12-15</td></tr><tr><td class="col-num">3 min</td><td class="col-num">0:37 à 0:40</td><td><a class="plan-link" href="#conclusion">Conclusion et prière de clôture</a></td><td class="col-ref">Synthèse</td></tr></tbody></table></div>
+</section>
+<section class="sermon-section section-intro" id="introduction">
+<div class="sec-head"><h2 class="sec-title">Introduction</h2><span class="timing-badge"><svg class="ic ic-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><polyline points="12 7 12 12 15.5 14"/></svg><span>[4 min · 0:00 à 0:04]</span></span></div>
+<p class="body-para"><strong>Accroche.</strong> Deux mensonges discrets s&#x27;infiltrent facilement dans nos pensées, même au milieu de l&#x27;Église.</p>
+<ul class="notes-list"><li><strong>Dehors</strong>, on s&#x27;habitue à regarder le lever du soleil, le rythme du jour et de la nuit, les saisons, comme une horloge autonome qui tourne toute seule selon des lois impersonnelles.</li><li><strong>Dedans</strong>, on professe volontiers que la Bible est la Parole de Dieu sans erreur, mais dès qu&#x27;arrivent l&#x27;anxiété, le deuil, une crise conjugale ou la lutte contre un péché tenace, on se demande en silence si la Parole suffit vraiment.</li></ul>
+<p class="body-para"><strong>Entrée dans le texte.</strong> Le Psaume 19 répond à ces deux mensonges d&#x27;un seul souffle.</p>
+<ul class="notes-list"><li><strong>Un seul chant unifié.</strong> David, roi éprouvé par les poursuites, les chutes graves et les déchirements familiaux, écrit sous l&#x27;inspiration du Saint-Esprit un hymne destiné au culte public d&#x27;Israël. Dans le Psautier, il suit le grand cantique de délivrance du Psaume 18 (où l&#x27;Éternel est déjà nommé « mon rocher », 18.3, 47) et précède la prière pour le roi au jour de la détresse (Psaume 20).</li><li><strong>Un encadrement parlant.</strong> Le poème s&#x27;ouvre sur le discours sans mots des cieux (v. 2-5) et s&#x27;achève sur les paroles de la bouche et du cœur offertes à Dieu (v. 15). Du ciel étoilé jusqu&#x27;aux replis secrets de la conscience, c&#x27;est le même Dieu qui parle, maintient et rachète.</li><li><strong>Précision de méthode (révélation progressive).</strong> David ne prononce pas le mot « Trinité » et n&#x27;emploie pas le terme de « providence » : nous lirons d&#x27;abord ce que son texte affirme dans son propre cadre, entre <em class="heb">’Ēl</em> le Créateur et <em class="heb">YHWH</em> le Dieu de l&#x27;alliance. Puis, à la lumière du canon achevé, nous verrons comment le Nouveau Testament dévoile dans cette unique providence l&#x27;action conjointe du Père, du Fils et du Saint-Esprit.</li></ul>
+<div class="pulpit-cue pulpit-cue--reading"><span class="cue-ic"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 5.5A2.5 2.5 0 0 1 4.5 3H10a2 2 0 0 1 2 2v15a2 2 0 0 0-2-2H4.5A2.5 2.5 0 0 0 2 20.5V5.5Z"/><path d="M22 5.5A2.5 2.5 0 0 0 19.5 3H14a2 2 0 0 0-2 2v15a2 2 0 0 1 2-2h5.5a2.5 2.5 0 0 1 2.5 2.5V5.5Z"/></svg></span><p><strong>Lecture publique du texte.</strong> <em>Lire Psaume 19.1-15 en entier dans la NEG79, d&#x27;une voix posée, en marquant une légère pause entre les versets 7 et 8 puis entre les versets 11 et 12.</em></p></div>
+<p class="body-para"><strong>Annonce du plan.</strong> Suivons le mouvement exact du psaume en trois temps : la providence de Dieu <strong>dans le monde</strong> (v. 1-7), <strong>dans sa Parole</strong> (v. 8-11), et <strong>dans le cœur de son serviteur</strong> (v. 12-15).</p>
+</section>
+<section class="sermon-section section-movement" id="section-1">
+<div class="sec-head"><h2 class="sec-title">I. La providence créatrice de Dieu dans le monde <span class="nowrap">(19.1-7)</span></h2><span class="timing-badge"><svg class="ic ic-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><polyline points="12 7 12 12 15.5 14"/></svg><span>[10 min · 0:04 à 0:14]</span></span></div>
+<blockquote class="scripture-box" data-passage-group="1" data-tag="TEXTE BIBLIQUE · NEG79"><div class="scripture-head" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 5.5A2.5 2.5 0 0 1 4.5 3H10a2 2 0 0 1 2 2v15a2 2 0 0 0-2-2H4.5A2.5 2.5 0 0 0 2 20.5V5.5Z"/><path d="M22 5.5A2.5 2.5 0 0 0 19.5 3H14a2 2 0 0 0-2 2v15a2 2 0 0 1 2-2h5.5a2.5 2.5 0 0 1 2.5 2.5V5.5Z"/></svg><span>Texte biblique · NEG79</span></div><div class="scripture-lines"><p class="verse-line" data-verse="1"><strong class="vnum">1</strong> <span class="vtxt">Au chef des chantres. Psaume de David.</span></p><p class="verse-line" data-verse="2"><strong class="vnum">2</strong> <span class="vtxt">Les cieux racontent la gloire de Dieu, Et l&#x27;étendue manifeste l&#x27;œuvre de ses mains.</span></p><p class="verse-line" data-verse="3"><strong class="vnum">3</strong> <span class="vtxt">Le jour en instruit un autre jour, La nuit en donne connaissance à une autre nuit.</span></p><p class="verse-line" data-verse="4"><strong class="vnum">4</strong> <span class="vtxt">Ce n&#x27;est pas un langage, ce ne sont pas des paroles Dont le son ne soit point entendu :</span></p><p class="verse-line" data-verse="5"><strong class="vnum">5</strong> <span class="vtxt">Leur retentissement parcourt toute la terre, Leurs accents vont aux extrémités du monde, Où il a dressé une tente pour le soleil.</span></p><p class="verse-line" data-verse="6"><strong class="vnum">6</strong> <span class="vtxt">Et le soleil, semblable à un époux qui sort de sa chambre, S&#x27;élance dans la carrière avec la joie d&#x27;un héros;</span></p><p class="verse-line" data-verse="7"><strong class="vnum">7</strong> <span class="vtxt">Il se lève à une extrémité des cieux, Et achève sa course à l&#x27;autre extrémité : Rien ne se dérobe à sa chaleur.</span></p></div></blockquote>
+<h3 class="sub-head" id="verset-1-une-louange-inspiree-ancree-dans-l-histoire">Verset 1 : Une louange inspirée, ancrée dans l&#x27;histoire</h3>
+<ul class="notes-list"><li><strong>La suscription appartient au texte inspiré.</strong> « Au chef des chantres. Psaume de David. » Ce n&#x27;est pas une simple note d&#x27;éditeur : David compose pour l&#x27;assemblée réunie devant Dieu.</li><li><strong>L&#x27;auteur divin et l&#x27;auteur humain.</strong> L&#x27;Esprit de Dieu inspire un homme qui connaît la souffrance, la tentation et la grâce. Le psaume n&#x27;est pas né de deux morceaux collés tardivement : il porte un seul dessein, l&#x27;autorévélation de Dieu dans sa création puis dans son Écriture.</li></ul>
+<h3 class="sub-head" id="verset-2-les-cieux-sont-un-predicateur-qui-ne-se-tait-jamais">Verset 2 : Les cieux sont un prédicateur qui ne se tait jamais</h3>
+<ul class="notes-list"><li><strong>« Les cieux racontent la gloire de Dieu » (<em class="heb">’Ēl</em>).</strong> Remarquez le nom divin employé ici : <em class="heb">’Ēl</em>, le Dieu fort, le Créateur puissant. Ce nom n&#x27;apparaît qu&#x27;une seule fois, ici au verset 2; à partir du verset 8, David passera sept fois au nom personnel de l&#x27;alliance, <em class="heb">YHWH</em> (« l&#x27;Éternel »).</li><li><strong>Une proclamation ininterrompue.</strong> En hébreu, les deux verbes (« racontent », « manifeste ») sont des participes qui expriment une action continue et permanente. Les cieux n&#x27;ont pas simplement raconté la gloire de Dieu au jour de la création : <strong>ils la racontent encore ce matin, sans interruption</strong>.</li><li><strong>« L&#x27;œuvre de ses mains ».</strong> L&#x27;univers n&#x27;est pas un accident cosmique ni une machine orpheline. Chaque étoile, chaque nuage, chaque horizon porte la signature d&#x27;un Ouvrier vivant.</li></ul>
+<h3 class="sub-head" id="versets-3-a-4-un-temoignage-incessant-et-sans-mots">Versets 3 à 4 : Un témoignage incessant et sans mots</h3>
+<ul class="notes-list"><li><strong>Verset 3 : le relais du jour et de la nuit.</strong> « Le jour en instruit un autre jour » : le verbe hébreu (<em class="heb">yabbîa‘</em>) évoque une source qui jaillit et déborde. Un jour passe le flambeau au lendemain; une nuit transmet sa connaissance à la nuit suivante. Aucune pause, aucune journée muette.</li><li><strong>Verset 4 : le paradoxe d&#x27;une éloquence silencieuse.</strong> En hébreu, trois phrases négatives se succèdent : il n&#x27;y a pas de discours, il n&#x27;y a pas de paroles, leur voix ne s&#x27;entend pas (notre NEG79 le rend de façon positive : « Dont le son ne soit point entendu », suivant la tournure de la Septante). Le sens converge clairement : <strong>la création ne prononce aucun mot articulé, et pourtant son message perce toutes les barrières de langues</strong>.</li></ul>
+<h3 class="sub-head" id="verset-5a-b-une-portee-qui-embrasse-toute-la-terre">Verset 5a-b : Une portée qui embrasse toute la terre</h3>
+<ul class="notes-list"><li><strong>« Leur retentissement parcourt toute la terre ».</strong> Petite précision utile sur le texte : là où notre NEG79 dit « leur retentissement », l&#x27;hébreu porte <em class="heb">qawwām</em>, littéralement <strong>« leur cordeau », la ligne de mesure de l&#x27;arpenteur</strong>. L&#x27;image est saisissante : le témoignage des cieux s&#x27;étend comme un cordeau tiré d&#x27;un bout à l&#x27;autre de la planète; il délimite toute la terre habitée comme le domaine de Dieu.</li><li><strong>Le lien avec Romains 10.18.</strong> La traduction grecque ancienne (la Septante) a rendu ce mot par « leur voix, leur son », et c&#x27;est cette forme que Paul cite mot pour mot en <strong>Romains 10.18</strong> : « Leur voix est allée par toute la terre, Et leurs paroles jusqu&#x27;aux extrémités du monde. » Paul s&#x27;appuie sur la portée universelle de la création comme préfiguration de la diffusion universelle de l&#x27;Évangile : Dieu veille providentiellement à ce que son message atteigne les extrémités du monde.</li></ul>
+<h3 class="sub-head" id="versets-5c-a-7-le-soleil-serviteur-joyeux-d-un-dieu-souverain">Versets 5c à 7 : Le soleil, serviteur joyeux d&#x27;un Dieu souverain</h3>
+<ul class="notes-list"><li><strong>Un coup décisif porté à l&#x27;idolâtrie antique.</strong> Dans le Proche-Orient ancien (Égypte, Mésopotamie, Canaan), les peuples adoraient le soleil (Shamash, Rê, Shapash) comme le dieu-juge suprême. Moïse avait expressément défendu à Israël de se prosterner devant le soleil, la lune et les étoiles : « ce sont des choses que l&#x27;Éternel, ton Dieu, a données en partage à tous les peuples, sous le ciel tout entier » (<strong>Deutéronome 4.19</strong>).</li><li><strong>Verset 5c : Dieu loge le soleil.</strong> « Où il a dressé une tente pour le soleil. » Le soleil n&#x27;est pas un dieu qui règne sur les cieux : c&#x27;est une créature à qui Dieu assigne sa demeure dans la voûte céleste.</li><li class="has-sub"><strong>Verset 6 : deux images poétiques de splendeur et de vigueur.</strong><ul class="sub-list"><li><em>L&#x27;époux qui sort de sa chambre nuptiale</em> (<em class="heb">ḥuppâ</em>, le pavillon des noces) : image de l&#x27;éclat radieux et de la fraîcheur joyeuse du matin (inutile d&#x27;allégoriser l&#x27;époux : c&#x27;est la poésie hébraïque qui peint la gloire visible du soleil).</li><li><em>Le héros (le coureur athlète) qui s&#x27;élance avec joie dans sa carrière</em> : aucune fatigue, aucun retard, une énergie inépuisable.</li></ul></li><li><strong>Verset 7 : un circuit réglé auquel rien n&#x27;échappe.</strong> D&#x27;une extrémité des cieux à l&#x27;autre, le soleil parcourt la trajectoire que Dieu maintient chaque jour (et, à l&#x27;échelle de l&#x27;espace, entraîne tout notre système solaire dans un ordre d&#x27;une précision stupéfiante). Retenez les derniers mots : <strong>« Rien ne se dérobe à sa chaleur. »</strong> Le verbe hébreu (<em class="heb">nistār</em>, « caché, dérobé ») reviendra exactement au verset 13 pour nos fautes cachées!</li></ul>
+<div class="panel panel--trinity" id="limite-de-la-creation-et-devoilement-trinitaire">
+<h3 class="panel-title"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8.2" r="4.6"/><circle cx="8.1" cy="15" r="4.6"/><circle cx="15.9" cy="15" r="4.6"/></svg><span>Limite de la création et dévoilement trinitaire</span></h3>
+<ul class="notes-list"><li><strong>Ce que les cieux disent, et ce qu&#x27;ils ne peuvent pas dire.</strong> Comme Paul l&#x27;établit en <strong>Romains 1.19-20</strong> : « les perfections invisibles de Dieu, sa puissance éternelle et sa divinité, se voient comme à l&#x27;œil nu, depuis la création du monde, quand on les considère dans ses ouvrages. Ils sont donc inexcusables. » <strong>La création suffit à rendre l&#x27;athéisme insensé et l&#x27;homme inexcusable, mais elle ne suffit pas à sauver un seul pécheur.</strong> Un coucher de soleil proclame la gloire du Créateur; il ne vous dit jamais comment vos péchés sont pardonnés.</li><li class="has-sub"><strong>Révélation progressive : la providence trinitaire dans le cosmos.</strong> David confesse l&#x27;unique Dieu (<em class="heb">’Ēl</em>) qui soutient le monde. Le Nouveau Testament ouvre le rideau sur les trois personnes divines à l&#x27;œuvre dans ce même gouvernement :<ul class="sub-list"><li><strong>Le Père</strong> est la source souveraine de la création et de tout décret (<strong>Hébreux 1.1-2</strong>).</li><li><strong>Le Fils</strong> est l&#x27;agent et le soutien continuel de l&#x27;univers : « Tout a été créé par lui et pour lui. Il est avant toutes choses, et toutes choses subsistent en lui » (<strong>Colossiens 1.16-17</strong>); « Le Fils est le reflet de sa gloire et l&#x27;empreinte de sa personne, et il soutient toutes choses par sa parole puissante » (<strong>Hébreux 1.3</strong>).</li><li><strong>Le Saint-Esprit</strong> inspire ce témoignage pour ouvrir nos yeux à la gloire du Créateur.</li></ul></li></ul>
+</div>
+<div class="panel panel--application" id="application-19-1-7">
+<h3 class="panel-title"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><polygon points="15.5 8.5 13.7 13.7 8.5 15.5 10.3 10.3 15.5 8.5"/></svg><span>Application (19.1-7)</span></h3>
+<ul class="notes-list"><li><strong>Chassez le réflexe séculier.</strong> Chaque matin où le soleil se lève, ce n&#x27;est pas une mécanique froide qui s&#x27;exécute : c&#x27;est la fidélité active de votre Seigneur Jésus-Christ qui soutient toute chose par sa parole puissante. Que la contemplation du monde nourrisse votre adoration.</li><li><strong>Mesurez l&#x27;urgence de l&#x27;Évangile.</strong> Vos proches, vos collègues, vos voisins voient le même ciel que vous, et ce ciel les laisse sans excuse. S&#x27;ils n&#x27;entendent pas la Parole écrite et l&#x27;Évangile de Christ, la nature seule ne pourra que les condamner.</li></ul>
+</div>
+<div class="callout callout--transition" data-tag="TRANSITION"><span class="callout-ic"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></span><div class="callout-body"><em>Transition : Puisque le témoignage silencieux du ciel nous laisse devant la majesté de Dieu sans nous révéler le chemin du salut, David opère au verset 8 un tournant soudain, sans même un mot de liaison : nous quittons ’Ēl dans les cieux pour rencontrer YHWH, l&#x27;Éternel de l&#x27;alliance, dans sa Parole écrite.</em></div></div>
+</section>
+<section class="sermon-section section-movement" id="section-2">
+<div class="sec-head"><h2 class="sec-title">II. La providence révélatrice de Dieu dans sa Parole <span class="nowrap">(19.8-11)</span></h2><span class="timing-badge"><svg class="ic ic-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><polyline points="12 7 12 12 15.5 14"/></svg><span>[13 min · 0:14 à 0:27]</span></span></div>
+<blockquote class="scripture-box" data-passage-group="2" data-tag="TEXTE BIBLIQUE · NEG79"><div class="scripture-head" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 5.5A2.5 2.5 0 0 1 4.5 3H10a2 2 0 0 1 2 2v15a2 2 0 0 0-2-2H4.5A2.5 2.5 0 0 0 2 20.5V5.5Z"/><path d="M22 5.5A2.5 2.5 0 0 0 19.5 3H14a2 2 0 0 0-2 2v15a2 2 0 0 1 2-2h5.5a2.5 2.5 0 0 1 2.5 2.5V5.5Z"/></svg><span>Texte biblique · NEG79</span></div><div class="scripture-lines"><p class="verse-line" data-verse="8"><strong class="vnum">8</strong> <span class="vtxt">La loi de l&#x27;Éternel est parfaite, elle restaure l&#x27;âme; Le témoignage de l&#x27;Éternel est véritable, il rend sage l&#x27;ignorant.</span></p><p class="verse-line" data-verse="9"><strong class="vnum">9</strong> <span class="vtxt">Les ordonnances de l&#x27;Éternel sont droites, elles réjouissent le cœur; Les commandements de l&#x27;Éternel sont purs, ils éclairent les yeux.</span></p><p class="verse-line" data-verse="10"><strong class="vnum">10</strong> <span class="vtxt">La crainte de l&#x27;Éternel est pure, elle subsiste à toujours; Les jugements de l&#x27;Éternel sont vrais, ils sont tous justes.</span></p><p class="verse-line" data-verse="11"><strong class="vnum">11</strong> <span class="vtxt">Ils sont plus précieux que l&#x27;or, que beaucoup d&#x27;or fin; Ils sont plus doux que le miel, que celui qui coule des rayons.</span></p></div></blockquote>
+<h3 class="sub-head" id="vue-d-ensemble-des-versets-8-a-10-le-psaume-119-en-miniature">Vue d&#x27;ensemble des versets 8 à 10 : « Le Psaume 119 en miniature »</h3>
+<ul class="notes-list"><li><strong>Six fois « de l&#x27;Éternel » (<em class="heb">YHWH</em>).</strong> Six lignes construites sur une symétrie parfaite. À chaque fois, David associe <strong>un titre de l&#x27;Écriture</strong>, <strong>un caractère de perfection</strong> et <strong>un effet puissant dans la vie humaine</strong>. Et six fois, il répète l&#x27;origine divine : <em>de l&#x27;Éternel</em>. Ce n&#x27;est pas un livre humain qui parle de Dieu; c&#x27;est la voix même du Dieu de l&#x27;alliance.</li><li><strong>La providence qui donne et qui conserve la Bible.</strong> C&#x27;est par une providence remarquable que Dieu a inspiré ces mots et les a gardés intacts à travers les siècles et le sang des martyrs. Comme le disait le puritain Thomas Watson : <em>« Le diable et ses agents soufflent sur la lumière de l&#x27;Écriture, mais n&#x27;ont jamais pu l&#x27;éteindre, signe manifeste qu&#x27;elle a été allumée par le ciel. »</em></li></ul>
+<p class="body-para lead-to-table"><em>Parcourons chacune des six facettes de ce diamant, l&#x27;une après l&#x27;autre.</em></p>
+<div class="table-wrap table-wrap--facets"><table class="tbl tbl--facets"><thead><tr><th scope="col">Verset</th><th scope="col">Titre</th><th scope="col">Caractère</th><th scope="col">Effet</th></tr></thead><tbody><tr><td class="col-vref"><strong>19.8a</strong></td><td>La loi (<em>tôrâ</em>)</td><td>Parfaite (<em class="heb">təmîmāh</em>)</td><td>Restaure l&#x27;âme</td></tr><tr><td class="col-vref"><strong>19.8b</strong></td><td>Le témoignage</td><td>Véritable (<em class="heb">ne’ĕmānāh</em>)</td><td>Rend sage l&#x27;ignorant</td></tr><tr><td class="col-vref"><strong>19.9a</strong></td><td>Les ordonnances</td><td>Droites</td><td>Réjouissent le cœur</td></tr><tr><td class="col-vref"><strong>19.9b</strong></td><td>Les commandements</td><td>Purs / clairs (<em class="heb">bārāh</em>)</td><td>Éclairent les yeux</td></tr><tr><td class="col-vref"><strong>19.10a</strong></td><td>La crainte</td><td>Pure (<em class="heb">ṭəhôrāh</em>)</td><td>Subsiste à toujours</td></tr><tr><td class="col-vref"><strong>19.10b</strong></td><td>Les jugements</td><td>Vrais</td><td>Tous justes</td></tr></tbody></table></div>
+<h3 class="sub-head" id="1-verset-8a-une-instruction-complete-qui-transforme-l-ame">1. Verset 8a : Une instruction complète qui transforme l&#x27;âme</h3>
+<blockquote class="verse-excerpt"><em>« La loi de l&#x27;Éternel est parfaite, elle restaure l&#x27;âme; »</em></blockquote>
+<ul class="notes-list"><li><strong>Le titre : « la loi » (<em>tôrâ</em>).</strong> Non pas une liste froide d&#x27;interdits, mais l&#x27;instruction divine, l&#x27;enseignement du Créateur pour la vie humaine.</li><li><strong>Le caractère : « parfaite » (<em class="heb">təmîmāh</em>).</strong> Le mot signifie <em>complète, entière, sans rien qui manque</em>. La Parole n&#x27;a pas besoin de suppléments humains pour faire son œuvre.</li><li class="has-sub"><strong>L&#x27;effet : « elle restaure l&#x27;âme » (<em class="heb">məšîbat nāpeš</em>).</strong><ul class="sub-list"><li>Dans son sens hébreu premier, l&#x27;expression signifie <strong>ramener la vie, ranimer, rafraîchir l&#x27;être intérieur épuisé ou abattu</strong> (comme une eau fraîche pour le voyageur à bout de forces).</li><li>À la lumière de tout le canon biblique, cette restauration complète va jusqu&#x27;à la <strong>transformation radicale et la nouvelle naissance</strong> : les saintes lettres « peuvent te rendre sage à salut par la foi en Jésus-Christ » (<strong>2 Timothée 3.15</strong>), car « vous avez été régénérés […] par la parole vivante et permanente de Dieu » (<strong>1 Pierre 1.23</strong>). La Parole relève le croyant brisé et fait naître de nouveau le pécheur mort.</li></ul></li></ul>
+<h3 class="sub-head" id="2-verset-8b-un-temoignage-sur-qui-rend-sage-le-naif">2. Verset 8b : Un témoignage sûr qui rend sage le naïf</h3>
+<blockquote class="verse-excerpt"><em>« Le témoignage de l&#x27;Éternel est véritable, il rend sage l&#x27;ignorant. »</em></blockquote>
+<ul class="notes-list"><li><strong>Le titre : « le témoignage ».</strong> Dieu témoigne lui-même de qui il est, de qui nous sommes et de ce qu&#x27;il exige.</li><li><strong>Le caractère : « véritable » (<em class="heb">ne’ĕmānāh</em>).</strong> Solide, digne d&#x27;une confiance absolue, inébranlable. Pierre dira qu&#x27;elle est encore plus certaine que l&#x27;expérience visuelle de la transfiguration (<strong>2 Pierre 1.19</strong>).</li><li><strong>L&#x27;effet : « il rend sage l&#x27;ignorant ».</strong> L&#x27;« ignorant » (le simple), c&#x27;est l&#x27;esprit naïf, grand ouvert à toutes les influences et incapable de discerner le vrai du faux. La Parole ferme la porte au mensonge et confère la sagesse pratique (<em class="heb">ḥākam</em>), l&#x27;habileté concrète de vivre devant Dieu.</li></ul>
+<h3 class="sub-head" id="3-verset-9a-des-ordonnances-droites-qui-donnent-une-vraie-joie">3. Verset 9a : Des ordonnances droites qui donnent une vraie joie</h3>
+<blockquote class="verse-excerpt"><em>« Les ordonnances de l&#x27;Éternel sont droites, elles réjouissent le cœur; »</em></blockquote>
+<ul class="notes-list"><li><strong>Le titre et le caractère : « ordonnances […] droites ».</strong> Des principes doctrinaux qui tracent un sentier rectiligne à travers un monde tordu et confus.</li><li><strong>L&#x27;effet : « elles réjouissent le cœur ».</strong> Le monde croit que les commandements de Dieu étouffent la joie; l&#x27;Écriture affirme exactement le contraire! La joie biblique ne dépend pas de circonstances faciles : David a connu l&#x27;exil et la trahison, Jérémie a connu le rejet et la fosse, et pourtant il confessait : « J&#x27;ai recueilli tes paroles, et je les ai dévorées; Tes paroles ont fait la joie et l&#x27;allégresse de mon cœur » (<strong>Jérémie 15.16</strong>).</li></ul>
+<h3 class="sub-head" id="4-verset-9b-des-commandements-limpides-qui-eclairent-les-yeux">4. Verset 9b : Des commandements limpides qui éclairent les yeux</h3>
+<blockquote class="verse-excerpt"><em>« Les commandements de l&#x27;Éternel sont purs, ils éclairent les yeux. »</em></blockquote>
+<ul class="notes-list"><li><strong>Le titre : « les commandements ».</strong> Ce ne sont pas des suggestions facultatives, mais les décrets souverains du Roi.</li><li><strong>Le caractère : « purs » (<em class="heb">bārāh</em>).</strong> En hébreu, ce mot porte d&#x27;abord la nuance de <strong>clair, limpide, lumineux</strong> (la pureté morale viendra avec un autre terme au verset 10). C&#x27;est la clarté (perspicuité) de l&#x27;Écriture : Dieu n&#x27;a pas écrit pour nous plonger dans le brouillard.</li><li><strong>L&#x27;effet : « ils éclairent les yeux ».</strong> « Ta parole est une lampe à mes pieds, Et une lumière sur mon sentier » (<strong>Psaume 119.105</strong>). Dans les ténèbres du deuil, de la souffrance et des choix difficiles, l&#x27;Écriture ouvre les yeux et communique au croyant « la pensée de Christ » (<strong>1 Corinthiens 2.16</strong>).</li></ul>
+<h3 class="sub-head" id="5-verset-10a-une-parole-sans-souillure-qui-ne-vieillira-jamais">5. Verset 10a : Une Parole sans souillure qui ne vieillira jamais</h3>
+<blockquote class="verse-excerpt"><em>« La crainte de l&#x27;Éternel est pure, elle subsiste à toujours; »</em></blockquote>
+<ul class="notes-list"><li><strong>Le titre : « la crainte de l&#x27;Éternel ».</strong> Par métonymie, David désigne ici l&#x27;Écriture elle-même comme le manuel de la vraie crainte de Dieu, l&#x27;adoration révérente.</li><li><strong>Le caractère : « pure » (<em class="heb">ṭəhôrāh</em>).</strong> Sans aucune impureté, sans scorie, sans erreur : voilà le socle de l&#x27;inerrance biblique.</li><li><strong>L&#x27;effet : « elle subsiste à toujours ».</strong> Les théories psychologiques changent tous les dix ans, les modes culturelles passent en une saison; la Parole de Dieu demeure immuable et n&#x27;a jamais besoin d&#x27;être « mise à jour » pour rester pertinente.</li></ul>
+<h3 class="sub-head" id="6-verset-10b-des-verdicts-vrais-qui-produisent-une-justice-entiere">6. Verset 10b : Des verdicts vrais qui produisent une justice entière</h3>
+<blockquote class="verse-excerpt"><em>« Les jugements de l&#x27;Éternel sont vrais, ils sont tous justes. »</em></blockquote>
+<ul class="notes-list"><li><strong>Le titre et le caractère : « jugements […] vrais ».</strong> Les arrêts rendus depuis le tribunal du Juge de toute la terre : infaillibles et entièrement conformes à la réalité.</li><li><strong>Le sceau final : « ils sont tous justes ».</strong> En hébreu, David brise le rythme des cinq participes précédents par un parfait récapitulatif : <em>ils sont tous ensemble justes</em>. Rien à retrancher, rien à opposer. C&#x27;est exactement ce que Paul résumera en <strong>2 Timothée 3.16-17</strong> : « Toute Écriture est inspirée de Dieu, et utile pour enseigner, pour convaincre, pour corriger, pour instruire dans la justice, afin que l&#x27;homme de Dieu soit accompli et propre à toute bonne œuvre. »</li></ul>
+<h3 class="sub-head" id="verset-11-la-valeur-insurpassable-et-la-douceur-de-la-parole">Verset 11 : La valeur insurpassable et la douceur de la Parole</h3>
+<blockquote class="verse-excerpt"><em>« Ils sont plus précieux que l&#x27;or, que beaucoup d&#x27;or fin; Ils sont plus doux que le miel, que celui qui coule des rayons. »</em></blockquote>
+<ul class="notes-list"><li><strong>La plus grande possession (v. 11a).</strong> Non pas un peu d&#x27;or ordinaire, mais <em>beaucoup d&#x27;or fin</em> (<em class="heb">pāz</em>, l&#x27;or affiné, réserve de valeur suprême en Israël). Tout ce que la richesse promet d&#x27;acheter, la Parole le surpasse infiniment.</li><li><strong>Le plus grand plaisir (v. 11b).</strong> David distingue le miel ordinaire (<em class="heb">dəbaš</em>) du « miel qui coule des rayons » (<em class="heb">nōpet ṣûpîm</em>) : le premier miel vierge qui distille de lui-même avant tout pressage de la cire, la saveur la plus pure et la plus concentrée de l&#x27;Antiquité. <strong>La Bible n&#x27;est pas un médicament amer qu&#x27;on avale par devoir : c&#x27;est un trésor qu&#x27;on chérit et un festin qu&#x27;on savoure.</strong></li></ul>
+<div class="panel panel--trinity" id="revelation-progressive-la-trinite-a-l-uvre-dans-la-parole">
+<h3 class="panel-title"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8.2" r="4.6"/><circle cx="8.1" cy="15" r="4.6"/><circle cx="15.9" cy="15" r="4.6"/></svg><span>Révélation progressive : la Trinité à l&#x27;œuvre dans la Parole</span></h3>
+<ul class="notes-list"><li class="has-sub">Pour David, ces six titres désignaient d&#x27;abord la loi mosaïque et les écrits prophétiques déjà reçus. Le Nouveau Testament achève cette révélation et nous montre les trois personnes divines unies dans ce don :<ul class="sub-list"><li><strong>Le Père</strong> a parlé par les prophètes, puis nous a parlé définitivement par le Fils (<strong>Hébreux 1.1-2</strong>).</li><li><strong>Le Saint-Esprit</strong> est l&#x27;auteur divin de cette Écriture : « c&#x27;est poussés par le Saint-Esprit que des hommes ont parlé de la part de Dieu » (<strong>2 Pierre 1.21</strong>). C&#x27;est encore lui qui illumine notre intelligence pour que la lettre écrite devienne une Parole vivante dans nos cœurs.</li><li><strong>Le Fils</strong> est le centre vers lequel converge toute l&#x27;Écriture, lui dont la Parole forme en nous « la pensée de Christ » (<strong>1 Corinthiens 2.16</strong>).</li></ul></li></ul>
+</div>
+<div class="panel panel--application" id="application-19-8-11">
+<h3 class="panel-title"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><polygon points="15.5 8.5 13.7 13.7 8.5 15.5 10.3 10.3 15.5 8.5"/></svg><span>Application (19.8-11)</span></h3>
+<ul class="notes-list"><li><strong>Confrontez l&#x27;écart entre votre confession et votre pratique.</strong> Beaucoup d&#x27;églises évangéliques signent sans hésiter l&#x27;inerrance de la Bible sur papier, tout en reniant sa <strong>suffisance</strong> dans la vie réelle. Quand l&#x27;anxiété serre la gorge, quand le deuil frappe, quand le mariage vacille ou quand l&#x27;éducation des enfants nous dépasse, vers quoi courons-nous en premier? Vers les thérapies profanes, le divertissement qui anesthésie, la quête d&#x27;impressions mystiques ou la Parole suffisante de Dieu?</li><li><strong>Rejetez tout effort charnel.</strong> Ce n&#x27;est pas en lisant la Bible mécaniquement comme un talisman que l&#x27;âme est restaurée, mais en la recevant avec foi, unis à Christ, en priant l&#x27;Esprit d&#x27;appliquer sa vérité à nos cœurs. Posez-vous cette question honnête cette semaine : <em>à quel moment la Parole de Dieu a-t-elle eu pour moi plus de prix que mon compte en banque et plus de douceur que mes loisirs?</em></li></ul>
+</div>
+<div class="callout callout--transition" data-tag="TRANSITION"><span class="callout-ic"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></span><div class="callout-body"><em>Transition : Quand un homme se tient réellement devant une Parole aussi pure et lumineuse, il ne peut pas rester un simple admirateur à distance. Comme la chaleur du soleil pénètre chaque recoin de la terre au verset 7, la Parole pénètre maintenant les replis cachés du cœur de David aux versets 12 à 15.</em></div></div>
+</section>
+<section class="sermon-section section-movement" id="section-3">
+<div class="sec-head"><h2 class="sec-title">III. La providence gardienne et rédemptrice dans le cœur du serviteur <span class="nowrap">(19.12-15)</span></h2><span class="timing-badge"><svg class="ic ic-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><polyline points="12 7 12 12 15.5 14"/></svg><span>[10 min · 0:27 à 0:37]</span></span></div>
+<blockquote class="scripture-box" data-passage-group="3" data-tag="TEXTE BIBLIQUE · NEG79"><div class="scripture-head" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 5.5A2.5 2.5 0 0 1 4.5 3H10a2 2 0 0 1 2 2v15a2 2 0 0 0-2-2H4.5A2.5 2.5 0 0 0 2 20.5V5.5Z"/><path d="M22 5.5A2.5 2.5 0 0 0 19.5 3H14a2 2 0 0 0-2 2v15a2 2 0 0 1 2-2h5.5a2.5 2.5 0 0 1 2.5 2.5V5.5Z"/></svg><span>Texte biblique · NEG79</span></div><div class="scripture-lines"><p class="verse-line" data-verse="12"><strong class="vnum">12</strong> <span class="vtxt">Ton serviteur aussi en reçoit instruction; Pour qui les observe la récompense est grande.</span></p><p class="verse-line" data-verse="13"><strong class="vnum">13</strong> <span class="vtxt">Qui connaît ses égarements? Pardonne-moi ceux que j&#x27;ignore.</span></p><p class="verse-line" data-verse="14"><strong class="vnum">14</strong> <span class="vtxt">Préserve aussi ton serviteur des orgueilleux; Qu&#x27;ils ne dominent point sur moi! Alors je serai intègre, innocent de grands péchés.</span></p><p class="verse-line" data-verse="15"><strong class="vnum">15</strong> <span class="vtxt">Reçois favorablement les paroles de ma bouche Et les sentiments de mon cœur, Ô Éternel, mon rocher et mon rédempteur!</span></p></div></blockquote>
+<h3 class="sub-head" id="verset-12-protection-et-recompense-pour-le-serviteur-attentif">Verset 12 : Protection et récompense pour le serviteur attentif</h3>
+<ul class="notes-list"><li><strong>« Ton serviteur aussi ».</strong> Changement de ton décisif : David cesse de parler <em>de</em> Dieu à la troisième personne et s&#x27;adresse <em>à</em> Dieu directement. Lui qui est roi d&#x27;Israël ne se place pas au-dessus de la Parole : conformément à <strong>Deutéronome 17.18-20</strong>, le roi devait avoir sa propre copie de la loi et y lire tous les jours de sa vie afin que son cœur ne s&#x27;élève pas. Il se nomme humblement « ton serviteur ».</li><li><strong>La plus grande protection : « en reçoit instruction » (est averti).</strong> Les jugements de Dieu sonnent l&#x27;alarme avant le gouffre : ils nous avertissent devant le piège de la tentation et les angles morts de notre cœur.</li><li><strong>Le plus grand profit : « la récompense est grande ».</strong> Le mot hébreu (<em class="heb">‘êqeb</em>) évoque la fin, l&#x27;issue ultime. Ce n&#x27;est pas la promesse charnelle d&#x27;un évangile de prospérité matérielle immédiate : c&#x27;est la bénédiction durable de marcher dans la vérité aujourd&#x27;hui et la récompense éternelle dans la présence du Seigneur.</li></ul>
+<h3 class="sub-head" id="verset-13-la-grace-qui-pardonne-les-fautes-cachees">Verset 13 : La grâce qui pardonne les fautes cachées</h3>
+<ul class="notes-list"><li><strong>« Qui connaît ses égarements? »</strong> Tant que nous nous comparons à nos voisins, nous nous trouvons plutôt convenables. Dès que nous plaçons notre vie à côté du cordeau droit de l&#x27;Écriture, notre aveuglement saute aux yeux : nous sommes incapables de compter tous nos faux pas involontaires et nos motifs impurs.</li><li><strong>Le lien saisissant avec le verset 7.</strong> « Pardonne-moi ceux que j&#x27;ignore » : littéralement, <strong>« acquitte-moi des choses cachées »</strong> (<em class="heb">minnistārôt</em>). C&#x27;est exactement la même forme verbale qu&#x27;au verset 7 (« rien ne se dérobe à sa chaleur », <em class="heb">nistār</em>)! Le soleil révèle tout dehors; la Parole sonde tout dedans.</li><li><strong>Une prière de grâce pure.</strong> Le verbe « pardonne-moi » (<em class="heb">naqqênî</em>) signifie <em>déclare-moi innocent, tiens-moi quitte</em>. David ne promet pas de racheter ses propres erreurs : il s&#x27;en remet à la miséricorde qui pardonne.</li></ul>
+<h3 class="sub-head" id="verset-14-la-providence-restrictive-qui-freine-l-arrogance">Verset 14 : La providence restrictive qui freine l&#x27;arrogance</h3>
+<ul class="notes-list"><li><strong>La progression du péché.</strong> Après les fautes cachées et involontaires (v. 13), David redoute une pente beaucoup plus redoutable (v. 14).</li><li class="has-sub"><strong>Précision honnête sur « des orgueilleux » (<em class="heb">mizzêdîm</em>).</strong><ul class="sub-list"><li>Notre NEG79 traduit « des orgueilleux » (sens personnel privilégié par le lexique hébreu : préserve-moi des gens arrogants et rebelles).</li><li>La traduction anglaise suivie par MacArthur (et la Darby française) lit « des péchés présomptueux », une décision d&#x27;interprétation appuyée sur la progression des versets 13 et 14 (égarements ignorés, puis péchés délibérés et arrogants, jusqu&#x27;aux « grands péchés », la grande transgression ouverte ou l&#x27;apostasie) ainsi que sur le parallèle de <strong>Psaume 119.133</strong> : « Affermis mes pas dans ta parole, Et ne laisse aucune iniquité dominer sur moi! »</li><li>Dans les deux nuances, le cri du cœur reste le même : <strong>ne laisse pas l&#x27;arrogance rebelle prendre le trône de ma vie!</strong></li></ul></li><li class="has-sub"><strong>La providence restrictive de Dieu : « Préserve aussi ton serviteur ».</strong><ul class="sub-list"><li>Le verbe hébreu <em class="heb">ḥăśōk</em> signifie <strong>« retiens, mets un frein, empêche »</strong> : c&#x27;est exactement le verbe que Dieu emploie envers Abimélek en <strong>Genèse 20.6</strong> : « aussi t&#x27;ai-je empêché de pécher contre moi. »</li><li><strong>Regardez la logique grammaticale du verset : « Préserve […] <em>Alors</em> je serai intègre. »</strong> L&#x27;ordre des mots est vital! David ne dit pas : <em>« Je vais me rendre intègre par ma volonté propre, afin que tu me gardes. »</em> Il dit : <strong>« Retiens-moi par ta grâce souveraine, et <em>alors seulement</em> je serai intègre et préservé de la grande rébellion! »</strong></li><li><strong>Écho de la nouvelle alliance.</strong> Ce frein divin trouve son plein accomplissement en Christ : « Car le péché n&#x27;aura point de pouvoir sur vous, puisque vous êtes, non sous la loi, mais sous la grâce » (<strong>Romains 6.14</strong>), et Pierre s&#x27;adresse aux croyants comme à des rachetés : « vous qui, par la puissance de Dieu, êtes gardés par la foi pour le salut prêt à être révélé dans les derniers temps » (<strong>1 Pierre 1.5</strong>).</li></ul></li></ul>
+<h3 class="sub-head" id="verset-15-l-offrande-de-la-bouche-et-du-c-ur-au-rocher-et-au-redempteur">Verset 15 : L&#x27;offrande de la bouche et du cœur au Rocher et au Rédempteur</h3>
+<ul class="notes-list"><li><strong>Le grand cercle se referme.</strong> Au verset 3, les cieux faisaient jaillir un discours (<em class="heb">’ōmer</em>); au verset 15, David présente à Dieu « les paroles de ma bouche » (<em class="heb">’imrê-pî</em>) et « les sentiments [le murmure méditatif] de mon cœur ». La création loue Dieu par sa course; le serviteur loue Dieu par ses pensées et ses lèvres.</li><li><strong>Un langage de sacrifice.</strong> « Reçois favorablement » (<em class="heb">lərāṣôn</em>) est l&#x27;expression du Lévitique pour une offrande sans défaut agréée sur l&#x27;autel (Lévitique 1.3). David veut que sa vie intérieure et son langage quotidien montent vers Dieu comme un culte pur.</li><li><strong>Comment nos paroles et nos méditations sont-elles agréées?</strong> David fait écho à l&#x27;ordre bien connu de <strong>Josué 1.8</strong> : « Que ce livre de la loi ne s&#x27;éloigne point de ta bouche; médite-le jour et nuit, pour agir fidèlement selon tout ce qui y est écrit. » Lorsque la Parole remplit le cœur, elle purifie la bouche.</li><li class="has-sub"><strong>Le double titre qui écrase tout légalisme : « Ô Éternel, mon rocher et mon rédempteur! »</strong><ul class="sub-list"><li><em>« Mon rocher »</em> (<em class="heb">ṣûrî</em>) : l&#x27;appui immuable, le refuge inébranlable qui ne cède jamais sous nos pieds (comme en Psaume 18.3, 47).</li><li><em>« Mon rédempteur »</em> (<em class="heb">gō’ălî</em>) : dans le droit d&#x27;Israël, le <em class="heb">gō’ēl</em> est le <strong>proche parent</strong> qui intervient personnellement pour racheter la terre perdue d&#x27;un frère pauvre ou libérer un parent réduit en esclavage (Lévitique 25.25, 48; Ruth 4.4-6).</li><li><strong>Notez bien l&#x27;ordre de la grâce :</strong> David n&#x27;offre pas des paroles parfaites <em>pour mériter</em> que Dieu devienne son Rédempteur. Il s&#x27;adresse au Dieu qui <strong>est déjà</strong> son Rocher et son Rédempteur par alliance!</li></ul></li></ul>
+<div class="panel panel--trinity" id="revelation-progressive-la-trinite-dans-la-redemption-et-l-adoration">
+<h3 class="panel-title"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8.2" r="4.6"/><circle cx="8.1" cy="15" r="4.6"/><circle cx="15.9" cy="15" r="4.6"/></svg><span>Révélation progressive : la Trinité dans la rédemption et l&#x27;adoration</span></h3>
+<ul class="notes-list"><li>En <strong>Hébreux 1.3</strong>, celui qui soutient les cieux par sa parole puissante est le même Fils qui « a fait la purification des péchés et s&#x27;est assis à la droite de la majesté divine dans les lieux très hauts ». En Jésus-Christ, « nous avons la rédemption par son sang, le pardon des péchés, selon la richesse de sa grâce » (<strong>Éphésiens 1.7</strong>).</li><li>Ainsi, le croyant uni à Christ, habité par la Parole de Christ dans toute sa richesse (<strong>Colossiens 3.16</strong>) et renouvelé par le Saint-Esprit (<strong>Romains 12.1-2</strong>), offre au <strong>Père</strong> une adoration « en esprit et en vérité » (<strong>Jean 4.23-24</strong>) : « Par lui, offrons sans cesse à Dieu un sacrifice de louange, c&#x27;est-à-dire le fruit de lèvres qui confessent son nom » (<strong>Hébreux 13.15</strong>).</li></ul>
+</div>
+<div class="panel panel--application" id="application-19-12-15">
+<h3 class="panel-title"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><polygon points="15.5 8.5 13.7 13.7 8.5 15.5 10.3 10.3 15.5 8.5"/></svg><span>Application (19.12-15)</span></h3>
+<ul class="notes-list"><li><strong>Aux croyants : priez la garde souveraine, non le moralisme.</strong> Ne sortez pas d&#x27;ici en vous jurant de mieux surveiller votre langue par simple force de caractère. Commencez par vous reposer sur votre Rocher et votre Rédempteur, Jésus-Christ : laissez sa Parole sonder vos angles morts (v. 13), suppliez le Père de freiner par son Esprit toute arrogance dans votre cœur (v. 14), et offrez-lui vos pensées et vos paroles comme la réponse reconnaissante d&#x27;un racheté (v. 15).</li><li><strong>À celui qui n&#x27;a pas encore placé sa foi en Christ.</strong> Jusqu&#x27;ici, les cieux au-dessus de votre tête vous parlent chaque jour de la gloire de Dieu et vous laissent sans excuse. Vous ne pouvez pas effacer vos fautes cachées ni vos péchés délibérés par vos propres efforts. Aujourd&#x27;hui, la Parole écrite vous présente le véritable <em class="heb">gō’ēl</em>, le proche parent qui a pris chair pour payer votre rançon par son sang : venez à Jésus-Christ par la repentance et la foi, et il sera votre Rocher et votre Rédempteur.</li></ul>
+</div>
+</section>
+<section class="sermon-section section-conclusion" id="conclusion">
+<div class="sec-head"><h2 class="sec-title">Conclusion et prière de clôture</h2><span class="timing-badge"><svg class="ic ic-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><polyline points="12 7 12 12 15.5 14"/></svg><span>[3 min · 0:37 à 0:40]</span></span></div>
+<h3 class="sub-head sub-head--synthesis" id="synthese-finale">Synthèse finale</h3>
+<ul class="notes-list"><li><strong>Un seul Dieu, une providence complète.</strong> Du mouvement réglé du soleil qui parcourt les cieux (v. 2-7) à la perfection sextuple de l&#x27;Écriture (v. 8-11), jusqu&#x27;au frein de la grâce qui garde le cœur du serviteur (v. 12-15), rien n&#x27;échappe au gouvernement de notre Dieu.</li><li><strong>Un Dieu trinitaire qui s&#x27;est donné tout entier.</strong> Le <strong>Père</strong> souverain décrète, gouverne et agrée notre louange; le <strong>Fils</strong> soutient l&#x27;univers par sa parole puissante et nous rachète par son sang; le <strong>Saint-Esprit</strong> a inspiré l&#x27;Écriture et la rend vivante en nous pour éclairer nos yeux et nous garder de la chute.</li><li><strong>Phrase-repère finale.</strong> <em>Que le même Dieu dont les cieux racontent la gloire gouverne aujourd&#x27;hui nos cœurs par la suffisance de sa Parole, jusqu&#x27;à ce que chaque pensée et chaque parole deviennent une offrande agréable à notre Rocher et à notre Rédempteur.</em></li></ul>
+<div class="panel panel--prayer" id="canevas-de-priere-de-cloture">
+<h3 class="panel-title"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v16"/><path d="M7.5 9h9"/><circle cx="12" cy="12" r="9.5" stroke-width="1.4" opacity="0.65"/></svg><span>Canevas de prière de clôture</span></h3>
+<ul class="notes-list"><li><strong>Adoration</strong> : bénir le Père, le Fils et le Saint-Esprit pour sa gloire manifestée dans la création et pour le don suffisant de sa Parole écrite, gardée fidèlement jusqu&#x27;à nous.</li><li><strong>Confession et supplication (v. 13-14)</strong> : demander pardon pour nos fautes ignorées et nos compromis qui doutent de la suffisance de l&#x27;Écriture; prier Dieu de retenir son peuple de tout péché présomptueux et de nous garder fidèles en Christ.</li><li><strong>Consécration (v. 15)</strong> : présenter à l&#x27;Éternel les paroles de notre bouche et les pensées de notre cœur, en nous appuyant sur Jésus-Christ, notre Rocher et notre Rédempteur. Amen.</li></ul>
+</div>
+</section>
+    <footer class="sheet-footer" aria-hidden="true">
+      <span>André-Guy Bruneau · Notes de prédication expositive (lutrin)</span>
+      <span>Psaume 19.1-15 · NEG79 · 40 min</span>
+    </footer>
+  </main>
+</div>
+
+<div class="modal-overlay" id="scriptureModal" role="dialog" aria-modal="true" aria-labelledby="scriptureModalTitle" hidden>
+  <div class="modal-card">
+    <div class="modal-head">
+      <h2 id="scriptureModalTitle"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 5.5A2.5 2.5 0 0 1 4.5 3H10a2 2 0 0 1 2 2v15a2 2 0 0 0-2-2H4.5A2.5 2.5 0 0 0 2 20.5V5.5Z"/><path d="M22 5.5A2.5 2.5 0 0 0 19.5 3H14a2 2 0 0 0-2 2v15a2 2 0 0 1 2-2h5.5a2.5 2.5 0 0 1 2.5 2.5V5.5Z"/></svg><span>Lecture publique — Psaume 19.1-15 (NEG79)</span></h2>
+      <button type="button" class="tool-btn" id="btnModalClose" aria-label="Fermer la fenêtre de lecture"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="6" y1="6" x2="18" y2="18"/><line x1="18" y1="6" x2="6" y2="18"/></svg><span>Fermer</span></button>
+    </div>
+    <div class="modal-body" id="scriptureModalBody"></div>
+  </div>
+</div>
+
+<button type="button" class="back-top" id="btnBackTop" aria-label="Revenir en haut" title="Revenir en haut"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m18 15-6-6-6 6"/></svg></button>
+
+<script>
+(function () {
+  "use strict";
+  var root = document.documentElement;
+  var STORAGE_SCALE = "ps19_lutrin_scale";
+  var STORAGE_THEME = "ps19_lutrin_theme";
+
+  function safeGet(key) {
+    try { return window.localStorage.getItem(key); } catch (_) { return null; }
+  }
+  function safeSet(key, val) {
+    try { window.localStorage.setItem(key, val); } catch (_) {}
+  }
+
+  /* ---- 1. Taille de police (A- / A / A+) ---- */
+  var scale = parseFloat(safeGet(STORAGE_SCALE) || "1");
+  if (!isFinite(scale) || scale < 0.85 || scale > 1.4) scale = 1;
+  var scaleDisplay = document.getElementById("btnFontReset");
+
+  function applyScale(next) {
+    scale = Math.round(Math.min(1.36, Math.max(0.84, next)) * 100) / 100;
+    root.style.setProperty("--scale", String(scale));
+    safeSet(STORAGE_SCALE, String(scale));
+    if (scaleDisplay) {
+      scaleDisplay.setAttribute("title", "Taille normale (" + Math.round(scale * 100) + " %)");
+    }
+  }
+  applyScale(scale);
+
+  var btnDown = document.getElementById("btnFontDown");
+  var btnUp = document.getElementById("btnFontUp");
+  if (btnDown) btnDown.addEventListener("click", function () { applyScale(scale - 0.08); });
+  if (scaleDisplay) scaleDisplay.addEventListener("click", function () { applyScale(1); });
+  if (btnUp) btnUp.addEventListener("click", function () { applyScale(scale + 0.08); });
+
+  /* ---- 2. Thème clair (PDF) / sombre (sanctuaire tamisé) ---- */
+  var themeBtn = document.getElementById("btnTheme");
+  function applyTheme(t) {
+    if (t === "dark") {
+      root.setAttribute("data-theme", "dark");
+      if (themeBtn) themeBtn.setAttribute("aria-pressed", "true");
+    } else {
+      root.removeAttribute("data-theme");
+      if (themeBtn) themeBtn.setAttribute("aria-pressed", "false");
+    }
+    safeSet(STORAGE_THEME, t);
+  }
+  if (safeGet(STORAGE_THEME) === "dark") applyTheme("dark");
+  if (themeBtn) {
+    themeBtn.addEventListener("click", function () {
+      applyTheme(root.getAttribute("data-theme") === "dark" ? "light" : "dark");
+    });
+  }
+
+  /* ---- 3. Imprimer ---- */
+  var printBtn = document.getElementById("btnPrint");
+  if (printBtn) {
+    printBtn.addEventListener("click", function () { window.print(); });
+  }
+
+  /* ---- 4. Tiroir Sommaire mobile / tablette ---- */
+  var sidebar = document.getElementById("sidebar");
+  var backdrop = document.getElementById("tocBackdrop");
+  var btnTocOpen = document.getElementById("btnTocOpen");
+  var btnTocClose = document.getElementById("btnTocClose");
+
+  function setDrawer(open) {
+    if (!sidebar || !backdrop) return;
+    sidebar.classList.toggle("is-open", open);
+    backdrop.classList.toggle("is-open", open);
+    if (btnTocOpen) btnTocOpen.setAttribute("aria-expanded", String(open));
+  }
+  if (btnTocOpen) btnTocOpen.addEventListener("click", function () { setDrawer(!sidebar.classList.contains("is-open")); });
+  if (btnTocClose) btnTocClose.addEventListener("click", function () { setDrawer(false); });
+  if (backdrop) backdrop.addEventListener("click", function () { setDrawer(false); });
+
+  if (sidebar) {
+    sidebar.addEventListener("click", function (e) {
+      if (e.target && e.target.closest("a.toc-link")) {
+        setDrawer(false);
+      }
+    });
+  }
+
+  /* ---- 5. Modale de lecture publique (rassemble dynamiquement v. 1-15 NEG79) ---- */
+  var btnScripture = document.getElementById("btnScripture");
+  var modal = document.getElementById("scriptureModal");
+  var modalBody = document.getElementById("scriptureModalBody");
+  var btnModalClose = document.getElementById("btnModalClose");
+  var modalBuilt = false;
+
+  function buildScriptureModal() {
+    if (modalBuilt || !modalBody) return;
+    var groups = document.querySelectorAll(".scripture-box .scripture-lines");
+    groups.forEach(function (g) {
+      var wrap = document.createElement("div");
+      wrap.className = "modal-stanza";
+      wrap.innerHTML = g.innerHTML;
+      modalBody.appendChild(wrap);
+    });
+    modalBuilt = true;
+  }
+
+  function setModal(open) {
+    if (!modal) return;
+    if (open) {
+      buildScriptureModal();
+      modal.hidden = false;
+      if (btnModalClose) btnModalClose.focus();
+    } else {
+      modal.hidden = true;
+      if (btnScripture) btnScripture.focus();
+    }
+  }
+  if (btnScripture) btnScripture.addEventListener("click", function () { setModal(true); });
+  if (btnModalClose) btnModalClose.addEventListener("click", function () { setModal(false); });
+  if (modal) {
+    modal.addEventListener("click", function (e) {
+      if (e.target === modal) setModal(false);
+    });
+  }
+
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape") {
+      setDrawer(false);
+      if (modal && !modal.hidden) setModal(false);
+    }
+  });
+
+  /* ---- 6. Suivi de section active + barre de progression + retour en haut ---- */
+  var tocLinks = Array.prototype.slice.call(document.querySelectorAll(".toc-link[data-target]"));
+  var targets = tocLinks
+    .map(function (a) { return document.getElementById(a.getAttribute("data-target")); })
+    .filter(Boolean);
+  var progressBar = document.getElementById("readProgress");
+  var backTop = document.getElementById("btnBackTop");
+
+  function setActive(id) {
+    var activeEl = null;
+    tocLinks.forEach(function (a) {
+      var match = a.getAttribute("data-target") === id;
+      a.classList.toggle("is-active", match);
+      if (match) activeEl = a;
+    });
+    if (activeEl && sidebar && window.innerWidth >= 1080) {
+      var sRect = sidebar.getBoundingClientRect();
+      var aRect = activeEl.getBoundingClientRect();
+      if (aRect.top < sRect.top + 48 || aRect.bottom > sRect.bottom - 32) {
+        activeEl.scrollIntoView({ block: "nearest", behavior: "auto" });
+      }
+    }
+  }
+
+  function onScroll() {
+    var docH = document.documentElement.scrollHeight - window.innerHeight;
+    var pct = docH > 0 ? Math.min(100, Math.max(0, (window.scrollY / docH) * 100)) : 0;
+    if (progressBar) progressBar.style.width = pct.toFixed(1) + "%";
+    if (backTop) backTop.classList.toggle("is-visible", window.scrollY > 420);
+
+    var threshold = 110;
+    var currentId = targets.length ? targets[0].id : "";
+    for (var k = 0; k < targets.length; k++) {
+      var rect = targets[k].getBoundingClientRect();
+      if (rect.top <= threshold) {
+        currentId = targets[k].id;
+      } else {
+        break;
+      }
+    }
+    if (docH > 0 && window.scrollY >= docH - 24 && targets.length) {
+      currentId = targets[targets.length - 1].id;
+    }
+    if (currentId) setActive(currentId);
+  }
+
+  var ticking = false;
+  window.addEventListener("scroll", function () {
+    if (!ticking) {
+      window.requestAnimationFrame(function () {
+        onScroll();
+        ticking = false;
+      });
+      ticking = true;
+    }
+  }, { passive: true });
+
+  if (backTop) {
+    backTop.addEventListener("click", function () {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+  }
+  onScroll();
+})();
+</script>
+</body>
+</html>
