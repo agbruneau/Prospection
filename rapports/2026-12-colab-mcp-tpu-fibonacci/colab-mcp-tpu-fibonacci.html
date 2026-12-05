@@ -1,0 +1,905 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="fr-CA" xml:lang="fr-CA">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc 3.14" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <meta name="author" content="Pipeline Wyvern (prospection technique)" />
+  <title>Exploitation de Google Colab et des TPU pour le calcul de nombres de Fibonacci massifs</title>
+  <style>
+
+span.smallcaps{font-variant: small-caps;}
+em, em em em, em em em em em {
+font-style: italic;
+}
+em em, em em em em {
+font-style: normal;
+}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+
+ul.task-list[class]{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+font-size: inherit;
+width: 0.8em;
+margin: 0 0.8em 0.2em -1.6em;
+vertical-align: middle;
+}
+@media print {
+html {
+color-scheme: light only;
+}
+html, body, pre, code {
+background-color: transparent;
+}
+body, a, a:visited, blockquote {
+color: black;
+}
+pre, code {
+padding: 0;
+}
+p, h2, h3 {
+orphans: 3;
+widows: 3;
+}
+h2, h3, h4 {
+page-break-after: avoid;
+}
+} </style>
+  <style type="text/css">:root {--arxiv-ink: #1c1a17;--arxiv-warm-wash: #f9f7f7;--arxiv-grey: #6b6459;--arxiv-border-light: #ddd8d2;--arxiv-card-grey: #f0eeec;--arxiv-link-blue: #1565c0;--arxiv-link-hover: #1050a0;--texte: var(--arxiv-ink);--fond: var(--arxiv-warm-wash);--discret: var(--arxiv-grey);--filet: var(--arxiv-ink);--filet-clair: var(--arxiv-border-light);--lien: var(--arxiv-link-blue);--lien-survol: var(--arxiv-link-hover);--bloc: var(--arxiv-card-grey);--sans: "IBM Plex Sans", -apple-system, BlinkMacSystemFont, "Segoe UI","Helvetica Neue", Arial, sans-serif;--mono: "IBM Plex Mono", "DejaVu Sans Mono", Consolas, monospace;}:root[data-theme="dark"],html[data-theme="dark"] {--texte: #f9f7f7;--fond: #282623;--discret: #b0aba6;--filet: #b0aba6;--filet-clair: #453f39;--lien: #a5d6fe;--lien-survol: #cbe6ff;--bloc: #32302c;}@media (prefers-color-scheme: dark) {:root:not([data-theme="light"]) {--texte: #f9f7f7;--fond: #282623;--discret: #b0aba6;--filet: #b0aba6;--filet-clair: #453f39;--lien: #a5d6fe;--lien-survol: #cbe6ff;--bloc: #32302c;}}html { -webkit-text-size-adjust: 100%; }body {max-width: 50rem;margin: 0 auto;padding: 3rem 1.5rem 6rem;font-family: var(--sans);font-size: 1rem;line-height: 1.5;font-weight: 300;color: var(--texte);background: var(--fond);text-rendering: optimizeLegibility;}#title-block-header {text-align: center;margin-bottom: 2.25rem;}h1.title {font-size: 1.7rem;font-weight: 400;line-height: 1.25;margin: 0 0 0.75rem;letter-spacing: -0.01em;text-align: center;}p.subtitle {font-size: 1.05rem;font-weight: 300;color: var(--discret);margin: 0 0 1rem;text-align: center;}p.author {font-size: 1rem;font-weight: 300;margin: 0 0 0.25rem;text-align: center;}p.date {font-size: 0.95rem;font-weight: 300;color: var(--discret);margin: 0;text-align: center;}.abstract {margin: 2rem 0 0;padding: 1.25rem 1.5rem;background: var(--bloc);border-radius: 4px;text-align: justify;font-size: 0.97rem;line-height: 1.55;}.abstract-title {text-align: left;font-weight: 700;font-size: 1.4rem;line-height: 1.2;margin: 0 0 0.6rem;}.abstract p {text-indent: 0;margin: 0;text-align: justify;}nav#TOC {margin: 2.25rem 0 2.75rem;padding: 1rem 1.25rem;border-top: 1px solid var(--filet-clair);border-bottom: 1px solid var(--filet-clair);font-size: 0.95rem;}nav#TOC > ul { padding-left: 1rem; margin: 0; }nav#TOC ul { list-style: none; margin: 0.15rem 0; padding-left: 1.1rem; }nav#TOC li { margin: 0.2rem 0; text-align: left; }nav#TOC a { text-decoration: none; }nav#TOC a:hover { text-decoration: underline; }h1, h2, h3, h4 {font-family: var(--sans);font-weight: 700;line-height: 1.25;text-align: left;color: var(--texte);}h2 { font-size: 1.4rem; margin: 2.25rem 0 1rem; }h3 { font-size: 1.2rem; margin: 1.75rem 0 0.7rem; }h4 { font-size: 1.05rem; margin: 1.4rem 0 0.5rem; }p {text-align: justify;hyphens: auto;text-indent: 0;margin: 0 0 1rem;}ul, ol { margin: 1rem 0; padding-left: 1.5rem; }li { text-align: justify; margin: 0.35rem 0; }a { color: var(--lien); text-decoration: none; }a:hover { color: var(--lien-survol); text-decoration: underline; }strong { font-weight: 700; }table {display: block;overflow-x: auto;border-collapse: collapse;width: 100%;margin: 1.5rem 0 0.6rem;font-size: 0.85rem;line-height: 1.4;border-top: 2.5px solid var(--filet);border-bottom: 2.5px solid var(--filet);}thead th {border-bottom: 1px solid var(--filet);font-weight: 700;text-align: left;padding: 0.5rem 0.6rem;vertical-align: bottom;}td {padding: 0.45rem 0.6rem;text-align: left;vertical-align: top;hyphens: auto;font-weight: 300;}tbody tr + tr td { border-top: 1px solid var(--filet-clair); }table + p em { font-size: 0.88rem; color: var(--discret); }table + p { text-align: left; }code {font-family: var(--mono);font-size: 0.88em;background: var(--bloc);padding: 0.1em 0.3em;border-radius: 3px;}blockquote {margin: 1.2rem 0;padding-left: 1rem;border-left: 3px solid var(--filet-clair);color: var(--discret);}hr { border: none; border-top: 1px solid var(--filet-clair); margin: 2.5rem 0; }h2#références + ul { font-size: 0.93rem; line-height: 1.5; }h2#références + ul li { text-align: left; margin: 0.6rem 0; }figure { margin: 1.9rem 0 1.3rem; }figure img, p > img {display: block;width: 100%;max-width: 100%;height: auto;margin: 0 auto;}figcaption {font-size: 0.88rem;line-height: 1.45;color: var(--discret);text-align: left;margin-top: 0.55rem;}@media (max-width: 640px) {body { padding: 2rem 1rem 4rem; }h1.title { font-size: 1.45rem; }h2, .abstract-title { font-size: 1.25rem; }h3 { font-size: 1.1rem; }.abstract { padding: 1rem; }}@media print {body { max-width: none; padding: 0; font-size: 10.5pt; background: #fff; color: #000; }.abstract { background: none; border: 1px solid #ccc; }nav#TOC { border-color: #ccc; }h1, h2, h3 { break-after: avoid; }table, tr { break-inside: avoid; }figure { break-inside: avoid; }a { color: inherit; }}</style>
+</head>
+<body>
+<header id="title-block-header">
+<h1 class="title">Exploitation de Google Colab et des TPU pour le calcul
+de nombres de Fibonacci massifs</h1>
+<p class="subtitle">Rapport de prospection — Faisabilité et pistes
+d’évolution pour agbruneau/Fibonacci</p>
+<p class="author">Pipeline Wyvern (prospection technique)</p>
+<p class="date">Décembre 2026</p>
+<div class="abstract">
+<div class="abstract-title">Résumé</div>
+<p>Ce rapport évalue la faisabilité technique et opérationnelle d’une
+évolution du dépôt <code>agbruneau/Fibonacci</code> visant à exploiter
+des accélérateurs TPU via Google Colab et ses nouveaux outils
+d’automatisation (<code>colab-mcp</code> et
+<code>google-colab-cli</code>) pour calculer des nombres de Fibonacci
+massifs (<em>F</em>(<em>n</em>) au-delà de <em>n</em> = 10⁸). L’analyse
+croise 20 sources primaires couvrant le code et les benchmarks de
+<code>agbruneau/Fibonacci</code>, l’architecture réelle de
+<code>colab-mcp</code> et de <code>google-colab-cli</code>, les
+spécifications officielles des Cloud TPU v5e et v6e (Trillium), les
+limites de précision 64 bits de JAX/XLA, ainsi que les travaux récents
+d’arithmétique modulaire sur MXU (Lu et al., CROSS, MORPH). Deux
+conclusions majeures s’imposent. D’une part, <code>colab-mcp</code> est
+un pont WebSocket lié à un onglet navigateur conçu pour le prototypage
+interactif assisté par agent, alors que <code>google-colab-cli</code>
+(Linux/macOS, donc WSL sous Windows) offre une voie sans tête nettement
+mieux adaptée au lancement de campagnes de calcul sur
+<code>TPU v5e-1</code> ou <code>v6e-1</code>. D’autre part, les TPU ne
+supportent pas nativement le <code>float64</code> ni l’arithmétique
+entière large sur leurs unités matricielles MXU : un portage naïf échoue
+à exploiter le matériel. Une accélération réelle exige de reformuler la
+multiplication de grands entiers en transformées NTT/RNS projetées sur
+les MXU <code>int8</code> (à la manière de CROSS et MORPH), un effort de
+recherche pertinent pour la vocation de laboratoire de
+<code>Fibonacci</code>, mais moins direct qu’un backend CPU FLINT ou GPU
+pour le débit brut.</p>
+</div>
+</header>
+<nav id="TOC" role="doc-toc">
+<ul>
+<li><a href="#contexte-et-point-de-départ-agbruneaufibonacci" id="toc-contexte-et-point-de-départ-agbruneaufibonacci">1. Contexte et
+point de départ : <code>agbruneau/Fibonacci</code></a></li>
+<li><a href="#écosystème-google-colab-pour-lautomatisation-colab-mcp-face-à-google-colab-cli" id="toc-écosystème-google-colab-pour-lautomatisation-colab-mcp-face-à-google-colab-cli">2.
+Écosystème Google Colab pour l’automatisation : <code>colab-mcp</code>
+face à <code>google-colab-cli</code></a></li>
+<li><a href="#contraintes-matérielles-des-tpu-colab-v5e-1-et-v6e-1-pour-larithmétique-exacte" id="toc-contraintes-matérielles-des-tpu-colab-v5e-1-et-v6e-1-pour-larithmétique-exacte">3.
+Contraintes matérielles des TPU Colab (<code>v5e-1</code> et
+<code>v6e-1</code>) pour l’arithmétique exacte</a></li>
+<li><a href="#algorithmique-calculer-des-nombres-de-fibonacci-massifs-sur-tpu" id="toc-algorithmique-calculer-des-nombres-de-fibonacci-massifs-sur-tpu">4.
+Algorithmique : calculer des nombres de Fibonacci massifs sur
+TPU</a></li>
+<li><a href="#scénarios-dévolution-pour-agbruneaufibonacci" id="toc-scénarios-dévolution-pour-agbruneaufibonacci">5. Scénarios
+d’évolution pour <code>agbruneau/Fibonacci</code></a></li>
+<li><a href="#limites-risques-et-incertitudes-ouvertes" id="toc-limites-risques-et-incertitudes-ouvertes">6. Limites, risques et
+incertitudes ouvertes</a></li>
+<li><a href="#synthèse-et-recommandations" id="toc-synthèse-et-recommandations">7. Synthèse et
+recommandations</a></li>
+<li><a href="#références" id="toc-références">Références</a></li>
+<li><a href="#annexe-journal-dancrage" id="toc-annexe-journal-dancrage">Annexe — Journal d’ancrage</a></li>
+</ul>
+</nav>
+<h2 id="contexte-et-point-de-départ-agbruneaufibonacci">1. Contexte et
+point de départ : <code>agbruneau/Fibonacci</code></h2>
+<p>Le dépôt <code>agbruneau/Fibonacci</code> rassemble deux laboratoires
+d’expérimentation logicielle et algorithmique prenant le calcul exact du
+<em>n</em>-ième nombre de Fibonacci <em>F</em>(<em>n</em>) comme banc
+d’essai mesurable [1]. Le calcul de <em>F</em>(<em>n</em>) n’y est pas
+une fin en soi : sa réponse est vérifiable à l’octet près, plusieurs
+algorithmes sont directement comparables et la croissance de la taille
+des entiers rend immédiatement visible tout écart de conception [1].</p>
+<h3 id="architecture-actuelle-et-points-dextension">1.1 Architecture
+actuelle et points d’extension</h3>
+<p>Le dépôt regroupe deux projets autonomes dans des sous-dossiers
+distincts [1] :</p>
+<ul>
+<li><strong><code>FibGo/</code> (FibCalc, v5.1.0)</strong> : calculateur
+haute performance en Go 1.26.1+ (21 532 lignes de code de production et
+35 921 lignes de tests, couverture mesurée à 93,3 %) combinant le Fast
+Doubling de Takahashi à deux carrés par bit, l’exponentiation
+matricielle Strassen-Winograd, une multiplication FFT récursive de
+Schönhage-Strassen sur anneaux de Fermat dérivée de
+<code>remyoudompheng/bigfft</code>, du parallélisme adaptatif, une
+optimisation guidée par profil (PGO) et un calculateur optionnel lié à
+<code>libgmp</code> (<code>-tags gmp</code>) [1].</li>
+<li><strong><code>FibPolyglotte/</code> (Fib)</strong> : une même
+interface en ligne de commande écrite quatre fois (Go, Rust, TypeScript
+et Python) sous un contrat vérifié à l’octet près, avec une borne de
+terme portée à <em>n</em> = 1 000 000 [1].</li>
+</ul>
+<p>Sur le plan architectural, <code>FibGo/</code> expose des points
+d’extension nets pour intégrer un nouveau moteur de calcul sans
+bouleverser l’application [1]. Les calculs reposent sur les interfaces
+<code>Calculator</code> et <code>CoreCalculator</code>
+(<code>CalculateCore(ctx, reporter, n, opts) (*big.Int, error)</code>),
+enregistrées dans un registre (<code>DefaultFactory</code>), ainsi que
+sur la hiérarchie <code>Multiplier</code> /
+<code>DoublingStepExecutor</code> pour substituer la primitive de
+multiplication ou le pas de dédoublement [1]. Le calculateur GMP
+(<code>-tags gmp</code>) illustre déjà ce patron : il implémente
+<code>CoreCalculator</code> en remplaçant intégralement la boucle
+interne et les types numériques tout en conservant l’annulation par
+<code>context.Context</code> et le suivi de progression [1].</p>
+<h3 id="profil-de-performance-mesuré-et-goulots-réels">1.2 Profil de
+performance mesuré et goulots réels</h3>
+<p>Les campagnes d’audit de décembre 2026
+(<code>bench-scale-2026-12.txt</code>,
+<code>bench-gmp-2026-12.txt</code> et
+<code>mem-baseline-2026-12.txt</code>, exécutées sur un hôte Linux
+x86-64 à 2 vCPUs Intel Xeon 2,30 GHz sous <code>go1.26.1</code>)
+fournissent une ligne de base rigoureuse [1] :</p>
+<ul>
+<li>À <em>n</em> = 10 000 000 (6 942 418 bits, 2 089 878 octets en base
+10), Fast Doubling atteint une médiane de 60,16 ms (et 58,99 ms dans
+<code>bench-baseline.txt</code>) contre 53,43 ms (médiane sur 8
+échantillons) pour <code>GMPCalculator</code> et 62,42 ms pour
+<code>FFTBased</code> [1].</li>
+<li>À <em>n</em> = 100 000 000 (69 424 191 bits, soit 20 898 765 octets
+en sortie décimale), <code>FFTBased</code> s’exécute en 825,7 ms
+(médiane sur 5 essais, 418,1 MiB alloués) et devance légèrement
+<code>FastDoubling</code> (881,2 ms) et <code>MatrixExp</code> (2,905 s)
+sur 2 vCPUs [1]. Un relevé antérieur (<code>v5.0.0</code>, septembre
+2026, sur 24 threads Intel Core Ultra 9 275HX) mesurait déjà 193,2 ms
+pour <code>FastDoubling</code> à <em>n</em> = 100 000 000 [1].</li>
+<li><strong>Goulot majeur identifié en sortie</strong> : dans
+<code>mem-baseline-2026-12.txt</code>, le calcul nu de <em>F</em>(10⁸)
+en CLI prend 0,882 s pour un pic RSS de 203,4 MiB, mais la conversion et
+l’écriture en base 10 complète (<code>FormatDecimalFast</code>) portent
+le temps total à 16,541 s sur <code>stdout</code> et 18,881 s vers un
+fichier, avec un pic RSS de 1 525,2 à 1 530,2 MiB [1].</li>
+</ul>
+<p>Ces mesures posent un cadre exigeant : pour qu’un déport vers un
+accélérateur cloud (TPU ou GPU) ait un intérêt mesurable face à
+<code>FibGo</code>, il doit viser des indices nettement supérieurs à
+<em>n</em> = 10⁸ (typiquement <em>n</em> ≥ 10⁹, où le calcul binaire pur
+commence à se compter en dizaines de secondes sur CPU) et ne pas être
+annulé par le transfert réseau ou la conversion décimale [1].</p>
+<h2 id="écosystème-google-colab-pour-lautomatisation-colab-mcp-face-à-google-colab-cli">2.
+Écosystème Google Colab pour l’automatisation : <code>colab-mcp</code>
+face à <code>google-colab-cli</code></h2>
+<p>L’intérêt récent pour Google Colab comme moteur de calcul déporté par
+des agents locaux a été popularisé par l’intégration de Compute Units
+Colab dans les abonnements Google AI (forfaits Gemini) [2][7] et par la
+publication en 2026 de deux outils officiels au sein de l’organisation
+GitHub <code>googlecolab</code> : <code>colab-mcp</code> [4] et
+<code>google-colab-cli</code> [6].</p>
+<h3 id="colab-mcp-un-pont-websocket-lié-au-navigateur">2.1
+<code>colab-mcp</code> : un pont WebSocket lié au navigateur</h3>
+<p>Annoncé par Google le 17 mars 2026, <code>colab-mcp</code> est un
+serveur open-source fondé sur le Model Context Protocol (MCP) qui donne
+à un agent local (Gemini CLI, Claude Code, Windsurf ou tout client
+compatible) le contrôle programmatique d’un notebook Colab : création de
+fichiers <code>.ipynb</code>, rédaction et réorganisation de cellules
+Markdown et Python, installation de paquets (<code>!pip install</code>)
+et exécution en temps réel [3][4]. L’objectif déclaré par Google est
+d’offrir un bac à sable de prototypage rapide dont l’artefact reste un
+notebook reproductible inspectable par l’humain [3].</p>
+<p>L’inspection directe du code source de
+<code>googlecolab/colab-mcp</code>
+(<code>src/colab_mcp/session.py</code> et
+<code>websocket_server.py</code>) révèle toutefois des contraintes
+structurelles décisives pour un usage en calcul intensif [4] :</p>
+<ul>
+<li><strong>Couplage strict au navigateur</strong> : le serveur local
+(basé sur FastMCP et lancé via
+<code>uvx git+https://github.com/googlecolab/colab-mcp</code>) ouvre un
+serveur WebSocket sur <code>localhost</code> qui n’accepte qu’une seule
+connexion exclusive provenant des origines
+<code>https://colab.research.google.com</code> ou
+<code>https://colab.google.com</code> [4].</li>
+<li><strong>Initialisation interactive</strong> : lorsque l’outil
+injecté <code>open_colab_browser_connection</code> est invoqué sans
+session active, il appelle <code>webbrowser.open_new</code> vers
+<code>/notebooks/empty.ipynb</code> avec un jeton temporaire et un port
+en fragment d’URL, puis attend jusqu’à 60 secondes la connexion du
+frontend Colab [4].</li>
+<li><strong>Dépendance client</strong> : le client MCP doit s’exécuter
+localement et prendre en charge
+<code>notifications/tools/list_changed</code>, car les outils effectifs
+de manipulation du notebook ne sont exposés qu’après l’établissement du
+pont avec le navigateur [4].</li>
+</ul>
+<p>Dans la vidéo de Mark Kashef du 4 décembre 2026 — qui a motivé cette
+prospection —, l’usage démontré illustre bien cette nature
+d’orchestration depuis un assistant IA pour des tâches lourdes (modèles
+Qwen 14B, transcription par lot, rendu Blender 3D sans tête sur GPU
+cloud autour du repère 6 min 53 s – 7 min 19 s) [2]. En revanche,
+<code>colab-mcp</code> n’est pas conçu comme une bibliothèque RPC bas
+niveau appelée par un binaire Go compilé tel que <code>fibcalc</code>
+[3][4].</p>
+<h3 id="google-colab-cli-lalternative-sans-tête-dans-lorganisation-googlecolab">2.2
+<code>google-colab-cli</code> : l’alternative sans tête dans
+l’organisation <code>googlecolab</code></h3>
+<p>L’exploration de l’organisation <code>github.com/googlecolab</code>
+met en évidence un second outil officiel plus récent, annoncé le 5 juin
+2026 et activement maintenu :
+<strong><code>google-colab-cli</code></strong> [5][6]. Contrairement à
+<code>colab-mcp</code>, cet outil en ligne de commande (installable via
+<code>uv tool install google-colab-cli</code>) permet de piloter des
+runtimes Colab sans ouvrir le navigateur [5][6] :</p>
+<ul>
+<li><strong>Provisionnement explicite d’accélérateurs</strong> :
+<code>colab new --tpu v5e1</code> ou <code>colab new --tpu v6e1</code>
+(ainsi que <code>--gpu T4|L4|G4|A100|H100</code>) alloue une VM distante
+en quelques secondes [6].</li>
+<li><strong>Exécution éphémère et récupération d’artefacts</strong> :
+<code>colab run --tpu v6e1 script.py</code> provisionne la VM, transfère
+et exécute un script local avec arguments, puis libère automatiquement
+la ressource ; <code>colab exec</code>, <code>colab upload</code>,
+<code>colab download</code>, <code>colab ssh</code> et
+<code>colab log</code> (export en <code>.ipynb</code>, <code>.md</code>,
+<code>.jsonl</code>) complètent le cycle [5][6].</li>
+<li><strong>Suivi du budget et intégration agent</strong> :
+<code>colab usage</code> affiche le solde et le taux de consommation des
+Compute Units, et le paquet embarque un fichier skill pour les agents
+disposant d’un terminal (l’annonce officielle cite explicitement
+Antigravity, Claude Code et Codex) [5][6].</li>
+</ul>
+<p>Deux limites documentées dans le dépôt <code>google-colab-cli</code>
+doivent être anticipées pour <code>agbruneau/Fibonacci</code> : le CLI
+ne supporte actuellement que <strong>Linux et macOS</strong> (pas
+Windows natif, ce qui impose de l’exécuter depuis WSL sous Windows), et
+le drapeau <code>--high-mem</code> est ignoré pour les runtimes L4 et
+TPU car ceux-ci ne proposent qu’une seule forme de machine [6].</p>
+<h3 id="forfaits-google-ai-compute-units-et-conditions-dutilisation">2.3
+Forfaits Google AI, Compute Units et conditions d’utilisation</h3>
+<p>Depuis le 22 septembre 2026, les abonnements payants Google AI (hors
+forfaits Google One de stockage seul et hors essais gratuits) incluent
+automatiquement des avantages Colab cumulables avec un abonnement Colab
+existant : une dotation mensuelle de Compute Units, un accès prioritaire
+à des GPU et TPU plus rapides et, au palier Google AI Ultra, l’exécution
+ininterrompue en arrière-plan sans garder d’onglet navigateur ouvert
+[7][8]. Cette formule offre un plafond mensuel prévisible, sans risque
+de facturation imprévue à la carte [2].</p>
+<p>Par comparaison, la facturation directe Google Cloud TPU à la demande
+s’établit à partir de 1,20 $ US par puce-heure dans les principales
+régions américaines (1,416 $ US à Dallas ; 0,60 $ US en mode Flex-start)
+pour un TPU v5e et à 2,70 $ US par puce-heure pour un TPU v6e Trillium
+(1,35 $ US en Flex-start) [11]. Pour de l’expérimentation ponctuelle,
+exploiter les Compute Units déjà incluses dans un forfait Google AI
+évite donc un surcoût GCP dédié [7][11].</p>
+<p>Il faut néanmoins tenir compte des règles d’utilisation de Colab (FAQ
+officielle) : les runtimes gérés interdisent l’hébergement de services
+web sans lien avec le calcul interactif, le contournement par
+conteneurisation ou le minage, et — sur le palier gratuit sans solde
+positif de Compute Units — interdisent les shells SSH, le contournement
+de l’UI notebook et les workers de calcul distribué [8]. Un solde
+positif de Compute Units (via un forfait Google AI payant ou Colab
+Pro/Pro+) est donc requis pour automatiser proprement des sessions via
+<code>colab ssh</code> ou <code>google-colab-cli</code> [6][8].</p>
+<h2 id="contraintes-matérielles-des-tpu-colab-v5e-1-et-v6e-1-pour-larithmétique-exacte">3.
+Contraintes matérielles des TPU Colab (<code>v5e-1</code> et
+<code>v6e-1</code>) pour l’arithmétique exacte</h2>
+<p>Évaluer l’intérêt des TPU pour calculer <em>F</em>(<em>n</em>) exige
+de confronter les caractéristiques matérielles des deux générations de
+puces accessibles dans Colab (<code>v5e-1</code> et <code>v6e-1</code>)
+[6] aux besoins de l’arithmétique entière de précision arbitraire.</p>
+<h3 id="architecture-matérielle-puissance-matricielle-contre-arithmétique-scalaire">3.1
+Architecture matérielle : puissance matricielle contre arithmétique
+scalaire</h3>
+<p>Sur Colab, les runtimes TPU exposent des tranches à une seule puce
+(<code>v5e1</code> ou <code>v6e1</code>, soit un TensorCore unique)
+[6][9][10]. Les spécifications officielles Google Cloud résument un
+déséquilibre très marqué en faveur des produits matriciels basse
+précision :</p>
+<ul>
+<li><strong>Cloud TPU v5e (1 puce)</strong> : 1 TensorCore équipé de
+quatre unités matricielles MXU, d’une unité vectorielle et d’une unité
+scalaire ; 197 TFLOPs de crête en <code>bf16</code> et 393 TOPs en
+<code>int8</code> ; 16 GiB de HBM physique (dont une fraction réservée
+par le système et <code>libtpu</code>) à 819 GB/s de bande passante
+[9].</li>
+<li><strong>Cloud TPU v6e / Trillium (1 puce)</strong> : 1 TensorCore
+relié par PCIe Gen5 x8, intégrant deux MXU 256 × 256, une unité
+vectorielle VPU 128 × 8 (128 voies × 8 sous-voies), deux unités
+cross-lane (XLU), une unité scalaire (SPU) et un coprocesseur SparseCore
+; 918 TFLOPs en <code>bf16</code>, 1 836 TOPs en <code>int8</code> et 32
+Go de HBM à 1 638 GB/s [10].</li>
+</ul>
+<p>La documentation Pallas de JAX éclaire le modèle de programmation qui
+en découle : un TPU fonctionne comme une machine séquentielle dotée de
+registres vectoriels très larges, où les accès HBM ne se font pas
+directement mais par préchargement DMA asynchrone vers les niveaux de
+mémoire internes, et où les calculs matriciels sont exécutés de façon
+asynchrone par les MXU [13]. Toute opération qui ne se mappe pas sur des
+blocs denses réguliers (comme des permutations fines de données ou de
+l’arithmétique entière séquentielle) sous-utilise massivement la puce
+[13][15].</p>
+<h3 id="le-verrou-de-la-précision-64-bits-dans-jax-et-xla">3.2 Le verrou
+de la précision 64 bits dans JAX et XLA</h3>
+<p>Le principal obstacle technique d’un portage naïf tient au support
+des types 64 bits. Par défaut, JAX applique la simple précision (32 bits
+: troncature de <code>float64</code> vers <code>float32</code>, et
+<code>int32</code> par défaut pour les tableaux d’entiers) [12]. Même
+lorsque l’utilisateur active explicitement le mode 64 bits
+(<code>jax_enable_x64=True</code>), la documentation officielle JAX
+avertit que <strong>sur TPU, XLA émule le <code>float64</code> au moyen
+de paires de <code>float32</code></strong>, ce qui introduit une
+sémantique d’arrondi et de débordement différente des CPU et GPU, et que
+XLA ne prend pas en charge les convolutions 64 bits sur tous les
+backends [12].</p>
+<p>Pour l’arithmétique exacte de grands entiers, cette contrainte a deux
+effets immédiats :</p>
+<ol type="1">
+<li>Une FFT complexe standard en <code>float32</code> (mantisse de 24
+bits) ne dispose pas d’une marge d’arrondi suffisante pour assurer
+l’exactitude d’une convolution d’entiers longs sans découper les
+opérandes en blocs minuscules qui font exploser la taille de la
+transformée.</li>
+<li>Passer en <code>float64</code> émulé sur TPU sacrifie le débit des
+MXU (optimisées pour <code>bf16</code> et <code>int8</code>) [9][10] et
+expose le calcul exact à des arrondis non standard qu’il faudrait
+prouver ou borner rigoureusement [12].</li>
+</ol>
+<p>De même, les travaux de Tong et al. (HPCA 2026) confirment que
+l’arithmétique entière modulaire 32 bits portée naïvement d’un GPU vers
+un TPU s’exécute sur l’unité vectorielle (VPU) à débit bien moindre, en
+laissant inactive la MXU 8 bits [15].</p>
+<h2 id="algorithmique-calculer-des-nombres-de-fibonacci-massifs-sur-tpu">4.
+Algorithmique : calculer des nombres de Fibonacci massifs sur TPU</h2>
+<h3 id="nature-séquentielle-du-fast-doubling-et-empreinte-mémoire-de-fn">4.1
+Nature séquentielle du Fast Doubling et empreinte mémoire de
+<em>F</em>(<em>n</em>)</h3>
+<p>Les algorithmes modernes de calcul d’un terme isolé
+<em>F</em>(<em>n</em>) — tant la méthode de Takahashi à deux carrés dans
+<code>FibGo</code> [1] que <code>mpz_fib_ui</code> dans GMP 6.3.0 [17] —
+reposent sur le dédoublement rapide binaire parcourant les bits de
+<em>n</em> du plus significatif au moins significatif. Pour <em>n</em> =
+10⁹ ou 10¹⁰, cette boucle ne comporte que 30 à 34 itérations strictement
+séquentielles : l’itération <em>k</em> + 1 dépend entièrement du
+résultat de l’itération <em>k</em> [1][17].</p>
+<p>Le parallélisme massif d’un accélérateur ne peut donc pas être
+exploité sur les itérations de la boucle externe pour un
+<em>F</em>(<em>n</em>) unique : il doit être concentré <strong>à
+l’intérieur des 3 à 5 dernières multiplications/élévations au carré
+géantes</strong>, qui représentent l’essentiel du temps total [1][17].
+En se basant sur les tailles mesurées par <code>FibGo</code> (6 942 418
+bits pour <em>n</em> = 10⁷ et 69 424 191 bits pour <em>n</em> = 10⁸,
+soit ~0,69424 bit par unité de <em>n</em>) [1] et en extrapolant
+linéairement :</p>
+<ul>
+<li><em>F</em>(10⁸) occupe ~8,3 MiB en binaire (20 898 765 octets en
+sortie décimale mesurée) [1] ;</li>
+<li><em>F</em>(10⁹) occupe ~83 MiB en binaire (extrapolation, ~209
+millions de chiffres décimaux) ;</li>
+<li><em>F</em>(10¹⁰) occupe ~828 MiB en binaire (extrapolation, ~2,09
+milliards de chiffres décimaux).</li>
+</ul>
+<p>Sur le plan strictement capacitaire, la HBM d’un
+<code>TPU v5e-1</code> (16 GiB physiques) [9] ou d’un
+<code>TPU v6e-1</code> (32 Go physiques) [10] peut contenir les
+opérandes et les tampons de transformée jusqu’à <em>n</em> ≈ 10⁹ (voire
+l’ordre de 10¹⁰ sur <code>v6e-1</code> selon le facteur d’expansion
+mémoire de la transformée). Le verrou n’est donc pas la capacité mémoire
+à <em>n</em> = 10⁹, mais l’algorithmique de multiplication exacte sur
+MXU.</p>
+<h3 id="reformuler-la-multiplication-pour-la-mxu-de-la-dft-matricielle-aux-nttrns-cross-et-morph">4.2
+Reformuler la multiplication pour la MXU : de la DFT matricielle aux
+NTT/RNS (CROSS et MORPH)</h3>
+<p>La littérature scientifique entre 2020 et 2026 montre qu’il existe
+une voie crédible — bien que non triviale — pour exploiter réellement la
+puissance des TPU sur des transformées de grande taille :</p>
+<ol type="1">
+<li><strong>Transformée de Fourier formulée en produits matriciels
+denses (Lu et al., 2020)</strong> : des chercheurs de Google Research
+ont démontré que la DFT/FFT à grande échelle sur TPU atteint une forte
+efficacité parallèle lorsqu’elle est formulée en multiplications
+matricielles denses (KDFT par matrice de Vandermonde ou FFT Cooley-Tukey
+matricielle avec ajustement de phase) afin d’alimenter les MXU,
+réalisant une DFT complexe 3D 8192³ en 8,3 s sur un Pod TPU complet
+[14].</li>
+<li><strong>NTT haute précision sur MXU <code>int8</code> par
+décomposition de base — CROSS (Tong et al., HPCA 2026)</strong> : conçu
+pour le chiffrement homomorphe (CKKS) en JAX sur TPU v6e, CROSS résout
+le décalage matériel par deux transformations : <em>Basis-Aligned
+Transformation</em> (BAT), qui convertit l’arithmétique modulaire haute
+précision en GEMM denses <code>int8</code> exécutées sur la MXU, et
+<em>Memory-Aligned Transformation</em> (MAT), qui intègre les
+permutations de données dans les noyaux de calcul pour éviter les
+réordonnancements coûteux dans le sous-système mémoire à gros grain du
+TPU [15]. Sur TPU v6e, CROSS dépasse en débit par watt sur les
+opérateurs NTT et HE des bibliothèques GPU de référence (WarpDrive,
+FIDESlib, FAB, HEAP, Cheddar) [15].</li>
+<li><strong>Réduction paresseuse RNS sans chaînes de retenue — MORPH
+(Tong et al., DAC 2026)</strong> : étendant CROSS aux preuves à
+divulgation nulle de connaissance (ZKP), MORPH propose un modèle de
+complexité matériel (« Big-T ») capturant les coûts de changement de
+layout ignorés par Big-O, une réduction paresseuse en système de résidus
+étendu (RNS) centrée sur la MXU qui élimine les chaînes de retenue
+durant les produits, et des NTT optimisées en 3/5 étapes évitant les
+shuffles internes [16]. Sur TPU v6e-8, MORPH atteint jusqu’à 10× le
+débit NTT de GZKP [16].</li>
+</ol>
+<p><strong>Le chaînon spécifique au calcul de
+<em>F</em>(<em>n</em>)</strong> : CROSS et MORPH accélèrent des
+multiplications polynomiales modulaires en représentation RNS [15][16].
+Pour calculer un entier exact non modulaire comme
+<em>F</em>(<em>n</em>), il faut ajouter deux étapes au-dessus d’une
+NTT/RNS sur MXU — exactement comme le fait le module
+<code>fft_small</code> de FLINT sur CPU [18] : (a) une reconstruction
+par théorème des restes chinois (CRT) à partir de plusieurs nombres
+premiers, et (b) une <strong>propagation globale des retenues</strong>
+(<em>carry propagation</em>) entre les mots de l’entier résultant,
+opération fondamentalement séquentielle (ou à préfixe parallèle) mal
+adaptée aux MXU et devant s’exécuter sur la VPU ou le CPU hôte. C’est ce
+coût de propagation et de changement de représentation qui détermine si
+une approche de type CROSS/MORPH bat réellement un CPU ou un GPU pour un
+seul entier géant.</p>
+<h3 id="comparaison-des-plateformes-de-calcul-pour-grands-entiers">4.3
+Comparaison des plateformes de calcul pour grands entiers</h3>
+<p>Le tableau 1 synthétise les compromis entre le moteur actuel de
+<code>agbruneau/Fibonacci</code>, les bibliothèques CPU de référence,
+les approches GPU et les deux manières (naïve vs MXU-centric)
+d’exploiter un TPU Colab.</p>
+<table style="width:99%;">
+<colgroup>
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+</colgroup>
+<thead>
+<tr>
+<th>Plateforme / approche</th>
+<th>Algorithme de multiplication</th>
+<th>Support matériel de la précision</th>
+<th>Accès depuis <code>agbruneau/Fibonacci</code></th>
+<th>Adéquation pour <em>F</em>(<em>n</em>) massif (<em>n</em> ≥
+10⁹)</th>
+<th>Limite dominante</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>FibCalc CPU (Go pur + <code>bigfft</code>)</strong> [1]</td>
+<td>Schönhage-Strassen récursif sur anneaux de Fermat</td>
+<td>Natif <code>uint64</code> (CPU x86-64/ARM64)</td>
+<td>Natif (<code>FibGo/</code>, interface
+<code>CoreCalculator</code>)</td>
+<td>Bonne jusqu’à ~10⁸–10⁹ (~0,83 s à 10⁸ sur 2 vCPUs)</td>
+<td>Bande passante mémoire CPU et conversion base 10</td>
+</tr>
+<tr>
+<td><strong>CPU natif GMP / FLINT (<code>fft_small</code>)</strong>
+[1][17][18]</td>
+<td>GMP <code>mpn_mul</code> / FLINT NTT modulo ≤ 8 premiers 50 bits en
+<code>double</code> FMA + CRT</td>
+<td>Natif <code>uint64</code> + AVX2/NEON <code>fp64</code> FMA</td>
+<td>Existant pour GMP (<code>-tags gmp</code>) ; cgo envisageable pour
+FLINT</td>
+<td>Très élevée (référence pragmatique en débit pur)</td>
+<td>Dépendance C native (<code>libgmp</code>/<code>libflint</code>),
+plafonne au CPU local</td>
+</tr>
+<tr>
+<td><strong>GPU CUDA/OpenCL (<code>CGBN</code> vs
+<code>PRPLL</code>)</strong> [19][20]</td>
+<td><code>CGBN</code> : groupes coopératifs ≤ 32 Kbits ;
+<code>PRPLL</code> : FFT / DWT grands entiers (Crandall-Fagin,
+Percival)</td>
+<td><code>CGBN</code> : entiers non signés fixes (32 bits à 32 Kbits,
+pas de 32 bits) en CUDA ; <code>PRPLL</code> : OpenCL GPU</td>
+<td>Via Colab CLI (<code>--gpu A100\|H100</code>) ou machine locale</td>
+<td><code>CGBN</code> : inadapté (&gt; 32 Kbits). <code>PRPLL</code>/DWT
+: éprouvé pour très grands entiers</td>
+<td><code>CGBN</code> borné à 32 Kbits ; développement GPU dédié et
+transferts hôte-GPU</td>
+</tr>
+<tr>
+<td><strong>Colab TPU (<code>v5e-1</code>/<code>v6e-1</code>) naïf en
+JAX</strong> [6][9][10][12]</td>
+<td><code>jax.numpy.fft</code> en <code>float32</code> ou
+<code>float64</code> émulé</td>
+<td><code>float64</code> émulé par paires de <code>float32</code> sur
+VPU</td>
+<td>Rapide à prototyper via <code>colab-mcp</code> ou
+<code>google-colab-cli</code></td>
+<td>Faible : MXU sous-utilisée et risques d’arrondi <code>float64</code>
+émulé</td>
+<td>Émulation logicielle <code>fp64</code>, décalage arithmétique</td>
+</tr>
+<tr>
+<td><strong>Colab TPU (<code>v6e-1</code>) MXU-centric (type CROSS /
+MORPH)</strong> [6][10][15][16]</td>
+<td>NTT 3/5 étapes + RNS en GEMM <code>int8</code> sur MXU +
+CRT/retenues</td>
+<td>Exploite les 1 836 TOPs <code>int8</code> et 1 638 GB/s HBM de
+<code>v6e-1</code></td>
+<td>Script JAX/Pallas piloté par <code>google-colab-cli</code> (WSL sous
+Windows)</td>
+<td>Prometteuse en recherche/laboratoire pour <em>n</em> ≥ 10⁹</td>
+<td>Complexité d’ingénierie élevée (BAT/MAT, CRT, retenues) et puce
+unique sur Colab</td>
+</tr>
+</tbody>
+</table>
+<p><em>Tableau 1 : Comparaison des architectures de calcul pour la
+multiplication de grands entiers appliquée à F(n) massif, compilée à
+partir des références
+[1][6][9][10][12][15][16][17][18][19][20].</em></p>
+<h2 id="scénarios-dévolution-pour-agbruneaufibonacci">5. Scénarios
+d’évolution pour <code>agbruneau/Fibonacci</code></h2>
+<h3 id="rôle-réel-de-colab-mcp-par-rapport-à-google-colab-cli">5.1 Rôle
+réel de <code>colab-mcp</code> par rapport à
+<code>google-colab-cli</code></h3>
+<p>Une distinction claire s’impose entre l’outil de <strong>recherche
+assistée</strong> et l’outil d’<strong>intégration logicielle</strong>
+:</p>
+<ul>
+<li><strong><code>colab-mcp</code></strong> excelle comme banc
+d’expérimentation interactif piloté depuis un assistant IA : concevoir
+un notebook d’exploration JAX/TPU, prototyper une NTT matricielle,
+tracer des courbes de profilage et garder un cahier de laboratoire
+<code>.ipynb</code> reproductible [3][4]. Sa dépendance à un onglet
+navigateur et à un pont WebSocket mono-client le rend en revanche
+inadapté comme moteur appelé par <code>fibcalc</code> [4].</li>
+<li><strong><code>google-colab-cli</code></strong> constitue le
+véritable point d’ancrage automatisable pour un dépôt comme
+<code>Fibonacci</code> : invocation scriptable depuis un
+<code>Makefile</code> ou un sous-processus Go (sous Linux/macOS ou via
+WSL sous Windows), sélection explicite de <code>--tpu v5e1</code> ou
+<code>--tpu v6e1</code>, exécution éphémère (<code>colab run</code>) et
+récupération d’artefacts (<code>colab download</code>) [5][6].</li>
+</ul>
+<h3 id="trois-pistes-darchitecture-concrètes">5.2 Trois pistes
+d’architecture concrètes</h3>
+<p>En cohérence avec la philosophie de « laboratoire d’expérimentation »
+de <code>agbruneau/Fibonacci</code> [1], trois pistes graduées se
+dégagent :</p>
+<ol type="1">
+<li><strong>Piste A — Laboratoire exploratoire découplé
+(<code>FibTPU/</code> ou notebooks hors cœur Go, recommandée en
+premier)</strong> : ajouter un troisième banc d’essai autonome (à côté
+de <code>FibGo/</code> et <code>FibPolyglotte/</code>) écrit en
+Python/JAX, piloté pendant la phase de recherche avec
+<code>colab-mcp</code> et automatisé en banc d’essai reproductible avec
+<code>google-colab-cli</code> (<code>colab run --tpu v6e1</code>)
+[1][4][6]. Cette isolation préserve les garanties strictes de
+<code>FibGo/</code> (zéro dépendance réseau, couverture &gt; 90 %, 47
+arêtes d’import vérifiées par <code>internal/arch_test.go</code>) [1]
+tout en utilisant <code>FibGo</code> (ou <code>mpz_fib_ui</code>) comme
+oracle exact pour valider les résultats du TPU.</li>
+<li><strong>Piste B — Calculateur distant derrière
+<code>CoreCalculator</code> (spécialisé très grands <em>n</em>)</strong>
+: implémenter un calculateur optionnel (derrière un build tag dédié, sur
+le modèle de <code>-tags gmp</code>) qui délègue
+<code>CalculateCore</code> à un travailleur Colab via
+<code>google-colab-cli</code> lorsque <em>n</em> dépasse un seuil élevé
+(p. ex. <em>n</em> ≥ 10⁹), et transfère le résultat en format binaire
+brut (jamais en texte décimal sur le réseau) afin d’éviter la surcharge
+de formatage mesurée dans <code>mem-baseline-2026-12.txt</code> [1][6].
+La latence de provisionnement d’une VM Colab (plusieurs secondes) [6]
+rend cette piste non compétitive en dessous de <em>n</em> ≈
+10⁸–10⁹.</li>
+<li><strong>Piste C — Réorientation pragmatique vers le débit pur (hors
+TPU)</strong> : si l’objectif prioritaire n’est pas l’exploration
+architecturale des TPU mais le record de vitesse personnel pour
+<em>F</em>(10⁹)+, deux voies présentent un rapport effort/gain plus
+direct : intégrer FLINT (<code>fft_small</code>, NTT AVX2/NEON) en cgo
+sur CPU [18], ou cibler un <strong>GPU Colab
+(<code>A100</code>/<code>H100</code>)</strong> via
+<code>google-colab-cli</code> avec une multiplication FFT/DWT sur GPU
+(dans la lignée de <code>PRPLL</code>) [6][19], les GPU disposant d’un
+écosystème éprouvé pour l’arithmétique entière 32 bits et la FFT haute
+précision sans subir l’émulation <code>float64</code> par paires de
+<code>float32</code> propre au TPU [12][15][19][20].</li>
+</ol>
+<h2 id="limites-risques-et-incertitudes-ouvertes">6. Limites, risques et
+incertitudes ouvertes</h2>
+<p>Plusieurs contraintes et zones d’incertitude doivent être posées
+explicitement avant d’engager des développements :</p>
+<ul>
+<li><strong>Absence de mesure directe sur
+<code>v5e-1</code>/<code>v6e-1</code> pour un entier unique</strong> :
+CROSS et MORPH rapportent des gains majeurs sur des lots de polynômes
+modulaires RNS (HE/ZKP) et sur TPU v6e / v6e-8 [15][16], pas sur un
+calcul séquentiel de <em>F</em>(<em>n</em>) avec reconstruction CRT et
+propagation complète de retenues sur une seule puce Colab. Le seuil
+exact de <em>n</em> où un <code>TPU v6e-1</code> dépasserait
+<code>FibGo</code> ou FLINT reste à mesurer expérimentalement.</li>
+<li><strong>Fluctuation des limites d’usage Colab</strong> : la FAQ
+officielle Colab précise que les ressources ne sont ni garanties ni
+illimitées et que les limites d’usage fluctuent parfois [8]. Un relevé
+local via <code>colab usage</code> [6] sera nécessaire pour mesurer le
+coût réel en Compute Units d’une session <code>v6e-1</code>.</li>
+<li><strong>Contrainte Windows pour
+<code>google-colab-cli</code></strong> : le CLI officiel ne supportant
+que Linux et macOS [6], un poste de travail Windows nécessite WSL (déjà
+compatible avec le flux <code>-tags gmp</code> documenté dans
+<code>FibGo</code>) [1].</li>
+<li><strong>Goulot aval de la conversion décimale et des E/S</strong> :
+comme le démontre déjà <code>mem-baseline-2026-12.txt</code> à
+<em>n</em> = 10⁸ (0,882 s de calcul binaire contre 16,54–18,88 s en
+sortie décimale) [1], accélérer les multiplications binaires sur TPU ne
+résout pas la conversion en base 10. Pour des indices massifs, la
+validation devra s’appuyer sur des empreintes cryptographiques (SHA-256
+des mots binaires), des vérifications modulaires
+(<code>--last-digits</code>) ou l’extraction des premiers/derniers
+chiffres en <em>O</em>(1) (<code>FormatScientific128</code>) [1].</li>
+<li><strong>Coût d’ingénierie de la pile JAX/Pallas</strong> : le
+backend TPU de Pallas reste qualifié d’expérimental par JAX [13], et
+reproduire la mécanique BAT/MAT ou RNS paresseuse de CROSS/MORPH
+représente un chantier de recherche conséquent [15][16].</li>
+</ul>
+<h2 id="synthèse-et-recommandations">7. Synthèse et recommandations</h2>
+<p>L’évolution de <code>agbruneau/Fibonacci</code> vers les TPU via
+l’écosystème Google Colab est <strong>techniquement réalisable et
+scientifiquement pertinente dans l’esprit de laboratoire du
+projet</strong>, à condition d’éviter deux écueils : utiliser
+<code>colab-mcp</code> comme backend de production (alors que
+<code>google-colab-cli</code> répond au besoin d’automatisation sans
+tête) et croire qu’une simple FFT JAX sur TPU surpassera
+<code>FibGo</code> (ce que contredisent l’émulation <code>float64</code>
+et l’architecture MXU).</p>
+<p>Séquence d’action recommandée :</p>
+<ol type="1">
+<li><strong>Valider l’accès matériel et le budget Compute Units</strong>
+: installer <code>google-colab-cli</code> dans WSL (Linux), vérifier le
+solde via <code>colab usage</code> et tester l’allocation d’un runtime
+<code>colab new --tpu v6e1</code> (ou <code>v5e1</code> à défaut)
+[6][8].</li>
+<li><strong>Prototyper un banc d’essai isolé (<code>FibTPU/</code>) avec
+<code>colab-mcp</code> / <code>google-colab-cli</code></strong> : ne pas
+modifier le cœur de <code>FibGo/</code> dans un premier temps ; valider
+un noyau de multiplication NTT/RNS en JAX inspiré de CROSS/MORPH
+(<code>EfficientPPML/CROSS</code> et <code>EfficientPPML/MORPH</code>,
+sous licence MIT) complété d’une passe CRT + propagation de retenues, en
+utilisant <code>FibGo</code> comme oracle de vérification exacte
+[1][15][16].</li>
+<li><strong>Benchmarker contre deux étalons sérieux</strong> : mesurer
+le temps de bout en bout (compilation JIT exclue puis incluse,
+transferts exclus puis inclus) face à <code>FibGo</code>
+(<code>FFTBased</code> / <code>-tags gmp</code>) [1] et, sur le même
+quota Colab, face à un GPU <code>A100</code>/<code>H100</code> [6], afin
+de déterminer objectivement si le TPU <code>v6e-1</code> offre un
+avantage mesurable pour <em>n</em> ∈ [10⁸, 10¹⁰].</li>
+<li><strong>Ne raccorder à <code>FibGo</code>
+(<code>CoreCalculator</code>) qu’en cas de gain avéré</strong> : si la
+courbe d’échelle confirme un croisement net, encapsuler l’appel distant
+derrière un build tag optionnel avec échange binaire brut et contrôle
+d’intégrité, sans introduire de régression dans la suite locale de
+<code>FibGo</code> [1].</li>
+</ol>
+<h2 id="références">Références</h2>
+<ul>
+<li><strong>[1]</strong> André-Guy Bruneau, <em>Fibonacci (FibGo /
+FibCalc v5.1.0 et FibPolyglotte)</em>, dépôt GitHub (incluant
+<code>README.md</code>, <code>FibGo/README.md</code>,
+<code>FibGo/docs/PERFORMANCE.md</code>,
+<code>FibGo/docs/algorithms/BIGFFT.md</code>,
+<code>FibGo/docs/algorithms/GMP.md</code>,
+<code>FibGo/docs/architecture/patterns/interface-hierarchy.md</code>,
+<code>FibGo/docs/audits/bench-scale-2026-12.txt</code>,
+<code>FibGo/docs/audits/bench-gmp-2026-12.txt</code> et
+<code>FibPolyglotte/README.md</code>), consulté le 5 décembre 2026 —
+https://github.com/agbruneau/Fibonacci</li>
+<li><strong>[2]</strong> Mark Kashef, <em>This Is the BEST Feature in
+Your Gemini Plan</em>, YouTube, 4 décembre 2026 —
+https://www.youtube.com/watch?v=nOk4XbwZvwE&amp;t=439s</li>
+<li><strong>[3]</strong> Jeffrey Mew, <em>Announcing the Colab MCP
+Server: Connect Any AI Agent to Google Colab</em>, Google Developers
+Blog, 17 mars 2026 —
+https://developers.googleblog.com/announcing-the-colab-mcp-server-connect-any-ai-agent-to-google-colab/</li>
+<li><strong>[4]</strong> Google Colab, <em>colab-mcp</em> (dépôt GitHub,
+<code>README.md</code>, <code>src/colab_mcp/__init__.py</code>,
+<code>src/colab_mcp/session.py</code>,
+<code>src/colab_mcp/websocket_server.py</code>), consulté le 5 décembre
+2026 — https://github.com/googlecolab/colab-mcp</li>
+<li><strong>[5]</strong> Spencer Shumway, Tyler Pirtle, Seth Troisi,
+<em>Introducing the Google Colab CLI</em>, Google Developers Blog, 5
+juin 2026 —
+https://developers.googleblog.com/introducing-the-google-colab-cli/</li>
+<li><strong>[6]</strong> Google Colab, <em>google-colab-cli</em> (dépôt
+GitHub, <code>README.md</code>), consulté le 5 décembre 2026 —
+https://github.com/googlecolab/google-colab-cli</li>
+<li><strong>[7]</strong> Spencer Shumway, Niv Govindaraju, Mae LaPresta,
+<em>Colab is now part of your Google AI plan</em>, Google Developers
+Blog, 22 septembre 2026 —
+https://developers.googleblog.com/en/colab-is-now-part-of-your-google-ai-plan/</li>
+<li><strong>[8]</strong> Google Research, <em>Colaboratory Frequently
+Asked Questions</em>, consulté le 5 décembre 2026 —
+https://research.google.com/colaboratory/faq.html</li>
+<li><strong>[9]</strong> Google Cloud, <em>Cloud TPU v5e — System
+architecture and configurations</em>, consulté le 5 décembre 2026 —
+https://docs.cloud.google.com/tpu/docs/v5e</li>
+<li><strong>[10]</strong> Google Cloud, <em>Cloud TPU v6e (Trillium) —
+System architecture and configurations</em>, consulté le 5 décembre 2026
+— https://docs.cloud.google.com/tpu/docs/v6e</li>
+<li><strong>[11]</strong> Google Cloud, <em>Cloud TPU Pricing</em>,
+consulté le 5 décembre 2026 — https://cloud.google.com/tpu/pricing</li>
+<li><strong>[12]</strong> JAX Documentation, <em>Common Gotchas in JAX —
+Double (64bit) precision</em>, consulté le 5 décembre 2026 —
+https://docs.jax.dev/en/latest/notebooks/Common_Gotchas_in_JAX.html</li>
+<li><strong>[13]</strong> JAX Documentation, <em>Writing TPU kernels
+with Pallas</em>, consulté le 5 décembre 2026 —
+https://docs.jax.dev/en/latest/pallas/tpu/details.html</li>
+<li><strong>[14]</strong> Tianjian Lu, Yi-Fan Chen, Blake Hechtman, Tao
+Wang, John Anderson (Google Research), <em>Large-Scale Discrete Fourier
+Transform on TPUs</em>, arXiv:2002.03260v3, 2020 —
+https://arxiv.org/abs/2002.03260</li>
+<li><strong>[15]</strong> Jianming Tong, Tianhao Huang, Jingtian Dang,
+Leo de Castro, Anirudh Itagi, Anupam Golder, Asra Ali, Jeremy Kun, Jevin
+Jiang, Arvind, G. Edward Suh, Tushar Krishna, <em>Leveraging ASIC AI
+Chips for Homomorphic Encryption (CROSS)</em>, IEEE HPCA 2026,
+arXiv:2501.07047v4 (code : https://github.com/EfficientPPML/CROSS) —
+https://arxiv.org/abs/2501.07047</li>
+<li><strong>[16]</strong> Jianming Tong, Jingtian Dang, Simon Langowski,
+Tianhao Huang, Asra Ali, Jeremy Kun, Jevin Jiang, Srinivas Devadas,
+Tushar Krishna, <em>Enabling AI ASICs for Zero Knowledge Proof
+(MORPH)</em>, DAC 2026, arXiv:2604.17808v1 (code :
+https://github.com/EfficientPPML/MORPH) —
+https://arxiv.org/abs/2604.17808</li>
+<li><strong>[17]</strong> GNU Multiple Precision Arithmetic Library (GMP
+6.3.0), <em>15.7.4 Fibonacci Numbers Algorithm</em>, consulté le 5
+décembre 2026 —
+https://gmplib.org/manual/Fibonacci-Numbers-Algorithm.html</li>
+<li><strong>[18]</strong> FLINT (Fast Library for Number Theory),
+<em>Module <code>fft_small</code></em>, consulté le 5 décembre 2026 —
+https://flintlib.org/doc/fft_small/index.html</li>
+<li><strong>[19]</strong> Mihai Preda, <em>PRPLL / gpuowl</em> (dépôt
+GitHub, <code>README.md</code>), consulté le 5 décembre 2026 —
+https://github.com/preda/gpuowl</li>
+<li><strong>[20]</strong> NVIDIA, <em>CGBN — Cooperative Groups Big
+Numbers (XMP 2.0 Beta)</em> (dépôt GitHub, <code>README.md</code>),
+consulté le 5 décembre 2026 — https://github.com/NVlabs/CGBN</li>
+</ul>
+<h2 id="annexe-journal-dancrage">Annexe — Journal d’ancrage</h2>
+<p>La passe d’ancrage (phase 4 du pipeline Wyvern) a décomposé chaque
+section en affirmations atomiques vérifiées contre les 20 sources
+primaires retenues. Les 10 affirmations jugées <code>imprécis</code> ou
+<code>non supporté</code> ont été corrigées dans le corps du rapport
+selon le journal ci-dessous.</p>
+<table>
+<colgroup>
+<col style="width: 3%" />
+<col style="width: 27%" />
+<col style="width: 11%" />
+<col style="width: 57%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">#</th>
+<th style="text-align: left;">Claim initial</th>
+<th style="text-align: left;">Verdict</th>
+<th style="text-align: left;">Action</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">1</td>
+<td style="text-align: left;"><em>F</em>(10⁸) décrit comme « 20 898 765
+chiffres décimaux » (§ 1.2)</td>
+<td style="text-align: left;"><code>imprécis</code></td>
+<td style="text-align: left;">Reformulé en « 20 898 765 octets en sortie
+décimale », la mesure source (<code>mem-baseline-2026-12.txt</code>)
+incluant le saut de ligne final (20 898 764 chiffres) [1].</td>
+</tr>
+<tr>
+<td style="text-align: left;">2</td>
+<td style="text-align: left;">Pic RSS de la sortie décimale de
+<em>F</em>(10⁸) résumé à « 1,53 GiB » (§ 1.2)</td>
+<td style="text-align: left;"><code>imprécis</code></td>
+<td style="text-align: left;">Remplacé par les mesures exactes « 1 525,2
+à 1 530,2 MiB » (soit ~1,49 GiB en binaire, et non 1,53 GiB) [1].</td>
+</tr>
+<tr>
+<td style="text-align: left;">3</td>
+<td style="text-align: left;">Temps <code>GMPCalculator</code> à
+<em>n</em> = 10⁷ arrondi à « ~53,4 ms » (§ 1.2)</td>
+<td style="text-align: left;"><code>imprécis</code></td>
+<td style="text-align: left;">Précisé en « 53,43 ms (médiane sur 8
+échantillons) » calculé directement sur
+<code>bench-gmp-2026-12.txt</code> [1].</td>
+</tr>
+<tr>
+<td style="text-align: left;">4</td>
+<td style="text-align: left;">Tarif Cloud TPU v5e à la demande présenté
+comme uniformément « 1,20 $ US » aux États-Unis (§ 2.3)</td>
+<td style="text-align: left;"><code>imprécis</code></td>
+<td style="text-align: left;">Précisé « à partir de 1,20 $ US dans les
+principales régions américaines (1,416 $ US à Dallas) » selon la grille
+officielle [11].</td>
+</tr>
+<tr>
+<td style="text-align: left;">5</td>
+<td style="text-align: left;">Affirmation que JAX « tronque les types en
+32 bits (<code>float32</code> et <code>int32</code>) » (§ 3.2)</td>
+<td style="text-align: left;"><code>imprécis</code></td>
+<td style="text-align: left;">Reformulé pour distinguer la troncature
+explicite de <code>float64</code> vers <code>float32</code> du dtype par
+défaut <code>int32</code> observé dans
+<code>Common_Gotchas_in_JAX</code>, et précisé la limite XLA sur les «
+convolutions 64 bits » [12].</td>
+</tr>
+<tr>
+<td style="text-align: left;">6</td>
+<td style="text-align: left;">Empreintes binaires de <em>F</em>(10⁸),
+<em>F</em>(10⁹) et <em>F</em>(10¹⁰) exprimées en Mo sans distinguer
+mesure et extrapolation (§ 4.1)</td>
+<td style="text-align: left;"><code>imprécis</code></td>
+<td style="text-align: left;">Harmonisé en unités binaires
+(<code>~8,3 MiB</code>, <code>~83 MiB</code>, <code>~828 MiB</code>) et
+qualifié explicitement 10⁹ et 10¹⁰ d’extrapolations linéaires à partir
+des mesures <code>FibGo</code> [1].</td>
+</tr>
+<tr>
+<td style="text-align: left;">7</td>
+<td style="text-align: left;">Attribution à <code>PRPLL</code> [19] d’un
+support « <code>fp64</code> / NTT entiers » et « CUDA » (Tableau 1 et §
+5.2)</td>
+<td style="text-align: left;"><code>non supporté</code></td>
+<td style="text-align: left;">Re-consultation du <code>README.md</code>
+de <code>preda/gpuowl</code> : le dépôt décrit un programme OpenCL GPU
+basé sur la FFT/DWT (Crandall-Fagin, Percival) sans mentionner CUDA ni
+NTT entiers ; texte et tableau ramenés aux seuls faits vérifiés
+[19].</td>
+</tr>
+<tr>
+<td style="text-align: left;">8</td>
+<td style="text-align: left;">Résumé de <code>CGBN</code> réduit au type
+« <code>uint32</code> » (Tableau 1)</td>
+<td style="text-align: left;"><code>imprécis</code></td>
+<td style="text-align: left;">Remplacé par la formulation exacte du
+dépôt : « entiers non signés fixes (32 bits à 32 Kbits, pas de 32 bits)
+en CUDA » [20].</td>
+</tr>
+<tr>
+<td style="text-align: left;">9</td>
+<td style="text-align: left;">Affirmation sur les « unités entières
+32/64 bits et <code>fp64</code> » des GPU dans la Piste C (§ 5.2)</td>
+<td style="text-align: left;"><code>imprécis</code></td>
+<td style="text-align: left;">Reformulé dans le périmètre exact des
+sources [12][15][19][20] (écosystème GPU éprouvé pour l’arithmétique
+entière 32 bits et la FFT haute précision, sans émulation
+<code>float64</code> par paires de <code>float32</code>).</td>
+</tr>
+<tr>
+<td style="text-align: left;">10</td>
+<td style="text-align: left;">Attribution à la FAQ Colab [8] d’un « taux
+de consommation fluctuant selon la demande et le forfait » (§ 6)</td>
+<td style="text-align: left;"><code>imprécis</code></td>
+<td style="text-align: left;">Rapproché du libellé vérifié de
+<code>faq.html</code> : ressources non garanties ni illimitées et
+limites d’usage fluctuant parfois [8].</td>
+</tr>
+</tbody>
+</table>
+</body>
+</html>
