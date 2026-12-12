@@ -1,0 +1,833 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Psaume 110 · Le Roi-Sacrificateur à la droite de Dieu · Recherche exégétique (1689)</title>
+<meta name="description" content="Recherche exégétique de Psaume 110 dans la perspective baptiste réformée (Confession de 1689) : Le Roi-Sacrificateur à la droite de Dieu.">
+<meta name="author" content="André-Guy Bruneau">
+<style>
+  :root{
+    /* ---- Palette Noir + orange ---- */
+    --nuit:#0a0a0a;        /* fond noir profond */
+    --nuit-1:#121212;
+    --nuit-2:#1b1b1b;      /* panneaux */
+    --encre:#f3f0ec;       /* texte principal, contraste élevé */
+    --encre-doux:#c9c2ba;  /* texte secondaire, demeure lisible */
+    --or:#e8843c;          /* orange chaud (accent principal) */
+    --or-clair:#f6a85c;
+    --feuille:#f0b659;     /* ambre lumineux (accent secondaire) */
+    --feuille-vif:#f7c97a;
+    --filet:rgba(232,132,60,.28);
+    --filet-fort:rgba(232,132,60,.52);
+    /* Largeur de contenu proportionnelle : ~80% de l'écran sur grand écran,
+       plancher 58rem pour que mobile/tablette gardent une lecture confortable */
+    --max:max(58rem,80vw);
+  }
+
+  *{box-sizing:border-box;}
+  html{
+    scroll-behavior:smooth;-webkit-text-size-adjust:100%;
+    scrollbar-color:var(--or) var(--nuit);scrollbar-width:thin;
+  }
+
+  body{
+    margin:0;
+    font-family:"EB Garamond",Georgia,"Times New Roman",serif;
+    /* Lecture confortable pour personnes aînées : grands caractères, interligne aéré */
+    font-size:clamp(1.2rem,.95rem + .85vw,1.45rem);
+    line-height:1.85;
+    color:var(--encre);
+    background:var(--nuit);
+    background-image:
+      radial-gradient(120% 80% at 50% -10%, rgba(240,182,89,.10), transparent 55%),
+      radial-gradient(90% 60% at 85% 8%, rgba(232,132,60,.06), transparent 60%),
+      radial-gradient(100% 70% at 12% 35%, rgba(232,132,60,.05), transparent 58%);
+    background-attachment:fixed;
+    overflow-x:hidden;
+  }
+
+  /* Grain de parchemin, très discret pour ne pas gêner la lecture */
+  .grain{
+    position:fixed;inset:0;z-index:3;pointer-events:none;
+    opacity:.03;mix-blend-mode:overlay;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+  /* Voile sombre sur les bords, pour la profondeur */
+  .vignette{
+    position:fixed;inset:0;z-index:1;pointer-events:none;
+    background:radial-gradient(135% 105% at 50% 35%, transparent 56%, rgba(0,0,0,.42) 100%);
+  }
+
+  a{color:var(--feuille);text-decoration:none;}
+  a:focus-visible,.nav__links a:focus-visible{outline:2px solid var(--or);outline-offset:3px;border-radius:3px;}
+
+  ::selection{background:rgba(232,132,60,.34);color:#fff;}
+  ::-webkit-scrollbar{width:12px;}
+  ::-webkit-scrollbar-track{background:var(--nuit);}
+  ::-webkit-scrollbar-thumb{background:linear-gradient(var(--or),#7a4218);border:3px solid var(--nuit);border-radius:10px;}
+  ::-webkit-scrollbar-thumb:hover{background:var(--or-clair);}
+
+  /* ---- Barre de progression ---- */
+  .progress{
+    position:fixed;top:0;left:0;height:3px;width:0;z-index:60;
+    background:linear-gradient(90deg,var(--or),var(--or-clair),var(--feuille));
+    box-shadow:0 0 12px rgba(232,132,60,.6);
+    transition:width .1s linear;
+  }
+
+  /* ---- Navigation ---- */
+  .nav{
+    position:fixed;top:0;left:0;right:0;z-index:50;
+    display:flex;align-items:center;gap:1.5rem;
+    padding:.85rem clamp(1rem,4vw,2.5rem);
+    background:rgba(10,10,10,.82);
+    backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+    border-bottom:1px solid var(--filet);
+    transform:translateY(-110%);
+    transition:transform .45s cubic-bezier(.2,.7,.2,1);
+  }
+  .nav.show{transform:translateY(0);}
+  /* Barre de progression de lecture, intégrée au bas de la navigation */
+  .nav__progress{
+    position:absolute;left:0;bottom:-1px;height:2px;width:0;
+    background:linear-gradient(90deg,var(--or),var(--or-clair),var(--feuille));
+    box-shadow:0 0 10px rgba(232,132,60,.55);
+    transition:width .1s linear;
+  }
+  .nav__logo{
+    flex:none;display:block;
+  }
+  .nav__logo img{height:clamp(2.2rem,2rem + 1vw,2.9rem);width:auto;display:block;}
+  .nav__brand{
+    font-family:"Cormorant Garamond",serif;font-size:1.55rem;font-weight:600;
+    letter-spacing:.16em;text-transform:uppercase;color:var(--or-clair);
+    white-space:nowrap;
+  }
+  .nav__links{
+    display:flex;gap:.15rem;margin-left:auto;
+    overflow-x:auto;scrollbar-width:none;-ms-overflow-style:none;
+  }
+  .nav__links::-webkit-scrollbar{display:none;}
+  .nav__links a{
+    position:relative;
+    font-size:.86rem;letter-spacing:.14em;text-transform:uppercase;
+    color:var(--encre-doux);padding:.5rem .8rem;border-radius:2px;
+    white-space:nowrap;transition:color .25s;
+  }
+  .nav__links a::after{
+    content:"";position:absolute;left:.8rem;right:.8rem;bottom:.18rem;height:1px;
+    background:var(--or);transform:scaleX(0);transform-origin:left;transition:transform .3s;
+  }
+  .nav__links a:hover{color:var(--or-clair);}
+  .nav__links a:hover::after{transform:scaleX(1);}
+
+  /* ---- Hero / page-titre ---- */
+  .hero{
+    position:relative;min-height:100svh;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;
+    text-align:center;padding:6rem 1.4rem 4rem;
+  }
+  .hero__frame{
+    position:absolute;inset:clamp(.9rem,3.5vw,2.4rem);
+    border:1px solid var(--filet);pointer-events:none;
+    opacity:0;animation:frameIn 1.5s ease .15s forwards;
+  }
+  .hero__frame::before,.hero__frame::after{
+    content:"";position:absolute;width:16px;height:16px;
+  }
+  .hero__frame::before{top:-1px;left:-1px;border-top:2px solid var(--or);border-left:2px solid var(--or);}
+  .hero__frame::after{bottom:-1px;right:-1px;border-bottom:2px solid var(--or);border-right:2px solid var(--or);}
+
+  .hero__kicker{
+    font-size:clamp(.85rem,.65rem + .6vw,1rem);
+    letter-spacing:.42em;text-transform:uppercase;
+    color:var(--or);margin:0 0 .2em .42em;
+  }
+  .hero__title{
+    font-family:"Cormorant Garamond",serif;
+    font-weight:600;
+    font-size:clamp(3.8rem,8vw + 1rem,9rem);
+    line-height:1;letter-spacing:.04em;margin:0;
+    /* Espace bas/côtés pour que les jambages du J et du q ne soient pas rognés par background-clip:text */
+    padding:.06em .08em .2em;
+    background:linear-gradient(176deg,#f9e1bb 0%,var(--or-clair) 45%,var(--or) 100%);
+    -webkit-background-clip:text;background-clip:text;
+    color:transparent;-webkit-text-fill-color:transparent;
+    filter:drop-shadow(0 0 34px rgba(240,182,89,.30)) drop-shadow(0 2px 3px rgba(0,0,0,.5));
+  }
+  .ornament{
+    display:flex;align-items:center;justify-content:center;gap:1rem;
+    margin:1.7rem 0;color:var(--or);width:min(22rem,80%);
+  }
+  .ornament::before,.ornament::after{
+    content:"";height:1px;flex:1;
+    background:linear-gradient(90deg,transparent,var(--filet-fort),transparent);
+  }
+  .ornament span{font-size:.8rem;}
+
+  .hero__verse{
+    font-family:"Cormorant Garamond",serif;font-style:italic;
+    font-weight:500;
+    font-size:clamp(1.5rem,1.1rem + 1.5vw,2.25rem);
+    line-height:1.55;color:var(--encre);
+    max-width:max(46rem,72vw);margin:0 auto;
+    text-wrap:balance;
+  }
+  .hero__verse .q{color:var(--or);font-style:normal;}
+  .hero__ref{
+    margin-top:1.7rem;font-size:.95rem;letter-spacing:.28em;
+    text-transform:uppercase;color:var(--or);
+  }
+  .hero__series{
+    margin-top:2.6rem;font-size:.88rem;letter-spacing:.28em;
+    text-transform:uppercase;color:var(--encre-doux);
+  }
+  .hero__series b{color:var(--feuille);font-weight:600;}
+  .scrollcue{
+    position:absolute;bottom:1.7rem;left:50%;transform:translateX(-50%);
+    color:var(--or);font-size:1.3rem;opacity:.75;
+    animation:bob 2.4s ease-in-out infinite;
+  }
+  @keyframes bob{0%,100%{transform:translate(-50%,0);}50%{transform:translate(-50%,7px);}}
+
+  /* Entrée orchestrée du hero (douce) */
+  @keyframes riseIn{from{opacity:0;transform:translateY(18px);}to{opacity:1;transform:none;}}
+  @keyframes frameIn{from{opacity:0;}to{opacity:1;}}
+  .hero__kicker,.hero__title,.ornament,.hero__verse,.hero__ref,.hero__series,.hero__meta{
+    opacity:0;animation:riseIn .95s cubic-bezier(.2,.7,.2,1) forwards;
+  }
+  .hero__kicker{animation-delay:.15s;}
+  .hero__title{animation-delay:.3s;}
+  .ornament{animation-delay:.6s;}
+  .hero__verse{animation-delay:.75s;}
+  .hero__ref{animation-delay:1s;}
+  .hero__series{animation-delay:1.15s;}
+  .hero__meta{animation-delay:1.3s;}
+
+  /* ---- Sections ---- */
+  main{position:relative;z-index:2;}
+  .section{
+    max-width:var(--max);margin:0 auto;
+    padding:clamp(3.5rem,9vw,7rem) clamp(1.4rem,5vw,2rem);
+    scroll-margin-top:5rem;
+  }
+  .sec-head{text-align:center;margin-bottom:2.8rem;}
+  .sec-num{
+    display:flex;align-items:center;justify-content:center;gap:1rem;
+    font-family:"Cormorant Garamond",serif;font-weight:500;
+    font-size:clamp(2.8rem,2rem + 3vw,4.2rem);line-height:1;
+    color:var(--or);letter-spacing:.05em;margin-bottom:.4rem;
+    filter:drop-shadow(0 0 22px rgba(232,132,60,.28));
+  }
+  .sec-num::before,.sec-num::after{
+    content:"";width:clamp(1.6rem,6vw,3rem);height:1px;
+    background:linear-gradient(90deg,transparent,var(--filet-fort));
+  }
+  .sec-num::after{background:linear-gradient(90deg,var(--filet-fort),transparent);}
+  .kicker{
+    font-size:.95rem;letter-spacing:.3em;text-transform:uppercase;
+    color:var(--or);margin:0 0 .65rem;
+  }
+  .sec-title{
+    font-family:"Cormorant Garamond",serif;font-weight:600;
+    font-size:clamp(2.1rem,1.4rem + 2.6vw,3.2rem);line-height:1.12;
+    color:var(--encre);margin:0;text-wrap:balance;
+  }
+  .sec-head .sec-title::after{
+    content:"";display:block;width:2.6rem;height:1px;
+    background:var(--filet-fort);margin:1.2rem auto 0;
+  }
+  .ref{
+    margin:1rem 0 0;font-size:.92rem;letter-spacing:.2em;
+    text-transform:uppercase;color:var(--encre-doux);
+  }
+
+  .lead{
+    font-size:1.22em;line-height:1.72;color:#faf3ec;
+    font-weight:500;
+    border-left:3px solid var(--or);
+    padding-left:1.3rem;margin:0 0 2.2rem;
+    text-wrap:pretty;
+  }
+  .section p{margin:0 0 1.45rem;text-wrap:pretty;}
+  .section .body p:first-of-type::first-letter{
+    font-family:"Cormorant Garamond",serif;font-weight:600;
+    float:left;font-size:3.6em;line-height:.66;
+    padding:.06em .14em 0 0;margin-top:.04em;
+    color:var(--or-clair);
+    text-shadow:0 0 22px rgba(232,132,60,.32);
+  }
+
+  /* ---- Points de forme structurés (repérage rapide) ---- */
+  .points{list-style:none;margin:0 0 2.2rem;padding:0;}
+  .points li{
+    position:relative;margin:0 0 1.5rem;padding-left:2rem;
+    text-wrap:pretty;
+  }
+  .points li:last-child{margin-bottom:0;}
+  .points li::before{
+    content:"\25C6";position:absolute;left:.2rem;top:.55em;
+    font-size:.6em;color:var(--or);
+    filter:drop-shadow(0 0 8px rgba(232,132,60,.4));
+  }
+  .points b{color:var(--or-clair);font-weight:600;}
+
+  /* ---- Texte souligné (mise en évidence) ; ajouter .italique pour l'italique ---- */
+  .surligne{
+    text-decoration:underline;
+    text-decoration-color:var(--or);
+    text-decoration-thickness:.08em;
+    text-underline-offset:.18em;
+  }
+  .surligne.italique{font-style:italic;}
+
+  /* ---- Texte justifié (lecture confortable, gauche et droite) ----
+     `.section > p` et `.section .body p` visent le corps du texte sans
+     toucher aux titres : les <p> de .sec-head sont des petits-enfants
+     de .section et restent donc centrés. */
+  .lead,.points li,.section > p,.section .body p{
+    text-align:justify;-webkit-hyphens:auto;hyphens:auto;
+  }
+
+  /* ---- Versets ---- */
+  .verses{margin:2.4rem 0;}
+  .verse{
+    position:relative;margin:0 0 1.1rem;
+    padding:1.3rem 1.4rem 1.3rem 1.6rem;
+    background:linear-gradient(180deg,rgba(232,132,60,.07),rgba(232,132,60,.03));
+    border:1px solid var(--filet);border-left:3px solid var(--or);
+    border-radius:0 5px 5px 0;
+    transition:border-left-color .3s,transform .3s,background .3s;
+  }
+  .verse:hover{border-left-color:var(--or-clair);transform:translateX(3px);}
+  .verse__text{
+    font-family:"Cormorant Garamond",serif;font-style:italic;
+    font-size:1.25em;line-height:1.55;color:var(--encre);margin:0;
+  }
+  .verse__text::before{content:"\201C";color:var(--or);font-size:1.1em;}
+  .verse__text::after{content:"\201D";color:var(--or);font-size:1.1em;}
+  .verse__ref{
+    display:block;margin-top:.8rem;
+    font-family:"EB Garamond",serif;font-style:normal;
+    font-size:.82rem;letter-spacing:.2em;text-transform:uppercase;
+    color:var(--or);
+  }
+
+  /* ---- Séparateur ---- */
+  .divider{
+    display:flex;align-items:center;justify-content:center;gap:1.4rem;
+    max-width:var(--max);margin:0 auto;
+    padding:0 2rem;color:var(--or);
+  }
+  .divider::before,.divider::after{
+    content:"";height:1px;width:min(7rem,22%);
+    background:linear-gradient(90deg,transparent,var(--filet-fort),transparent);
+  }
+  .divider span{font-size:.8rem;}
+
+  /* Variantes intro / conclusion */
+  .section--intro .sec-title,.section--conclusion .sec-title{color:var(--or-clair);}
+
+  /* ---- Pied de page ---- */
+  .footer{
+    position:relative;z-index:2;text-align:center;
+    border-top:1px solid var(--filet);
+    margin-top:2rem;padding:3.6rem 1.4rem 3.2rem;
+    background:linear-gradient(180deg,transparent,rgba(16,16,16,.7));
+  }
+  .footer__logo{
+    display:block;width:auto;
+    height:clamp(5rem,12vw,7rem);
+    margin:0 auto 1.6rem;
+  }
+  .footer__church{
+    font-family:"Cormorant Garamond",serif;font-size:1.7rem;font-weight:600;
+    letter-spacing:.04em;color:var(--encre);margin:0 0 .3rem;
+  }
+  .footer__line{font-size:1rem;color:var(--encre-doux);margin:.2rem 0;}
+  .footer__sdg{
+    margin-top:1.8rem;font-size:.86rem;letter-spacing:.36em;
+    text-transform:uppercase;color:var(--or);
+  }
+
+  /* ---- Révélation au défilement (groupes de contenu en cascade douce) ---- */
+  .reveal > *{
+    opacity:0;transform:translateY(16px);
+    transition:opacity .75s ease,transform .75s cubic-bezier(.2,.7,.2,1);
+  }
+  .reveal.in > *{opacity:1;transform:none;}
+  .reveal.in > *:nth-child(1){transition-delay:.04s;}
+  .reveal.in > *:nth-child(2){transition-delay:.13s;}
+  .reveal.in > *:nth-child(3){transition-delay:.22s;}
+  .reveal.in > *:nth-child(4){transition-delay:.31s;}
+  .reveal.in > *:nth-child(5){transition-delay:.40s;}
+  .reveal.in > *:nth-child(6){transition-delay:.49s;}
+
+  @media (max-width:560px){
+    .nav__brand{font-size:1.3rem;}
+    .lead{padding-left:1rem;}
+  }
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto;}
+    .reveal > *{opacity:1;transform:none;transition:none;}
+    .scrollcue{animation:none;}
+    .hero__kicker,.hero__title,.ornament,.hero__verse,.hero__ref,.hero__series,.hero__meta,.hero__frame{
+      opacity:1;animation:none;
+    }
+  }
+
+  /* ============================================================
+     COMPOSANTS PROPRES À LA PAGE DE RECHERCHE
+     (s'ajoutent au gabarit, dans le même langage visuel)
+     ============================================================ */
+
+  /* Titre-héros thématique (plus long) + marque de nav (référence) */
+  .hero__title{font-size:clamp(3rem,5vw + 1.4rem,6rem);text-wrap:balance;}
+  .nav__brand{font-size:clamp(1.05rem,.9rem + .55vw,1.4rem);letter-spacing:.08em;}
+  .hero__meta{
+    margin-top:1.4rem;font-size:.8rem;letter-spacing:.26em;
+    text-transform:uppercase;color:var(--encre-doux);
+  }
+
+  /* ---- Tableau des mots-clés ---- */
+  .table-wrap{
+    margin:2.4rem 0 0;overflow-x:auto;-webkit-overflow-scrolling:touch;
+    border:1px solid var(--filet);border-radius:6px;
+  }
+  .mots{border-collapse:collapse;width:100%;min-width:52rem;}
+  .mots th,.mots td{
+    padding:1rem 1.15rem;text-align:left;vertical-align:top;
+    border-bottom:1px solid var(--filet);
+  }
+  .mots thead th{
+    background:var(--nuit-2);
+    font-family:"Cormorant Garamond",serif;font-weight:600;
+    font-size:.82rem;letter-spacing:.14em;text-transform:uppercase;
+    color:var(--or);border-bottom:1px solid var(--filet-fort);
+    white-space:nowrap;
+  }
+  .mots tbody tr:last-child td{border-bottom:none;}
+  .mots tbody tr:hover{background:rgba(232,132,60,.045);}
+  .mots td{font-size:.98rem;line-height:1.6;color:var(--encre-doux);}
+  .mot-fr{display:block;font-weight:600;color:var(--encre);}
+  .mot-gr{
+    display:block;margin-top:.25rem;
+    font-family:"Cormorant Garamond",serif;font-style:italic;
+    font-size:1.12em;color:var(--or-clair);
+  }
+  .col-sens{min-width:12rem;color:var(--encre);}
+  .trad{display:flex;flex-direction:column;gap:.3rem;font-size:.84rem;white-space:nowrap;}
+  .trad b{color:var(--or-clair);font-weight:600;letter-spacing:.03em;}
+
+  /* ---- Renvois / passages parallèles ---- */
+  .renvois{display:grid;gap:1.1rem;margin:2.4rem 0 0;grid-template-columns:1fr;}
+  @media (min-width:48rem){.renvois{grid-template-columns:1fr 1fr;}}
+  .renvoi{
+    border:1px solid var(--filet);border-left:3px solid var(--or);
+    border-radius:0 6px 6px 0;padding:1.1rem 1.3rem;
+    background:linear-gradient(180deg,rgba(232,132,60,.06),rgba(232,132,60,.015));
+  }
+  .renvoi__head{
+    display:flex;align-items:baseline;justify-content:space-between;
+    gap:.7rem;flex-wrap:wrap;margin-bottom:.55rem;
+  }
+  .renvoi__ref{
+    font-family:"Cormorant Garamond",serif;font-weight:600;
+    font-size:1.2rem;color:var(--or-clair);letter-spacing:.02em;
+  }
+  .renvoi__tag{
+    font-size:.66rem;letter-spacing:.16em;text-transform:uppercase;
+    color:var(--or);border:1px solid var(--filet-fort);
+    border-radius:999px;padding:.22rem .65rem;white-space:nowrap;
+  }
+  .renvoi__desc{margin:0;font-size:.95rem;line-height:1.6;color:var(--encre-doux);text-align:justify;hyphens:auto;}
+
+  /* ---- Thèmes théologiques (deux volets : texte / assemblée) ---- */
+  .theme{
+    margin:0;padding:1.6rem 1.7rem 1.5rem;
+    border:1px solid var(--filet);border-radius:9px;
+    background:linear-gradient(180deg,rgba(27,27,27,.55),rgba(18,18,18,.35));
+  }
+  .theme + .theme{margin-top:1.6rem;}
+  .theme__title{
+    display:flex;align-items:center;gap:.75rem;margin:0 0 1.2rem;
+    font-family:"Cormorant Garamond",serif;font-weight:600;
+    font-size:clamp(1.4rem,1.1rem + .9vw,1.8rem);color:var(--or-clair);
+  }
+  .theme__title::before{
+    content:"\25C6";font-size:.52em;color:var(--or);
+    filter:drop-shadow(0 0 8px rgba(232,132,60,.4));
+  }
+  .theme__grid{display:grid;gap:1.2rem;}
+  @media (min-width:47rem){.theme__grid{grid-template-columns:1fr 1fr;align-items:start;}}
+  .theme__label{
+    display:flex;align-items:center;gap:.6rem;margin:0 0 .55rem;
+    font-size:.74rem;letter-spacing:.2em;text-transform:uppercase;color:var(--or);
+  }
+  .theme__label::after{content:"";flex:1;height:1px;background:var(--filet);}
+  .theme__part p{margin:0;font-size:.95rem;line-height:1.64;color:var(--encre-doux);text-align:justify;hyphens:auto;}
+  .theme__part--app{
+    padding:1.05rem 1.15rem;border:1px solid var(--filet);border-radius:6px;
+    background:linear-gradient(180deg,rgba(232,132,60,.07),transparent);
+  }
+
+  /* ---- Pistes de réflexion (questions numérotées) ---- */
+  .questions{list-style:none;counter-reset:q;margin:2.4rem 0 0;padding:0;display:grid;gap:1.5rem;}
+  .questions li{
+    position:relative;counter-increment:q;padding-left:3.6rem;
+    text-align:justify;-webkit-hyphens:auto;hyphens:auto;
+  }
+  .questions li::before{
+    content:counter(q);position:absolute;left:0;top:-.15rem;
+    width:2.5rem;height:2.5rem;display:flex;align-items:center;justify-content:center;
+    font-family:"Cormorant Garamond",serif;font-weight:600;font-size:1.35rem;
+    color:var(--or);border:1px solid var(--filet-fort);border-radius:50%;
+    background:rgba(232,132,60,.06);
+    filter:drop-shadow(0 0 10px rgba(232,132,60,.18));
+  }
+
+  /* ============================================================
+     PAGE DE RECHERCHE : ERGONOMIE DE LECTURE (body.recherche)
+     Mêmes grands caractères, mais une colonne de texte d'environ
+     70 caractères; cartes, grilles et tableaux gardent plus de
+     largeur. Sans effet sur les autres pages du gabarit.
+     ============================================================ */
+  .recherche{--max:66rem;--colonne:44rem;}
+  .recherche .section > .lead,.recherche .section > .body,.recherche .section > p,
+  .recherche .verses,.recherche .points,.recherche .questions,
+  .recherche .sommaire,.recherche .sources,.recherche .mots-index,.recherche .mots-legende{
+    max-width:var(--colonne);margin-left:auto;margin-right:auto;
+  }
+  .recherche .lead{font-size:1.12em;}
+  .recherche .verse__text::before{content:"\00AB\00A0";}
+  .recherche .verse__text::after{content:"\00A0\00BB";}
+  .recherche .renvoi__desc,.recherche .theme__part p{font-size:1.04rem;line-height:1.7;}
+  .recherche .nav__links a.actif{color:var(--or-clair);}
+  .recherche .nav__links a.actif::after{transform:scaleX(1);}
+
+  /* Intertitres du corps (un par texte étudié) */
+  .intertitre{
+    font-family:"Cormorant Garamond",serif;font-weight:600;
+    font-size:clamp(1.55rem,1.2rem + 1vw,2rem);line-height:1.15;color:var(--or-clair);
+    margin:3.4rem 0 1.2rem;padding-top:1.6rem;border-top:1px solid var(--filet);
+    scroll-margin-top:5.5rem;text-wrap:balance;
+  }
+  .intertitre__ref{
+    display:block;margin-bottom:.45rem;
+    font-family:"EB Garamond",serif;font-weight:500;font-size:.46em;
+    letter-spacing:.24em;text-transform:uppercase;color:var(--or);
+  }
+  .recherche .body p.p-cle{margin-top:2.2rem;}
+  .recherche .body p.p-cle > b:first-child{color:var(--or-clair);}
+
+  /* Sommaire local d'une section */
+  .sommaire{margin-bottom:2.2rem;padding:1.15rem 1.3rem 1.3rem;border:1px solid var(--filet);border-radius:8px;
+    background:linear-gradient(180deg,rgba(27,27,27,.6),rgba(18,18,18,.3));}
+  .sommaire__titre{margin:0 0 .8rem !important;font-size:.74rem;letter-spacing:.24em;text-transform:uppercase;color:var(--or);text-align:left !important;}
+  .sommaire ol{list-style:none;margin:0;padding:0;counter-reset:s;
+    display:grid;gap:.55rem;grid-template-columns:repeat(auto-fill,minmax(12.5rem,1fr));}
+  .sommaire li{counter-increment:s;}
+  .sommaire a{position:relative;display:flex;flex-direction:column;height:100%;
+    padding:.55rem .8rem .6rem 2.3rem;border:1px solid var(--filet);border-radius:6px;
+    color:var(--encre);line-height:1.3;transition:border-color .25s,background .25s;}
+  .sommaire a::before{content:counter(s);position:absolute;left:.8rem;top:.5rem;
+    font-family:"Cormorant Garamond",serif;font-weight:600;font-size:1.15rem;color:var(--or);}
+  .sommaire a:hover{border-color:var(--or);background:rgba(232,132,60,.07);}
+  .sommaire__ref{font-size:.68rem;letter-spacing:.16em;text-transform:uppercase;color:var(--or);}
+  .sommaire__lib{font-size:1.02rem;}
+
+  /* Sources repliables : le niveau reste visible */
+  .sources{margin-bottom:2.6rem;border:1px solid var(--filet);border-radius:8px;background:rgba(18,18,18,.35);}
+  .sources > summary{
+    cursor:pointer;list-style:none;display:flex;align-items:center;gap:.8rem;
+    padding:.85rem 1.2rem;font-size:1rem;color:var(--encre-doux);
+  }
+  .sources > summary::-webkit-details-marker{display:none;}
+  .sources > summary::after{content:"+";margin-left:auto;font-size:1.4rem;line-height:1;color:var(--or);}
+  .sources[open] > summary::after{content:"\2212";}
+  .sources > summary:hover{color:var(--encre);}
+  .sources__niveau{
+    flex:none;padding:.18rem .7rem;border-radius:999px;background:var(--or);color:var(--nuit);
+    font-size:.72rem;font-weight:600;letter-spacing:.16em;text-transform:uppercase;
+  }
+  .sources__corps{padding:0 1.2rem 1.2rem;}
+  .sources__corps p{font-size:1rem;line-height:1.65;color:var(--encre-doux);text-align:justify;hyphens:auto;}
+  .sources .table-wrap{margin-top:1rem;}
+  .sources .mots{min-width:0;}
+
+  /* Mots-clés : une carte par mot (fiche de dictionnaire) */
+  .mots-index{display:flex;flex-wrap:wrap;justify-content:center;gap:.5rem;margin-bottom:1rem;}
+  .mots-index a{padding:.3rem .9rem;border:1px solid var(--filet-fort);border-radius:999px;
+    font-size:.95rem;color:var(--encre);transition:border-color .25s,color .25s;}
+  .mots-index a:hover{border-color:var(--or);color:var(--or-clair);}
+  .mots-legende{margin-bottom:2rem !important;font-size:.92rem;font-style:italic;color:var(--encre-doux);text-align:center !important;}
+  .mots-cartes{display:grid;gap:1.4rem;}
+  .mot{
+    display:grid;gap:1rem 2.2rem;align-content:start;padding:1.5rem 1.6rem;
+    border:1px solid var(--filet);border-left:3px solid var(--or);border-radius:0 8px 8px 0;
+    background:linear-gradient(180deg,rgba(27,27,27,.6),rgba(18,18,18,.35));scroll-margin-top:5.5rem;
+  }
+  @media (min-width:56rem){
+    .mot{grid-template-columns:15rem 1fr;grid-template-rows:auto auto 1fr;}
+    .mot__champ{grid-column:2;grid-row:1 / span 3;}
+  }
+  .mot__fr{margin:0;font-family:"Cormorant Garamond",serif;font-weight:600;font-size:1.75rem;line-height:1.15;color:var(--or-clair);}
+  .mot__translit{margin:.25rem 0 0 !important;font-family:"Cormorant Garamond",serif;font-style:italic;font-size:1.3rem;color:var(--feuille);}
+  .mot__sens{margin:0 !important;font-size:1rem;line-height:1.5;color:var(--encre);}
+  .mot__label{display:block;margin-bottom:.2rem;font-size:.7rem;letter-spacing:.2em;text-transform:uppercase;color:var(--or);}
+  .mot__champ{margin:0 !important;font-size:1.04rem;line-height:1.72;color:var(--encre-doux);text-align:justify;hyphens:auto;}
+  .mot__trad{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:.4rem;align-self:start;}
+  .mot__trad li{padding:.15rem .55rem;border:1px solid var(--filet);border-radius:4px;font-size:.86rem;color:var(--encre-doux);}
+  .mot__trad b{margin-right:.3rem;font-size:.86em;font-weight:600;letter-spacing:.04em;color:var(--or);}
+  .mot__trad li.ecart{border-color:var(--or);background:rgba(232,132,60,.12);color:var(--encre);}
+  @media (max-width:560px){.mot{padding:1.2rem 1.1rem;}}
+
+  /* Texte et marge : une colonne sur petit écran (ordre de lecture du balisage);
+     sur grand écran, texte à gauche (~75 caractères), marge à droite
+     (versets, détails, sommaire), collante quand elle accompagne un long texte. */
+  .recherche .grille{max-width:var(--colonne);margin:0 auto;}
+  .sommaire a.actif{border-color:var(--or);background:rgba(232,132,60,.13);}
+  .marge__titre{
+    margin:0 0 1.2rem !important;font-size:.8rem;letter-spacing:.2em;
+    text-transform:uppercase;color:var(--or);
+  }
+
+  /* État du texte, Structure et grammaire : variantes en fiches (comme .mot), témoins
+     et observations entre filets, plan à gouttière de références. Ces blocs, chargés
+     de translittérations, sont alignés à gauche : pas de rivières. */
+  h3.marge__titre{font-family:inherit;font-weight:500;line-height:1.4;}
+  h3.marge__titre:not(:first-child){margin-top:2.6rem !important;}
+  .critique{max-width:var(--colonne,46rem);margin:0 auto;}  /* sermon-series : section sans grille */
+  .grille--apparat > .grille__texte + .grille__marge{margin-top:2.6rem;}  /* une colonne : la marge suit le texte */
+  .grille--apparat > .grille__texte{padding-top:1.2rem;}
+  .grille--apparat .lead,.critique .lead{text-align:left;}
+  .rangs dd,.temoins li,.encadre p,.section .plan p,.observations dd{
+    margin:0;text-align:left;-webkit-hyphens:auto;hyphens:auto;overflow-wrap:break-word;text-wrap:pretty;
+  }
+  .variante{padding:1.2rem 1.5rem .5rem;border:1px solid var(--filet);border-left:3px solid var(--or);
+    border-radius:0 8px 8px 0;background:linear-gradient(180deg,rgba(27,27,27,.6),rgba(18,18,18,.35));}
+  .variante + .variante{margin-top:1.3rem;}
+  .variante__ref,.observations dt{font-family:"Cormorant Garamond",serif;font-weight:600;line-height:1.2;color:var(--or-clair);}
+  .variante__ref{margin:0 0 .6rem;font-size:1.45rem;}
+  .rangs{margin:0;}
+  .rangs > div{display:grid;grid-template-columns:5.6rem minmax(0,1fr);column-gap:1.2rem;padding:.75rem 0;border-top:1px solid var(--filet);}
+  .rangs dt{padding-top:.3rem;}
+  .rangs dd{font-size:.9em;line-height:1.7;color:var(--encre-doux);}
+  .rangs .rangs__portee{color:var(--encre);}
+  .temoins{list-style:none;margin:0 0 2.2rem;padding:0;border-bottom:1px solid var(--filet);}
+  .temoins li{padding:.75rem 0;border-top:1px solid var(--filet);font-size:.9em;line-height:1.62;color:var(--encre-doux);}
+  .encadre{padding:1.15rem 1.3rem 1.3rem;border:1px solid var(--filet);border-radius:8px;
+    background:linear-gradient(180deg,rgba(27,27,27,.6),rgba(18,18,18,.3));}
+  .encadre .marge__titre{margin-bottom:.7rem !important;}
+  .encadre p{font-size:.9em;line-height:1.65;color:var(--encre-doux);}
+  /* Plan : références en gouttière, un filet et un losange par mouvement, le marqueur sous son titre */
+  .plan{--gouttiere:9.6rem;--ecart:1.3rem;list-style:none;margin:0;padding:0;}
+  .plan li{position:relative;display:grid;grid-template-columns:var(--gouttiere) minmax(0,1fr);column-gap:var(--ecart);}
+  .plan li::before{content:"";position:absolute;left:calc(var(--gouttiere) + var(--ecart) - .22rem);top:.62rem;
+    width:.45rem;height:.45rem;background:var(--or);transform:rotate(45deg);}
+  .section .plan .plan__ref{padding-top:.05rem;text-align:right;font-family:"Cormorant Garamond",serif;font-weight:600;
+    font-size:1.25rem;line-height:1.2;color:var(--or-clair);}
+  .plan__ref span{white-space:nowrap;}
+  .plan__corps{padding:0 0 1.6rem 1.5rem;border-left:1px solid var(--filet-fort);}
+  .plan li:last-child .plan__corps{padding-bottom:.2rem;}
+  .plan li:first-child,.plan li:first-child .plan__corps{border-image:linear-gradient(transparent .7rem,var(--filet-fort) 0) 1;}
+  .section .plan .plan__titre{margin-bottom:.55rem;font-family:"Cormorant Garamond",serif;font-weight:600;
+    font-size:1.3rem;line-height:1.3;color:var(--encre);text-wrap:balance;}
+  .section .plan .plan__marqueur{font-size:.9em;line-height:1.62;color:var(--encre-doux);}
+  .rangs dt,.plan__marqueur .mot__label{font-size:.8rem;}
+  .observations{margin:0;}
+  .observations > div + div{margin-top:1.4rem;padding-top:1.3rem;border-top:1px solid var(--filet);}
+  .observations dt{margin-bottom:.4rem;font-size:1.25rem;}
+  .observations dd{font-size:.9em;line-height:1.72;color:var(--encre-doux);}
+  @media (max-width:35rem){
+    .rangs > div{grid-template-columns:1fr;}
+    .rangs dt{padding-top:0;}
+    .variante{padding:1rem 1.1rem .4rem;}
+    .plan li{display:block;padding:0 0 1.4rem 1.3rem;border-left:1px solid var(--filet-fort);}
+    .plan li:last-child{padding-bottom:.2rem;}
+    .plan li::before{left:-.25rem;top:.45rem;}
+    .section .plan .plan__ref{margin-bottom:.25rem;text-align:left;}
+    .plan__corps,.plan li:last-child .plan__corps{padding:0;border:0;}
+  }
+  @media (min-width:72rem){
+    .recherche{--max:min(96vw,100rem);--large:96rem;}
+    /* Sections à grille : l'exergue, l'index et la légende s'alignent sur la grille */
+    .recherche .section > .lead,.recherche .mots-index,.recherche .mots-legende{max-width:var(--large);}
+    .recherche .mots-index{justify-content:flex-start;}
+    .recherche .mots-legende{text-align:left !important;}
+    .recherche .grille{
+      max-width:var(--large);display:grid;align-items:start;
+      grid-template-columns:minmax(0,48rem) minmax(18rem,1fr);
+      grid-template-rows:auto 1fr;grid-template-areas:"tete marge" "texte marge";
+      column-gap:clamp(2.5rem,4vw,4.5rem);
+    }
+    .recherche .grille--apparat{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);}
+    .grille--apparat > .grille__texte + .grille__marge{margin-top:0;}
+    .grille__tete{grid-area:tete;}
+    .grille__texte{grid-area:texte;}
+    .grille__marge{grid-area:marge;}
+    .grille__marge > :first-child{margin-top:0;}
+    .grille__marge--collante{
+      position:sticky;top:5.5rem;max-height:calc(100vh - 7rem);
+      overflow-y:auto;scrollbar-width:thin;
+    }
+    .grille__marge .sommaire ol{grid-template-columns:1fr;}
+    .recherche .mots-cartes{max-width:var(--large);margin:0 auto;grid-template-columns:1fr 1fr;}
+    .recherche .mot{grid-template-columns:1fr;grid-template-rows:none;}
+    .recherche .mot__champ{grid-column:auto;grid-row:auto;}
+    .recherche .renvois{max-width:var(--large);margin-left:auto;margin-right:auto;grid-template-columns:repeat(3,1fr);}
+    /* Thèmes : trois fiches par rangée, volets empilés (lignes d'environ 60 caractères) */
+    .recherche .themes{max-width:var(--large);margin:0 auto;display:grid;gap:1.6rem;grid-template-columns:repeat(3,1fr);}
+    .recherche .themes .theme + .theme{margin-top:0;}
+    .recherche .themes .theme__grid{grid-template-columns:1fr;}
+    .recherche .themes .theme__title{align-items:baseline;line-height:1.25;}
+    .recherche .questions{max-width:var(--large);grid-template-columns:1fr 1fr;column-gap:3.5rem;}
+  }
+</style>
+</head>
+<body class="recherche">
+<div class="grain" aria-hidden="true"></div>
+<div class="vignette" aria-hidden="true"></div>
+<div class="progress" id="progress" aria-hidden="true"></div>
+
+<header class="nav" id="nav">
+  <div class="nav__progress" id="navProgress" aria-hidden="true"></div>
+  <a class="nav__brand" href="#hero">Psaume 110</a>
+  <nav class="nav__links" aria-label="Sections"><a href="#contexte">Contexte</a><a href="#arriere-plan">Arrière-plan</a><a href="#texte">Texte</a><a href="#structure">Structure</a><a href="#mots-cles">Mots-clés</a><a href="#commentateurs">Commentateurs</a><a href="#renvois">Parallèles</a><a href="#themes">Thèmes</a><a href="#reflexion">Réflexion</a></nav>
+</header>
+
+<main>
+  <section class="hero" id="hero">
+    <div class="hero__frame" aria-hidden="true"></div>
+    <p class="hero__kicker">Recherche (1689) · <span style="white-space:nowrap">Psaume 110</span></p>
+    <h1 class="hero__title">Le Roi-Sacrificateur à la droite de Dieu</h1>
+    <div class="ornament" aria-hidden="true"><span>◆</span></div>
+    <p class="hero__verse"><span class="q">«</span>&nbsp;De David. Psaume. Parole de l’Eternel à mon Seigneur: Assieds-toi à ma droite, Jusqu’à ce que je fasse de tes ennemis ton marchepied.&nbsp;<span class="q">»</span></p>
+    <p class="hero__ref">Psaume 110.1 · NEG</p>
+    <p class="hero__meta">Recherche exégétique (baptiste réformée · 1689) · 12 décembre 2026 · André-Guy Bruneau</p>
+    <div class="scrollcue" aria-hidden="true">↓</div>
+  </section>
+
+<article class="section section--intro reveal" id="contexte">
+<header class="sec-head"><p class="kicker">Le passage</p><h2 class="sec-title">Contexte du passage</h2><p class="ref">Psaume 110</p></header>
+<div class="grille"><div class="grille__tete"><p class="lead">Le Psaume 110 est le poème de l'Ancien Testament le plus décisif pour la christologie apostolique : en sept versets denses, articulés autour de deux oracles divins solennels (v. 1 et v. 4), David proclame un Messie à la fois Seigneur assis à la droite de l'Éternel, Roi régnant depuis Sion au milieu de ses ennemis, Sacrificateur perpétuel par serment irrévocable et Vainqueur souverain des nations.</p></div><aside class="grille__marge"><div class="verses"><figure class="verse"><p class="verse__text">L’Eternel l’a juré, et il ne s’en repentira point: Tu es sacrificateur pour toujours, A la manière de Melchisédek.</p><cite class="verse__ref">Psaume 110.4 · NEG</cite></figure></div></aside><div class="grille__texte"><div class="body"><p>La suscription hébraïque <i>lĕdāwid mizmōr</i> (« De David. Psaume. ») attribue le psaume au roi David, attribution confirmée par Jésus en Matthieu 22.43-⁠44 (« David, animé par l’Esprit »; cf. Marc 12.36) et par Pierre en Actes 2.34. L'auditoire d'origine est Israël sous la monarchie davidique et l'alliance davidique, alors que le trône siège à Sion (Jérusalem) et que le sacerdoce lévitique d'Aaron demeure en vigueur dans une autre tribu (Poole; Calvin). Les cinq commentateurs consultés reconnaissent la portée directement messianique du psaume : John Gill, C. H. Spurgeon, Matthew Henry et Matthew Poole soulignent qu'il ne s'applique pas même à David comme type, car David n'était ni son propre Seigneur ni sacrificateur; Jean Calvin nuance ce point sur le verset 1 en notant que la dignité royale n'apparut qu'au crépuscule en David comme type avant de briller en plein midi en Christ, puis conclut au verset 4 que la personne visée ne peut être que Christ seul.</p><p>Le genre est celui du psaume royal et prophétique directement messianique, structuré par deux paroles divines solennelles (l'oracle d'intronisation du v. 1 et le serment sacerdotal du v. 4). Ce genre poétique hébraïque commande une lecture attentive aux changements d'énonciation (voix de David, voix directe de l'Éternel), au parallélisme serré et aux images royales et martiales de l'Orient ancien, en évitant autant la réduction biographique à un roi terrestre que l'allégorisation étrangère à la grammaire du texte.</p><p>Le psaume forme une unité autonome complète de sept versets, nettement bornée. Il s'ouvre par la suscription davidique et la formule d'oracle initiale <i>nĕʾum YHWH</i> (v. 1), s'articule autour de son centre théologique au verset 4 (le serment sacerdotal selon Melchisédek, division soulignée par Spurgeon) et se clôt par le connecteur de conséquence <i>ʿal-kēn</i> (« c'est pourquoi ») et le relèvement de la tête du vainqueur (v. 7), faisant écho aux têtes brisées du verset 6.</p></div></div></div>
+</article>
+<div class="divider" aria-hidden="true"><span>◆</span></div>
+<article class="section reveal" id="arriere-plan">
+<header class="sec-head"><p class="kicker">Monde du texte</p><h2 class="sec-title">Arrière-plan historique et culturel</h2><p class="ref">Psaume 110</p></header>
+<div class="grille"><div class="grille__texte"><p class="lead">Le Psaume 110 prend racine dans l'univers politique et religieux de la monarchie davidique établie à Sion. L'oracle du verset 1 emprunte le langage d'intronisation des cours royales de l'Orient ancien : siéger à la droite du souverain confère le rang suprême et le partage de l'autorité, tandis que faire des ennemis un marchepied reflète la coutume des vainqueurs posant le pied sur la nuque des rois vaincus (Josué 10.24, relevé par les cinq commentateurs). L'envoi du sceptre de puissance depuis Sion (v. 2), la revue d'une armée volontaire (v. 3) et la poursuite rapide d'un chef de guerre se désaltérant à un torrent en chemin (v. 7; analogue aux trois cents hommes de Gédéon en Juges 7.5-⁠6 selon Calvin, Spurgeon et Poole) appartenaient immédiatement à l'horizon militaire et royal d'Israël.</p><div class="body"><p>Sur le plan religieux, le psaume surgit au sein d'un Israël régi par la loi mosaïque, qui séparait strictement la royauté (confiée à la tribu de Juda et à la maison de David) du sacerdoce (réservé à la tribu de Lévi et à la lignée d'Aaron). Aucun souverain d'Israël ne pouvait cumuler le sceptre et l'encensoir (Spurgeon; Poole) : lorsque le roi Ozias tenta d'usurper la fonction sacerdotale, il fut frappé de lèpre (2 Chroniques 26.21, cité par Calvin). L'annonce par serment d'un Roi-Sacrificateur perpétuel débordait donc radicalement le cadre institutionnel du Sinaï.</p><p>Pour fonder cette union inédite, l'oracle du verset 4 remonte en amont de Moïse et d'Aaron jusqu'à la figure historique de Melchisédek, roi de Salem (Jérusalem) et sacrificateur du Dieu Très-Haut (Genèse 14.18-⁠20). Antérieur à Lévi, Melchisédek avait béni Abraham et reçu de lui la dîme : pour l'auditoire davidique, ce précédent historique attestait l'existence d'un ordre royal-sacerdotal plus ancien et plus élevé que le sacerdoce lévitique.</p></div></div><aside class="grille__marge"><p class="marge__titre">Trois détails échappent au lecteur moderne.</p><ul class="points"><li><b>La droite, le champion et le marchepied.</b> Siéger « à ma droite » (<i>lîmînî</i>, v. 1, avec la préposition <i>lĕ</i>) désigne la place d'honneur suprême et de souveraineté partagée, tandis que la formule « à ta droite » du verset 5 (<i>ʿal-yĕmînkā</i>, avec la préposition <i>ʿal</i>) évoque habituellement la position du protecteur ou du champion qui combat au côté de quelqu'un (note NBS renvoyant au Ps 109.31). Quant au « marchepied » (<i>hădōm lĕraglêkā</i>, v. 1, duel hébreu littéralement « pour tes pieds »), il reprend l'usage oriental documenté en Josué 10.24 pour signifier la soumission complète des ennemis.</li><li><b>La frontière entre Juda et Lévi.</b> Dans le lexique BDB (H3548), les prêtres lévitiques et les fils d'Aaron forment des catégories distinctes de la figure du roi-prêtre (Genèse 14.18; Psaume 110.4; Zacharie 6.13). Sous l'alliance du Sinaï, cette séparation était infranchissable (2 Chroniques 26.21, cité par Calvin) : un lecteur moderne franchit aisément le verset 4, alors que l'auditoire de David y entendait un bouleversement solennel scellé par serment divin.</li><li><b>Offrandes volontaires et parure sainte.</b> Au verset 3, le pluriel féminin <i>nĕdābōt</i> (de <i>nĕdābāh</i>, BDB H5071) désigne à la fois l'empressement volontaire (sens 1 retenu par BDB pour Ps 110.3) et les dons ou sacrifices volontaires apportés sans contrainte pour le sanctuaire (Exode 35.29; Lévitique 7.16), distincts du vœu obligatoire. L'expression voisine <i>bĕhadrê-qōdeš</i> (« avec des ornements sacrés ») est le seul emploi au pluriel construit de <i>hādār</i> (H1926) dans l'Ancien Testament et évoque la splendeur sainte ou sacerdotale du peuple réuni autour du Roi-Sacrificateur.</li></ul></aside></div>
+</article>
+<div class="divider" aria-hidden="true"><span>◆</span></div>
+<article class="section reveal" id="texte">
+<header class="sec-head"><p class="kicker">Établir le texte</p><h2 class="sec-title">État du texte</h2><p class="ref">Psaume 110</p></header>
+<div class="grille grille--apparat"><div class="grille__tete"><p class="lead">Les variantes qui touchent le sens, la leçon que suit la NEG79 et leur portée, puis les témoins consultés et la numérotation.</p></div><div class="grille__texte"><h3 class="marge__titre">Variantes</h3><section class="variante"><h4 class="variante__ref">Psaume 110.3a</h4><dl class="rangs"><div><dt class="mot__label">Leçons</dt><dd>Texte massorétique unanime (Leningrad, Alep) : <i>ʿammĕkā nĕdābōt</i> (« ton peuple [est] empressement volontaire / offrandes volontaires »), face à la Septante (Ps 109.3, CCAT) : <i>meta sou hē archē</i> (« avec toi est le principat / la souveraineté »), supposant une vocalisation différente des mêmes consonnes initiales (<i>ʿimmĕkā</i>, « avec toi », au lieu de <i>ʿammĕkā</i>, « ton peuple ») et une lecture rattachée à la noblesse ou au principat (<i>nĕdîbōt</i>, note NBS).</dd></div><div><dt class="mot__label">NEG79</dt><dd>« Ton peuple est plein d’ardeur » : la NEG79 suit le texte massorétique, comme la LSG, la S21 et la Darby (« Ton peuple sera un peuple de franche volonté »). La NBS adopte la conjecture appuyée sur la Septante (« A toi le principat »).</dd></div><div><dt class="mot__label">Portée</dt><dd class="rangs__portee">Selon le texte massorétique, la clause porte sur l'engagement volontaire et ardent du peuple mobilisé au jour du Roi; selon la Septante et la NBS, elle porte sur la souveraineté inhérente au Roi au jour de son investiture.</dd></div></dl></section><section class="variante"><h4 class="variante__ref">Psaume 110.3b</h4><dl class="rangs"><div><dt class="mot__label">Leçons</dt><dd>Texte massorétique (Leningrad, Alep) : <i>bĕhadrê-qōdeš</i> (« dans les splendeurs / ornements de sainteté »), confirmé pour la consonne <i>d</i> par la Septante <i>en tais lamprotēsin tōn hagiōn</i> (« dans les splendeurs des saints »), face à la variante graphique <i>d</i>/<i>r</i>, <i>bĕharrê-qōdeš</i> (« sur les montagnes saintes »), attestée dans plusieurs manuscrits hébreux secondaires, Symmaque et Jérôme (BDB H1926, notes ESV et NBS).</dd></div><div><dt class="mot__label">NEG79</dt><dd>« Avec des ornements sacrés » : la NEG79 suit la leçon massorétique soutenue par la Septante, comme la LSG, la S21, la Darby (« en sainte magnificence ») et la NBS (« dans l'éclat de la sainteté »).</dd></div><div><dt class="mot__label">Portée</dt><dd class="rangs__portee">La leçon massorétique évoque la parure sacerdotale ou la sainteté du peuple du Roi-Sacrificateur (en écho au v. 4), alors que la variante graphique situerait simplement le rassemblement sur les montagnes saintes de Sion (en écho au v. 2).</dd></div></dl></section><section class="variante"><h4 class="variante__ref">Psaume 110.3c</h4><dl class="rangs"><div><dt class="mot__label">Leçons</dt><dd>Texte massorétique (Leningrad, Alep) : <i>mēreḥem mišḥār lĕkā ṭal yaldutêkā</i> (« du sein de l'aurore, à toi [est] la rosée de ta jeunesse », où les consonnes <i>yldtyk</i> sont vocalisées comme nom féminin <i>yaldût</i> + suffixe), face à la Septante (Ps 109.3, CCAT) : <i>ek gastros pro heōsphorou exegennēsa se</i> (« du sein maternel, avant l'étoile du matin, je t'ai engendré »), qui omet <i>lĕkā ṭal</i> et vocalise <i>yldtyk</i> comme verbe Qal parfait 1re pers. (<i>yĕlidtîkā</i>, « je t'ai engendré », forme identique au Ps 2.7).</dd></div><div><dt class="mot__label">NEG79</dt><dd>« du sein de l’aurore Ta jeunesse vient à toi comme une rosée » : la NEG79 suit intégralement le texte massorétique, comme la LSG, la S21 et la Darby (« Du sein de l’aurore te viendra la rosée de ta jeunesse »). La NBS hybride le TM (« comme la rosée ») et la vocalisation verbale de la Septante (« je t'ai donné le jour »).</dd></div><div><dt class="mot__label">Portée</dt><dd class="rangs__portee">Dans le TM, l'image prolonge le tableau de l'armée volontaire : une multitude de jeunes guerriers aussi nombreux et frais que la rosée matinale (ou la vigueur perpétuelle du Roi). La lecture de la Septante en fait un oracle sur l'engendrement du Roi avant l'aurore, absent de la vocalisation massorétique et jamais cité par le Nouveau Testament; John Gill rejette explicitement cette lecture comme dépourvue de fondement dans le texte hébreu original.</dd></div></dl></section><section class="variante"><h4 class="variante__ref">Psaume 110.6</h4><dl class="rangs"><div><dt class="mot__label">Leçons</dt><dd>Texte massorétique unanime (Leningrad, Alep) : singulier <i>rōʾš</i> (« tête / chef ») sur le féminin singulier <i>ʾereṣ rabbāh</i> (« une vaste terre / un grand pays »), face à la Septante (Ps 109.6, CCAT) : pluriel <i>kephalas epi gēs pollōn</i> (« des têtes sur la terre de beaucoup [de peuples] »).</dd></div><div><dt class="mot__label">NEG79</dt><dd>« Il brise des têtes sur toute l’étendue du pays » : la NEG79 (comme la LSG et la S21 « des chefs ») rend <i>rōʾš</i> au pluriel (sens collectif ou influence de la Septante) mais conserve le singulier sur « du pays ». La Darby et la NBS maintiennent le singulier hébreu (« le chef d'un grand / vaste pays »).</dd></div><div><dt class="mot__label">Portée</dt><dd class="rangs__portee">Le singulier massorétique permet autant un sens collectif désignant tous les chefs ennemis qu'une référence ciblée à un chef suprême rebelle (rapprochée de Genèse 3.15 par Gill, Henry et Poole), sans modifier la portée universelle du jugement.</dd></div></dl></section></div><div class="grille__marge"><h3 class="marge__titre">Témoins consultés</h3><ul class="temoins" role="list"><li>hébreu : Codex de Leningrad (WLC) et Codex d'Alep (texte consonantique strictement identique sur les 7 versets), lus verset par verset (Bible Hub Texts, Ps 110.1-⁠7), et analyse morphologique interlinéaire (Bible Hub Interlinear)</li><li>grec : Septante (LXX Ps 109.1-⁠7, texte CCAT sur Blue Letter Bible) et témoins grecs du Nouveau Testament pour les citations (SBLGNT, Nestle 1904, Westcott et Hort 1881, texte byzantin 2005, Textus Receptus de Scrivener 1894 et Stephanus 1550 sur Bible Hub)</li><li>versions françaises (NEG79, LSG, S21, Darby sur bible.audio et BibleGateway; NBS avec notes sur bible.com) et anglaises (ESV, KJV sur BibleGateway)</li></ul><div class="encadre"><h3 class="marge__titre">Numérotation</h3><p>Aucun écart de numérotation de versets entre la NEG79, le texte hébreu massorétique (Leningrad et Alep), la NBS, les versions anglaises (ESV, KJV) et les cinq commentaires anglophones consultés (Gill, Spurgeon, Calvin, Henry, Poole) : tous comptent 7 versets (v. 1 à 7). La suscription (« De David. Psaume. ») est intégrée au verset 1 en NEG79, TM et NBS, et placée hors numérotation avant le verset 1 en ESV. Dans la Septante (CCAT), le psaume porte le numéro Psaume 109 (décalage d'un chapitre), mais ses 7 versets correspondent un à un aux versets 1 à 7 de la NEG79 (mise en garde : le comparateur bible.audio affiche par erreur Ps 110 LXX, correspondant au Ps 111 hébreu, sous la fiche de Ps 110).</p></div></div></div>
+</article>
+<div class="divider" aria-hidden="true"><span>◆</span></div>
+<article class="section reveal" id="structure">
+<header class="sec-head"><p class="kicker">Lire le texte</p><h2 class="sec-title">Structure et grammaire</h2><p class="ref">Psaume 110</p></header>
+<div class="grille grille--apparat"><div class="grille__tete"><p class="lead">Le plan de la péricope, appuyé sur les marqueurs du texte, puis les observations grammaticales qui portent le sens.</p></div><div class="grille__texte"><h3 class="marge__titre">Plan de la péricope</h3><ol class="plan" role="list"><li><p class="plan__ref"><span>Psaume</span> <span>110.1</span></p><div class="plan__corps"><p class="plan__titre">Suscription davidique et premier oracle divin : l'intronisation du Roi à la droite de l'Éternel</p><p class="plan__marqueur"><span class="mot__label">Marqueur</span> suscription <i>lĕdāwid mizmōr</i>, formule nominale d'oracle <i>nĕʾum YHWH laʾădōnî</i> en position initiale, premier impératif Qal <i>šēv</i> (« Assieds-toi ») et temporelle à la 1re personne divine <i>ʿad-ʾāšît</i> (« jusqu'à ce que je fasse »).</p></div></li><li><p class="plan__ref"><span>Psaume</span> <span>110.2-⁠3</span></p><div class="plan__corps"><p class="plan__titre">Déploiement du sceptre depuis Sion et mobilisation volontaire du peuple du Roi</p><p class="plan__marqueur"><span class="mot__label">Marqueur</span> changement d'énonciation (l'Éternel passe à la 3e pers., <i>yišlaḥ YHWH</i>, tandis que le psalmiste s'adresse au Roi à la 2e pers. aux v. 2 et 3), second impératif Qal <i>rĕdēh</i> (« Domine »), reprise exacte du participe <i>ʾōyĕbêkā</i> (« tes ennemis ») en fin de v. 1 et v. 2, puis passage au v. 3 à deux phrases entièrement nominales sans verbe conjugué.</p></div></li><li><p class="plan__ref"><span>Psaume</span> <span>110.4</span></p><div class="plan__corps"><p class="plan__titre">Second oracle divin par serment irrévocable : le sacerdoce perpétuel à la manière de Melchisédek</p><p class="plan__marqueur"><span class="mot__label">Marqueur</span> ouverture solennelle par le couple aspectuel Nifal <i>nišbaʿ YHWH wĕlōʾ yinnāḥēm</i> (« L'Éternel l'a juré, et il ne s'en repentira point »), suivie du retour à la parole directe de l'Éternel au Roi en phrase nominale (<i>ʾattāh-kōhēn lĕʿōlām</i>).</p></div></li><li><p class="plan__ref"><span>Psaume</span> <span>110.5-⁠7</span></p><div class="plan__corps"><p class="plan__titre">Jour de colère, jugement parmi les nations et triomphe final du vainqueur</p><p class="plan__marqueur"><span class="mot__label">Marqueur</span> introduction du sujet divin <i>ʾădōnāy</i> à la 3e pers. (<i>ʿal-yĕmînkā</i>, v. 5), enchaînement de six verbes à la 3e pers. masc. sg. (accomplis <i>māḥaṣ</i>, <i>mālēʾ</i>, <i>māḥaṣ</i> et inaccomplis <i>yādîn</i>, <i>yišteh</i>, <i>yārîm</i>), connecteur de conséquence <i>ʿal-kēn</i> (« c'est pourquoi », v. 7) et reprise de <i>rōʾš</i> (« tête / chef ») entre v. 6 et v. 7.</p></div></li></ol></div><div class="grille__marge"><h3 class="marge__titre">Observations grammaticales</h3><dl class="observations"><div><dt>Psaume 110.1 et 110.5</dt><dd>Le psaume s'ouvre sur le nom masculin construit <i>nĕʾum</i> (H5002) lié à <i>YHWH</i>, position initiale rarissime (attestée seulement en Ésaïe 56.8 et Psaume 110.1 selon BDB). Au verset 1, le destinataire est appelé <i>laʾădōnî</i> (préposition <i>lĕ</i> + nom masc. construit + suffixe 1re pers. sg., H113, vocalisé avec <i>ḥîreq</i>, « à mon seigneur »); au verset 5, le sujet porte la vocalisation proprement divine <i>ʾădōnāy</i> (nom propre masc. sg., H136, avec <i>qāmets</i>, « le Seigneur »).</dd></div><div><dt>Psaume 110.1-⁠2</dt><dd>Les deux seuls impératifs du psaume sont au Qal masc. sg. : <i>šēv</i> (de <i>yāšab</i>, H3427, « Assieds-toi », v. 1) et <i>rĕdēh</i> (de <i>rādāh</i>, H7287, « Domine », construit avec <i>bĕqereb</i>, v. 2). Au verset 1, la temporelle <i>ʿad-ʾāšît</i> (préposition + Qal inaccompli 1re pers. sg.) marque l'action de l'Éternel jusqu'à l'assujettissement des ennemis sans impliquer par elle-même que la session cesse après ce terme. Au verset 2a, la chaîne construite <i>maṭṭēh-ʿuzzĕkā</i> (« le sceptre de ta puissance ») est antéposée devant le verbe <i>yišlaḥ</i> (Qal inaccompli 3e pers. masc. sg.) pour mettre l'emblème royal en relief.</dd></div><div><dt>Psaume 110.3</dt><dd>Dans le texte massorétique, le verset 3 ne renferme aucun verbe conjugué : il aligne deux phrases nominales (<i>ʿammĕkā nĕdābōt</i>, sujet + prédicat au pluriel abstrait féminin; <i>lĕkā ṭal yaldutêkā</i>, datif possessif + sujet) et quatre chaînes d'état construit très serrées (<i>bĕyōm ḥêlekā</i>, <i>bĕhadrê-qōdeš</i>, <i>mēreḥem mišḥār</i>, <i>ṭal yaldutêkā</i>). Cette densité nominale explique les divergences de découpage syntaxique entre les versions, notamment le rattachement de <i>bĕhadrê-qōdeš</i> au premier ou au second stique.</dd></div><div><dt>Psaume 110.4</dt><dd>Le second oracle repose sur le contraste aspectuel de deux formes Nifal : l'accompli <i>nišbaʿ</i> (Nifal parfait 3e pers. masc. sg., H7650, acte solennel déjà posé) et l'inaccompli nié <i>wĕlōʾ yinnāḥēm</i> (Nifal inaccompli 3e pers. masc. sg., H5162, maintien irrévocable dans l'avenir). Dans <i>ʿal-dibrātî malkî-ṣedeq</i>, la finale <i>-î</i> de <i>dibrātî</i> (nom fém. construit, H1700) n'est pas un suffixe possessif 1re pers., mais un <i>ḥîreq compaginis</i>, voyelle de liaison poétique archaïque relevée par BDB, en assonance directe avec <i>malkî-ṣedeq</i>.</dd></div><div><dt>Psaume 110.5-⁠7</dt><dd>Au contraste prépositionnel entre <i>lîmînî</i> (v. 1, rang d'honneur) et <i>ʿal-yĕmînkā</i> (v. 5, poste du champion au combat) s'ajoute une alternance aspectuelle marquée : trois accomplis Qal à la 3e pers. masc. sg. (<i>māḥaṣ</i> v. 5, <i>mālēʾ</i> et <i>māḥaṣ</i> v. 6, à valeur probablement prophétique de victoire acquise) alternent avec les inaccomplis <i>yādîn</i> (v. 6), <i>yišteh</i> (v. 7) et le Hifil causatif <i>yārîm</i> (v. 7, H7311), introduit par le connecteur logique <i>ʿal-kēn</i> (« c'est pourquoi »).</dd></div><div><dt>Psaume 110.5-⁠7 (énonciation)</dt><dd>L'attaque du verset 5 (<i>ʾădōnāy ʿal-yĕmînkā</i>, sujet 3e pers. + pronom 2e pers. masc. sg.) suivie de six verbes à la 3e pers. masc. sg. autorise deux constructions grammaticales : soit le psalmiste continue de parler au Roi et l'Éternel (<i>ʾădōnāy</i>) combat à sa droite (la vocalisation H136 et la préposition <i>ʿal</i> pèsent en ce sens au v. 5, avec passage probable au Roi comme sujet au v. 7), soit le psalmiste se tourne vers le Père et le Seigneur-Messie assis à sa droite depuis le v. 1 mène toute la campagne jusqu'au v. 7. L'arbitrage relève d'une décision d'interprétation.</dd></div></dl></div></div>
+</article>
+<div class="divider" aria-hidden="true"><span>◆</span></div>
+<article class="section reveal" id="mots-cles">
+<header class="sec-head"><p class="kicker">Vocabulaire</p><h2 class="sec-title">Étude des mots-clés</h2><p class="ref">Cinq mots-clés</p></header>
+<p class="lead">Cinq mots portent le poids théologique du passage. Le sens vient du lexique; les versions montrent des rendus, non le sens.</p><nav class="mots-index" aria-label="Mots étudiés"><a href="#mot-1">Parole</a><a href="#mot-2">Seigneur</a><a href="#mot-3">plein d'ardeur</a><a href="#mot-4">sacrificateur</a><a href="#mot-5">À la manière de</a></nav><p class="mots-legende">Traductions comparées : en relief, les versions qui s'écartent de la NEG79.</p><div class="mots-cartes"><article class="mot" id="mot-1"><header class="mot__tete"><h3 class="mot__fr">Parole</h3><p class="mot__translit">nĕʾum (H5002)</p></header><p class="mot__sens"><span class="mot__label">Sens littéral</span>oracle, déclaration solennelle, révélation</p><p class="mot__champ"><span class="mot__label">Lexique · BDB</span>BDB (376 occurrences, toujours à l'état construit) donne « utterance, declaration, revelation » (trad. : oracle, déclaration, révélation), d'abord d'un prophète inspiré (Nombres 24.3, 15; 2 Samuel 23.1; Proverbes 30.1; Psaume 36.2), puis presque toujours devant un nom divin (<i>nĕʾum YHWH</i> : oracle de l'Éternel transmis par un prophète). BDB souligne que <i>nĕʾum</i> ne commence la phrase qu'en deux endroits de tout l'Ancien Testament : Ésaïe 56.8 et Psaume 110.1.<span class="mot__label" style="margin-top:.9rem">Lecture retenue</span>Les cinq commentateurs consultés (Gill, Spurgeon, Calvin, Henry, Poole) lisent cet oracle comme une révélation prophétique directe reçue par David sous l'inspiration de l'Esprit (Matthieu 22.43), rapportant l'entretien solennel entre le Père et le Fils sur son intronisation. Gill et Henry y voient l'expression du décret irrévocable du Père, et Spurgeon l'entretien intime d'où procède l'alliance de grâce. Le lexique et l'exégèse réformée concordent pleinement sur la solennité prophétique du terme.</p><ul class="mot__trad" aria-label="Traductions comparées"><li class="ecart"><b>S21</b> a déclaré</li><li><b>NEG79</b> Parole</li><li class="ecart"><b>Darby</b> a dit</li><li><b>LSG</b> Parole</li><li class="ecart"><b>NBS</b> Déclaration</li></ul></article><article class="mot" id="mot-2"><header class="mot__tete"><h3 class="mot__fr">Seigneur</h3><p class="mot__translit">laʾădōnî (ʾādōn, H113; cf. ʾădōnāy, H136)</p></header><p class="mot__sens"><span class="mot__label">Sens littéral</span>mon seigneur, mon maître</p><p class="mot__champ"><span class="mot__label">Lexique · BDB</span>BDB rend <i>ʾādōn</i> par « lord » (seigneur, maître) et note que les vocalisations massorétiques <i>ʾădōnî</i>, <i>ʾădōnay</i> et <i>ʾădōnāy</i> distinguent l'adresse humaine de l'adresse divine. BDB range explicitement Psaume 110.1 sous l'emploi 3(1) <i>ʾădōnî</i> (« my lord, my master », employé pour un supérieur, un roi ou un ange théophanique), tandis qu'il classe Psaume 110.5 sous 3(2)b, <i>ʾădōnāy</i>, nom propre de Dieu parallèle à <i>YHWH</i>. Selon le lexique seul, la forme du verset 1 exprime d'abord la subordination envers un supérieur.<span class="mot__label" style="margin-top:.9rem">Lecture retenue</span>Gill, Spurgeon, Calvin, Henry et Poole établissent la divinité et la souveraineté médiatoriale du Messie non sur la seule vocalisation isolée, mais sur le fait que le roi David lui-même l'appelle « mon Seigneur » tandis que l'Éternel l'assoit à sa droite (argument exploité par Jésus en Matthieu 22.41-⁠46). Calvin en déduit qu'il y a en Christ quelque chose de plus excellent que son humanité; Poole précise qu'il est Seigneur par nature comme Dieu béni éternellement et par office comme Dieu-homme; Spurgeon y voit une anticipation de la confession de Thomas (« Mon Seigneur et mon Dieu »). Cette portée christologique résulte de l'ensemble de l'oracle et de l'analogie de l'Écriture au-delà du seul lemme lexical.</p><ul class="mot__trad" aria-label="Traductions comparées"><li><b>S21</b> à mon Seigneur</li><li><b>NEG79</b> à mon Seigneur</li><li><b>Darby</b> à mon Seigneur</li><li><b>LSG</b> à mon Seigneur</li><li><b>NBS</b> à mon seigneur</li></ul></article><article class="mot" id="mot-3"><header class="mot__tete"><h3 class="mot__fr">plein d'ardeur</h3><p class="mot__translit">nĕdābōt (nĕdābāh, H5071)</p></header><p class="mot__sens"><span class="mot__label">Sens littéral</span>disponibilité volontaire, offrandes volontaires</p><p class="mot__champ"><span class="mot__label">Lexique · BDB</span>BDB définit le nom féminin <i>nĕdābāh</i> par « voluntariness, freewill-offering » (trad. : disposition volontaire, offrande volontaire). Il range expressément Psaume 110.3 sous le sens 1 (disponibilité volontaire : « thy people will be (all) voluntariness in the day of thy host », prêt à s'engager volontairement, cf. Osée 14.5 et Psaume 54.8), tout en documentant au sens 2 les offrandes volontaires pour le sanctuaire (Exode 35.29) et les sacrifices volontaires distincts du vœu (Lévitique 7.16). La NBS s'écarte ici du texte massorétique par conjecture appuyée sur la Septante.<span class="mot__label" style="margin-top:.9rem">Lecture retenue</span>Les cinq commentateurs unissent la promptitude volontaire (sens 1 de BDB) et la connotation d'offrande volontaire de soi (sens 2, appuyée par le contexte des « ornements sacrés » et du verset 4) : Gill y voit des pécheurs naturellement rebelles rendus volontaires au jour de la puissance divine pour s'offrir librement; Calvin souligne une obéissance prompte sans contrainte forcée; Henry et Poole relient ce pluriel abstrait à l'offrande vivante de soi (Romains 12.1); Spurgeon y voit une armée accourant avec joie. La Confession de 1689 convoque quatre fois Psaume 110.3 (ch. 7.2, 8.10, 10.1, 20.4) pour attester l'œuvre de l'Esprit rendant les élus volontaires; cette portée pneumatologique relève d'une synthèse canonique au-delà du lexique seul.</p><ul class="mot__trad" aria-label="Traductions comparées"><li><b>S21</b> plein d’ardeur</li><li><b>NEG79</b> plein d’ardeur</li><li class="ecart"><b>Darby</b> un peuple de franche volonté</li><li><b>LSG</b> plein d’ardeur</li><li class="ecart"><b>NBS</b> le principat (conjecture LXX)</li></ul></article><article class="mot" id="mot-4"><header class="mot__tete"><h3 class="mot__fr">sacrificateur</h3><p class="mot__translit">kōhēn (H3548)</p></header><p class="mot__sens"><span class="mot__label">Sens littéral</span>prêtre, sacrificateur</p><p class="mot__champ"><span class="mot__label">Lexique · BDB</span>BDB (750 occurrences) définit <i>kōhēn</i> par « priest » (prêtre, sacrificateur). Sa toute première catégorie sémantique porte sur la figure du roi-prêtre (« priest-king ») et regroupe expressément Genèse 14.18 (Melchisédek), Psaume 110.4 (« the Messianic priest-king like Melchizedek ») et Zacharie 6.13, avant de classer aux rubriques 5 et 7 les prêtres lévitiques et les fils d'Aaron.<span class="mot__label" style="margin-top:.9rem">Lecture retenue</span>Calvin et Poole réfutent la traduction rabbinique de <i>kōhēn</i> par « prince » : ce titre serait inférieur à la royauté déjà proclamée, contredirait Genèse 14.18 et rendrait disproportionné le serment divin. Gill, Spurgeon, Calvin, Henry et Poole convergent pour y lire le véritable sacerdoce médiatorial du Christ (sacrifice expiatoire unique et intercession perpétuelle, Hébreux 5.1; 7.24), uni à la royauté sur son trône (Zacharie 6.13) et abrogeant le sacerdoce lévitique (Hébreux 7.11). L'exégèse réformée coïncide directement avec la première acception documentée par BDB.</p><ul class="mot__trad" aria-label="Traductions comparées"><li class="ecart"><b>S21</b> prêtre</li><li><b>NEG79</b> sacrificateur</li><li><b>Darby</b> sacrificateur</li><li><b>LSG</b> sacrificateur</li><li class="ecart"><b>NBS</b> prêtre</li></ul></article><article class="mot" id="mot-5"><header class="mot__tete"><h3 class="mot__fr">À la manière de</h3><p class="mot__translit">ʿal-dibrātî (dibrāh, H1700)</p></header><p class="mot__sens"><span class="mot__label">Sens littéral</span>selon la manière, la condition ou la cause de</p><p class="mot__champ"><span class="mot__label">Lexique · BDB</span>Terme rare (cinq occurrences en hébreu biblique : Job 5.8; Psaume 110.4; Ecclésiaste 3.18; 7.14; 8.2), le nom féminin <i>dibrāh</i> signifie selon BDB « cause, reason, manner » (cause, raison, manière). Pour Psaume 110.4, BDB traduit expressément <i>ʿal-dibrātî malkî-ṣedeq</i> par « after the order, or manner, of Melchizedek » (selon l'ordre ou à la manière de Melchisédek), en signalant que le <i>-î</i> final est une ancienne voyelle de liaison poétique. La Septante l'a rendu par <i>kata tēn taxin</i> (« selon l'ordre / le rang »), repris par Hébreux 5.6 et 7.17.<span class="mot__label" style="margin-top:.9rem">Lecture retenue</span>Les cinq commentateurs soulignent que la locution fonde une conformité de fonction et de rang, non une succession généalogique. Gill note le sens littéral « selon le récit concernant Melchisédek » (Genèse 14.18) : roi de justice et de paix, prêtre-roi sans lignée ni fin rapportées. Calvin précise que le parallèle ne porte pas sur une offrande sacrificielle de pain et de vin (Melchisédek offrit un repas à Abraham, non un sacrifice à Dieu), mais sur la perpétuité sans successeur, ce qui exclut tout sacerdoce sacrificiel humain perpétué. Spurgeon, Henry et Poole s'accordent sur ce sacerdoce unique, antérieur et supérieur à Aaron.</p><ul class="mot__trad" aria-label="Traductions comparées"><li><b>S21</b> à la manière de</li><li><b>NEG79</b> À la manière de</li><li class="ecart"><b>Darby</b> selon l’ordre de</li><li><b>LSG</b> À la manière de</li><li><b>NBS</b> à la manière de</li></ul></article></div>
+</article>
+<div class="divider" aria-hidden="true"><span>◆</span></div>
+<article class="section reveal" id="commentateurs">
+<header class="sec-head"><p class="kicker">Exposition baptiste réformée (1689)</p><h2 class="sec-title">Apports des commentateurs</h2><p class="ref">Psaume 110</p></header>
+<div class="grille"><div class="grille__tete"><p class="lead">La question interprétative centrale du Psaume 110 porte sur la manière dont cet oracle davidique unit en une seule personne la souveraineté divine du Messie assis à la droite du Père (v. 1), son règne présent par l'Évangile sur un peuple rendu volontaire (v. 2-⁠3), son sacerdoce éternel par serment (v. 4) et sa victoire judiciaire finale sur tous les ennemis (v. 5-⁠7). John Gill, C. H. Spurgeon, Jean Calvin, Matthew Henry et Matthew Poole convergent sur la portée directement messianique du psaume, avec des divergences instructives sur le verset 7 et des arbitrages confessionnels précis selon la Confession baptiste de Londres de 1689.</p></div><aside class="grille__marge grille__marge--collante"><nav class="sommaire" aria-label="Dans cette section"><p class="sommaire__titre">Dans cette section</p><ol><li><a href="#t1-psaume-110-1-l-oracle-intratrinitaire-la-session-et-jusqu-a-ce-que"><span class="sommaire__ref">Psaume 110.1</span><span class="sommaire__lib">L'oracle intratrinitaire, la session et « jusqu'à ce que »</span></a></li><li><a href="#t2-psaume-110-2-3-le-sceptre-de-l-evangile-et-le-peuple-rendu-volontaire"><span class="sommaire__ref">Psaume 110.2-⁠3</span><span class="sommaire__lib">Le sceptre de l'Évangile et le peuple rendu volontaire</span></a></li><li><a href="#t3-psaume-110-4-le-serment-irrevocable-et-le-sacerdoce-intransmissible"><span class="sommaire__ref">Psaume 110.4</span><span class="sommaire__lib">Le serment irrévocable et le sacerdoce intransmissible</span></a></li><li><a href="#t4-psaume-110-5-7-le-jour-de-colere-et-la-triple-lecture-du-torrent"><span class="sommaire__ref">Psaume 110.5-⁠7</span><span class="sommaire__lib">Le jour de colère et la triple lecture du torrent</span></a></li></ol></nav><details class="sources"><summary><span class="sources__niveau">Niveau 1</span>Sources réformées consultées : 14 ressources</summary><div class="sources__corps"><p>Niveau 1 : commentaires intégraux en ligne de John Gill, C. H. Spurgeon (The Treasury of David), Jean Calvin, Matthew Henry (Commentary on the Whole Bible) et Matthew Poole sur le Psaume 110, ancrés dans la Confession baptiste de Londres de 1689</p><p>John Gill (Exposition of the Entire Bible), C. H. Spurgeon (The Treasury of David, exposition propre), Jean Calvin (Commentary on the Book of Psalms), Matthew Henry (Commentary on the Whole Bible) et Matthew Poole (Annotations upon the Holy Bible) couvrent tous cinq l'ensemble du Psaume 110 (v. 1 à 7). Chez Calvin, le contenu du verset 6 est traité dans le paragraphe du verset 5 sans intertitre distinct, et les notes éditoriales numérotées du traducteur sur Bible Hub ont été écartées. Neuf chapitres de la Confession baptiste de Londres de 1689 (ch. 2, 7, 8, 10, 11, 19, 20, 26 et 32) ont été vérifiés en ligne, incluant les cinq citations directes du Psaume 110 recensées dans toute la Confession (ch. 7.2, 8.8, 8.10, 10.1 et 20.4).</p><div class="table-wrap"><table class="mots"><thead><tr><th scope="col">Auteur</th><th scope="col">Ouvrage ou ressource</th><th scope="col">Réf.</th></tr></thead><tbody><tr><th scope="row"><span class="mot-fr">John Gill</span></th><td><a href="https://biblehub.com/commentaries/gill/psalms/110.htm" target="_blank" rel="noopener">Exposition of the Entire Bible : Psalm 110</a></td><td>Ps 110.1-⁠7</td></tr><tr><th scope="row"><span class="mot-fr">C. H. Spurgeon</span></th><td><a href="https://biblehub.com/commentaries/tod/psalms/110.htm" target="_blank" rel="noopener">The Treasury of David : Psalm 110</a></td><td>Ps 110.1-⁠7</td></tr><tr><th scope="row"><span class="mot-fr">Jean Calvin</span></th><td><a href="https://biblehub.com/commentaries/calvin/psalms/110.htm" target="_blank" rel="noopener">Commentary on the Book of Psalms : Psalm 110</a></td><td>Ps 110.1-⁠7</td></tr><tr><th scope="row"><span class="mot-fr">Matthew Henry</span></th><td><a href="https://biblehub.com/commentaries/mhcw/psalms/110.htm" target="_blank" rel="noopener">Matthew Henry's Commentary on the Whole Bible : Psalm 110</a></td><td>Ps 110.1-⁠7</td></tr><tr><th scope="row"><span class="mot-fr">Matthew Poole</span></th><td><a href="https://biblehub.com/commentaries/poole/psalms/110.htm" target="_blank" rel="noopener">Annotations upon the Holy Bible : Psalm 110</a></td><td>Ps 110.1-⁠7</td></tr><tr><th scope="row"><span class="mot-fr">Confession baptiste de Londres (1689)</span></th><td><a href="https://www.the1689confession.com/1689/chapter-2" target="_blank" rel="noopener">Chapter 2 : Of God and the Holy Trinity</a></td><td>1689, ch. 2</td></tr><tr><th scope="row"><span class="mot-fr">Confession baptiste de Londres (1689)</span></th><td><a href="https://www.the1689confession.com/1689/chapter-7" target="_blank" rel="noopener">Chapter 7 : Of God's Covenant</a></td><td>1689, ch. 7</td></tr><tr><th scope="row"><span class="mot-fr">Confession baptiste de Londres (1689)</span></th><td><a href="https://www.the1689confession.com/1689/chapter-8" target="_blank" rel="noopener">Chapter 8 : Of Christ the Mediator</a></td><td>1689, ch. 8</td></tr><tr><th scope="row"><span class="mot-fr">Confession baptiste de Londres (1689)</span></th><td><a href="https://www.the1689confession.com/1689/chapter-10" target="_blank" rel="noopener">Chapter 10 : Of Effectual Calling</a></td><td>1689, ch. 10</td></tr><tr><th scope="row"><span class="mot-fr">Confession baptiste de Londres (1689)</span></th><td><a href="https://www.the1689confession.com/1689/chapter-11" target="_blank" rel="noopener">Chapter 11 : Of Justification</a></td><td>1689, ch. 11</td></tr><tr><th scope="row"><span class="mot-fr">Confession baptiste de Londres (1689)</span></th><td><a href="https://www.the1689confession.com/1689/chapter-19" target="_blank" rel="noopener">Chapter 19 : Of the Law of God</a></td><td>1689, ch. 19</td></tr><tr><th scope="row"><span class="mot-fr">Confession baptiste de Londres (1689)</span></th><td><a href="https://www.the1689confession.com/1689/chapter-20" target="_blank" rel="noopener">Chapter 20 : Of the Gospel and the Extent of Grace Thereof</a></td><td>1689, ch. 20</td></tr><tr><th scope="row"><span class="mot-fr">Confession baptiste de Londres (1689)</span></th><td><a href="https://www.the1689confession.com/1689/chapter-26" target="_blank" rel="noopener">Chapter 26 : Of the Church</a></td><td>1689, ch. 26</td></tr><tr><th scope="row"><span class="mot-fr">Confession baptiste de Londres (1689)</span></th><td><a href="https://www.the1689confession.com/1689/chapter-32" target="_blank" rel="noopener">Chapter 32 : Of the Last Judgement</a></td><td>1689, ch. 32</td></tr></tbody></table></div></div></details></aside><div class="grille__texte"><div class="body"><h3 class="intertitre" id="t1-psaume-110-1-l-oracle-intratrinitaire-la-session-et-jusqu-a-ce-que"><span class="intertitre__ref">Psaume 110.1</span>L'oracle intratrinitaire, la session et « jusqu'à ce que »</h3><p>Les cinq commentateurs entendent dans le verset 1 la parole solennelle de Dieu le Père à son Fils le Messie, fondée dans le décret éternel (Henry; Poole) et dans le conseil de paix d'où procède l'alliance de grâce (Gill; Spurgeon), puis exécutée à la résurrection et à l'ascension. Spurgeon y relève une distinction manifeste des personnes divines dans l'unité de la déité (1689, ch. 2.3). Parce que David lui-même, membre du corps de l'Église, appelle son descendant « mon Seigneur » (Matthieu 22.43-⁠44), Calvin conclut qu'il existe en Christ quelque chose de plus excellent que son humanité; Poole précise qu'il est Seigneur par nature comme Dieu béni éternellement et par office comme Dieu-homme, Roi de l'Église.</p><p>La posture assise à la droite du Père réunit trois significations majeures chez nos commentateurs : honneur suprême au-dessus de tous les anges (Gill; Calvin; Hébreux 1.13), repos attestant une œuvre rédemptrice pleinement accomplie (Gill; Spurgeon; Henry; Poole) et règne présent effectif (Gill citant 1 Corinthiens 15.25; Spurgeon : « even now he is reigning », trad. : dès maintenant il règne; Henry : posture de repos, de domination et de permanence). Tous rappellent que « jusqu'à ce que » n'abolit pas la royauté de Christ une fois les ennemis soumis : Calvin, Henry et Poole (1 Corinthiens 15.24-⁠25) précisent que seule cesse au terme final l'administration médiatoriale actuelle par moyens et ordonnances extérieurs, tandis que la majesté divine du Roi demeure éternellement. Par discernement confessionnel 1689, on retient le témoignage explicite de Spurgeon et de Gill sur le règne présent de Christ et sa victoire finale certaine, sans importer le prémillénarisme historique que Spurgeon glisse ici (« visible millennial kingdom ») ni les schémas historicistes de Gill, en s'en tenant à la sobriété de 1689, ch. 8.4, 8.8 et 32.1-⁠3.</p><h3 class="intertitre" id="t2-psaume-110-2-3-le-sceptre-de-l-evangile-et-le-peuple-rendu-volontaire"><span class="intertitre__ref">Psaume 110.2-⁠3</span>Le sceptre de l'Évangile et le peuple rendu volontaire</h3><p>Au verset 2, les cinq voix identifient le « sceptre de ta puissance » envoyé de Sion à l'Évangile prêché depuis Jérusalem (Luc 24.47; Actes 2) et accompagné de la puissance du Saint-Esprit (Gill; Spurgeon; Henry; Poole). Calvin oppose l'étendue universelle de ce sceptre aux bornes étroites du royaume de David et y lit l'appel des païens réunis en un seul corps (Éphésiens 2.14). Henry oppose Sion au mont Sinaï (Hébreux 12.18, 24) : de Sion sort l'Évangile de foi. Poole précise que, le royaume de Christ étant spirituel (Jean 18.36), l'impératif « Domine » porte valeur de promesse, exercée par la grâce dans les cœurs et par la providence pour protéger l'Église entourée d'ennemis (Gill; Spurgeon).</p><p>Au verset 3, les commentateurs explorent le fruit de ce sceptre selon le texte massorétique. Calvin préfère « au temps du rassemblement de ton armée » à « au jour de ta puissance » et souligne une obéissance prompte sans contrainte forcée; Gill met l'accent sur le temps fixé de la conversion personnelle où des pécheurs naturellement rebelles sont rendus volontaires; Henry formule une distinction nette entre la puissance générale accompagnant l'Évangile envers tous (qui laisse les pécheurs sans excuse) et la puissance particulière de l'Esprit qui rend efficacement volontaire le peuple de Christ (et ôte aux saints tout sujet de se glorifier). Les « ornements sacrés » renvoient au vêtement sacerdotal des croyants faits rois et sacrificateurs (Spurgeon), à la justice imputée de Christ et à la sainteté intérieure (Gill; Henry), à la véritable révérence cultuelle contre le pur formalisme extérieur (Calvin), ou encore aux gloires du sanctuaire et de l'Église (Poole). Quant à la « rosée de ta jeunesse », que Poole qualifie de clause la plus obscure du Psautier avant d'en privilégier l'application aux sujets nés du Messie, tous cinq y voient la multitude innombrable, la naissance secrète par la Parole et l'Esprit et la fraîcheur perpétuelle des convertis (Gill écarte explicitement la lecture patristique de la génération du Christ fondée sur la Septante et la Vulgate). Conformément à la règle de discernement 1689, on retient l'exégèse grammaticale et christologique de Calvin, Henry et Poole, mais on arbitre la portée ecclésiologique de « ton peuple » selon 1689, ch. 26.2 et 26.6 : sous la Nouvelle Alliance, le peuple du Roi-Sacrificateur n'est plus une communauté nationale mixte, mais une assemblée de saints régénérés et professants rendus volontaires par l'Esprit (1689, ch. 7.2, 8.10, 10.1, 20.4).</p><h3 class="intertitre" id="t3-psaume-110-4-le-serment-irrevocable-et-le-sacerdoce-intransmissible"><span class="intertitre__ref">Psaume 110.4</span>Le serment irrévocable et le sacerdoce intransmissible</h3><p>Spurgeon désigne le verset 4 comme le cœur du psaume et le centre même de notre foi; Calvin y voit le pivot dont dépend tout notre salut. L'Éternel jure sans jamais se rétracter pour sceller une consolation inébranlable (Gill; Spurgeon; Henry), fonder l'assurance dans la prière (Calvin) et valider l'abrogation du sacerdoce lévitique d'Aaron au profit d'un souverain sacrificateur issu de Juda (Gill; Calvin; Henry; Poole; Hébreux 7.11; 1689, ch. 19.3). Calvin et Poole réfutent l'interprétation rabbinique de <i>kōhēn</i> par « prince » et soulignent l'union unique des offices royal et sacerdotal (Zacharie 6.13), interdite en Israël comme le montre la lèpre d'Ozias (2 Chroniques 26.21). Calvin apporte en outre une mise au point herméneutique décisive contre une lecture patristique et romaine du pain et du vin : Melchisédek n'a pas offert un sacrifice à Dieu en Genèse 14.18, mais un repas pour restaurer Abraham en marche; le parallèle réside dans la perpétuité (<i>lĕʿōlām</i>) et l'absence de successeur (Spurgeon souligne que Christ se tient sur ses seuls mérites personnels), ce qui confirme 1689, ch. 8.9 sur le caractère strictement intransmissible de l'office médiatorial du Christ.</p><h3 class="intertitre" id="t4-psaume-110-5-7-le-jour-de-colere-et-la-triple-lecture-du-torrent"><span class="intertitre__ref">Psaume 110.5-⁠7</span>Le jour de colère et la triple lecture du torrent</h3><p>Sur le destinataire de « à ta droite » au verset 5, Gill, Henry et Poole privilégient une apostrophe à Dieu le Père (à la droite de qui siège le Seigneur-Messie, sujet uniforme des versets 5 à 7), tandis que Spurgeon lit l'Éternel accompagnant le Messie à sa droite comme sa force. Henry souligne que le jugement des nations (v. 5-⁠6) n'est pas une fureur militaire aveugle mais une exécution judiciaire juste, culminant au grand jour final de colère (1689, ch. 32.1-⁠3); Calvin y trouve un appel à porter la croix avec patience jusqu'au temps fixé par Dieu; Poole pose un principe herméneutique clé en rappelant que ces images martiales s'entendent spirituellement selon la nature du royaume de Christ (et Spurgeon les lit comme une description poétique de la défaite de toute puissance rebelle). Gill, Henry et Poole relèvent le singulier hébreu « la tête » au verset 6 et le rapprochent de Genèse 3.15 (Satan ou les chefs hostiles), tout en écartant ici, par sobriété 1689, les identifications historicistes particulières.</p><p>Sur le verset 7 (« Il boit au torrent pendant la marche: C’est pourquoi il relève la tête »), nos cinq commentateurs se répartissent en trois lectures distinctes, ce qui impose de déclarer clairement une décision d'interprétation. Premièrement, Calvin (qui rejette explicitement la lecture des souffrances et concilie cette ardeur avec Ésaïe 42.2-⁠3 par l'image du berger doux envers son troupeau mais redoutable envers les loups) et Spurgeon (qui unit le relèvement de la tête du Christ à celui de son peuple en lui) retiennent l'image du conquérant infatigable en poursuite qui se désaltère brièvement sans interrompre sa course, à l'image des hommes de Gédéon (Juges 7.5-⁠6). Deuxièmement, Matthew Henry retient résolument la lecture de l'humiliation et de la passion substitutive : le torrent figure la colère de Dieu coulant dans le canal de la malédiction de la loi (évoquant le Cédron, Jean 18.1), bu par Christ avant que sa tête ne soit relevée dans la résurrection et l'exaltation (Philippiens 2.9). Troisièmement, Matthew Poole expose ces deux lectures sans en écarter aucune (le guerrier en poursuite au sens propre; le fleuve entier de la colère divine bu à la croix au sens métaphorique), tandis que John Gill, après avoir recensé ces options et celle du sang des vaincus, privilégie le rafraîchissement et la joie dont jouit Christ comme homme exalté dans la présence du Père (Psaume 16.11). Dans la continuité littéraire immédiate des versets 5 et 6 (vocabulaire guerrier et reprise de <i>rōʾš</i> entre v. 6 et v. 7), la lecture du conquérant en poursuite (Calvin, Spurgeon, première option de Poole) s'arrime le plus directement à la syntaxe immédiate du psaume, tandis que l'interprétation passion-exaltation (Henry, seconde option de Poole) relève d'une lecture théologique harmonisée avec le Nouveau Testament.</p></div><p class="marge__titre">Indices du texte</p><ul class="points"><li><b>Psaume 110.1.</b> La formule d'oracle initiale <i>nĕʾum YHWH laʾădōnî</i> unit l'attribution davidique (suscription <i>lĕdāwid</i>) à la subordination du roi envers un autre qu'il nomme « mon seigneur », invité par l'Éternel à siéger à sa droite (impératif <i>šēv</i>).</li><li><b>Psaume 110.1-⁠2.</b> La reprise exacte du participe <i>ʾōyĕbêkā</i> (« tes ennemis ») en clôture des versets 1 et 2, jointe à l'antéposition de <i>maṭṭēh-ʿuzzĕkā</i> (« le sceptre de ta puissance ») envoyé de Sion et à l'impératif <i>rĕdēh</i> (« Domine »), relie la session céleste à un règne présent actif au milieu des adversaires.</li><li><b>Psaume 110.3.</b> Dans le texte massorétique, la phrase nominale <i>ʿammĕkā nĕdābōt</i> (pluriel abstrait d'empressement et d'offrandes volontaires) juxtaposée aux « ornements sacrés » (<i>bĕhadrê-qōdeš</i>) et à la « rosée de ta jeunesse » présente les sujets du Roi comme une armée consacrée et volontaire, non comme des captifs contraints.</li><li><b>Psaume 110.4.</b> Le couple aspectuel Nifal <i>nišbaʿ YHWH wĕlōʾ yinnāḥēm</i> scelle par serment irrévocable la déclaration nominale <i>ʾattāh-kōhēn lĕʿōlām</i> et relie expressément le Roi davidique au prêtre-roi de Genèse 14.18 par <i>ʿal-dibrātî malkî-ṣedeq</i>.</li><li><b>Psaume 110.5-⁠6.</b> Les trois accomplis Qal <i>māḥaṣ</i> (v. 5), <i>mālēʾ</i> et <i>māḥaṣ</i> (v. 6) présentent la défaite des rois et le jugement parmi les nations (<i>yādîn baggōyim</i>) comme une sentence certaine, tandis que <i>rōʾš</i> sur « une vaste terre » étend ce jugement au-delà d'Israël.</li><li><b>Psaume 110.6-⁠7.</b> La reprise lexicale de <i>rōʾš</i> (tête brisée au v. 6, tête relevée par le Hifil <i>yārîm</i> au v. 7) et le connecteur logique <i>ʿal-kēn</i> (« c'est pourquoi ») lient directement le torrent pendant la marche au triomphe final de la campagne décrite aux versets 5 et 6.</li></ul></div></div>
+</article>
+<div class="divider" aria-hidden="true"><span>◆</span></div>
+<article class="section reveal" id="renvois">
+<header class="sec-head"><p class="kicker">Échos bibliques</p><h2 class="sec-title">Renvois et passages parallèles</h2><p class="ref">Huit passages</p></header>
+<p class="lead">Huit passages éclairent le texte.</p><div class="renvois"><article class="renvoi"><div class="renvoi__head"><span class="renvoi__ref">Genèse 14.18-⁠20</span><span class="renvoi__tag">Arrière-plan AT</span></div><p class="renvoi__desc">« Melchisédek, roi de Salem, fit apporter du pain et du vin: il était sacrificateur du Dieu Très-Haut » (NEG79). Texte source antérieur au Psaume 110 : le texte hébreu massorétique (v. 18) fournit au Psaume 110.4 les deux termes exacts <i>malkî-ṣedeq</i> (« roi de justice ») et <i>kōhēn</i> (« sacrificateur ») réunis sur un roi de Salem qui bénit Abram et reçoit la dîme avant Lévi. Ce type historique attesté par le Nouveau Testament (Hébreux 7) fonde le sacerdoce royal du verset 4, sans allégorisation du pain et du vin (repas offert à Abraham selon Calvin, non sacrifice à Dieu).</p></article><article class="renvoi"><div class="renvoi__head"><span class="renvoi__ref">Zacharie 6.12-⁠13</span><span class="renvoi__tag">Parallèle direct</span></div><p class="renvoi__desc">« il s’assiéra et dominera sur son trône, il sera sacrificateur sur son trône, et une parfaite union régnera entre l’un et l’autre » (NEG79). Parallèle prophétique sans citation verbale directe : en hébreu massorétique (v. 13), le verbe <i>yāšab</i> (même lexème que <i>šēv</i> en Ps 110.1) et le titre <i>kōhēn</i> (Ps 110.4) convergent sur le trône du Germe (lien relevé par BDB H3548 § 1, Henry et Poole), confirmant l'union messianique de la royauté et du sacerdoce.</p></article><article class="renvoi"><div class="renvoi__head"><span class="renvoi__ref">Matthieu 22.41-⁠46</span><span class="renvoi__tag">Citation ou allusion</span></div><p class="renvoi__desc">Jésus cite Psaume 110.1 selon la Septante (Ps 109.1 : verbe <i>eipen</i> plutôt que le nom massorétique <i>nĕʾum</i>, et double <i>kurios</i>, « Le Seigneur a dit à mon Seigneur »). Dans le grec du Nouveau Testament, SBLGNT, Nestle 1904 et Westcott-Hort lisent <i>hupokatō tōn podōn sou</i> (« sous tes pieds »), tandis que le texte byzantin et le Textus Receptus lisent <i>hupopodion tōn podōn sou</i> (« ton marchepied », conforme à la Septante et suivi par la NEG79). En rappelant que David parle « animé par l’Esprit » (v. 43), Jésus tire du titre « mon Seigneur » la preuve que le Messie transcende sa seule filiation humaine de David, réduisant les pharisiens au silence.</p></article><article class="renvoi"><div class="renvoi__head"><span class="renvoi__ref">Actes 2.34-⁠36</span><span class="renvoi__tag">Citation ou allusion</span></div><p class="renvoi__desc">Pierre cite Psaume 110.1 mot pour mot d'après la Septante (Ps 109.1 : <i>eipen ho kurios tō kuriō mou, kathou ek dexiōn mou, heōs an thō tous echthrous sou hupopodion tōn podōn sou</i>, unanime en SBLGNT, texte byzantin et Textus Receptus, seul l'article <i>ho</i> manquant en Nestle/WH). Opposant David, qui « n’est point monté au ciel », à Jésus ressuscité et élevé à la droite de Dieu, Pierre emploie l'oracle comme preuve d'accomplissement inauguré à l'ascension et à la Pentecôte : « Dieu a fait Seigneur et Christ ce Jésus que vous avez crucifié » (NEG79).</p></article><article class="renvoi"><div class="renvoi__head"><span class="renvoi__ref">1 Corinthiens 15.25</span><span class="renvoi__tag">Citation ou allusion</span></div><p class="renvoi__desc">« Car il faut qu’il règne jusqu’à ce qu’il ait mis tous ses ennemis sous ses pieds » (NEG79). Paul emploie une forme propre construite sur la base de la Septante : il transpose Psaume 110.1 (LXX 109.1) à la troisième personne (<i>achri hou thē ... tous echthrous</i>) et le fusionne avec Psaume 8.7 de la Septante (<i>panta ... hupokatō tōn podōn autou</i>, cité en 1 Co 15.27). Paul explicite la session assise comme un règne présent actif (<i>basileuein</i>, relevé par Gill) qui s'exerce jusqu'à la destruction du dernier ennemi, la mort, avant la remise du royaume médiatorial au Père (1 Co 15.24; Calvin; Poole).</p></article><article class="renvoi"><div class="renvoi__head"><span class="renvoi__ref">Hébreux 1.13</span><span class="renvoi__tag">Citation ou allusion</span></div><p class="renvoi__desc">« Et auquel des anges a-t-il jamais dit: Assieds-toi à ma droite, Jusqu’à ce que je fasse de tes ennemis ton marchepied? » (NEG79). Citation mot pour mot de la Septante (Ps 109.1b : <i>kathou ek dexiōn mou heōs an thō tous echthrous sou hupopodion tōn podōn sou</i>, unanime dans toutes les éditions grecques consultées). L'auteur d'Hébreux couronne sa démonstration de la supériorité absolue du Fils assis au ciel sur les anges serviteurs (point relevé par Gill et Calvin).</p></article><article class="renvoi"><div class="renvoi__head"><span class="renvoi__ref">Hébreux 5.6; 7.17</span><span class="renvoi__tag">Citation ou allusion</span></div><p class="renvoi__desc">« Tu es sacrificateur pour toujours, Selon l’ordre de Melchisédek » (NEG79). Les deux passages suivent la Septante (Ps 109.4b), notamment la formule caractéristique <i>kata tēn taxin Melchisedek</i> (pour l'hébreu massorétique <i>ʿal-dibrātî malkî-ṣedeq</i>), en omettant seulement la copule grecque <i>ei</i> (ce qui rapproche la phrase nominale du texte massorétique <i>ʾattāh-kōhēn</i>; leçon unanime dans les éditions grecques consultées). L'épître y fonde la vocation divine du souverain sacrificateur (5.6) et un sacerdoce établi non sur une ordonnance charnelle mais sur la puissance d'une vie impérissable (7.17).</p></article><article class="renvoi"><div class="renvoi__head"><span class="renvoi__ref">Hébreux 7.21</span><span class="renvoi__tag">Citation ou allusion</span></div><p class="renvoi__desc">« Le Seigneur a juré, et il ne se repentira pas: Tu es sacrificateur pour toujours, Selon l’ordre de Melchisédek » (NEG79). La citation suit la Septante (Ps 109.4, sans la copule <i>ei</i> : <i>ōmosen kurios, kai ou metamelēthēsetai, su hiereus eis ton aiōna</i>); SBLGNT, Nestle 1904 et Westcott-Hort arrêtent la citation à <i>eis ton aiōna</i>, tandis que le texte byzantin et le Textus Receptus incluent <i>kata tēn taxin Melchisedek</i> (leçon suivie par la NEG79). L'auteur oppose les Lévites institués sans serment à Jésus établi par serment irrévocable, garant d'une alliance meilleure et d'un sacerdoce permanent (Gill; Henry; Poole).</p></article></div>
+</article>
+<div class="divider" aria-hidden="true"><span>◆</span></div>
+<article class="section reveal" id="themes">
+<header class="sec-head"><p class="kicker">Doctrine</p><h2 class="sec-title">Thèmes théologiques</h2><p class="ref">Cinq axes</p></header>
+<p class="lead">Pour chaque thème, ce que le texte affirme, puis ce qu'il demande à l'assemblée.</p><div class="themes"><section class="theme"><h3 class="theme__title">La souveraineté divine et la session céleste du Messie Roi</h3><div class="theme__grid"><div class="theme__part"><p class="theme__label">Dans le texte</p><p>« Parole de l’Eternel à mon Seigneur: Assieds-toi à ma droite, Jusqu’à ce que je fasse de tes ennemis ton marchepied » (110.1). Le roi David rapporte un oracle de l'Éternel adressé à celui que David lui-même nomme « mon Seigneur », invité à siéger à la droite divine jusqu'à la soumission complète de tous ses ennemis.</p></div><div class="theme__part"><p class="theme__label">Ancrage doctrinal</p><p>Trinité, personne et office royal du Médiateur : ancrage et rattachement dans la Confession baptiste de Londres de 1689 (ch. 2.3, distinction des personnes dans l'unique essence divine; ch. 7.3 et 8.1, alliance éternelle de rédemption entre le Père et le Fils; ch. 8.4, ascension et session de Christ à la droite du Père; ch. 8.8, qui cite directement Psaume 110.1 avec 1 Corinthiens 15.25-⁠26 sur la victoire du Médiateur sur tous nos ennemis). Gill, Spurgeon, Calvin, Henry et Poole y lisent la divinité du Messie (Matthieu 22.41-⁠46), le repos d'une œuvre achevée et son règne présent effectif.</p></div><div class="theme__part"><p class="theme__label">Révélation progressive</p><p>Prononcé sous l'alliance davidique alors que la royauté d'Israël demeurait terrestre et limitée, cet oracle annonce un Roi supérieur à David lui-même. Il s'accomplit à la résurrection et à l'ascension de Jésus-Christ (Actes 2.34-⁠36; Hébreux 1.13), qui règne dès maintenant à la droite du Père jusqu'à la destruction du dernier ennemi, la mort (1 Corinthiens 15.25-⁠26).</p></div><div class="theme__part theme__part--app"><p class="theme__label">Pour votre assemblée</p><p>Loi et Évangile : la sécurité de l'Église ne repose pas sur ses propres forces, mais sur l'indicatif d'un Roi déjà assis à la droite de Dieu dont l'œuvre rédemptrice est achevée. Sa seigneurie présente appelle une soumission entière (confesser avec David « mon Seigneur ») et fonde la constance des croyants au milieu d'un monde hostile.</p></div></div></section><section class="theme"><h3 class="theme__title">Le sceptre envoyé de Sion et le règne présent de l'Évangile</h3><div class="theme__grid"><div class="theme__part"><p class="theme__label">Dans le texte</p><p>« L’Eternel étendra de Sion le sceptre de ta puissance: Domine au milieu de tes ennemis! » (110.2). L'autorité du Roi rayonne depuis Sion au-delà des frontières immédiates et s'exerce activement au milieu même de ses adversaires.</p></div><div class="theme__part"><p class="theme__label">Ancrage doctrinal</p><p>Offices prophétique et royal de Christ, puissance de l'Évangile et unité de l'Église : ancrage dans la Confession baptiste de Londres de 1689 (ch. 8.1 et 8.8, Christ gouverne les cœurs par sa Parole et son Esprit; ch. 20.4, la prédication de l'Évangile comme moyen ordonné accompagné de l'Esprit; ch. 26.1 et 26.3-⁠5, Christ a toujours eu et aura toujours un royaume en ce monde, rassemblant un seul peuple parmi toutes les nations sous sa Tête). Les cinq commentateurs identifient ce sceptre à l'Évangile envoyé de Jérusalem avec la puissance de l'Esprit; Calvin y fonde l'appel des païens (Éphésiens 2.14) et Henry oppose Sion au mont Sinaï.</p></div><div class="theme__part"><p class="theme__label">Révélation progressive</p><p>Sous l'alliance davidique, Sion était le siège terrestre du roi d'Israël; dans la Nouvelle Alliance, l'Évangile sort de Jérusalem dès la Pentecôte (Luc 24.47; Actes 2) pour rassembler Juifs et païens en un seul peuple racheté sous l'unique Roi, sans séparation entre deux peuples de Dieu.</p></div><div class="theme__part theme__part--app"><p class="theme__label">Pour votre assemblée</p><p>Loi et Évangile : le sceptre par lequel Christ conquiert aujourd'hui les cœurs n'est ni la contrainte politique ni la menace légale du Sinaï, mais la proclamation fidèle de l'Évangile accompagnée de l'Esprit (Henry; Poole). L'assemblée puise dans la présence active de son Roi au milieu des ennemis l'assurance pour témoigner avec des armes purement spirituelles.</p></div></div></section><section class="theme"><h3 class="theme__title">Un peuple rendu volontaire et paré de sainteté au jour de puissance</h3><div class="theme__grid"><div class="theme__part"><p class="theme__label">Dans le texte</p><p>« Ton peuple est plein d’ardeur, quand tu rassembles ton armée; Avec des ornements sacrés, du sein de l’aurore Ta jeunesse vient à toi comme une rosée » (110.3). Le texte massorétique dépeint des sujets qui s'offrent avec empressement volontaire au jour de la mobilisation du Roi, parés d'ornements sacrés et nombreux comme la rosée du matin.</p></div><div class="theme__part"><p class="theme__label">Ancrage doctrinal</p><p>Appel efficace, grâce souveraine et ecclésiologie de croyants professants : ancrage direct dans la Confession baptiste de Londres de 1689, qui cite Psaume 110.3 en quatre articles clés : ch. 7.2 (don de l'Esprit rendant les élus volontaires et capables de croire dans l'alliance de grâce), ch. 8.10 (nécessité de l'office royal face à notre aversion et incapacité totales), ch. 10.1-⁠2 (les élus, morts dans leurs péchés, viennent très librement parce que la grâce renouvelle leur volonté) et ch. 20.4 (œuvre efficace et irrésistible de l'Esprit accompagnant l'Évangile). Par rattachement à 1689, ch. 26.2 et 26.6, ce peuple volontaire correspond sous la Nouvelle Alliance à l'Église de saints régénérés et professants qui s'unissent librement au Seigneur, arbitrant ainsi la portée ecclésiologique par rapport aux auteurs pédobaptistes consultés.</p></div><div class="theme__part"><p class="theme__label">Révélation progressive</p><p>Alors que l'Israël mosaïque formait une communauté nationale mixte unie par naissance charnelle et régie par des sacrifices rituels, Psaume 110.3 pointe vers le peuple de la Nouvelle Alliance, engendré par l'Esprit et la Parole (Calvin; Gill; Spurgeon) et appelé à s'offrir lui-même en sacrifice vivant (Romains 12.1; Henry; Poole).</p></div><div class="theme__part theme__part--app"><p class="theme__label">Pour votre assemblée</p><p>Loi et Évangile : la bonne volonté du peuple de Christ n'est ni la cause méritante du salut ni le produit du libre arbitre naturel, mais le fruit de la puissance particulière de l'Esprit qui ôte aux saints tout sujet de se glorifier (Henry; 1689, ch. 10.1-⁠2). Affranchi de la condamnation de la loi, le croyant reçoit la loi morale comme règle de sainteté mise en pratique librement et avec joie par l'Esprit (1689, ch. 19.6-⁠7), loin du simple formalisme extérieur (Calvin).</p></div></div></section><section class="theme"><h3 class="theme__title">Le sacerdoce perpétuel par serment selon Melchisédek</h3><div class="theme__grid"><div class="theme__part"><p class="theme__label">Dans le texte</p><p>« L’Eternel l’a juré, et il ne s’en repentira point: Tu es sacrificateur pour toujours, A la manière de Melchisédek » (110.4). Par un serment irrévocable, l'Éternel investit le Roi davidique d'un sacerdoce permanent à l'image de Melchisédek.</p></div><div class="theme__part"><p class="theme__label">Ancrage doctrinal</p><p>Office sacerdotal unique, satisfaction parfaite, justification et abrogation cérémonielle : ancrage dans la Confession baptiste de Londres de 1689 (ch. 8.1, qui cite Hébreux 5.5-⁠6 reprenant Psaume 110.4; ch. 8.5, satisfaction pleine de la justice divine par un sacrifice unique; ch. 8.9, caractère strictement intransmissible de l'office médiatorial du Christ; ch. 11.1, 11.3 et 11.6, justification gratuite par la justice de Christ seule, identique pour les croyants de l'Ancien et du Nouveau Testament; ch. 19.3, abrogation des lois cérémonielles typologiques en Christ). Calvin souligne que ce serment est le pivot de notre salut et exclut tout sacerdoce sacrificiel humain perpétué après la croix.</p></div><div class="theme__part"><p class="theme__label">Révélation progressive</p><p>Enraciné dans le type historique de Genèse 14.18-⁠20 antérieur à Lévi, l'oracle du Psaume 110.4 annonce, alors même que le sacerdoce d'Aaron était en vigueur, l'avènement d'un Roi-Sacrificateur supérieur (confirmé en Zacharie 6.13). L'épître aux Hébreux (5.6; 7.17, 21) montre que ce serment abroge le sacerdoce lévitique provisoire et scelle en Jésus-Christ un sacerdoce permanent et intransmissible dans la Nouvelle Alliance.</p></div><div class="theme__part theme__part--app"><p class="theme__label">Pour votre assemblée</p><p>Loi et Évangile : le serment immuable de Dieu ancre l'assurance du croyant hors de ses performances changeantes, dans le sacrifice accompli et l'intercession incessante de Christ (Spurgeon; Calvin). Parce que ce sacerdoce suffit à jamais, l'assemblée rejette toute médiation humaine ajoutée à Christ et s'approche de Dieu avec une confiance assurée dans la prière (Calvin; 1689, ch. 8.9).</p></div></div></section><section class="theme"><h3 class="theme__title">Le jour de colère, le jugement des nations et le triomphe final</h3><div class="theme__grid"><div class="theme__part"><p class="theme__label">Dans le texte</p><p>« Le Seigneur, à ta droite, Brise des rois au jour de sa colère. Il exerce la justice parmi les nations: tout est plein de cadavres; Il brise des têtes sur toute l’étendue du pays. Il boit au torrent pendant la marche: C’est pourquoi il relève la tête » (110.5-⁠7). Le psaume se conclut sur la ruine des rois rebelles, un jugement universel parmi les nations et le relèvement final de la tête du vainqueur.</p></div><div class="theme__part"><p class="theme__label">Ancrage doctrinal</p><p>Jugement dernier et consommation du règne de Christ : rattachement à la Confession baptiste de Londres de 1689 (ch. 8.4, retour de Christ pour juger les hommes et les anges à la fin du monde; ch. 32.1-⁠3, jour fixé où Dieu jugera le monde en justice par Jésus-Christ, manifestant sa miséricorde envers les élus et sa justice dans la condamnation éternelle des rebelles qui n'obéissent pas à l'Évangile). Par discernement confessionnel, on retient l'équité judiciaire soulignée par Henry, la lecture spirituelle des images martiales exposée par Poole et l'appel à la patience sous la croix chez Calvin, sans reprendre les spéculations historicistes de Gill ni le schéma prémillénariste de Spurgeon.</p></div><div class="theme__part"><p class="theme__label">Révélation progressive</p><p>Les campagnes royales de David ne fournissent que l'horizon poétique d'un oracle dont la portée embrasse toutes les nations et toute l'étendue de la terre. Dans la Nouvelle Alliance, cette victoire est déjà assurée par la session du Christ ressuscité et connaîtra sa pleine exécution lors de son retour glorieux et du jugement dernier (1689, ch. 32.1-⁠2).</p></div><div class="theme__part theme__part--app"><p class="theme__label">Pour votre assemblée</p><p>Loi et Évangile : la justice redoutable du Roi expose le péril mortel de la rébellion et presse les incrédules de se soumettre dès aujourd'hui au sceptre de grâce avant le jour de sa colère (Henry; 1689, ch. 32.2-⁠3). Pour les croyants éprouvés par l'hostilité du monde, cette certitude console, soutient la patience et écarte toute vengeance personnelle : le Roi relève la tête et assure la délivrance définitive des siens (Calvin; Spurgeon).</p></div></div></section></div>
+</article>
+<div class="divider" aria-hidden="true"><span>◆</span></div>
+<article class="section section--conclusion reveal" id="reflexion">
+<header class="sec-head"><p class="kicker">Vers la chaire</p><h2 class="sec-title">Pistes de réflexion</h2><p class="ref">Sept questions</p></header>
+<p class="lead">Non des réponses toutes faites, mais les tensions que la prédication devra tenir.</p><ol class="questions"><li>En Psaume 110.1, le lexique seul montre que <i>laʾădōnî</i> (« à mon seigneur ») n'a pas la vocalisation divine <i>ʾădōnāy</i> du verset 5, mais Jésus fonde son argument (Matthieu 22.41-⁠46) sur le fait que David lui-même l'appelle « mon Seigneur » et que l'Éternel l'assoit à sa droite. Comment rendre l'argument de Jésus limpide pour l'assemblée sans forcer la grammaire du mot isolé?</li><li>Le verset 2 affirme que le Christ assis à la droite de Dieu domine déjà « au milieu de ses ennemis » par le sceptre de sa Parole envoyé de Sion. Dans la vie concrète de votre assemblée, la seigneurie présente de Christ est-elle reçue comme une réalité effective dès aujourd'hui ou reléguée à un avenir lointain?</li><li>Le verset 3 présente une fracture textuelle majeure entre le texte massorétique (suivi par la NEG79 : un peuple plein d'ardeur et volontaire) et la Septante (suivie par la conjecture de la NBS : le principat et l'engendrement avant l'aurore). Que perdriez-vous si vous omettiez d'examiner cette divergence avant d'enseigner ce verset?</li><li>La Confession de 1689 cite quatre fois Psaume 110.3 (ch. 7.2, 8.10, 10.1, 20.4) pour attester que seul l'Esprit rend volontaires des pécheurs naturellement rebelles. Lorsque vous appelez l'assemblée à l'offrande volontaire de soi et aux « ornements sacrés », cet appel découle-t-il de la puissance de la grâce ou glisse-t-il vers un volontarisme moralisant?</li><li>Calvin rappelle que Melchisédek n'a pas offert le pain et le vin en sacrifice à Dieu, mais en repas à Abraham, et que le cœur de Psaume 110.4 tient au serment irrévocable d'un sacerdoce perpétuel et intransmissible (1689, ch. 8.9). Comment cette suffisance permanente du Roi-Sacrificateur libère-t-elle concrètement les consciences troublées dans la prière et l'assurance du salut?</li><li>Les commentateurs réformés se partagent au verset 7 entre le conquérant infatigable en poursuite (Calvin, Spurgeon), le Messie buvant la coupe de colère avant d'être élevé (Henry) et la joie du Christ exalté (Gill), tout en présentant ces options avec retenue (Poole). Comment exposer la portée triomphale du verset 7 en distinguant honnêtement ce que la syntaxe établit de ce qui relève d'une décision d'interprétation?</li><li>Comment tenir ensemble, sans édulcorer ni caricaturer le psaume, la grâce de l'Évangile envoyé de Sion (v. 2-⁠3), la constance du Sacrificateur éternel (v. 4) et la gravité judiciaire du jour de sa colère contre les rebelles (v. 5-⁠6; 1689, ch. 32.1-⁠3)?</li></ol>
+</article>
+
+</main>
+
+<footer class="footer">
+  <p class="footer__church">André-Guy Bruneau</p>
+  <p class="footer__line">Recherche exégétique (baptiste réformée · 1689) · Psaume 110 · 12 décembre 2026</p>
+  <p class="footer__line">Citations bibliques : Nouvelle Édition de Genève 1979 (NEG)</p>
+  <p class="footer__line"><a href="Recherche-Reformee-Psaume-110.pdf" target="_blank" rel="noopener">Version PDF&nbsp;↗</a></p>
+  <p class="footer__sdg">Soli Deo Gloria</p>
+</footer>
+
+<script>
+  // Barre de progression de lecture
+  var progress = document.getElementById('progress');
+  var navProgress = document.getElementById('navProgress');
+  var nav = document.getElementById('nav');
+  var hero = document.getElementById('hero');
+
+  function onScroll(){
+    var h = document.documentElement;
+    var max = h.scrollHeight - h.clientHeight;
+    var pct = max > 0 ? (h.scrollTop || document.body.scrollTop) / max * 100 : 0;
+    progress.style.width = pct + '%';
+    if (navProgress) navProgress.style.width = pct + '%';
+  }
+  window.addEventListener('scroll', onScroll, {passive:true});
+  onScroll();
+
+  // Apparition de la navigation après le hero
+  if ('IntersectionObserver' in window){
+    var navObs = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if (e.isIntersecting) nav.classList.remove('show');
+        else nav.classList.add('show');
+      });
+    }, {rootMargin:'-70px 0px 0px 0px'});
+    navObs.observe(hero);
+
+    // Révélation au défilement
+    var revObs = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if (e.isIntersecting){ e.target.classList.add('in'); revObs.unobserve(e.target); }
+      });
+    }, {rootMargin:'0px 0px -12% 0px'}); // pas de threshold : une section plus haute que 8 écrans n'atteindrait jamais 12 %
+    document.querySelectorAll('.reveal').forEach(function(el){ revObs.observe(el); });
+
+    // Section en cours : lien de navigation marqué (classe « actif », mise en forme par la page)
+    var liens = {};
+    document.querySelectorAll('.nav__links a').forEach(function(a){ liens[a.getAttribute('href').slice(1)] = a; });
+    var secObs = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        var a = liens[e.target.id];
+        if (!e.isIntersecting || !a) return;
+        Object.keys(liens).forEach(function(k){ liens[k].classList.remove('actif'); liens[k].removeAttribute('aria-current'); });
+        a.classList.add('actif'); a.setAttribute('aria-current', 'location');
+        var barre = a.parentNode;
+        barre.scrollLeft = a.offsetLeft - (barre.clientWidth - a.offsetWidth) / 2;
+      });
+    }, {rootMargin:'-40% 0px -55% 0px'});
+    document.querySelectorAll('main > article[id]').forEach(function(s){ secObs.observe(s); });
+
+    // Intertitre en cours : entrée du sommaire local marquée (classe « actif »)
+    var entrees = {};
+    document.querySelectorAll('.sommaire a').forEach(function(a){ entrees[a.getAttribute('href').slice(1)] = a; });
+    var titObs = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if (!e.isIntersecting) return;
+        Object.keys(entrees).forEach(function(k){ entrees[k].classList.remove('actif'); });
+        entrees[e.target.id].classList.add('actif');
+      });
+    }, {rootMargin:'0px 0px -70% 0px'});
+    document.querySelectorAll('.intertitre[id]').forEach(function(t){ if (entrees[t.id]) titObs.observe(t); });
+  } else {
+    document.querySelectorAll('.reveal').forEach(function(el){ el.classList.add('in'); });
+  }
+</script>
+</body>
+</html>
