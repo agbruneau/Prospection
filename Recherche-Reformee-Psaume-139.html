@@ -1,0 +1,833 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Psaume 139 · Connaître le Dieu qui nous sonde et nous conduit · Recherche exégétique (1689)</title>
+<meta name="description" content="Recherche exégétique de Psaume 139 dans la perspective baptiste réformée (Confession de 1689) : Connaître le Dieu qui nous sonde et nous conduit.">
+<meta name="author" content="André-Guy Bruneau">
+<style>
+  :root{
+    /* ---- Palette Noir + orange ---- */
+    --nuit:#0a0a0a;        /* fond noir profond */
+    --nuit-1:#121212;
+    --nuit-2:#1b1b1b;      /* panneaux */
+    --encre:#f3f0ec;       /* texte principal, contraste élevé */
+    --encre-doux:#c9c2ba;  /* texte secondaire, demeure lisible */
+    --or:#e8843c;          /* orange chaud (accent principal) */
+    --or-clair:#f6a85c;
+    --feuille:#f0b659;     /* ambre lumineux (accent secondaire) */
+    --feuille-vif:#f7c97a;
+    --filet:rgba(232,132,60,.28);
+    --filet-fort:rgba(232,132,60,.52);
+    /* Largeur de contenu proportionnelle : ~80% de l'écran sur grand écran,
+       plancher 58rem pour que mobile/tablette gardent une lecture confortable */
+    --max:max(58rem,80vw);
+  }
+
+  *{box-sizing:border-box;}
+  html{
+    scroll-behavior:smooth;-webkit-text-size-adjust:100%;
+    scrollbar-color:var(--or) var(--nuit);scrollbar-width:thin;
+  }
+
+  body{
+    margin:0;
+    font-family:"EB Garamond",Georgia,"Times New Roman",serif;
+    /* Lecture confortable pour personnes aînées : grands caractères, interligne aéré */
+    font-size:clamp(1.2rem,.95rem + .85vw,1.45rem);
+    line-height:1.85;
+    color:var(--encre);
+    background:var(--nuit);
+    background-image:
+      radial-gradient(120% 80% at 50% -10%, rgba(240,182,89,.10), transparent 55%),
+      radial-gradient(90% 60% at 85% 8%, rgba(232,132,60,.06), transparent 60%),
+      radial-gradient(100% 70% at 12% 35%, rgba(232,132,60,.05), transparent 58%);
+    background-attachment:fixed;
+    overflow-x:hidden;
+  }
+
+  /* Grain de parchemin, très discret pour ne pas gêner la lecture */
+  .grain{
+    position:fixed;inset:0;z-index:3;pointer-events:none;
+    opacity:.03;mix-blend-mode:overlay;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+  /* Voile sombre sur les bords, pour la profondeur */
+  .vignette{
+    position:fixed;inset:0;z-index:1;pointer-events:none;
+    background:radial-gradient(135% 105% at 50% 35%, transparent 56%, rgba(0,0,0,.42) 100%);
+  }
+
+  a{color:var(--feuille);text-decoration:none;}
+  a:focus-visible,.nav__links a:focus-visible{outline:2px solid var(--or);outline-offset:3px;border-radius:3px;}
+
+  ::selection{background:rgba(232,132,60,.34);color:#fff;}
+  ::-webkit-scrollbar{width:12px;}
+  ::-webkit-scrollbar-track{background:var(--nuit);}
+  ::-webkit-scrollbar-thumb{background:linear-gradient(var(--or),#7a4218);border:3px solid var(--nuit);border-radius:10px;}
+  ::-webkit-scrollbar-thumb:hover{background:var(--or-clair);}
+
+  /* ---- Barre de progression ---- */
+  .progress{
+    position:fixed;top:0;left:0;height:3px;width:0;z-index:60;
+    background:linear-gradient(90deg,var(--or),var(--or-clair),var(--feuille));
+    box-shadow:0 0 12px rgba(232,132,60,.6);
+    transition:width .1s linear;
+  }
+
+  /* ---- Navigation ---- */
+  .nav{
+    position:fixed;top:0;left:0;right:0;z-index:50;
+    display:flex;align-items:center;gap:1.5rem;
+    padding:.85rem clamp(1rem,4vw,2.5rem);
+    background:rgba(10,10,10,.82);
+    backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+    border-bottom:1px solid var(--filet);
+    transform:translateY(-110%);
+    transition:transform .45s cubic-bezier(.2,.7,.2,1);
+  }
+  .nav.show{transform:translateY(0);}
+  /* Barre de progression de lecture, intégrée au bas de la navigation */
+  .nav__progress{
+    position:absolute;left:0;bottom:-1px;height:2px;width:0;
+    background:linear-gradient(90deg,var(--or),var(--or-clair),var(--feuille));
+    box-shadow:0 0 10px rgba(232,132,60,.55);
+    transition:width .1s linear;
+  }
+  .nav__logo{
+    flex:none;display:block;
+  }
+  .nav__logo img{height:clamp(2.2rem,2rem + 1vw,2.9rem);width:auto;display:block;}
+  .nav__brand{
+    font-family:"Cormorant Garamond",serif;font-size:1.55rem;font-weight:600;
+    letter-spacing:.16em;text-transform:uppercase;color:var(--or-clair);
+    white-space:nowrap;
+  }
+  .nav__links{
+    display:flex;gap:.15rem;margin-left:auto;
+    overflow-x:auto;scrollbar-width:none;-ms-overflow-style:none;
+  }
+  .nav__links::-webkit-scrollbar{display:none;}
+  .nav__links a{
+    position:relative;
+    font-size:.86rem;letter-spacing:.14em;text-transform:uppercase;
+    color:var(--encre-doux);padding:.5rem .8rem;border-radius:2px;
+    white-space:nowrap;transition:color .25s;
+  }
+  .nav__links a::after{
+    content:"";position:absolute;left:.8rem;right:.8rem;bottom:.18rem;height:1px;
+    background:var(--or);transform:scaleX(0);transform-origin:left;transition:transform .3s;
+  }
+  .nav__links a:hover{color:var(--or-clair);}
+  .nav__links a:hover::after{transform:scaleX(1);}
+
+  /* ---- Hero / page-titre ---- */
+  .hero{
+    position:relative;min-height:100svh;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;
+    text-align:center;padding:6rem 1.4rem 4rem;
+  }
+  .hero__frame{
+    position:absolute;inset:clamp(.9rem,3.5vw,2.4rem);
+    border:1px solid var(--filet);pointer-events:none;
+    opacity:0;animation:frameIn 1.5s ease .15s forwards;
+  }
+  .hero__frame::before,.hero__frame::after{
+    content:"";position:absolute;width:16px;height:16px;
+  }
+  .hero__frame::before{top:-1px;left:-1px;border-top:2px solid var(--or);border-left:2px solid var(--or);}
+  .hero__frame::after{bottom:-1px;right:-1px;border-bottom:2px solid var(--or);border-right:2px solid var(--or);}
+
+  .hero__kicker{
+    font-size:clamp(.85rem,.65rem + .6vw,1rem);
+    letter-spacing:.42em;text-transform:uppercase;
+    color:var(--or);margin:0 0 .2em .42em;
+  }
+  .hero__title{
+    font-family:"Cormorant Garamond",serif;
+    font-weight:600;
+    font-size:clamp(3.8rem,8vw + 1rem,9rem);
+    line-height:1;letter-spacing:.04em;margin:0;
+    /* Espace bas/côtés pour que les jambages du J et du q ne soient pas rognés par background-clip:text */
+    padding:.06em .08em .2em;
+    background:linear-gradient(176deg,#f9e1bb 0%,var(--or-clair) 45%,var(--or) 100%);
+    -webkit-background-clip:text;background-clip:text;
+    color:transparent;-webkit-text-fill-color:transparent;
+    filter:drop-shadow(0 0 34px rgba(240,182,89,.30)) drop-shadow(0 2px 3px rgba(0,0,0,.5));
+  }
+  .ornament{
+    display:flex;align-items:center;justify-content:center;gap:1rem;
+    margin:1.7rem 0;color:var(--or);width:min(22rem,80%);
+  }
+  .ornament::before,.ornament::after{
+    content:"";height:1px;flex:1;
+    background:linear-gradient(90deg,transparent,var(--filet-fort),transparent);
+  }
+  .ornament span{font-size:.8rem;}
+
+  .hero__verse{
+    font-family:"Cormorant Garamond",serif;font-style:italic;
+    font-weight:500;
+    font-size:clamp(1.5rem,1.1rem + 1.5vw,2.25rem);
+    line-height:1.55;color:var(--encre);
+    max-width:max(46rem,72vw);margin:0 auto;
+    text-wrap:balance;
+  }
+  .hero__verse .q{color:var(--or);font-style:normal;}
+  .hero__ref{
+    margin-top:1.7rem;font-size:.95rem;letter-spacing:.28em;
+    text-transform:uppercase;color:var(--or);
+  }
+  .hero__series{
+    margin-top:2.6rem;font-size:.88rem;letter-spacing:.28em;
+    text-transform:uppercase;color:var(--encre-doux);
+  }
+  .hero__series b{color:var(--feuille);font-weight:600;}
+  .scrollcue{
+    position:absolute;bottom:1.7rem;left:50%;transform:translateX(-50%);
+    color:var(--or);font-size:1.3rem;opacity:.75;
+    animation:bob 2.4s ease-in-out infinite;
+  }
+  @keyframes bob{0%,100%{transform:translate(-50%,0);}50%{transform:translate(-50%,7px);}}
+
+  /* Entrée orchestrée du hero (douce) */
+  @keyframes riseIn{from{opacity:0;transform:translateY(18px);}to{opacity:1;transform:none;}}
+  @keyframes frameIn{from{opacity:0;}to{opacity:1;}}
+  .hero__kicker,.hero__title,.ornament,.hero__verse,.hero__ref,.hero__series,.hero__meta{
+    opacity:0;animation:riseIn .95s cubic-bezier(.2,.7,.2,1) forwards;
+  }
+  .hero__kicker{animation-delay:.15s;}
+  .hero__title{animation-delay:.3s;}
+  .ornament{animation-delay:.6s;}
+  .hero__verse{animation-delay:.75s;}
+  .hero__ref{animation-delay:1s;}
+  .hero__series{animation-delay:1.15s;}
+  .hero__meta{animation-delay:1.3s;}
+
+  /* ---- Sections ---- */
+  main{position:relative;z-index:2;}
+  .section{
+    max-width:var(--max);margin:0 auto;
+    padding:clamp(3.5rem,9vw,7rem) clamp(1.4rem,5vw,2rem);
+    scroll-margin-top:5rem;
+  }
+  .sec-head{text-align:center;margin-bottom:2.8rem;}
+  .sec-num{
+    display:flex;align-items:center;justify-content:center;gap:1rem;
+    font-family:"Cormorant Garamond",serif;font-weight:500;
+    font-size:clamp(2.8rem,2rem + 3vw,4.2rem);line-height:1;
+    color:var(--or);letter-spacing:.05em;margin-bottom:.4rem;
+    filter:drop-shadow(0 0 22px rgba(232,132,60,.28));
+  }
+  .sec-num::before,.sec-num::after{
+    content:"";width:clamp(1.6rem,6vw,3rem);height:1px;
+    background:linear-gradient(90deg,transparent,var(--filet-fort));
+  }
+  .sec-num::after{background:linear-gradient(90deg,var(--filet-fort),transparent);}
+  .kicker{
+    font-size:.95rem;letter-spacing:.3em;text-transform:uppercase;
+    color:var(--or);margin:0 0 .65rem;
+  }
+  .sec-title{
+    font-family:"Cormorant Garamond",serif;font-weight:600;
+    font-size:clamp(2.1rem,1.4rem + 2.6vw,3.2rem);line-height:1.12;
+    color:var(--encre);margin:0;text-wrap:balance;
+  }
+  .sec-head .sec-title::after{
+    content:"";display:block;width:2.6rem;height:1px;
+    background:var(--filet-fort);margin:1.2rem auto 0;
+  }
+  .ref{
+    margin:1rem 0 0;font-size:.92rem;letter-spacing:.2em;
+    text-transform:uppercase;color:var(--encre-doux);
+  }
+
+  .lead{
+    font-size:1.22em;line-height:1.72;color:#faf3ec;
+    font-weight:500;
+    border-left:3px solid var(--or);
+    padding-left:1.3rem;margin:0 0 2.2rem;
+    text-wrap:pretty;
+  }
+  .section p{margin:0 0 1.45rem;text-wrap:pretty;}
+  .section .body p:first-of-type::first-letter{
+    font-family:"Cormorant Garamond",serif;font-weight:600;
+    float:left;font-size:3.6em;line-height:.66;
+    padding:.06em .14em 0 0;margin-top:.04em;
+    color:var(--or-clair);
+    text-shadow:0 0 22px rgba(232,132,60,.32);
+  }
+
+  /* ---- Points de forme structurés (repérage rapide) ---- */
+  .points{list-style:none;margin:0 0 2.2rem;padding:0;}
+  .points li{
+    position:relative;margin:0 0 1.5rem;padding-left:2rem;
+    text-wrap:pretty;
+  }
+  .points li:last-child{margin-bottom:0;}
+  .points li::before{
+    content:"\25C6";position:absolute;left:.2rem;top:.55em;
+    font-size:.6em;color:var(--or);
+    filter:drop-shadow(0 0 8px rgba(232,132,60,.4));
+  }
+  .points b{color:var(--or-clair);font-weight:600;}
+
+  /* ---- Texte souligné (mise en évidence) ; ajouter .italique pour l'italique ---- */
+  .surligne{
+    text-decoration:underline;
+    text-decoration-color:var(--or);
+    text-decoration-thickness:.08em;
+    text-underline-offset:.18em;
+  }
+  .surligne.italique{font-style:italic;}
+
+  /* ---- Texte justifié (lecture confortable, gauche et droite) ----
+     `.section > p` et `.section .body p` visent le corps du texte sans
+     toucher aux titres : les <p> de .sec-head sont des petits-enfants
+     de .section et restent donc centrés. */
+  .lead,.points li,.section > p,.section .body p{
+    text-align:justify;-webkit-hyphens:auto;hyphens:auto;
+  }
+
+  /* ---- Versets ---- */
+  .verses{margin:2.4rem 0;}
+  .verse{
+    position:relative;margin:0 0 1.1rem;
+    padding:1.3rem 1.4rem 1.3rem 1.6rem;
+    background:linear-gradient(180deg,rgba(232,132,60,.07),rgba(232,132,60,.03));
+    border:1px solid var(--filet);border-left:3px solid var(--or);
+    border-radius:0 5px 5px 0;
+    transition:border-left-color .3s,transform .3s,background .3s;
+  }
+  .verse:hover{border-left-color:var(--or-clair);transform:translateX(3px);}
+  .verse__text{
+    font-family:"Cormorant Garamond",serif;font-style:italic;
+    font-size:1.25em;line-height:1.55;color:var(--encre);margin:0;
+  }
+  .verse__text::before{content:"\201C";color:var(--or);font-size:1.1em;}
+  .verse__text::after{content:"\201D";color:var(--or);font-size:1.1em;}
+  .verse__ref{
+    display:block;margin-top:.8rem;
+    font-family:"EB Garamond",serif;font-style:normal;
+    font-size:.82rem;letter-spacing:.2em;text-transform:uppercase;
+    color:var(--or);
+  }
+
+  /* ---- Séparateur ---- */
+  .divider{
+    display:flex;align-items:center;justify-content:center;gap:1.4rem;
+    max-width:var(--max);margin:0 auto;
+    padding:0 2rem;color:var(--or);
+  }
+  .divider::before,.divider::after{
+    content:"";height:1px;width:min(7rem,22%);
+    background:linear-gradient(90deg,transparent,var(--filet-fort),transparent);
+  }
+  .divider span{font-size:.8rem;}
+
+  /* Variantes intro / conclusion */
+  .section--intro .sec-title,.section--conclusion .sec-title{color:var(--or-clair);}
+
+  /* ---- Pied de page ---- */
+  .footer{
+    position:relative;z-index:2;text-align:center;
+    border-top:1px solid var(--filet);
+    margin-top:2rem;padding:3.6rem 1.4rem 3.2rem;
+    background:linear-gradient(180deg,transparent,rgba(16,16,16,.7));
+  }
+  .footer__logo{
+    display:block;width:auto;
+    height:clamp(5rem,12vw,7rem);
+    margin:0 auto 1.6rem;
+  }
+  .footer__church{
+    font-family:"Cormorant Garamond",serif;font-size:1.7rem;font-weight:600;
+    letter-spacing:.04em;color:var(--encre);margin:0 0 .3rem;
+  }
+  .footer__line{font-size:1rem;color:var(--encre-doux);margin:.2rem 0;}
+  .footer__sdg{
+    margin-top:1.8rem;font-size:.86rem;letter-spacing:.36em;
+    text-transform:uppercase;color:var(--or);
+  }
+
+  /* ---- Révélation au défilement (groupes de contenu en cascade douce) ---- */
+  .reveal > *{
+    opacity:0;transform:translateY(16px);
+    transition:opacity .75s ease,transform .75s cubic-bezier(.2,.7,.2,1);
+  }
+  .reveal.in > *{opacity:1;transform:none;}
+  .reveal.in > *:nth-child(1){transition-delay:.04s;}
+  .reveal.in > *:nth-child(2){transition-delay:.13s;}
+  .reveal.in > *:nth-child(3){transition-delay:.22s;}
+  .reveal.in > *:nth-child(4){transition-delay:.31s;}
+  .reveal.in > *:nth-child(5){transition-delay:.40s;}
+  .reveal.in > *:nth-child(6){transition-delay:.49s;}
+
+  @media (max-width:560px){
+    .nav__brand{font-size:1.3rem;}
+    .lead{padding-left:1rem;}
+  }
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto;}
+    .reveal > *{opacity:1;transform:none;transition:none;}
+    .scrollcue{animation:none;}
+    .hero__kicker,.hero__title,.ornament,.hero__verse,.hero__ref,.hero__series,.hero__meta,.hero__frame{
+      opacity:1;animation:none;
+    }
+  }
+
+  /* ============================================================
+     COMPOSANTS PROPRES À LA PAGE DE RECHERCHE
+     (s'ajoutent au gabarit, dans le même langage visuel)
+     ============================================================ */
+
+  /* Titre-héros thématique (plus long) + marque de nav (référence) */
+  .hero__title{font-size:clamp(3rem,5vw + 1.4rem,6rem);text-wrap:balance;}
+  .nav__brand{font-size:clamp(1.05rem,.9rem + .55vw,1.4rem);letter-spacing:.08em;}
+  .hero__meta{
+    margin-top:1.4rem;font-size:.8rem;letter-spacing:.26em;
+    text-transform:uppercase;color:var(--encre-doux);
+  }
+
+  /* ---- Tableau des mots-clés ---- */
+  .table-wrap{
+    margin:2.4rem 0 0;overflow-x:auto;-webkit-overflow-scrolling:touch;
+    border:1px solid var(--filet);border-radius:6px;
+  }
+  .mots{border-collapse:collapse;width:100%;min-width:52rem;}
+  .mots th,.mots td{
+    padding:1rem 1.15rem;text-align:left;vertical-align:top;
+    border-bottom:1px solid var(--filet);
+  }
+  .mots thead th{
+    background:var(--nuit-2);
+    font-family:"Cormorant Garamond",serif;font-weight:600;
+    font-size:.82rem;letter-spacing:.14em;text-transform:uppercase;
+    color:var(--or);border-bottom:1px solid var(--filet-fort);
+    white-space:nowrap;
+  }
+  .mots tbody tr:last-child td{border-bottom:none;}
+  .mots tbody tr:hover{background:rgba(232,132,60,.045);}
+  .mots td{font-size:.98rem;line-height:1.6;color:var(--encre-doux);}
+  .mot-fr{display:block;font-weight:600;color:var(--encre);}
+  .mot-gr{
+    display:block;margin-top:.25rem;
+    font-family:"Cormorant Garamond",serif;font-style:italic;
+    font-size:1.12em;color:var(--or-clair);
+  }
+  .col-sens{min-width:12rem;color:var(--encre);}
+  .trad{display:flex;flex-direction:column;gap:.3rem;font-size:.84rem;white-space:nowrap;}
+  .trad b{color:var(--or-clair);font-weight:600;letter-spacing:.03em;}
+
+  /* ---- Renvois / passages parallèles ---- */
+  .renvois{display:grid;gap:1.1rem;margin:2.4rem 0 0;grid-template-columns:1fr;}
+  @media (min-width:48rem){.renvois{grid-template-columns:1fr 1fr;}}
+  .renvoi{
+    border:1px solid var(--filet);border-left:3px solid var(--or);
+    border-radius:0 6px 6px 0;padding:1.1rem 1.3rem;
+    background:linear-gradient(180deg,rgba(232,132,60,.06),rgba(232,132,60,.015));
+  }
+  .renvoi__head{
+    display:flex;align-items:baseline;justify-content:space-between;
+    gap:.7rem;flex-wrap:wrap;margin-bottom:.55rem;
+  }
+  .renvoi__ref{
+    font-family:"Cormorant Garamond",serif;font-weight:600;
+    font-size:1.2rem;color:var(--or-clair);letter-spacing:.02em;
+  }
+  .renvoi__tag{
+    font-size:.66rem;letter-spacing:.16em;text-transform:uppercase;
+    color:var(--or);border:1px solid var(--filet-fort);
+    border-radius:999px;padding:.22rem .65rem;white-space:nowrap;
+  }
+  .renvoi__desc{margin:0;font-size:.95rem;line-height:1.6;color:var(--encre-doux);text-align:justify;hyphens:auto;}
+
+  /* ---- Thèmes théologiques (deux volets : texte / assemblée) ---- */
+  .theme{
+    margin:0;padding:1.6rem 1.7rem 1.5rem;
+    border:1px solid var(--filet);border-radius:9px;
+    background:linear-gradient(180deg,rgba(27,27,27,.55),rgba(18,18,18,.35));
+  }
+  .theme + .theme{margin-top:1.6rem;}
+  .theme__title{
+    display:flex;align-items:center;gap:.75rem;margin:0 0 1.2rem;
+    font-family:"Cormorant Garamond",serif;font-weight:600;
+    font-size:clamp(1.4rem,1.1rem + .9vw,1.8rem);color:var(--or-clair);
+  }
+  .theme__title::before{
+    content:"\25C6";font-size:.52em;color:var(--or);
+    filter:drop-shadow(0 0 8px rgba(232,132,60,.4));
+  }
+  .theme__grid{display:grid;gap:1.2rem;}
+  @media (min-width:47rem){.theme__grid{grid-template-columns:1fr 1fr;align-items:start;}}
+  .theme__label{
+    display:flex;align-items:center;gap:.6rem;margin:0 0 .55rem;
+    font-size:.74rem;letter-spacing:.2em;text-transform:uppercase;color:var(--or);
+  }
+  .theme__label::after{content:"";flex:1;height:1px;background:var(--filet);}
+  .theme__part p{margin:0;font-size:.95rem;line-height:1.64;color:var(--encre-doux);text-align:justify;hyphens:auto;}
+  .theme__part--app{
+    padding:1.05rem 1.15rem;border:1px solid var(--filet);border-radius:6px;
+    background:linear-gradient(180deg,rgba(232,132,60,.07),transparent);
+  }
+
+  /* ---- Pistes de réflexion (questions numérotées) ---- */
+  .questions{list-style:none;counter-reset:q;margin:2.4rem 0 0;padding:0;display:grid;gap:1.5rem;}
+  .questions li{
+    position:relative;counter-increment:q;padding-left:3.6rem;
+    text-align:justify;-webkit-hyphens:auto;hyphens:auto;
+  }
+  .questions li::before{
+    content:counter(q);position:absolute;left:0;top:-.15rem;
+    width:2.5rem;height:2.5rem;display:flex;align-items:center;justify-content:center;
+    font-family:"Cormorant Garamond",serif;font-weight:600;font-size:1.35rem;
+    color:var(--or);border:1px solid var(--filet-fort);border-radius:50%;
+    background:rgba(232,132,60,.06);
+    filter:drop-shadow(0 0 10px rgba(232,132,60,.18));
+  }
+
+  /* ============================================================
+     PAGE DE RECHERCHE : ERGONOMIE DE LECTURE (body.recherche)
+     Mêmes grands caractères, mais une colonne de texte d'environ
+     70 caractères; cartes, grilles et tableaux gardent plus de
+     largeur. Sans effet sur les autres pages du gabarit.
+     ============================================================ */
+  .recherche{--max:66rem;--colonne:44rem;}
+  .recherche .section > .lead,.recherche .section > .body,.recherche .section > p,
+  .recherche .verses,.recherche .points,.recherche .questions,
+  .recherche .sommaire,.recherche .sources,.recherche .mots-index,.recherche .mots-legende{
+    max-width:var(--colonne);margin-left:auto;margin-right:auto;
+  }
+  .recherche .lead{font-size:1.12em;}
+  .recherche .verse__text::before{content:"\00AB\00A0";}
+  .recherche .verse__text::after{content:"\00A0\00BB";}
+  .recherche .renvoi__desc,.recherche .theme__part p{font-size:1.04rem;line-height:1.7;}
+  .recherche .nav__links a.actif{color:var(--or-clair);}
+  .recherche .nav__links a.actif::after{transform:scaleX(1);}
+
+  /* Intertitres du corps (un par texte étudié) */
+  .intertitre{
+    font-family:"Cormorant Garamond",serif;font-weight:600;
+    font-size:clamp(1.55rem,1.2rem + 1vw,2rem);line-height:1.15;color:var(--or-clair);
+    margin:3.4rem 0 1.2rem;padding-top:1.6rem;border-top:1px solid var(--filet);
+    scroll-margin-top:5.5rem;text-wrap:balance;
+  }
+  .intertitre__ref{
+    display:block;margin-bottom:.45rem;
+    font-family:"EB Garamond",serif;font-weight:500;font-size:.46em;
+    letter-spacing:.24em;text-transform:uppercase;color:var(--or);
+  }
+  .recherche .body p.p-cle{margin-top:2.2rem;}
+  .recherche .body p.p-cle > b:first-child{color:var(--or-clair);}
+
+  /* Sommaire local d'une section */
+  .sommaire{margin-bottom:2.2rem;padding:1.15rem 1.3rem 1.3rem;border:1px solid var(--filet);border-radius:8px;
+    background:linear-gradient(180deg,rgba(27,27,27,.6),rgba(18,18,18,.3));}
+  .sommaire__titre{margin:0 0 .8rem !important;font-size:.74rem;letter-spacing:.24em;text-transform:uppercase;color:var(--or);text-align:left !important;}
+  .sommaire ol{list-style:none;margin:0;padding:0;counter-reset:s;
+    display:grid;gap:.55rem;grid-template-columns:repeat(auto-fill,minmax(12.5rem,1fr));}
+  .sommaire li{counter-increment:s;}
+  .sommaire a{position:relative;display:flex;flex-direction:column;height:100%;
+    padding:.55rem .8rem .6rem 2.3rem;border:1px solid var(--filet);border-radius:6px;
+    color:var(--encre);line-height:1.3;transition:border-color .25s,background .25s;}
+  .sommaire a::before{content:counter(s);position:absolute;left:.8rem;top:.5rem;
+    font-family:"Cormorant Garamond",serif;font-weight:600;font-size:1.15rem;color:var(--or);}
+  .sommaire a:hover{border-color:var(--or);background:rgba(232,132,60,.07);}
+  .sommaire__ref{font-size:.68rem;letter-spacing:.16em;text-transform:uppercase;color:var(--or);}
+  .sommaire__lib{font-size:1.02rem;}
+
+  /* Sources repliables : le niveau reste visible */
+  .sources{margin-bottom:2.6rem;border:1px solid var(--filet);border-radius:8px;background:rgba(18,18,18,.35);}
+  .sources > summary{
+    cursor:pointer;list-style:none;display:flex;align-items:center;gap:.8rem;
+    padding:.85rem 1.2rem;font-size:1rem;color:var(--encre-doux);
+  }
+  .sources > summary::-webkit-details-marker{display:none;}
+  .sources > summary::after{content:"+";margin-left:auto;font-size:1.4rem;line-height:1;color:var(--or);}
+  .sources[open] > summary::after{content:"\2212";}
+  .sources > summary:hover{color:var(--encre);}
+  .sources__niveau{
+    flex:none;padding:.18rem .7rem;border-radius:999px;background:var(--or);color:var(--nuit);
+    font-size:.72rem;font-weight:600;letter-spacing:.16em;text-transform:uppercase;
+  }
+  .sources__corps{padding:0 1.2rem 1.2rem;}
+  .sources__corps p{font-size:1rem;line-height:1.65;color:var(--encre-doux);text-align:justify;hyphens:auto;}
+  .sources .table-wrap{margin-top:1rem;}
+  .sources .mots{min-width:0;}
+
+  /* Mots-clés : une carte par mot (fiche de dictionnaire) */
+  .mots-index{display:flex;flex-wrap:wrap;justify-content:center;gap:.5rem;margin-bottom:1rem;}
+  .mots-index a{padding:.3rem .9rem;border:1px solid var(--filet-fort);border-radius:999px;
+    font-size:.95rem;color:var(--encre);transition:border-color .25s,color .25s;}
+  .mots-index a:hover{border-color:var(--or);color:var(--or-clair);}
+  .mots-legende{margin-bottom:2rem !important;font-size:.92rem;font-style:italic;color:var(--encre-doux);text-align:center !important;}
+  .mots-cartes{display:grid;gap:1.4rem;}
+  .mot{
+    display:grid;gap:1rem 2.2rem;align-content:start;padding:1.5rem 1.6rem;
+    border:1px solid var(--filet);border-left:3px solid var(--or);border-radius:0 8px 8px 0;
+    background:linear-gradient(180deg,rgba(27,27,27,.6),rgba(18,18,18,.35));scroll-margin-top:5.5rem;
+  }
+  @media (min-width:56rem){
+    .mot{grid-template-columns:15rem 1fr;grid-template-rows:auto auto 1fr;}
+    .mot__champ{grid-column:2;grid-row:1 / span 3;}
+  }
+  .mot__fr{margin:0;font-family:"Cormorant Garamond",serif;font-weight:600;font-size:1.75rem;line-height:1.15;color:var(--or-clair);}
+  .mot__translit{margin:.25rem 0 0 !important;font-family:"Cormorant Garamond",serif;font-style:italic;font-size:1.3rem;color:var(--feuille);}
+  .mot__sens{margin:0 !important;font-size:1rem;line-height:1.5;color:var(--encre);}
+  .mot__label{display:block;margin-bottom:.2rem;font-size:.7rem;letter-spacing:.2em;text-transform:uppercase;color:var(--or);}
+  .mot__champ{margin:0 !important;font-size:1.04rem;line-height:1.72;color:var(--encre-doux);text-align:justify;hyphens:auto;}
+  .mot__trad{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:.4rem;align-self:start;}
+  .mot__trad li{padding:.15rem .55rem;border:1px solid var(--filet);border-radius:4px;font-size:.86rem;color:var(--encre-doux);}
+  .mot__trad b{margin-right:.3rem;font-size:.86em;font-weight:600;letter-spacing:.04em;color:var(--or);}
+  .mot__trad li.ecart{border-color:var(--or);background:rgba(232,132,60,.12);color:var(--encre);}
+  @media (max-width:560px){.mot{padding:1.2rem 1.1rem;}}
+
+  /* Texte et marge : une colonne sur petit écran (ordre de lecture du balisage);
+     sur grand écran, texte à gauche (~75 caractères), marge à droite
+     (versets, détails, sommaire), collante quand elle accompagne un long texte. */
+  .recherche .grille{max-width:var(--colonne);margin:0 auto;}
+  .sommaire a.actif{border-color:var(--or);background:rgba(232,132,60,.13);}
+  .marge__titre{
+    margin:0 0 1.2rem !important;font-size:.8rem;letter-spacing:.2em;
+    text-transform:uppercase;color:var(--or);
+  }
+
+  /* État du texte, Structure et grammaire : variantes en fiches (comme .mot), témoins
+     et observations entre filets, plan à gouttière de références. Ces blocs, chargés
+     de translittérations, sont alignés à gauche : pas de rivières. */
+  h3.marge__titre{font-family:inherit;font-weight:500;line-height:1.4;}
+  h3.marge__titre:not(:first-child){margin-top:2.6rem !important;}
+  .critique{max-width:var(--colonne,46rem);margin:0 auto;}  /* sermon-series : section sans grille */
+  .grille--apparat > .grille__texte + .grille__marge{margin-top:2.6rem;}  /* une colonne : la marge suit le texte */
+  .grille--apparat > .grille__texte{padding-top:1.2rem;}
+  .grille--apparat .lead,.critique .lead{text-align:left;}
+  .rangs dd,.temoins li,.encadre p,.section .plan p,.observations dd{
+    margin:0;text-align:left;-webkit-hyphens:auto;hyphens:auto;overflow-wrap:break-word;text-wrap:pretty;
+  }
+  .variante{padding:1.2rem 1.5rem .5rem;border:1px solid var(--filet);border-left:3px solid var(--or);
+    border-radius:0 8px 8px 0;background:linear-gradient(180deg,rgba(27,27,27,.6),rgba(18,18,18,.35));}
+  .variante + .variante{margin-top:1.3rem;}
+  .variante__ref,.observations dt{font-family:"Cormorant Garamond",serif;font-weight:600;line-height:1.2;color:var(--or-clair);}
+  .variante__ref{margin:0 0 .6rem;font-size:1.45rem;}
+  .rangs{margin:0;}
+  .rangs > div{display:grid;grid-template-columns:5.6rem minmax(0,1fr);column-gap:1.2rem;padding:.75rem 0;border-top:1px solid var(--filet);}
+  .rangs dt{padding-top:.3rem;}
+  .rangs dd{font-size:.9em;line-height:1.7;color:var(--encre-doux);}
+  .rangs .rangs__portee{color:var(--encre);}
+  .temoins{list-style:none;margin:0 0 2.2rem;padding:0;border-bottom:1px solid var(--filet);}
+  .temoins li{padding:.75rem 0;border-top:1px solid var(--filet);font-size:.9em;line-height:1.62;color:var(--encre-doux);}
+  .encadre{padding:1.15rem 1.3rem 1.3rem;border:1px solid var(--filet);border-radius:8px;
+    background:linear-gradient(180deg,rgba(27,27,27,.6),rgba(18,18,18,.3));}
+  .encadre .marge__titre{margin-bottom:.7rem !important;}
+  .encadre p{font-size:.9em;line-height:1.65;color:var(--encre-doux);}
+  /* Plan : références en gouttière, un filet et un losange par mouvement, le marqueur sous son titre */
+  .plan{--gouttiere:9.6rem;--ecart:1.3rem;list-style:none;margin:0;padding:0;}
+  .plan li{position:relative;display:grid;grid-template-columns:var(--gouttiere) minmax(0,1fr);column-gap:var(--ecart);}
+  .plan li::before{content:"";position:absolute;left:calc(var(--gouttiere) + var(--ecart) - .22rem);top:.62rem;
+    width:.45rem;height:.45rem;background:var(--or);transform:rotate(45deg);}
+  .section .plan .plan__ref{padding-top:.05rem;text-align:right;font-family:"Cormorant Garamond",serif;font-weight:600;
+    font-size:1.25rem;line-height:1.2;color:var(--or-clair);}
+  .plan__ref span{white-space:nowrap;}
+  .plan__corps{padding:0 0 1.6rem 1.5rem;border-left:1px solid var(--filet-fort);}
+  .plan li:last-child .plan__corps{padding-bottom:.2rem;}
+  .plan li:first-child,.plan li:first-child .plan__corps{border-image:linear-gradient(transparent .7rem,var(--filet-fort) 0) 1;}
+  .section .plan .plan__titre{margin-bottom:.55rem;font-family:"Cormorant Garamond",serif;font-weight:600;
+    font-size:1.3rem;line-height:1.3;color:var(--encre);text-wrap:balance;}
+  .section .plan .plan__marqueur{font-size:.9em;line-height:1.62;color:var(--encre-doux);}
+  .rangs dt,.plan__marqueur .mot__label{font-size:.8rem;}
+  .observations{margin:0;}
+  .observations > div + div{margin-top:1.4rem;padding-top:1.3rem;border-top:1px solid var(--filet);}
+  .observations dt{margin-bottom:.4rem;font-size:1.25rem;}
+  .observations dd{font-size:.9em;line-height:1.72;color:var(--encre-doux);}
+  @media (max-width:35rem){
+    .rangs > div{grid-template-columns:1fr;}
+    .rangs dt{padding-top:0;}
+    .variante{padding:1rem 1.1rem .4rem;}
+    .plan li{display:block;padding:0 0 1.4rem 1.3rem;border-left:1px solid var(--filet-fort);}
+    .plan li:last-child{padding-bottom:.2rem;}
+    .plan li::before{left:-.25rem;top:.45rem;}
+    .section .plan .plan__ref{margin-bottom:.25rem;text-align:left;}
+    .plan__corps,.plan li:last-child .plan__corps{padding:0;border:0;}
+  }
+  @media (min-width:72rem){
+    .recherche{--max:min(96vw,100rem);--large:96rem;}
+    /* Sections à grille : l'exergue, l'index et la légende s'alignent sur la grille */
+    .recherche .section > .lead,.recherche .mots-index,.recherche .mots-legende{max-width:var(--large);}
+    .recherche .mots-index{justify-content:flex-start;}
+    .recherche .mots-legende{text-align:left !important;}
+    .recherche .grille{
+      max-width:var(--large);display:grid;align-items:start;
+      grid-template-columns:minmax(0,48rem) minmax(18rem,1fr);
+      grid-template-rows:auto 1fr;grid-template-areas:"tete marge" "texte marge";
+      column-gap:clamp(2.5rem,4vw,4.5rem);
+    }
+    .recherche .grille--apparat{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);}
+    .grille--apparat > .grille__texte + .grille__marge{margin-top:0;}
+    .grille__tete{grid-area:tete;}
+    .grille__texte{grid-area:texte;}
+    .grille__marge{grid-area:marge;}
+    .grille__marge > :first-child{margin-top:0;}
+    .grille__marge--collante{
+      position:sticky;top:5.5rem;max-height:calc(100vh - 7rem);
+      overflow-y:auto;scrollbar-width:thin;
+    }
+    .grille__marge .sommaire ol{grid-template-columns:1fr;}
+    .recherche .mots-cartes{max-width:var(--large);margin:0 auto;grid-template-columns:1fr 1fr;}
+    .recherche .mot{grid-template-columns:1fr;grid-template-rows:none;}
+    .recherche .mot__champ{grid-column:auto;grid-row:auto;}
+    .recherche .renvois{max-width:var(--large);margin-left:auto;margin-right:auto;grid-template-columns:repeat(3,1fr);}
+    /* Thèmes : trois fiches par rangée, volets empilés (lignes d'environ 60 caractères) */
+    .recherche .themes{max-width:var(--large);margin:0 auto;display:grid;gap:1.6rem;grid-template-columns:repeat(3,1fr);}
+    .recherche .themes .theme + .theme{margin-top:0;}
+    .recherche .themes .theme__grid{grid-template-columns:1fr;}
+    .recherche .themes .theme__title{align-items:baseline;line-height:1.25;}
+    .recherche .questions{max-width:var(--large);grid-template-columns:1fr 1fr;column-gap:3.5rem;}
+  }
+</style>
+</head>
+<body class="recherche">
+<div class="grain" aria-hidden="true"></div>
+<div class="vignette" aria-hidden="true"></div>
+<div class="progress" id="progress" aria-hidden="true"></div>
+
+<header class="nav" id="nav">
+  <div class="nav__progress" id="navProgress" aria-hidden="true"></div>
+  <a class="nav__brand" href="#hero">Psaume 139</a>
+  <nav class="nav__links" aria-label="Sections"><a href="#contexte">Contexte</a><a href="#arriere-plan">Arrière-plan</a><a href="#texte">Texte</a><a href="#structure">Structure</a><a href="#mots-cles">Mots-clés</a><a href="#commentateurs">Commentateurs</a><a href="#renvois">Parallèles</a><a href="#themes">Thèmes</a><a href="#reflexion">Réflexion</a></nav>
+</header>
+
+<main>
+  <section class="hero" id="hero">
+    <div class="hero__frame" aria-hidden="true"></div>
+    <p class="hero__kicker">Recherche (1689) · <span style="white-space:nowrap">Psaume 139</span></p>
+    <h1 class="hero__title">Connaître le Dieu qui nous sonde et nous conduit</h1>
+    <div class="ornament" aria-hidden="true"><span>◆</span></div>
+    <p class="hero__verse"><span class="q">«</span>&nbsp;Sonde-moi, ô Dieu, et connais mon cœur! Eprouve-moi, et connais mes pensées! Regarde si je suis sur une mauvaise voie, Et conduis-moi sur la voie de l’éternité!&nbsp;<span class="q">»</span></p>
+    <p class="hero__ref">Psaume 139.23-⁠24 · NEG</p>
+    <p class="hero__meta">Recherche exégétique (baptiste réformée · 1689) · 14 décembre 2026 · André-Guy Bruneau</p>
+    <div class="scrollcue" aria-hidden="true">↓</div>
+  </section>
+
+<article class="section section--intro reveal" id="contexte">
+<header class="sec-head"><p class="kicker">Le passage</p><h2 class="sec-title">Contexte du passage</h2><p class="ref">Psaume 139</p></header>
+<div class="grille"><div class="grille__tete"><p class="lead">Le Psaume 139 compte parmi les méditations les plus hautes du Psautier sur les perfections divines, contemplées non comme une spéculation abstraite, mais dans un face-à-face intime entre David et l'Éternel : du constat initial (« Eternel! tu me sondes et tu me connais », v. 1) à la supplication finale (« Sonde-moi, ô Dieu, et connais mon cœur », v. 23), le cantique lie indissociablement théologie propre, adoration et examen de conscience.</p></div><aside class="grille__marge"><div class="verses"><figure class="verse"><p class="verse__text">Au chef des chantres. De David. Psaume. Eternel! tu me sondes et tu me connais,</p><cite class="verse__ref">Psaume 139.1 · NEG</cite></figure><figure class="verse"><p class="verse__text">Je te loue de ce que je suis une créature si merveilleuse. Tes œuvres sont admirables, Et mon âme le reconnaît bien.</p><cite class="verse__ref">Psaume 139.14 · NEG</cite></figure></div></aside><div class="grille__texte"><div class="body"><p>La suscription intégrée au verset 1 dans le texte hébreu et dans la NEG79 (« Au chef des chantres. De David. Psaume. ») appartient au texte inspiré : elle identifie David comme auteur et destine cette méditation très personnelle au chant communautaire d'Israël sous l'ancienne alliance (alliance mosaïque et davidique), ainsi que le soulignent H.B. Charles Jr., C. H. Spurgeon et Matthew Henry. H.B. Charles Jr. et Spurgeon défendent fermement la paternité davidique et l'inspiration par le Saint-Esprit contre les critiques qui contestent l'attribution à cause de traits lexicaux aramaïsants, que Spurgeon rattache plutôt au fonds ancestral patriarcal. Quant à l'occasion historique, John Gill et Matthew Poole situent probablement le psaume au temps où David subissait de graves calomnies contre son intégrité, soit durant la persécution de Saül (accusé d'hypocrisie et de complot contre le roi légitime), soit lors de la rébellion d'Absalom (Gill mentionne aussi le titre syriaque visant Schimeï en 2 Samuel 16.5); H.B. Charles Jr. relève de même que la dernière strophe pourrait répondre à une fausse accusation. Une fois affermi sur le trône, David remit le psaume au chef des chantres pour le culte public (Gill).</p><p>Le genre littéraire est celui de la poésie psalmique hébraïque, combinant un hymne méditatif sur les attributs de Dieu (v. 1-⁠18) et une prière de protestation d'intégrité, d'appel à la justice divine et d'examen personnel (v. 19-⁠24). Ce genre gouverne la lecture : le sens s'établit à travers le parallélisme (synonymique, progressif et antithétique) et des images poétiques vigoureuses (mérismes d'action et d'espace, ville assiégée, broderie dans les profondeurs de la terre), qui signifient par ce qu'elles évoquent, sans littéralisme plat ni allégorisation arbitraire. Dans le cinquième livre du Psautier, le Psaume 139 s'inscrit dans le dernier ensemble de psaumes attribués à David (Psaumes 138 à 145) avant les cantiques de louange qui achèvent le recueil.</p><p>Les bornes de la péricope recouvrent l'ensemble des 24 versets, organisés en quatre strophes égales de six versets (v. 1-⁠6, v. 7-⁠12, v. 13-⁠18 et v. 19-⁠24). Une inclusion verbale exacte ferme le psaume sur son ouverture : <i>ḥăqartanî wattēdāʿ</i> (« tu me sondes et tu me connais », v. 1) revient à l'impératif en <i>ḥāqĕrēnî ʾēl wĕdaʿ lĕbābî</i> (« Sonde-moi, ô Dieu, et connais mon cœur », v. 23), relayée par des rappels lexicaux précis entre les pensées de l'homme et celles de Dieu (<i>rēaʿ</i>, v. 2 et 17), les voies (v. 3 et 24), le merveilleux (v. 6 et 14) et la conduite de la main divine (v. 10 et 24).</p></div></div></div>
+</article>
+<div class="divider" aria-hidden="true"><span>◆</span></div>
+<article class="section reveal" id="arriere-plan">
+<header class="sec-head"><p class="kicker">Monde du texte</p><h2 class="sec-title">Arrière-plan historique et culturel</h2><p class="ref">Psaume 139</p></header>
+<div class="grille"><div class="grille__texte"><p class="lead">Le Psaume 139 s'enracine dans le monde cultuel, judiciaire et religieux de la monarchie davidique, où la confession d'un Dieu unique qui voit tout tranchait autant avec les représentations païennes de divinités locales qu'avec les limites de la justice humaine face aux accusations secrètes.</p><div class="body"><p>L'adresse « Au chef des chantres » (<i>lamnaṣṣēaḥ</i>) inscrit le cantique dans le culte ordonné d'Israël, chanté par les chantres lévitiques pour nourrir la piété de l'assemblée : comme l'observe Matthew Henry, les vérités divines gagnent toute leur force lorsqu'elles sont priées et chantées plutôt que simplement disputées. Dans le contexte religieux du Proche-Orient ancien, où les peuples voisins prêtaient volontiers à leurs dieux un domaine territorial limité, David célèbre un Éternel qui pénètre aussi bien les cieux que le séjour des morts (<i>šĕʾôl</i>), l'orient de l'aurore comme l'extrémité occidentale de la mer (v. 8-⁠9). Ce cadre d'alliance éclaire aussi le grief central porté contre les méchants au verset 20 : ils profanent le nom de Dieu pour couvrir leurs mensonges et leurs desseins criminels, en violation frontale du troisième commandement du Décalogue (Exode 20.7; H.B. Charles Jr.; Matthew Poole).</p><p>Sur le plan politique et judiciaire, Matthew Poole et John Gill relèvent que l'appel à un juge infaillible et la rupture nette avec les « hommes de sang » (v. 19) correspondent bien à une situation de diffamation et d'intrigues de cour, où nul tribunal terrestre ne peut trancher la sincérité du cœur. Matthew Henry note que si le cœur des rois demeure insondable à leurs sujets (Proverbes 25.3), le roi David reconnaît que le sien est entièrement ouvert devant son Souverain. Quant à l'image du « livre » où les jours sont consignés d'avance (v. 16), elle emprunte aux registres royaux, aux mémoires écrits (Calvin) et aux plans dessinés par l'artisan ou l'architecte avant l'exécution de l'ouvrage (Poole; Spurgeon), afin d'exprimer en termes humains la sagesse et le dessein arrêté de Dieu.</p></div></div><aside class="grille__marge"><p class="marge__titre">Trois détails échappent au lecteur moderne.</p><ul class="points"><li><b>Vanner le sentier et le gîte (v. 3).</b> Au verset 3, le verbe <i>zērîtā</i> (Piel parfait de <i>zārāh</i>, H2219) ne signifie pas seulement mesurer ou entourer, mais d'abord « vanner, passer au crible » le grain sur l'aire de battage pour séparer le blé de la paille (sens relevé par H.B. Charles Jr., C. H. Spurgeon, Jean Calvin, John Gill et Matthew Henry). L'auditoire d'Israël saisissait aussitôt cette image d'un tri sans faille appliqué tant à la marche du jour (<i>ʾārḥî</i>) qu'au repos du soir (<i>ribʿî</i>).</li><li><b>Les reins comme centre caché de l'être (v. 13).</b> Le nom <i>kilyōtay</i> (« mes reins », v. 13) désigne les organes les plus profonds et les plus protégés du corps, et évoque dans l'anthropologie biblique le siège secret des affections, des désirs et des délibérations intérieures (d'où « les profondeurs de mon être » dans la NBS, et le parallèle de Jérémie 17.10). Confesser que l'Éternel a formé et possède les reins (<i>qānîtā</i>) place le centre caché de la personne sous sa juridiction royale (Calvin; Gill; Poole).</li><li><b>Broderie dans le secret et masse informe (v. 15-⁠16).</b> Au verset 15, le passif intensif <i>ruqqamtî</i> (Pual de <i>rāqam</i>, H7551) appartient au métier de la broderie fine et du tissage d'art, appliqué poétiquement à l'entrelacement du corps humain dans l'obscurité du sein maternel, comparé aux « profondeurs de la terre » (Poole; Spurgeon; Calvin). Au verset 16, <i>gōlem</i> (H1564, hapax biblique) désigne selon BDB l'embryon encore non différencié, à la manière d'une matière brute ou d'un vase inachevé (Gill; Spurgeon), déjà désigné à la première personne (« mon embryon », <i>gālmî</i>).</li></ul></aside></div>
+</article>
+<div class="divider" aria-hidden="true"><span>◆</span></div>
+<article class="section reveal" id="texte">
+<header class="sec-head"><p class="kicker">Établir le texte</p><h2 class="sec-title">État du texte</h2><p class="ref">Psaume 139</p></header>
+<div class="grille grille--apparat"><div class="grille__tete"><p class="lead">Les variantes qui touchent le sens, la leçon que suit la NEG79 et leur portée, puis les témoins consultés et la numérotation.</p></div><div class="grille__texte"><h3 class="marge__titre">Variantes</h3><section class="variante"><h4 class="variante__ref">Psaume 139.6</h4><dl class="rangs"><div><dt class="mot__label">Leçons</dt><dd>Le Codex d'Alep oppose le <i>ketiv</i> consonantique <i>plʾyh</i> (vocalisé <i>pilʾîyāh</i> dans le WLC, appuyé par le <i>ketiv</i> de Juges 13.18 selon BDB H6383) au <i>qere</i> <i>pĕlîʾāh</i> (adjectif féminin singulier, « merveilleuse, incompréhensible »). Par ailleurs, la Septante (Psaume 138.6 CCAT et Swete : <i>ethaumastōthē hē gnōsis sou ex emou</i>) et la Vulgate (<i>scientia tua</i>) ajoutent le possessif « ta » devant « connaissance », là où le TM (WLC et Alep) porte le nom absolu <i>daʿat</i> (« une connaissance »).</dd></div><div><dt class="mot__label">NEG79</dt><dd>« Une science aussi merveilleuse est au-dessus de ma portée » : la NEG79 suit le TM sans ajouter le possessif « ta » et rend l'adjectif féminin sans écart entre <i>ketiv</i> et <i>qere</i>.</dd></div><div><dt class="mot__label">Portée</dt><dd class="rangs__portee">La différence entre <i>ketiv</i> et <i>qere</i> est purement orthographique et morphologique (métathèse entre aleph et yod), sans effet sur le sens. L'absence de suffixe possessif dans le TM préserve la portée admirative générale (« une telle connaissance »), qui renvoie clairement à la connaissance de Dieu exposée aux versets 1 à 5.</dd></div></dl></section><section class="variante"><h4 class="variante__ref">Psaume 139.11</h4><dl class="rangs"><div><dt class="mot__label">Leçons</dt><dd>Le WLC et le Codex d'Alep lisent unanimement <i>yĕšûpēnî</i> (Qal imparfait de <i>šûp</i>, H7779, verbe rare attesté ailleurs seulement en Genèse 3.15 « écraser, meurtrir » et Job 9.17 « assaillir, briser »). La Septante (<i>katapatēsei me</i>, « me foulera aux pieds ») et la Vulgate (<i>conculcabunt me</i>) confirment le texte consonantique. Le Targum, Symmaque et Jérôme (<i>iuxta Hebraeos</i>, relevés par Keil et Delitzsch) traduisent par « couvrir, voiler », ce qui a suscité des conjectures sans appui manuscrit (<i>yĕśûkkēnî</i>, citée dans BDB H7779). Au second stique, la Septante (<i>en tē truphē mou</i>) et la Vulgate (<i>in deliciis meis</i>) rattachent <i>baʿădēnî</i> à <i>ʿēden</i> (« délice ») au lieu de la préposition poétique « autour de moi ».</dd></div><div><dt class="mot__label">NEG79</dt><dd>« Au moins les ténèbres me couvriront, La nuit devient lumière autour de moi » : la NEG79 (avec LSG et S21) rend par « me couvriront »; Darby porte « m'envelopperont »; la NBS traduit « me submergeront », plus proche de la vigueur de <i>šûp</i>.</dd></div><div><dt class="mot__label">Portée</dt><dd class="rangs__portee">Aucun témoin manuscrit hébreu ne justifie de corriger <i>yĕšûpēnî</i>. Que l'on retienne le sens contextuel d'enveloppement (« couvrir ») ou la force attestée d'écrasement et de submersion, l'argument des versets 11 et 12 reste identique : aucune obscurité ne peut dérober le psalmiste au regard de Dieu.</dd></div></dl></section><section class="variante"><h4 class="variante__ref">Psaume 139.14</h4><dl class="rangs"><div><dt class="mot__label">Leçons</dt><dd>Le WLC et le Codex d'Alep portent unanimement la première personne du singulier <i>niplêtî</i> (Niphal parfait 1cs de <i>pālāh</i>, H6395, forme parallèle de <i>pālāʾ</i> : « je suis fait de manière redoutable et merveilleuse »). La Septante se partage entre la première personne dans CCAT / Rahlfs (<i>hoti phoberōs ethaumastōthēn</i>, conforme au TM) et la deuxième personne dans Swete (Codex Vaticanus : <i>ethaumastōthēs</i>, « tu es redoutablement admirable »), suivie par la Vulgate (<i>quia terribiliter magnificatus es</i>), le Syriaque et Jérôme (supposant <i>niplêtā</i>, relevés dans BDB H6395 et Keil et Delitzsch).</dd></div><div><dt class="mot__label">NEG79</dt><dd>« Je te loue de ce que je suis une créature si merveilleuse » : les cinq versions françaises (NEG79, LSG, S21, Darby et NBS) suivent toutes la première personne du TM.</dd></div><div><dt class="mot__label">Portée</dt><dd class="rangs__portee">La première personne du TM, appuyée par la LXX CCAT / Rahlfs, constitue la leçon la plus difficile et évite une redite avec le stique suivant (« Tes œuvres sont admirables ») : la louange jaillit d'abord de la formation merveilleuse du psalmiste lui-même (v. 13, 15-⁠16), avant de s'élargir à toutes les œuvres de Dieu.</dd></div></dl></section><section class="variante"><h4 class="variante__ref">Psaume 139.16</h4><dl class="rangs"><div><dt class="mot__label">Leçons</dt><dd>Le WLC porte <i>wĕlōʾ ʾeḥād bāhem</i> (<i>ketiv</i> <i>wĕlōʾ</i>, « et pas un seul d'entre eux »); le Codex d'Alep note explicitement le <i>ketiv</i> <i>wĕlōʾ</i> (« alors qu'aucun d'eux n'était encore ») en regard du <i>qere</i> <i>wĕlô</i> (« et à lui / pour lui est chacun d'eux »). Le <i>ketiv</i> <i>wĕlōʾ</i> bénéficie de l'appui massif des versions anciennes : Septante CCAT (<i>kai outheis en autois</i>), Swete (<i>kai oudeis en autois</i>), Vulgate (<i>et nemo in eis</i>), Aquila, Symmaque, Théodotion, Targum, Syriaque et Jérôme. (Variante isolée dans Swete uniquement : inversion des pronoms <i>to akatergaston sou eidosan hoi ophthalmoi mou</i>, alors que CCAT / Rahlfs suit le TM avec <i>mou ... sou</i>.)</dd></div><div><dt class="mot__label">NEG79</dt><dd>« Avant qu’aucun d’eux existe » : les cinq témoins français vérifiés suivent unanimement le <i>ketiv</i> négatif <i>wĕlōʾ</i> (S21 « avant qu'un seul d'entre eux n'existe »; LSG « Avant qu'aucun d'eux existât »; Darby « lorsqu'il n'y en avait encore aucun »; NBS « avant qu'aucun d'eux n'existe »).</dd></div><div><dt class="mot__label">Portée</dt><dd class="rangs__portee">Le <i>ketiv</i> <i>wĕlōʾ</i> (également préféré par Calvin) met en relief l'antériorité absolue du dessein de Dieu : les jours ou les membres étaient inscrits avant même que le premier ne vienne à l'existence. Le <i>qere</i> <i>wĕlô</i> aboutit à une portée convergente sur la souveraineté providentielle de Dieu.</dd></div></dl></section><section class="variante"><h4 class="variante__ref">Psaume 139.20</h4><dl class="rangs"><div><dt class="mot__label">Leçons</dt><dd>Le WLC lit <i>ʾăšer yōʾmĕrukā limzimmāh nāśuʾ laššāwʾ ʿāreykā</i> (avec aleph dans <i>yōʾmĕrukā</i> de <i>ʾāmar</i> « parler de toi », forme défective <i>nāśuʾ</i> de <i>nāśāʾ</i> « porter, prendre », et l'aramaïsme <i>ʿāreykā</i> « tes ennemis », H6145). Le Codex d'Alep écrit <i>ymrwk</i> sans aleph et <i>nśwʾ</i> avec vav plein; la graphie sans aleph admet soit la forme syncopée de <i>ʾāmar</i>, soit la revocalisation conjecturale <i>yamrûkā</i> (Hiphil de <i>mārāh</i> « ils se rebellent contre toi », appuyée par la Quinta <i>parepikranan se</i>). La Septante diverge fortement (CCAT : <i>hoti ereis eis dialogismon, lēmpsontai eis mataiotēta tas poleis sou</i>; Vulgate <i>civitates tuas</i>), lisant <i>ʿāreykā</i> comme « tes villes » (de <i>ʿîr</i>) plutôt que « tes ennemis » (Aquila <i>antizēloi sou</i>; Symmaque <i>hoi enantioi sou</i>). L'ellipse de « ton nom » après <i>nāśuʾ laššāwʾ</i> (allusion à Exode 20.7) a inspiré des conjectures sans appui manuscrit (BDB H6145).</dd></div><div><dt class="mot__label">NEG79</dt><dd>« Ils parlent de toi d’une manière criminelle, Ils prennent ton nom pour mentir, eux, tes ennemis! » : les cinq versions françaises suivent le TM (<i>ʾāmar</i> et <i>ʿāreykā</i> = ennemis ou adversaires) en explicitant l'objet implicite « ton nom » (ou « t'invoquent » dans la NBS).</dd></div><div><dt class="mot__label">Portée</dt><dd class="rangs__portee">Malgré sa graphie rare et aramaïsante, le TM reste cohérent à la lumière d'Exode 20.7 (relevé par Poole et H.B. Charles Jr.) : la protestation des versets 19 à 22 vise non des rivaux personnels, mais des adversaires déclarés de Dieu qui profanent son nom au service de leurs complots.</dd></div></dl></section></div><div class="grille__marge"><h3 class="marge__titre">Témoins consultés</h3><ul class="temoins" role="list"><li>hébreu : Westminster Leningrad Codex (WLC, vocalisé et consonantique) et Codex d'Alep sur Bible Hub (v. 1 à 24)</li><li>grec (Septante, Psaume 138 LXX) : édition CCAT / Rahlfs sur Blue Letter Bible et édition de Swete sur Bible Hub</li><li>latin : Vulgate (Psaume 138) sur bible.audio</li><li>témoins anciens complémentaires (Targum, Syriaque / Peshitta, Aquila, Symmaque, Théodotion, Jérôme) vérifiés dans Brown-Driver-Briggs et Keil et Delitzsch</li><li>versions françaises : NEG79 (BibleGateway et bible.audio), LSG, S21, Darby française (bible.audio) et NBS (bible.com)</li></ul><div class="encadre"><h3 class="marge__titre">Numérotation</h3><p>Contrairement à de nombreux psaumes où la suscription décale la numérotation d'un verset, le Psaume 139 compte 24 versets exactement alignés (v. 1 à 24) entre le texte massorétique hébreu (WLC et Codex d'Alep, qui intègrent la suscription au v. 1 avec le premier stique), la NEG79 (suscription incluse au v. 1, comme LSG, S21 et NBS; Darby omet la suscription dans le corps du v. 1 sur bible.audio sans décaler les versets) et les Bibles et commentateurs anglophones (H.B. Charles Jr., Gill, Spurgeon, Calvin en anglais, Poole et Henry, où la suscription figure en titre hors verset tandis que les v. 1 à 24 coïncident exactement). Dans la Septante et la Vulgate, le psaume porte le numéro Psaume 138 (décalage d'une unité sur le numéro du psaume) et aligne les v. 1 à 3 et 6 à 24, avec un découpage interne propre aux v. 4 et 5 : dans la LXX CCAT / Rahlfs, le v. 4 s'arrête au premier stique (<i>hoti ouk estin logos en glōssē mou</i>) et le second stique du v. 4 TM passe en tête du v. 5 (<i>idou, kurie, su egnōs panta</i>); dans Swete, cette clause reste au v. 4 (avec l'ajout <i>adikos</i>); la Vulgate fait passer le v. 3b TM en tête du v. 4 et le v. 4b TM en tête du v. 5.</p></div></div></div>
+</article>
+<div class="divider" aria-hidden="true"><span>◆</span></div>
+<article class="section reveal" id="structure">
+<header class="sec-head"><p class="kicker">Lire le texte</p><h2 class="sec-title">Structure et grammaire</h2><p class="ref">Psaume 139</p></header>
+<div class="grille grille--apparat"><div class="grille__tete"><p class="lead">Le plan de la péricope, appuyé sur les marqueurs du texte, puis les observations grammaticales qui portent le sens.</p></div><div class="grille__texte"><h3 class="marge__titre">Plan de la péricope</h3><ol class="plan" role="list"><li><p class="plan__ref"><span>Psaume</span> <span>139.1-⁠6</span></p><div class="plan__corps"><p class="plan__titre">L'omniscience exhaustive et insondable de l'Éternel</p><p class="plan__marqueur"><span class="mot__label">Marqueur</span> ouverture par la suscription (<i>lamnaṣṣēaḥ lĕdāwid mizmôr</i>), le vocatif <i>yhwh</i>, le couple verbal programmatique <i>ḥăqartanî wattēdāʿ</i> (v. 1) et le pronom emphatique <i>ʾattāh</i> (v. 2); série de verbes au parfait et de mérismes d'action (<i>šibtî wĕqûmî</i>, v. 2; <i>ʾārḥî wĕribʿî</i>, v. 3; <i>ʾāḥôr wāqedem</i>, v. 5); clôture de strophe par l'exclamation d'émerveillement <i>pilʾîyāh daʿat mimmennî</i> (v. 6).</p></div></li><li><p class="plan__ref"><span>Psaume</span> <span>139.7-⁠12</span></p><div class="plan__corps"><p class="plan__titre">L'omniprésence incontournable de l'Éternel dans tout l'espace et jusque dans les ténèbres</p><p class="plan__marqueur"><span class="mot__label">Marqueur</span> rupture syntaxique par la double interrogation rhétorique anaphorique <i>ʾānāh ... wĕʾānāh</i> (v. 7 : <i>mērûḥekā</i> et <i>mippāneykā</i>), suivie de clauses hypothétiques (<i>ʾim</i>, v. 8; cohortatifs à la première personne, v. 8-⁠9; <i>wāʾōmar</i>, v. 11), de mérismes cosmiques (cieux et <i>šĕʾôl</i>, v. 8; ailes de l'aurore et extrémité de la mer, v. 9; ténèbres et lumière, v. 11-⁠12) et du double marqueur d'insistance <i>gam</i> (<i>gam-šām</i>, v. 10; <i>gam-ḥōšek</i>, v. 12); clôture par la corrélation symétrique <i>kaḥăšêkāh kāʾôrāh</i> (v. 12).</p></div></li><li><p class="plan__ref"><span>Psaume</span> <span>139.13-⁠18</span></p><div class="plan__corps"><p class="plan__titre">La souveraineté créatrice et providentielle de l'Éternel dès le sein maternel</p><p class="plan__marqueur"><span class="mot__label">Marqueur</span> articulation causale explicite par <i>kî-ʾattāh</i> (v. 13, pronom emphatique fondant les deux strophes précédentes), vocabulaire de la gestation et du tissage (<i>qānîtā</i> et <i>tĕsukkēnî</i>, v. 13; <i>ʿuśśêtî</i> et <i>ruqqamtî</i>, v. 15; <i>gālmî</i>, <i>siprĕkā</i> et <i>yuṣṣārû</i>, v. 16), parenthèse de louange au verset 14 (<i>ʾôdĕkā</i>, <i>niplêtî</i> et <i>niplāʾîm</i>), puis double exclamation <i>wĕlî mah-... meh...</i> avec vocatif <i>ʾēl</i> et reprise en écho de <i>rēaʿ</i> (<i>rēʿeykā</i> au v. 17 répondant à <i>lĕrēʿî</i> au v. 2); clôture contemplative <i>hĕqîṣōtî wĕʿôdî ʿimmāk</i> (v. 18).</p></div></li><li><p class="plan__ref"><span>Psaume</span> <span>139.19-⁠24</span></p><div class="plan__corps"><p class="plan__titre">Rupture résolue d'avec les ennemis de Dieu et prière d'examen total</p><p class="plan__marqueur"><span class="mot__label">Marqueur</span> changement brusque de ton par l'optatif <i>ʾim-tiqṭōl ʾĕlôah rāšāʿ</i> et l'impératif d'apostrophe <i>sûrû mennî</i> (v. 19), question rhétorique <i>hălôʾ</i> avec vocatif <i>yhwh</i> et triple répétition du verbe ou nom de haine (<i>śnʾ</i>, v. 21-⁠22), puis transition vers six impératifs Qal adressés à <i>ʾēl</i> (v. 23-⁠24) qui referment l'inclusion exacte avec le verset 1 (<i>ḥăqartanî wattēdāʿ</i> au v. 1 en regard de <i>ḥāqĕrēnî ʾēl wĕdaʿ</i> et <i>bĕḥānēnî wĕdaʿ</i> au v. 23) et rappellent <i>tanḥēnî</i> (v. 10) par <i>ûnĕḥēnî</i> (v. 24).</p></div></li></ol></div><div class="grille__marge"><h3 class="marge__titre">Observations grammaticales</h3><dl class="observations"><div><dt>Psaume 139.1 et 23-⁠24</dt><dd>Une bascule modale structure toute l'inclusion du psaume : au verset 1, le parfait Qal <i>ḥăqartanî</i> (« tu m'as sondé », 2ms + suffixe 1cs) suivi du <i>wayyiqtol</i> <i>wattēdāʿ</i> (« et tu me connais ») énonce une investigation déjà accomplie et aboutie; aux versets 23 et 24, les mêmes verbes reviennent dans une cascade de six impératifs Qal (<i>ḥāqĕrēnî</i>, <i>wĕdaʿ</i>, <i>bĕḥānēnî</i>, <i>wĕdaʿ</i>, <i>ûrĕʾēh</i>, <i>ûnĕḥēnî</i>). David ne demande pas à Dieu d'acquérir un savoir qui lui manquerait, mais consent volontairement à son examen en vue de sa sanctification.</dd></div><div><dt>Psaume 139.2 et 13</dt><dd>Le pronom personnel indépendant <i>ʾattāh</i> (« toi », 2ms) figure de manière emphatique devant des verbes déjà conjugués à la deuxième personne (<i>ʾattāh yādaʿtā</i> au v. 2; <i>kî-ʾattāh qānîtā kilyōtāy</i> au v. 13; ainsi que la forme pausale <i>šām ʾāttāh</i> au v. 8). Cette redondance souligne l'exclusivité de l'action divine (« c'est toi, et toi seul »), tandis que la conjonction causale <i>kî</i> (« car ») au verset 13 ancre l'omniscience (v. 1-⁠6) et l'omniprésence (v. 7-⁠12) dans l'acte créateur de Dieu.</dd></div><div><dt>Psaume 139.2-⁠3</dt><dd>Deux paires d'infinitifs construits Qal pourvus du suffixe de première personne forment des mérismes englobant toute la vie active et passive (<i>šibtî wĕqûmî</i>, « mon asseoir et mon lever », v. 2; <i>ʾārḥî wĕribʿî</i>, « mon marcher et mon coucher », v. 3). Au verset 3, deux formes verbales dérivées intensifient le regard de Dieu : le Piel parfait <i>zērîtā</i> (« tu vannes, tu passes au crible ») et le Hiphil parfait <i>hiskantāh</i> (« tu es intimement familier avec »).</dd></div><div><dt>Psaume 139.8-⁠10</dt><dd>Les hypothèses extrêmes de fuite combinent la particule conditionnelle <i>ʾim</i> (v. 8) avec des imparfaits et des cohortatifs à la première personne (<i>ʾessaq</i>, Qal imparfait; <i>wĕʾaṣṣîʿāh</i>, Hiphil cohortatif « si j'étendais ma couche »; <i>ʾeśśāʾ</i>, Qal imparfait; <i>ʾeškĕnāh</i>, Qal cohortatif « si j'allais habiter »). Au verset 10, la réponse divine s'énonce par deux imparfaits de certitude au féminin singulier, accordés avec <i>yādĕkā</i> (« ta main ») et <i>yĕmînekā</i> (« ta droite ») : <i>tanḥēnî</i> (Hiphil, « me conduira ») et <i>wĕtōʾḥăzēnî</i> (Qal, « me saisira »).</dd></div><div><dt>Psaume 139.13-⁠16</dt><dd>Un contraste net de voix verbales oppose l'action active du Créateur au verset 13 (<i>qānîtā</i>, Qal parfait; <i>tĕsukkēnî</i>, Qal imparfait à valeur descriptive dans le passé) à la succession de formes passives aux versets 14 à 16 : trois Niphal (<i>niplêtî</i>, <i>nikḥad</i>, <i>yikkātēbû</i>) et trois Pual passifs intensifs (<i>ʿuśśêtî</i> « j'ai été façonné », <i>ruqqamtî</i> « j'ai été brodé avec finesse », v. 15; <i>yuṣṣārû</i> « furent façonnés », v. 16). L'être humain s'y découvre entièrement reçu et modelé par Dieu avant même d'en avoir conscience.</dd></div><div><dt>Psaume 139.19-⁠22</dt><dd>La particule <i>ʾim</i> suivie de l'imparfait Qal <i>tiqṭōl</i> (v. 19) exprime un souhait optatif (« puisses-tu faire mourir! »; Calvin préfère toutefois la valeur conditionnelle « si tu fais mourir »), suivi aussitôt de l'impératif Qal pluriel <i>sûrû</i> (« éloignez-vous ») adressé aux « hommes de sang ». Aux versets 21 et 22, le participe Piel <i>mĕśanʾeykā</i> (« ceux qui te haïssent intensément ») répond à l'imparfait Hitpael <i>ʾetqôṭāṭ</i> (« j'éprouve du dégoût »), et l'état construit superlatif <i>taklît śinʾāh</i> (« parfaite haine ») renforce le parfait Qal <i>śĕnēʾtîm</i> à complément d'objet interne.</dd></div></dl></div></div>
+</article>
+<div class="divider" aria-hidden="true"><span>◆</span></div>
+<article class="section reveal" id="mots-cles">
+<header class="sec-head"><p class="kicker">Vocabulaire</p><h2 class="sec-title">Étude des mots-clés</h2><p class="ref">Cinq mots-clés</p></header>
+<p class="lead">Cinq mots portent le poids théologique du passage. Le sens vient du lexique; les versions montrent des rendus, non le sens.</p><nav class="mots-index" aria-label="Mots étudiés"><a href="#mot-1">sonder</a><a href="#mot-2">pensée / pensées</a><a href="#mot-3">tisser</a><a href="#mot-4">merveilleuse / admirables</a><a href="#mot-5">éternité (en regard de : mauvaise voie)</a></nav><p class="mots-legende">Traductions comparées : en relief, les versions qui s'écartent de la NEG79.</p><div class="mots-cartes"><article class="mot" id="mot-1"><header class="mot__tete"><h3 class="mot__fr">sonder</h3><p class="mot__translit">ḥāqar (ḥăqartanî, v. 1; ḥāqĕrēnî, v. 23)</p></header><p class="mot__sens"><span class="mot__label">Sens littéral</span>explorer à fond, examiner minutieusement, sonder</p><p class="mot__champ"><span class="mot__label">Lexique · Brown-Driver-Briggs (BDB, H2713)</span>Selon BDB, le verbe <i>ḥāqar</i> au Qal désigne une investigation approfondie et méthodique : explorer un pays (Juges 18.2) ou une ville (2 Samuel 10.3), creuser dans une mine (Job 28.3), instruire une cause judiciaire (Deutéronome 13.14, héb. 13.15; Job 29.16; Proverbes 18.17) ou sonder les dispositions intérieures d'un homme (1 Samuel 20.12). Appliqué à l'Éternel en Psaume 139.1 et 23 (parallèlement à <i>yādaʿ</i> « connaître » et <i>bāḥan</i> « éprouver », comme en Jérémie 17.10), il exprime un regard pénétrant qui met au jour les ressorts les plus cachés du cœur.<span class="mot__label" style="margin-top:.9rem">Lecture retenue</span>H.B. Charles Jr. illustre ce terme par trois usages bibliques concrets (mineurs creusant pour le minerai, scribes étudiant la loi, espions explorant un pays) tout en précisant que Dieu sonde la vie de David sans aucun effort ni dépense d'énergie. John Gill et C. H. Spurgeon posent le même garde-fou : l'image est anthropomorphique, car une enquête suppose chez l'homme une ignorance préalable qui n'existe jamais en Dieu; elle exprime plutôt l'exactitude parfaite de la connaissance divine, incluant chez Gill la connaissance approbatrice de ses élus (Matthieu 7.23). Au verset 23, Jean Calvin, Gill et H.B. Charles Jr. montrent que l'impératif ne vise pas à informer Dieu, mais à révéler au croyant son propre cœur en vue de sa sanctification. Le lexique et l'exposition réformée concordent; le lien avec la connaissance élective chez Gill constitue une décision d'interprétation canonique.</p><ul class="mot__trad" aria-label="Traductions comparées"><li class="ecart"><b>S21</b> tu m'examines (v. 1) / Examine-moi (v. 23)</li><li><b>NEG79</b> tu me sondes (v. 1) / Sonde-moi (v. 23)</li><li class="ecart"><b>Darby</b> tu m'as sondé (v. 1) / Sonde-moi (v. 23)</li><li><b>LSG</b> Tu me sondes (v. 1) / Sonde-moi (v. 23)</li><li class="ecart"><b>NBS</b> tu m'as examiné à fond (v. 1) / Examine-moi à fond (v. 23)</li></ul></article><article class="mot" id="mot-2"><header class="mot__tete"><h3 class="mot__fr">pensée / pensées</h3><p class="mot__translit">rēaʿ (lĕrēʿî, v. 2; rēʿeykā, v. 17)</p></header><p class="mot__sens"><span class="mot__label">Sens littéral</span>dessein, intention, pensée</p><p class="mot__champ"><span class="mot__label">Lexique · Brown-Driver-Briggs (BDB, H7454)</span>Selon BDB (III. <i>rēaʿ</i>, H7454), ce nom masculin (« dessein, intention, pensée ») n'apparaît que deux fois dans tout l'Ancien Testament, toutes deux dans le Psaume 139 : au singulier pour la pensée humaine percée par Dieu (<i>lĕrēʿî</i>, v. 2) et au pluriel pour les desseins de Dieu (<i>rēʿeykā</i>, v. 17). La Septante traduit justement le verset 2 par <i>tous dialogismous mou</i>, mais confond le verset 17 avec l'homographe fréquent II. <i>rēaʿ</i> (H7453, « ami, compagnon ») en rendant <i>hoi philoi sou</i> (« tes amis »). Au verset 17, le verbe <i>yāqĕrû</i> signifie au sens premier « être précieux, estimé » (Darby), et par extension « pesant, difficile à saisir » (NEG79, LSG, S21, NBS).<span class="mot__label" style="margin-top:.9rem">Lecture retenue</span>Jean Calvin et John Gill rejettent explicitement la leçon « tes amis » (Targum et Septante) au verset 17, en soulignant l'identité du lexème hébreu avec celui du verset 2. H.B. Charles Jr., Calvin, Matthew Poole, Gill et C. H. Spurgeon privilégient au verset 17 le sens de « pensées précieuses » pour les conseils sages et bienveillants de Dieu : Gill y reconnaît des pensées de paix et de réconciliation en Christ (Jérémie 29.11), Matthew Henry relève que l'omniscience qui aurait pu veiller pour nuire veille en grâce pour notre bien (Jérémie 31.28), et Spurgeon oppose ces pensées d'un Dieu personnel à une froide mécanique impersonnelle. Le choix de « pensées » au verset 17 suit directement BDB; son orientation vers la réconciliation en Christ (Gill, Henry) relève d'une décision d'interprétation canonique.</p><ul class="mot__trad" aria-label="Traductions comparées"><li><b>S21</b> ma pensée (v. 2) / tes pensées me semblent impénétrables (v. 17)</li><li><b>NEG79</b> ma pensée (v. 2) / tes pensées me semblent impénétrables (v. 17)</li><li class="ecart"><b>Darby</b> ma pensée (v. 2) / me sont précieuses tes pensées (v. 17)</li><li><b>LSG</b> ma pensée (v. 2) / tes pensées me semblent impénétrables (v. 17)</li><li><b>NBS</b> ma pensée (v. 2) / tes pensées me semblent impénétrables (v. 17)</li></ul></article><article class="mot" id="mot-3"><header class="mot__tete"><h3 class="mot__fr">tisser</h3><p class="mot__translit">sākak (tĕsukkēnî, v. 13)</p></header><p class="mot__sens"><span class="mot__label">Sens littéral</span>tisser ensemble, entrelacer (II. sākak) ou couvrir, abriter (I. sākak)</p><p class="mot__champ"><span class="mot__label">Lexique · Brown-Driver-Briggs (BDB, H5526)</span>BDB distingue deux verbes homographes sous H5526 : I. <i>sākak</i> (« couvrir, abriter, protéger », comme les chérubins déployant leurs ailes en Exode 25.20 ou la garde divine en Psaume 91.4) et II. <i>sākak</i> (« tisser ensemble, entrelacer »), auquel BDB rattache explicitement Psaume 139.13 (<i>tĕsukkēnî</i>, Qal imparfait) en parallèle exact avec II. <i>śākak</i> en Job 10.11 (« Tu m'as tissé d'os et de nerfs ») et avec <i>ruqqamtî</i> (« brodé, tissé avec art ») au verset 15. La NBS (« qui m'as tenu caché ») et la Septante (<i>antelabou mou</i>, « tu m'as pris en charge ») reflètent plutôt la nuance de protection et de couverture (I. <i>sākak</i>).<span class="mot__label" style="margin-top:.9rem">Lecture retenue</span>H.B. Charles Jr. retient l'image du tissage intime par lequel Dieu façonne personnellement l'être humain dans le sein maternel (v. 13-⁠14). Les commentateurs classiques travaillant sur le rendu « covered me » (KJV) mettent davantage l'accent sur la couverture protectrice dans le sein : John Gill et Matthew Poole évoquent l'enveloppe maternelle ainsi que la peau et la chair qui revêtent le corps (en citant Job 10.11), tandis que Matthew Henry souligne l'opération directe de Dieu dans le secret de la gestation. Les deux sens attestés dans BDB se complètent dans le contexte; le choix de « tisser » (NEG79, LSG, S21, Darby) repose directement sur BDB, Job 10.11 et le parallélisme du verset 15.</p><ul class="mot__trad" aria-label="Traductions comparées"><li><b>S21</b> qui m'as tissé</li><li><b>NEG79</b> Qui m'as tissé</li><li class="ecart"><b>Darby</b> tu m'as tissé</li><li><b>LSG</b> Qui m'as tissé</li><li class="ecart"><b>NBS</b> qui m'as tenu caché</li></ul></article><article class="mot" id="mot-4"><header class="mot__tete"><h3 class="mot__fr">merveilleuse / admirables</h3><p class="mot__translit">pālāʾ (pilʾîyāh, v. 6; niplêtî et niplāʾîm, v. 14)</p></header><p class="mot__sens"><span class="mot__label">Sens littéral</span>surpasser l'entendement, être extraordinaire, merveilleux, mis à part</p><p class="mot__champ"><span class="mot__label">Lexique · Brown-Driver-Briggs (BDB, H6381, H6383 et H6395)</span>Selon BDB, le verbe <i>pālāʾ</i> (H6381, Niphal) qualifie ce qui excède radicalement la puissance ou la compréhension humaines (Genèse 18.14; Job 42.3) et caractérise les œuvres prodigieuses de Dieu (Psaume 118.23; Psaume 139.14b, <i>niplāʾîm</i>). L'adjectif rarissime <i>pilʾî</i> (H6383), employé ailleurs uniquement pour le nom de l'Ange de l'Éternel en Juges 13.18, qualifie au verset 6 la connaissance divine de trop élevée pour l'esprit humain. Au verset 14a, la forme parallèle <i>niplêtî</i> (H6395, Niphal de <i>pālāh</i>, « être distinct, merveilleusement fait »), jointe à l'adverbe <i>nôrāʾôt</i> (« de manière redoutable », rendu par Darby « d'une étrange et admirable manière »), relie l'adoration devant l'omniscience (v. 6) à l'émerveillement devant la formation de la créature humaine (v. 14).<span class="mot__label" style="margin-top:.9rem">Lecture retenue</span>H.B. Charles Jr. rattache l'émerveillement du verset 6 à la doxologie de Romains 11.33-⁠36 et voit au verset 14 un appel à la louange qui ancre l'identité de chaque être humain dans l'œuvre de son Créateur. Jean Calvin dénonce au verset 6 la folie de mesurer la science divine à la nôtre et célèbre aux versets 14 et 15 l'art incomparable de Dieu façonnant le corps dans l'obscurité du sein maternel, merveille qui arracha l'admiration même au médecin païen Galien (John Gill; Matthew Poole). Gill écarte au verset 14 la lecture de Cocceius sur l'élection (la jugeant étrangère au verset), mais ajoute secondairement une application christologique à la conception virginale du second Adam; cette extension dépasse le sens lexical immédiat et constitue une décision d'interprétation typologique.</p><ul class="mot__trad" aria-label="Traductions comparées"><li class="ecart"><b>S21</b> trop extraordinaire (v. 6) / une créature si merveilleuse, admirables (v. 14)</li><li><b>NEG79</b> merveilleuse (v. 6) / une créature si merveilleuse, admirables (v. 14)</li><li class="ecart"><b>Darby</b> trop merveilleuse (v. 6) / fait d'une étrange et admirable manière, merveilleuses (v. 14)</li><li><b>LSG</b> merveilleuse (v. 6) / une créature si merveilleuse, admirables (v. 14)</li><li class="ecart"><b>NBS</b> étonnante (v. 6) / fait de façon merveilleuse, étonnantes (v. 14)</li></ul></article><article class="mot" id="mot-5"><header class="mot__tete"><h3 class="mot__fr">éternité (en regard de : mauvaise voie)</h3><p class="mot__translit">ʿōlām (bĕderek ʿōlām, v. 24; en regard de derek-ʿōṣev)</p></header><p class="mot__sens"><span class="mot__label">Sens littéral</span>longue durée, antiquité, perpétuité (en regard de : douleur, peine, ou idole)</p><p class="mot__champ"><span class="mot__label">Lexique · Brown-Driver-Briggs (BDB, H5769 et H6090)</span>Selon BDB (H5769), <i>ʿōlām</i> désigne une durée dépassant l'horizon ordinaire, tournée soit vers le passé (« les sentiers anciens » de Jérémie 6.16), soit vers la perpétuité à venir : BDB classe expressément <i>derek ʿōlām</i> (Psaume 139.24) parmi les bénédictions durables de Dieu (« la voie qui subsiste à jamais », Septante <i>en hodō aiōnia</i>). Il s'oppose directement à <i>derek-ʿōṣev</i> au premier stique : BDB (H6090) range cette occurrence sous I. <i>ʿōṣev</i> (« douleur, peine », d'où « voie nuisible / de chagrin », Darby), tout en signalant l'homographe II. <i>ʿōṣev</i> (« idole », suivi par le Targum : « voie d'idolâtrie »).<span class="mot__label" style="margin-top:.9rem">Lecture retenue</span>H.B. Charles Jr. explique la « mauvaise voie » comme toute conduite qui attriste pécheressement Dieu ou autrui et souligne qu'on ne peut demander la conduite divine sans demander d'abord d'être sondé et éprouvé. Sur <i>derek-ʿōṣev</i>, Calvin, Poole et Gill retiennent d'abord la voie de peine, de chagrin ou d'injustice (Calvin juge « idole » trop étroit, tandis que Gill le mentionne aussi pour les convoitises idolâtres du cœur selon Ézéchiel 14.4). Sur <i>derek ʿōlām</i>, Gill, Spurgeon, Poole et Henry réunissent la « bonne ancienne voie » (Jérémie 6.16) et la voie perpétuelle menant à la vie éternelle, par contraste avec celle des méchants qui périt (Psaume 1.6), Gill l'orientant ultimement vers Christ; Calvin, plus sobre, préfère « tout au long du chemin de cette vie » sans exclure la vie à venir, et tous rejettent avec lui le sens rabbinique de « voie de la mort ». Le rattachement explicite à Christ chez Gill relève d'une décision d'interprétation canonique au-delà du lexique seul.</p><ul class="mot__trad" aria-label="Traductions comparées"><li><b>S21</b> la voie de l'éternité / une mauvaise voie</li><li><b>NEG79</b> la voie de l'éternité / une mauvaise voie</li><li class="ecart"><b>Darby</b> la voie éternelle / quelque voie de chagrin</li><li><b>LSG</b> la voie de l'éternité / une mauvaise voie</li><li class="ecart"><b>NBS</b> la voie de toujours / une voie mauvaise</li></ul></article></div>
+</article>
+<div class="divider" aria-hidden="true"><span>◆</span></div>
+<article class="section reveal" id="commentateurs">
+<header class="sec-head"><p class="kicker">Exposition baptiste réformée (1689)</p><h2 class="sec-title">Apports des commentateurs</h2><p class="ref">Psaume 139</p></header>
+<div class="grille"><div class="grille__tete"><p class="lead">La question interprétative centrale du Psaume 139 tient à l'unité entre ses trois premières strophes d'adoration (omniscience, omniprésence, création et providence, v. 1-⁠18) et la rupture apparente de sa dernière strophe (haine sainte des ennemis de Dieu et prière d'examen personnel, v. 19-⁠24). H.B. Charles Jr., en premier arrêt prioritaire de Niveau 1, ainsi que John Gill, C. H. Spurgeon, Jean Calvin, Matthew Poole et Matthew Henry convergent pour lire le psaume comme un tout théologique et pastoral indissociable : le Dieu qui connaît tout, est présent partout et façonne l'être humain dans le sein maternel est aussi le Dieu saint devant lequel toute hypocrisie s'effondre et auquel le croyant livre volontairement son cœur.</p></div><aside class="grille__marge grille__marge--collante"><nav class="sommaire" aria-label="Dans cette section"><p class="sommaire__titre">Dans cette section</p><ol><li><a href="#t1-psaume-139-1-6-l-omniscience-personnelle-qui-convainc-et-qui-garde"><span class="sommaire__ref">Psaume 139.1-⁠6</span><span class="sommaire__lib">L'omniscience personnelle qui convainc et qui garde</span></a></li><li><a href="#t2-psaume-139-7-12-l-omnipresence-de-l-esprit-du-sheol-jusqu-aux-tenebres"><span class="sommaire__ref">Psaume 139.7-⁠12</span><span class="sommaire__lib">L'omniprésence de l'Esprit, du shéol jusqu'aux ténèbres</span></a></li><li><a href="#t3-psaume-139-13-18-la-formation-dans-le-sein-maternel-et-le-livre-des-jours"><span class="sommaire__ref">Psaume 139.13-⁠18</span><span class="sommaire__lib">La formation dans le sein maternel et le livre des jours</span></a></li><li><a href="#t4-psaume-139-19-24-haine-sainte-sans-vengeance-privee-et-priere-d-examen"><span class="sommaire__ref">Psaume 139.19-⁠24</span><span class="sommaire__lib">Haine sainte sans vengeance privée et prière d'examen</span></a></li></ol></nav><details class="sources"><summary><span class="sources__niveau">Niveau 1</span>Sources réformées consultées : 16 ressources</summary><div class="sources__corps"><p>Niveau 1 : manuscrit expositif en ligne de H.B. Charles Jr. (Knowing The God Who Knows You) et commentaires intégraux de John Gill, C. H. Spurgeon (The Treasury of David), Jean Calvin, Matthew Henry (Commentary on the Whole Bible) et Matthew Poole sur le Psaume 139, ancrés dans la Confession baptiste de Londres de 1689</p><p>H.B. Charles Jr. couvre l'ensemble du Psaume 139 (suscription et v. 1 à 24) dans son manuscrit expositif intégral Knowing The God Who Knows You (Psalm 139) sur Blue Letter Bible (version révisée d'un manuscrit identique publié sur hbcharlesjr.com, où sa qualité d'auteur est confirmée); quelques aspects y restent survolés ou non traités : au v. 7, l'Esprit et la face sont regroupés sous l'omniprésence sans excursus pneumatologique; les v. 9-⁠12 sont exposés brièvement par paires sans discussion lexicale sur <i>yĕšûpēnî</i> (v. 11); les v. 14-⁠16 suivent une lecture strictement littérale et pastorale sans examen des variantes textuelles ni prolongement christologique ou ecclésiologique; le v. 24 n'aborde pas le champ lexical hébreu de <i>ʿōṣev</i> ni le sens ancien de <i>ʿōlām</i>. Aucun des quatre loci de discernement 1689 n'appelle de correction chez H.B. Charles Jr. sur ce psaume (seule sa brève mention de la résurrection corporelle au v. 18 touche à l'eschatologie, en plein accord avec 1689, ch. 31.2-⁠3). Les cinq commentateurs classiques couvrent tous intégralement les v. 1 à 24 : John Gill (Exposition of the Entire Bible, suscription et v. 1 à 24), C. H. Spurgeon (The Treasury of David, en isolant strictement son Introduction, son Titre et son Exposition propre sur les v. 1 à 24, à l'exclusion des Hints to Preachers et des Explanatory Notes and Quaint Sayings d'autres auteurs), Jean Calvin (Commentary on the Book of Psalms, corps propre de Calvin sur les v. 1 à 24 en cinq péricopes, en écartant toutes les notes éditoriales du traducteur James Anderson et en notant l'absence d'argument d'en-tête sur la suscription dans la page Bible Hub), Matthew Henry (Complete Commentary on the Whole Bible, version intégrale mhcw, suscription et v. 1 à 24 en trois sections) et Matthew Poole (Annotations upon the Holy Bible, argument et v. 1 à 24, la note sur « tu me connais » du v. 1 figurant en tête du v. 2 sur Bible Hub). Enfin, les 32 chapitres de la Confession baptiste de Londres de 1689 ont été vérifiés en ligne (avec étude détaillée des chapitres 2, 3, 4, 5, 13, 17, 19, 22, 31 et 32) : aucune preuve scripturaire de la Confession de 1689 ne cite directement le Psaume 139, si bien que les ancrages confessionnels relèvent d'un rattachement doctrinal explicite.</p><div class="table-wrap"><table class="mots"><thead><tr><th scope="col">Auteur</th><th scope="col">Ouvrage ou ressource</th><th scope="col">Réf.</th></tr></thead><tbody><tr><th scope="row"><span class="mot-fr">H.B. Charles Jr.</span></th><td><a href="https://www.blueletterbible.org/comm/charles_hb/sermons/psalms/knowing-the-god-who-knows-you-psalm-139.cfm" target="_blank" rel="noopener">Knowing The God Who Knows You (Psalm 139)</a></td><td>Ps 139.1-⁠24</td></tr><tr><th scope="row"><span class="mot-fr">John Gill</span></th><td><a href="https://biblehub.com/commentaries/gill/psalms/139.htm" target="_blank" rel="noopener">Exposition of the Entire Bible : Psalm 139</a></td><td>Ps 139.1-⁠24</td></tr><tr><th scope="row"><span class="mot-fr">C. H. Spurgeon</span></th><td><a href="https://biblehub.com/commentaries/tod/psalms/139.htm" target="_blank" rel="noopener">The Treasury of David : Psalm 139</a></td><td>Ps 139.1-⁠24</td></tr><tr><th scope="row"><span class="mot-fr">Jean Calvin</span></th><td><a href="https://biblehub.com/commentaries/calvin/psalms/139.htm" target="_blank" rel="noopener">Commentary on the Book of Psalms : Psalm 139</a></td><td>Ps 139.1-⁠24</td></tr><tr><th scope="row"><span class="mot-fr">Matthew Henry</span></th><td><a href="https://biblehub.com/commentaries/mhcw/psalms/139.htm" target="_blank" rel="noopener">Complete Commentary on the Whole Bible : Psalm 139</a></td><td>Ps 139.1-⁠24</td></tr><tr><th scope="row"><span class="mot-fr">Matthew Poole</span></th><td><a href="https://biblehub.com/commentaries/poole/psalms/139.htm" target="_blank" rel="noopener">Annotations upon the Holy Bible : Psalm 139</a></td><td>Ps 139.1-⁠24</td></tr><tr><th scope="row"><span class="mot-fr">Confession baptiste de Londres (1689)</span></th><td><a href="https://www.the1689confession.com/1689/chapter-2" target="_blank" rel="noopener">Chapter 2 : Of God and the Holy Trinity</a></td><td>1689, ch. 2</td></tr><tr><th scope="row"><span class="mot-fr">Confession baptiste de Londres (1689)</span></th><td><a href="https://www.the1689confession.com/1689/chapter-3" target="_blank" rel="noopener">Chapter 3 : Of God's Decree</a></td><td>1689, ch. 3</td></tr><tr><th scope="row"><span class="mot-fr">Confession baptiste de Londres (1689)</span></th><td><a href="https://www.the1689confession.com/1689/chapter-4" target="_blank" rel="noopener">Chapter 4 : Of Creation</a></td><td>1689, ch. 4</td></tr><tr><th scope="row"><span class="mot-fr">Confession baptiste de Londres (1689)</span></th><td><a href="https://www.the1689confession.com/1689/chapter-5" target="_blank" rel="noopener">Chapter 5 : Of Divine Providence</a></td><td>1689, ch. 5</td></tr><tr><th scope="row"><span class="mot-fr">Confession baptiste de Londres (1689)</span></th><td><a href="https://www.the1689confession.com/1689/chapter-13" target="_blank" rel="noopener">Chapter 13 : Of Sanctification</a></td><td>1689, ch. 13</td></tr><tr><th scope="row"><span class="mot-fr">Confession baptiste de Londres (1689)</span></th><td><a href="https://www.the1689confession.com/1689/chapter-17" target="_blank" rel="noopener">Chapter 17 : Of the Perseverance of the Saints</a></td><td>1689, ch. 17</td></tr><tr><th scope="row"><span class="mot-fr">Confession baptiste de Londres (1689)</span></th><td><a href="https://www.the1689confession.com/1689/chapter-19" target="_blank" rel="noopener">Chapter 19 : Of the Law of God</a></td><td>1689, ch. 19</td></tr><tr><th scope="row"><span class="mot-fr">Confession baptiste de Londres (1689)</span></th><td><a href="https://www.the1689confession.com/1689/chapter-22" target="_blank" rel="noopener">Chapter 22 : Of Religious Worship and the Sabbath Day</a></td><td>1689, ch. 22</td></tr><tr><th scope="row"><span class="mot-fr">Confession baptiste de Londres (1689)</span></th><td><a href="https://www.the1689confession.com/1689/chapter-31" target="_blank" rel="noopener">Chapter 31 : Of the State of Man After Death, and of the Resurrection of the Dead</a></td><td>1689, ch. 31</td></tr><tr><th scope="row"><span class="mot-fr">Confession baptiste de Londres (1689)</span></th><td><a href="https://www.the1689confession.com/1689/chapter-32" target="_blank" rel="noopener">Chapter 32 : Of the Last Judgement</a></td><td>1689, ch. 32</td></tr></tbody></table></div></div></details></aside><div class="grille__texte"><div class="body"><h3 class="intertitre" id="t1-psaume-139-1-6-l-omniscience-personnelle-qui-convainc-et-qui-garde"><span class="intertitre__ref">Psaume 139.1-⁠6</span>L'omniscience personnelle qui convainc et qui garde</h3><p>H.B. Charles Jr. présente le Psaume 139 comme une théologie appliquée (« truth for life ») dont le message central est qu'on ne peut se connaître soi-même avant de connaître son Dieu. Il montre que l'omniscience chantée aux versets 1 à 6 est « convaincante pour l'injuste et consolante pour le juste » (trad.) : au verset 2, il lit « de loin » au sens temporel (Dieu sait avant même que nous formions nos pensées); au verset 3, il souligne le sens de « vanner »; au verset 4, il rappelle notre responsabilité même pour les paroles non prononcées (Psaume 19.15, angl. 19.14); au verset 5, il retourne l'image militaire d'une ville assiégée en garde protectrice et en main posée pour favoriser, protéger et soutenir (Genèse 48.14, 17; Exode 33.22), avant de conclure au verset 6 par la doxologie (Romains 11.33-⁠36).</p><p>Les cinq commentateurs classiques confirment ce mouvement tout en apportant des nuances grammaticales précieuses. Calvin ouvre le psaume sur le renoncement total de David à l'hypocrisie devant celui qu'on ne peut tromper; Gill et Spurgeon rappellent que la métaphore de la « recherche » (v. 1) n'implique aucune ignorance préalable en Dieu. Sur « de loin » (v. 2), Poole (« depuis toute éternité ») et Gill rejoignent la lecture temporelle, tandis que Calvin préfère le sens spatial anti-épicurien : Dieu n'est pas relégué au ciel, indifférent aux affaires humaines. Gill note en outre que la connaissance des pensées démontre la divinité de Christ (Matthieu 9.3-⁠4; Hébreux 4.12). Au verset 5, Calvin (contre la Septante et le Syriaque) et Gill (contre les Kimchi) écartent explicitement la lecture « tu m'as façonné » pour retenir le siège (<i>ṣûr</i>), et le dialogue classique fait ressortir deux facettes complémentaires de la main posée : l'emprise souveraine et l'inspection stricte dont nul ne s'échappe (Calvin; Poole; premier temps de Spurgeon avec le prisonnier tenu par un officier), puis la garde bienveillante et paternelle envers les enfants de Dieu par la foi (Charles Jr.; Gill, qui rejette la main afflictive du Targum; second temps de Spurgeon; image du médecin prenant le pouls chez Henry).</p><h3 class="intertitre" id="t2-psaume-139-7-12-l-omnipresence-de-l-esprit-du-sheol-jusqu-aux-tenebres"><span class="intertitre__ref">Psaume 139.7-⁠12</span>L'omniprésence de l'Esprit, du shéol jusqu'aux ténèbres</h3><p>H.B. Charles Jr. relève que les deux questions rhétoriques du verset 7 appellent une réponse négative absolue : Dieu est pleinement présent partout, jamais en retard ni absent, vérité terrifiante pour le pécheur et consolante pour le fidèle. Au verset 8, ni la mort, ni la tombe, ni le séjour des morts n'offrent d'issue pour fuir celui qui règne sur la vie, la mort et l'éternité. Des confins de l'est jusqu'à l'ouest (v. 9-⁠10), la main de Dieu conduit et sa droite soutient (Deutéronome 33.27); dans les ténèbres de la nuit (v. 11-⁠12), Dieu ne perd jamais les siens (Psaume 23.4), ce qui ouvre un appel vers Christ, lumière du monde (Jean 8.12).</p><p>Sur le verset 7 (« loin de ton Esprit »), les commentateurs classiques offrent un spectre exégétique nuancé. John Gill examine trois options et tranche explicitement pour la troisième Personne de la Trinité, le Saint-Esprit qui procède du Père et du Fils et partage pleinement leur omniscience, leur omniprésence et leur immensité (tout en suggérant en option une référence christologique sur « ta face »). Matthew Poole place la troisième Personne en première option, à côté de « Dieu qui est Esprit » et de « l'intelligence de Dieu » (Ésaïe 40.13; Romains 11.34). Matthew Henry et Spurgeon insistent sur la présence spirituelle immédiate de Dieu qui est Esprit, tandis que Calvin adopte la position la plus restrictive : il entend « Esprit » comme l'intelligence et la connaissance de Dieu (en parallèle avec « face » = inspection), et prévient qu'on force ce verset en l'utilisant directement comme preuve de l'immensité de l'essence divine. Sur <i>šĕʾôl</i> (v. 8), tous s'accordent sur le sens premier de la tombe ou des profondeurs de la terre opposées au ciel (Poole; Calvin; Gill, qui préfère le tombeau où le Seigneur garde la poussière des saints jusqu'à la résurrection), mais Gill, Spurgeon et Henry ajoutent comme H.B. Charles Jr. que même le lieu des damnés demeure soumis à la présence judiciaire de Dieu (Spurgeon résume : béatitude au ciel, terreur en enfer). Au verset 10, Calvin souligne la puissance capable de rattraper et ramener le fugitif, là où H.B. Charles Jr. accentue la conduite secourable.</p><h3 class="intertitre" id="t3-psaume-139-13-18-la-formation-dans-le-sein-maternel-et-le-livre-des-jours"><span class="intertitre__ref">Psaume 139.13-⁠18</span>La formation dans le sein maternel et le livre des jours</h3><p>H.B. Charles Jr. montre l'articulation logique du verset 13 : la preuve que Dieu nous connaît et est avec nous est qu'il nous a faits. Dieu façonne aussi bien l'être intérieur (« mes reins ») que le corps, appelant chaque être humain à la louange et à fonder son identité dans son Créateur (v. 14). Aux versets 15 et 16, il insiste sur le fait que David reconnaît déjà la vie dès la conception : l'embryon informe (<i>unformed substance</i>) est sous le regard de Dieu, ce qui fonde bibliquement le caractère sacré de la vie humaine (Jérémie 1.5, contre l'avortement, le suicide et l'euthanasie) et la souveraineté de Dieu sur la naissance et la mort (« personne ne meurt avant son heure », trad.). Aux versets 17 et 18, les pensées précieuses et innombrables de Dieu débouchent sur une communion ininterrompue, tant au réveil matinal qu'au matin de la résurrection (en plein accord avec la Confession de 1689, ch. 31.2-⁠3).</p><p>Il importe ici de distinguer nettement le sens littéral embryonnaire des extensions secondaires proposées par deux commentateurs. Tous les auteurs lus (H.B. Charles Jr., Calvin, Poole, Henry, Gill et Spurgeon) établissent d'abord le sens littéral embryonnaire : Dieu siège en roi dans les reins (Calvin; Poole) et exécute dans le noir du sein maternel, comparé poétiquement aux profondeurs de la terre, une broderie incomparable (<i>rāqam</i>, v. 15) qui arracha l'admiration même à Galien (Gill; Poole); celui qui a conçu l'ouvrage en connaît tous les mouvements (Henry). Au verset 16, Calvin expose l'argument du plus grand au plus petit (connu à l'état d'embryon informe, a fortiori connu à l'âge adulte), défend le <i>ketiv</i> négatif <i>wĕlōʾ</i> sans correction et comprend le « livre » comme une figure de la connaissance parfaite de Dieu; Spurgeon et Poole y lisent le plan de l'architecte et le décret de la providence, Spurgeon avertissant avec sagesse de ne pas fonder une doctrine sur les seuls mots suppléés de la traduction anglaise devant la difficulté syntaxique du verset. Alors que H.B. Charles Jr., Calvin, Poole et Henry s'en tiennent au sens littéral embryonnaire, John Gill ajoute secondairement une extension christologique aux versets 14 et 15 (la conception virginale de Christ, second Adam, en renvoyant à Éphésiens 4.9), et C. H. Spurgeon prolonge les versets 15 et 16 vers la formation secrète de l'Église invisible, corps mystique de Christ dont les membres élus sont inscrits dans le livre de Dieu : conformément à une typologie contrôlée, ces lectures relèvent de l'extension canonique et non du sens grammatical immédiat. De même, sur le réveil du verset 18, tous reconnaissent le sens premier quotidien (auquel se tiennent Calvin, Poole et Henry), tandis que les trois voix baptistes (H.B. Charles Jr., Gill et Spurgeon) y joignent une portée eschatologique tournée vers la résurrection.</p><h3 class="intertitre" id="t4-psaume-139-19-24-haine-sainte-sans-vengeance-privee-et-priere-d-examen"><span class="intertitre__ref">Psaume 139.19-⁠24</span>Haine sainte sans vengeance privée et prière d'examen</h3><p>H.B. Charles Jr. souligne que le contraste abrupt du verset 19 constitue le point culminant du psaume, peut-être prononcé après une fausse accusation : celui qui est omniscient, omniprésent et tout-puissant est aussi parfaitement juste. Il précise que les versets 19 à 22 ne traduisent pas une vindicte personnelle mais une indignation juste dirigée contre les ennemis de Dieu, qui profanent son nom en violant le troisième commandement (v. 20). Aux versets 23 et 24, David se tourne alors du mal qui l'entoure vers le mal qui peut habiter en lui : à l'image du fondeur qui purifie le métal au creuset, il demande à Dieu d'examiner ses pensées anxieuses et de mettre au jour toute conduite qui attriste pécheressement Dieu ou autrui, car « nous manquons la conduite divine quand nous prions “conduis-moi” sans prier “sonde-moi” et “éprouve-moi” » (trad.).</p><p>Les commentateurs classiques convergent tous pour séparer radicalement cette haine sainte de toute vengeance privée. Gill note que le jugement des impies découle logiquement des perfections divines exposées aux versets 1 à 18, mais précise que les croyants ne haïssent pas les hommes comme créatures et prochains (que l'Évangile ordonne d'aimer, de bénir et pour lesquels il faut prier), mais uniquement en tant qu'ennemis de Dieu : « non leurs personnes, mais leurs œuvres » (trad.). Spurgeon formule la distinction classique entre l'amour de bienveillance (dû à tout être humain) et l'amour de complaisance (coupable envers le méchant) : haïr quelqu'un pour un tort personnel serait un péché, mais le sujet loyal ne peut fraterniser avec le traître à son Roi. Calvin dénonce notre penchant à ne nous émouvoir que de nos propres injures plutôt que de la majesté bafouée de Dieu, insiste pour que la haine vise les péchés plutôt que les personnes (envers qui nous devons chercher la paix et le bien autant que possible), et propose au verset 19 une lecture conditionnelle originale : les jugements de Dieu sur les impies servent d'instruction pour s'éloigner de leur compagnie. Matthew Henry résume cet équilibre par Psaume 101.3 (« le péché est haï et les pécheurs sont pleurés », trad.), et Poole souligne la rupture avec les hommes de sang pour ne pas partager leurs péchés ni leurs fléaux. Enfin, aux versets 23 et 24, Calvin, Gill et Henry rappellent que David ne prétend aucunement être sans péché (les saints dépendent toujours de la grâce gratuite, Calvin), mais désire connaître le pire de lui-même (Henry) afin que Dieu plie son omniscience au service de sa sanctification (Spurgeon). Aucun écart confessionnel avec la Confession de 1689 n'est à arbitrer chez H.B. Charles Jr. ni chez les commentateurs pédobaptistes consultés sur ce psaume.</p></div><p class="marge__titre">Indices du texte</p><ul class="points"><li><b>Psaume 139.1 et 23-⁠24.</b> L'inclusion exacte des mêmes verbes (<i>ḥāqar</i> « sonder » et <i>yādaʿ</i> « connaître »), passant du parfait constatatif (v. 1) aux six impératifs d'abandon (v. 23-⁠24), prouve que la méditation sur les attributs de Dieu culmine dans l'examen personnel du cœur.</li><li><b>Psaume 139.2-⁠5.</b> Les mérismes d'action (asseoir et lever, marcher et coucher), le verbe de vannage (<i>zērîtā</i>, v. 3) et la connaissance antérieure à la parole prononcée (v. 4) établissent une omniscience intime et complète, et non une simple observation extérieure.</li><li><b>Psaume 139.7-⁠12.</b> Les deux questions rhétoriques anaphoriques (v. 7), les extrêmes cosmiques (cieux et <i>šĕʾôl</i>, aurore et extrémité de la mer, ténèbres et lumière) ainsi que les imparfaits de certitude du verset 10 (<i>tanḥēnî</i>, <i>wĕtōʾḥăzēnî</i>) écartent toute possibilité de fuite hors de la présence active de Dieu.</li><li><b>Psaume 139.13-⁠16.</b> La conjonction causale emphatique <i>kî-ʾattāh</i> (v. 13) relie les deux strophes précédentes à l'œuvre créatrice; le vocabulaire concret du sein maternel, du tissage (<i>tĕsukkēnî</i>, <i>ruqqamtî</i>) et de l'embryon (<i>gālmî</i>, v. 16) fixe le sens littéral embryonnaire comme sens premier du passage.</li><li><b>Psaume 139.2 et 17.</b> L'emploi exclusif dans tout l'Ancien Testament du nom <i>rēaʿ</i> (H7454) met en vis-à-vis la pensée de l'homme percée par Dieu (<i>lĕrēʿî</i>, v. 2) et les pensées innombrables de Dieu envers son serviteur (<i>rēʿeykā</i>, v. 17), soudant l'architecture du psaume.</li><li><b>Psaume 139.20-⁠22.</b> Les griefs explicites du verset 20 (« parlent de toi d'une manière criminelle », « prennent ton nom pour mentir », « tes ennemis ») et l'interrogation du verset 21 (« ceux qui te haïssent ») attestent que l'opposition de David vise la rébellion contre Dieu, non une querelle privée.</li></ul></div></div>
+</article>
+<div class="divider" aria-hidden="true"><span>◆</span></div>
+<article class="section reveal" id="renvois">
+<header class="sec-head"><p class="kicker">Échos bibliques</p><h2 class="sec-title">Renvois et passages parallèles</h2><p class="ref">Huit passages</p></header>
+<p class="lead">Huit passages éclairent le texte.</p><div class="renvois"><article class="renvoi"><div class="renvoi__head"><span class="renvoi__ref">Jérémie 17.9-⁠10</span><span class="renvoi__tag">Parallèle direct</span></div><p class="renvoi__desc">« Le cœur est tortueux par-dessus tout, et il est méchant: Qui peut le connaître? Moi, l’Eternel, j’éprouve le cœur, je sonde les reins, Pour rendre à chacun selon ses voies, Selon le fruit de ses œuvres. » (NEG79). Ce texte reprend exactement les mêmes verbes (<i>ḥāqar</i> « sonder » et <i>bāḥan</i> « éprouver ») et les mêmes organes intérieurs (cœur et reins) que le Psaume 139.1, 13 et 23, expliquant pourquoi David confie l'examen de son cœur à Dieu seul.</p></article><article class="renvoi"><div class="renvoi__head"><span class="renvoi__ref">Job 10.8-⁠12</span><span class="renvoi__tag">Parallèle direct</span></div><p class="renvoi__desc">« Tu m’as revêtu de peau et de chair, Tu m’as tissé d’os et de nerfs; Tu m’as accordé ta grâce avec la vie, Tu m’as conservé par tes soins et sous ta garde. » (v. 11-⁠12, NEG79). Parallèle lexical direct du Psaume 139.13-⁠16 : Job emploie la forme verbale parallèle <i>tĕśōkĕkēnî</i> (II. <i>śākak</i>, H5526) pour décrire la formation du corps dans le sein maternel (relevé par BDB, Gill et Poole).</p></article><article class="renvoi"><div class="renvoi__head"><span class="renvoi__ref">Jérémie 1.5</span><span class="renvoi__tag">Parallèle direct</span></div><p class="renvoi__desc">« Avant que je t’aie formé dans le ventre de ta mère, je te connaissais, et avant que tu sois sorti de son sein, je t’avais consacré, je t’avais établi prophète des nations. » (NEG79). Confirme la connaissance personnelle et le dessein préalable de Dieu dès avant la naissance, en accord avec le Psaume 139.13-⁠16 (cité par H.B. Charles Jr. pour le caractère sacré de la vie humaine).</p></article><article class="renvoi"><div class="renvoi__head"><span class="renvoi__ref">Amos 9.2-⁠3</span><span class="renvoi__tag">Parallèle direct</span></div><p class="renvoi__desc">« S’ils pénètrent dans le séjour des morts, Ma main les en arrachera; S’ils montent aux cieux, Je les en ferai descendre. S’ils se cachent au sommet du Carmel, Je les y chercherai et je les saisirai; S’ils se dérobent à mes regards dans le fond de la mer, Là j’ordonnerai au serpent de les mordre. » (NEG79). Même polarité cosmique que le Psaume 139.7-⁠10 (séjour des morts, cieux et mer), appliquée au jugement des rebelles : ce contraste illustre le double effet de l'omniprésence souligné par H.B. Charles Jr. et Spurgeon.</p></article><article class="renvoi"><div class="renvoi__head"><span class="renvoi__ref">Hébreux 4.12-⁠13</span><span class="renvoi__tag">Lien thématique</span></div><p class="renvoi__desc">« Nulle créature n’est cachée devant lui, mais tout est nu et découvert aux yeux de celui à qui nous devons rendre compte. » (v. 13, NEG79). Déploie dans la Nouvelle Alliance la transparence absolue devant le regard de Dieu (Psaume 139.1-⁠6, 11-⁠12) et l'action pénétrante de sa Parole sur les pensées du cœur (cité par H.B. Charles Jr., par Gill et par la Confession de 1689, ch. 2.2).</p></article><article class="renvoi"><div class="renvoi__head"><span class="renvoi__ref">Romains 11.33</span><span class="renvoi__tag">Lien thématique</span></div><p class="renvoi__desc">« O profondeur de la richesse, de la sagesse et de la science de Dieu! Que ses jugements sont insondables, et ses voies incompréhensibles! » (NEG79). Cette doxologie apostolique répond directement à l'émerveillement du psalmiste devant une connaissance trop élevée et des pensées innombrables (Psaume 139.6, 17-⁠18; rapproché par H.B. Charles Jr. et cité en 1689, ch. 3.7).</p></article><article class="renvoi"><div class="renvoi__head"><span class="renvoi__ref">Jean 21.17</span><span class="renvoi__tag">Lien thématique</span></div><p class="renvoi__desc">« Et il lui répondit: Seigneur, tu sais toutes choses, tu sais que je t’aime. » (NEG79). La confession de Pierre applique pleinement à Jésus-Christ l'omniscience qui scrute le cœur (Psaume 139.1-⁠4), montrant que le Dieu qui sonde David se révèle personnellement dans le Fils incarné.</p></article><article class="renvoi"><div class="renvoi__head"><span class="renvoi__ref">Apocalypse 2.23</span><span class="renvoi__tag">Citation ou allusion</span></div><p class="renvoi__desc">« et toutes les Eglises connaîtront que je suis celui qui sonde les reins et les cœurs, et je rendrai à chacun de vous selon ses œuvres. » (NEG79). Allusion directe au motif de l'hébreu massorétique de Jérémie 17.10 et à son arrière-plan lexical dans le Psaume 139.1, 13 et 23 (les « reins » et le « cœur » scrutés par l'Éternel), formulée ici en grec par le Christ glorifié. Dans le contexte source de l'Ancien Testament, sonder les reins et le cœur est la prérogative exclusive de l'Éternel; le Ressuscité s'approprie ce titre divin en accomplissement christologique pour manifester sa pleine divinité et purifier ses Églises.</p></article></div>
+</article>
+<div class="divider" aria-hidden="true"><span>◆</span></div>
+<article class="section reveal" id="themes">
+<header class="sec-head"><p class="kicker">Doctrine</p><h2 class="sec-title">Thèmes théologiques</h2><p class="ref">Cinq axes</p></header>
+<p class="lead">Pour chaque thème, ce que le texte affirme, puis ce qu'il demande à l'assemblée.</p><div class="themes"><section class="theme"><h3 class="theme__title">La connaissance totale et personnelle de l'Éternel</h3><div class="theme__grid"><div class="theme__part"><p class="theme__label">Dans le texte</p><p>L'Éternel sonde et connaît David dans tous ses mouvements (« quand je m'assieds et quand je me lève », « quand je marche et quand je me couche », v. 2-⁠3), pénètre de loin sa pensée et connaît la parole avant qu'elle soit sur sa langue (v. 4); il l'entoure par derrière et par devant et pose sa main sur lui dans une science trop élevée pour être saisie (v. 5-⁠6).</p></div><div class="theme__part"><p class="theme__label">Ancrage doctrinal</p><p>Théologie propre (omniscience et incompréhensibilité de Dieu) : rattachement à la Confession baptiste de Londres de 1689 (ch. 2.1-⁠2, Dieu est incompréhensible, tout est nu et manifeste devant lui, et sa connaissance est infinie, infaillible et indépendante de la créature; ch. 32.1, compte rendu de toutes les pensées, paroles et actions devant le tribunal de Christ). H.B. Charles Jr. montre que cette connaissance convainc l'injuste et console le juste; Calvin, Gill et Spurgeon rappellent qu'elle rend vaine toute hypocrisie tout en gardant les croyants sous la main protectrice de Dieu.</p></div><div class="theme__part"><p class="theme__label">Révélation progressive</p><p>Confessée par David sous l'alliance mosaïque et davidique, la connaissance divine des cœurs trouve son plein accomplissement dans la Nouvelle Alliance en Jésus-Christ, qui discerne les pensées (Matthieu 9.3-⁠4, relevé par Gill), reçoit la confession « Seigneur, tu sais toutes choses » (Jean 21.17) et revendique le titre de celui qui sonde les reins et les cœurs (Apocalypse 2.23).</p></div><div class="theme__part theme__part--app"><p class="theme__label">Pour votre assemblée</p><p>Loi et Évangile : selon la Loi, savoir que Dieu connaît jusqu'à nos pensées et nos paroles non prononcées (v. 2-⁠4) renverse toute propre justice et toute dissimulation; selon l'Évangile, le croyant uni à Christ découvre que celui qui le connaît sans reste pose sur lui une main de grâce qui le garde et le soutient (v. 5), libérant l'assemblée de l'hypocrisie pour une adoration vraie.</p></div></div></section><section class="theme"><h3 class="theme__title">La présence incontournable de Dieu en tout lieu et dans la nuit</h3><div class="theme__grid"><div class="theme__part"><p class="theme__label">Dans le texte</p><p>David ne peut aller nulle part loin de l'Esprit ni fuir loin de la face de l'Éternel (v. 7) : aux cieux comme au séjour des morts, aux ailes de l'aurore comme à l'extrémité de la mer, sa main conduit et sa droite saisit (v. 8-⁠10), et même les ténèbres ne sont pas obscures pour lui, car « la nuit brille comme le jour » (v. 11-⁠12).</p></div><div class="theme__part"><p class="theme__label">Ancrage doctrinal</p><p>Théologie propre (immensité, spiritualité pure et Trinité) et persévérance des saints : rattachement à la Confession baptiste de Londres de 1689 (ch. 2.1, Dieu est très pur esprit et immense; ch. 2.3, la Trinité, où le Saint-Esprit procède du Père et du Fils dans une essence indivisée, fonde toute communion avec Dieu, en regard de la lecture pneumatologique du v. 7 chez Gill et Poole; ch. 17.1, même lorsque la lumière sensible de Dieu semble obscurcie, Dieu demeure le même et garde les siens; ch. 31.1, présence judiciaire ou bienheureuse après la mort).</p></div><div class="theme__part"><p class="theme__label">Révélation progressive</p><p>Sous l'ancienne alliance, la présence d'alliance de Dieu se manifestait au sanctuaire sans jamais y être confinée (1 Rois 8.27; Amos 9.2-⁠3). Dans la Nouvelle Alliance, cette présence atteint son sommet en Christ Emmanuel, lumière du monde (Jean 8.12, cité par H.B. Charles Jr.), et par l'habitation permanente du Saint-Esprit dans les croyants et dans l'Église jusqu'à la communion sans ombre du siècle à venir.</p></div><div class="theme__part theme__part--app"><p class="theme__label">Pour votre assemblée</p><p>Loi et Évangile : la présence universelle de Dieu dénonce l'athéisme pratique (Spurgeon) et l'illusion que l'obscurité cache la désobéissance (Loi); dans l'Évangile, elle assure au croyant éprouvé ou isolé que même dans la nuit la plus épaisse (v. 11-⁠12), la droite de son Sauveur le saisit et le conduit avec fidélité.</p></div></div></section><section class="theme"><h3 class="theme__title">La formation dans le sein maternel et le dessein souverain sur les jours</h3><div class="theme__grid"><div class="theme__part"><p class="theme__label">Dans le texte</p><p>C'est l'Éternel qui a formé les reins de David et l'a tissé dans le sein de sa mère (v. 13), en faisant de lui « une créature si merveilleuse » (v. 14); son corps n'était pas caché dans le secret, les yeux de Dieu le voyaient lorsqu'il n'était qu'une masse informe, et sur son livre étaient inscrits tous les jours qui lui étaient destinés avant qu'aucun n'existe (v. 15-⁠16), si bien que ses pensées sont innombrables et qu'au réveil David est encore avec lui (v. 17-⁠18).</p></div><div class="theme__part"><p class="theme__label">Ancrage doctrinal</p><p>Création, décret éternel et providence : rattachement à la Confession baptiste de Londres de 1689 (ch. 3.1-⁠2, 7, Dieu a décrété de toute éternité tout ce qui arrive par son conseil très sage, suscitant louange, révérence et humilité; ch. 4.1-⁠2, création trinitaire et dignité de l'être humain créé à l'image de Dieu; ch. 5.1-⁠2, 7, providence souveraine qui gouverne toutes choses sans abolir les causes secondes, telles que la gestation maternelle, et veille spécialement sur son Église; ch. 31.2-⁠3, résurrection corporelle, en écho à l'application eschatologique du v. 18 chez H.B. Charles Jr., Gill et Spurgeon).</p></div><div class="theme__part"><p class="theme__label">Révélation progressive</p><p>Fondée dans le récit de la création (Genèse 1-⁠2) et partagée avec la sagesse et la prophétie de l'Ancien Testament (Job 10.8-⁠12; Jérémie 1.5), cette souveraineté créatrice s'accomplit dans la Nouvelle Alliance en Christ, Médiateur de la création qui a lui-même revêtu une vraie nature humaine dans le sein d'une mère pour racheter les élus et les éveiller un jour à la résurrection corporelle.</p></div><div class="theme__part theme__part--app"><p class="theme__label">Pour votre assemblée</p><p>Loi et Évangile : recevoir de Dieu son existence et le nombre de ses jours fonde le respect inconditionnel de la vie humaine dès la conception (H.B. Charles Jr.) et condamne autant l'orgueil d'autonomie que le mépris de l'œuvre du Créateur (Loi). Par l'Évangile, le croyant se repose sur les pensées de paix d'un Père souverain (Gill; Henry) plutôt que sur un hasard impersonnel (Spurgeon), et lui consacre ses jours dans la gratitude.</p></div></div></section><section class="theme"><h3 class="theme__title">La sainteté de Dieu et le zèle loyal face aux ennemis de son nom</h3><div class="theme__grid"><div class="theme__part"><p class="theme__label">Dans le texte</p><p>David prie Dieu contre le méchant, ordonne aux « hommes de sang » de s'éloigner de lui parce qu'ils parlent de Dieu d'une manière criminelle et prennent son nom pour mentir en ennemis de Dieu (v. 19-⁠20), et affirme haïr d'une parfaite haine ceux qui haïssent l'Éternel et s'élèvent contre lui (v. 21-⁠22).</p></div><div class="theme__part"><p class="theme__label">Ancrage doctrinal</p><p>Justice de Dieu et perpétuité de la loi morale : rattachement à la Confession baptiste de Londres de 1689 (ch. 2.1, Dieu est très juste et redoutable dans ses jugements, haïssant tout péché; ch. 19.5, la loi morale, incluant le troisième commandement violé au v. 20, oblige à jamais tous les hommes par l'autorité du Dieu Créateur; ch. 32.1-⁠2, rétribution finale des méchants qui rejettent Dieu et l'Évangile). H.B. Charles Jr., Calvin, Gill, Spurgeon et Henry écartent unanimement toute vengeance privée et distinguent le zèle contre les œuvres impies de l'amour de bienveillance dû au prochain.</p></div><div class="theme__part"><p class="theme__label">Révélation progressive</p><p>Sous l'alliance davidique, le roi oint exerçait l'autorité publique d'Israël contre les ennemis déclarés du peuple de Dieu; dans la Nouvelle Alliance, la vengeance finale est entièrement remise à Christ au jour du jugement, et l'Église, sans glaive civil, unit la fermeté contre le péché et le blasphème à l'amour de bienveillance, au bien fait au prochain et à la prière pour ses ennemis (comme le souligne Gill d'après l'Évangile).</p></div><div class="theme__part theme__part--app"><p class="theme__label">Pour votre assemblée</p><p>Loi et Évangile : la Loi expose la gravité du blasphème et interdit toute complaisance envers le mal (Spurgeon), tandis que l'Évangile rappelle aux croyants qu'ils étaient eux-mêmes ennemis de Dieu avant d'être réconciliés par la croix. L'assemblée est appelée à une loyauté résolue envers la gloire de Dieu qui hait le péché, pleure sur le pécheur (Henry) et refuse toute vendetta personnelle (Calvin).</p></div></div></section><section class="theme"><h3 class="theme__title">L'examen du cœur par Dieu et la marche sur la voie de l'éternité</h3><div class="theme__grid"><div class="theme__part"><p class="theme__label">Dans le texte</p><p>David retourne l'enquête vers lui-même et supplie Dieu : « Sonde-moi, ô Dieu, et connais mon cœur! Eprouve-moi, et connais mes pensées! Regarde si je suis sur une mauvaise voie, Et conduis-moi sur la voie de l'éternité! » (v. 23-⁠24).</p></div><div class="theme__part"><p class="theme__label">Ancrage doctrinal</p><p>Sanctification progressive, providence disciplinaire et troisième usage de la loi morale : rattachement à la Confession baptiste de Londres de 1689 (ch. 5.5, la providence découvre aux croyants les corruptions cachées de leurs cœurs pour les humilier et les rendre vigilants; ch. 13.1-⁠3, sanctification réelle mais imparfaite en cette vie par la Parole et l'Esprit; ch. 19.6-⁠7, la loi morale, loin de condamner le croyant justifié, lui sert de règle de vie pour s'examiner, haïr le péché, voir son besoin de Christ et marcher librement par l'Esprit en accord avec la grâce de l'Évangile).</p></div><div class="theme__part"><p class="theme__label">Révélation progressive</p><p>Conscient de la faiblesse du cœur humain (Jérémie 17.9-⁠10), David appelle une conduite divine qui annonce la promesse de la Nouvelle Alliance où Dieu met son Esprit dans les siens pour les faire marcher dans ses lois (Ézéchiel 36.27, cité en 1689, ch. 19.7). Cette prière trouve sa plénitude en Christ, chemin véritable vers la vie éternelle (Gill), dont l'Esprit poursuit la sanctification des rachetés jusqu'à la gloire.</p></div><div class="theme__part theme__part--app"><p class="theme__label">Pour votre assemblée</p><p>Loi et Évangile : loin du moralisme ou d'une prétention à l'impeccabilité (Calvin; Gill), la grâce déjà reçue en Christ donne au croyant le courage de vouloir « connaître le pire de lui-même » (Henry) sans craindre la condamnation. Selon le troisième usage de la loi morale (1689, ch. 19.6-⁠7), le chrétien se soumet volontairement à la Parole et à l'Esprit qui sondent ses pensées et déracinent toute voie de chagrin ou d'idole (v. 23-⁠24), afin d'être conduit avec joie sur la voie qui demeure à jamais.</p></div></div></section></div>
+</article>
+<div class="divider" aria-hidden="true"><span>◆</span></div>
+<article class="section section--conclusion reveal" id="reflexion">
+<header class="sec-head"><p class="kicker">Vers la chaire</p><h2 class="sec-title">Pistes de réflexion</h2><p class="ref">Sept questions</p></header>
+<p class="lead">Non des réponses toutes faites, mais les tensions que la prédication devra tenir.</p><ol class="questions"><li>Comment prêcher l'omniscience (v. 1-⁠6) et l'omniprésence (v. 7-⁠12) pour qu'elles produisent à la fois la conviction salutaire qui dépouille l'hypocrisie (Calvin; H.B. Charles Jr.) et la consolation profonde du croyant gardé par la main paternelle de Dieu (v. 5, 10)?</li><li>Au verset 7, les commentateurs réformés lisent « ton Esprit » de manière nuancée, entre la troisième Personne de la Trinité (Gill; Poole) et l'intelligence ou le regard de Dieu (Calvin). Comment respecter la sobriété grammaticale du psaume tout en situant cette présence dans la révélation trinitaire de la Nouvelle Alliance?</li><li>Aux versets 13 à 16, comment exposer clairement le sens littéral embryonnaire et ses implications sur le caractère sacré de la vie humaine dès la conception (H.B. Charles Jr.), sans confondre ce sens premier avec les prolongements christologiques ou ecclésiologiques secondaires (Gill; Spurgeon) ni surcharger la syntaxe délicate du verset 16 (Spurgeon)?</li><li>Au verset 17, les versions françaises divergent sur <i>yāqĕrû</i> entre « impénétrables » (NEG79, S21, LSG, NBS) et « précieuses » (Darby). Comment tenir ensemble la transcendance de la sagesse divine et la bonté personnelle des pensées de Dieu envers les siens pour mener l'assemblée à la doxologie plutôt qu'à l'inquiétude?</li><li>Le changement brusque du verset 19 déroute souvent les auditeurs contemporains, tentés d'esquiver les versets 19 à 22. Comment présenter cette « parfaite haine » comme une loyauté envers la sainteté de Dieu face au blasphème (v. 20), tout en excluant fermement la vengeance privée et en maintenant l'amour de bienveillance envers les pécheurs (Calvin; Gill; Spurgeon; Henry)?</li><li>L'inclusion entre le verset 1 (« tu me sondes ») et le verset 23 (« Sonde-moi ») retourne la vigilance du mal extérieur vers le cœur même du croyant (H.B. Charles Jr.; Spurgeon). Comment prêcher cet appel à l'examen de soi selon le troisième usage de la loi morale (1689, ch. 19.6-⁠7) sans verser dans l'introspection morbide ni dans le moralisme?</li><li>Au verset 24, comment articuler le rejet de toute « mauvaise voie » ou « voie de chagrin » (<i>derek-ʿōṣev</i>) et la supplication d'être conduit sur « la voie de l'éternité » (<i>derek ʿōlām</i>) afin que la sanctification apparaisse comme l'œuvre fidèle de Dieu en Christ plutôt qu'un effort autonome?</li></ol>
+</article>
+
+</main>
+
+<footer class="footer">
+  <p class="footer__church">André-Guy Bruneau</p>
+  <p class="footer__line">Recherche exégétique (baptiste réformée · 1689) · Psaume 139 · 14 décembre 2026</p>
+  <p class="footer__line">Citations bibliques : Nouvelle Édition de Genève 1979 (NEG)</p>
+  <p class="footer__line"><a href="Recherche-Reformee-Psaume-139.pdf" target="_blank" rel="noopener">Version PDF&nbsp;↗</a></p>
+  <p class="footer__sdg">Soli Deo Gloria</p>
+</footer>
+
+<script>
+  // Barre de progression de lecture
+  var progress = document.getElementById('progress');
+  var navProgress = document.getElementById('navProgress');
+  var nav = document.getElementById('nav');
+  var hero = document.getElementById('hero');
+
+  function onScroll(){
+    var h = document.documentElement;
+    var max = h.scrollHeight - h.clientHeight;
+    var pct = max > 0 ? (h.scrollTop || document.body.scrollTop) / max * 100 : 0;
+    progress.style.width = pct + '%';
+    if (navProgress) navProgress.style.width = pct + '%';
+  }
+  window.addEventListener('scroll', onScroll, {passive:true});
+  onScroll();
+
+  // Apparition de la navigation après le hero
+  if ('IntersectionObserver' in window){
+    var navObs = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if (e.isIntersecting) nav.classList.remove('show');
+        else nav.classList.add('show');
+      });
+    }, {rootMargin:'-70px 0px 0px 0px'});
+    navObs.observe(hero);
+
+    // Révélation au défilement
+    var revObs = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if (e.isIntersecting){ e.target.classList.add('in'); revObs.unobserve(e.target); }
+      });
+    }, {rootMargin:'0px 0px -12% 0px'}); // pas de threshold : une section plus haute que 8 écrans n'atteindrait jamais 12 %
+    document.querySelectorAll('.reveal').forEach(function(el){ revObs.observe(el); });
+
+    // Section en cours : lien de navigation marqué (classe « actif », mise en forme par la page)
+    var liens = {};
+    document.querySelectorAll('.nav__links a').forEach(function(a){ liens[a.getAttribute('href').slice(1)] = a; });
+    var secObs = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        var a = liens[e.target.id];
+        if (!e.isIntersecting || !a) return;
+        Object.keys(liens).forEach(function(k){ liens[k].classList.remove('actif'); liens[k].removeAttribute('aria-current'); });
+        a.classList.add('actif'); a.setAttribute('aria-current', 'location');
+        var barre = a.parentNode;
+        barre.scrollLeft = a.offsetLeft - (barre.clientWidth - a.offsetWidth) / 2;
+      });
+    }, {rootMargin:'-40% 0px -55% 0px'});
+    document.querySelectorAll('main > article[id]').forEach(function(s){ secObs.observe(s); });
+
+    // Intertitre en cours : entrée du sommaire local marquée (classe « actif »)
+    var entrees = {};
+    document.querySelectorAll('.sommaire a').forEach(function(a){ entrees[a.getAttribute('href').slice(1)] = a; });
+    var titObs = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if (!e.isIntersecting) return;
+        Object.keys(entrees).forEach(function(k){ entrees[k].classList.remove('actif'); });
+        entrees[e.target.id].classList.add('actif');
+      });
+    }, {rootMargin:'0px 0px -70% 0px'});
+    document.querySelectorAll('.intertitre[id]').forEach(function(t){ if (entrees[t.id]) titObs.observe(t); });
+  } else {
+    document.querySelectorAll('.reveal').forEach(function(el){ el.classList.add('in'); });
+  }
+</script>
+</body>
+</html>

@@ -1,0 +1,1433 @@
+<!doctype html>
+<html lang="fr-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Notes de prédication expositive : Psaume 139 — Connaître le Dieu qui nous sonde et nous conduit</title>
+<meta name="description" content="Notes de prédication expositive verset par verset sur Psaume 139 (NEG79).">
+<meta name="author" content="André-Guy Bruneau">
+<style>
+:root {
+  --navy: #1a2a40;
+  --navy-deep: #121e30;
+  --gold: #b8893a;
+  --gold-text: #8c6320;
+  --gold-soft: #e2cfa9;
+  --ink: #1b1b1b;
+  --ink-soft: #3a3f46;
+  --muted: #525860;
+  --page-bg: #f4f1ea;
+  --sheet-bg: #ffffff;
+  --surface-tint: #f8f6f1;
+  --rule: #d8dce2;
+  --rule-warm: #e2d7c3;
+
+  --note-bg: #f2f4f9;
+  --note-border: #1a2a40;
+  --scripture-bg: #f6f2e9;
+  --scripture-border: #b8893a;
+  --apply-bg: #fbf8f0;
+  --apply-border: #b8893a;
+  --prayer-bg: #f3f6f4;
+  --prayer-border: #2c5545;
+  --prayer-title: #214537;
+  --transition-bg: #fcfaf5;
+  --heb-ink: #1a2a40;
+  --badge-bg: #f7efe0;
+  --badge-border: #dfcaa1;
+  --badge-ink: #7f5719;
+  --shadow-sheet: 0 2px 14px rgba(26, 42, 64, 0.06);
+  --shadow-bar: 0 1px 8px rgba(26, 42, 64, 0.08);
+
+  --font-serif: "Cambria", "Charter", "Iowan Old Style", "Times New Roman", "DejaVu Serif", serif;
+  --font-sans: "Segoe UI", -apple-system, BlinkMacSystemFont, "Helvetica Neue", "DejaVu Sans", sans-serif;
+  --scale: 1;
+  --topbar-h: 54px;
+  --sidebar-w: 286px;
+}
+
+html[data-theme="dark"] {
+  --navy: #e5c687;
+  --navy-deep: #f0d7a3;
+  --gold: #d99b43;
+  --gold-text: #e6b15c;
+  --gold-soft: rgba(217, 155, 67, 0.35);
+  --ink: #efece6;
+  --ink-soft: #ccc6bc;
+  --muted: #a6a097;
+  --page-bg: #0f1114;
+  --sheet-bg: #171a1f;
+  --surface-tint: #1e2228;
+  --rule: #2d333d;
+  --rule-warm: #3b3429;
+
+  --note-bg: #1c222e;
+  --note-border: #6c8bb8;
+  --scripture-bg: #221e17;
+  --scripture-border: #d99b43;
+  --apply-bg: #231f16;
+  --apply-border: #d99b43;
+  --prayer-bg: #18231f;
+  --prayer-border: #5ba086;
+  --prayer-title: #86ccb1;
+  --transition-bg: #1c1a16;
+  --heb-ink: #f0c97e;
+  --badge-bg: #272116;
+  --badge-border: #594423;
+  --badge-ink: #ebbc6c;
+  --shadow-sheet: 0 4px 20px rgba(0, 0, 0, 0.45);
+  --shadow-bar: 0 2px 12px rgba(0, 0, 0, 0.5);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+  background: var(--page-bg);
+}
+
+body {
+  margin: 0;
+  background: var(--page-bg);
+  color: var(--ink);
+  font-family: var(--font-serif);
+  font-size: calc(18px * var(--scale));
+  line-height: 1.66;
+  overflow-x: clip;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.ic {
+  width: 1.05em;
+  height: 1.05em;
+  flex: none;
+  display: inline-block;
+  vertical-align: -0.16em;
+}
+.ic-sm { width: 0.92em; height: 0.92em; }
+
+a { color: var(--navy); text-decoration: none; }
+a:focus-visible, button:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+.lutrin-bar {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  height: var(--topbar-h);
+  background: var(--sheet-bg);
+  border-bottom: 1px solid var(--rule);
+  box-shadow: var(--shadow-bar);
+  font-family: var(--font-sans);
+}
+.lutrin-bar__inner {
+  max-width: 1320px;
+  height: 100%;
+  margin: 0 auto;
+  padding: 0 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.lutrin-bar__left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+.lutrin-bar__brand {
+  font-weight: 700;
+  font-size: 14.5px;
+  color: var(--navy);
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.lutrin-bar__sub {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--gold-text);
+  border-left: 1px solid var(--rule);
+  padding-left: 10px;
+  white-space: nowrap;
+}
+.lutrin-bar__tools {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.tool-group {
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid var(--rule);
+  border-radius: 6px;
+  overflow: hidden;
+  background: var(--surface-tint);
+}
+.tool-btn {
+  appearance: none;
+  border: 1px solid var(--rule);
+  background: var(--surface-tint);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1;
+  padding: 7px 10px;
+  border-radius: 6px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+.tool-btn[hidden] { display: none; }
+.tool-group .tool-btn { border: 0; border-radius: 0; padding: 7px 9px; }
+.tool-group .tool-btn + .tool-btn { border-left: 1px solid var(--rule); }
+.tool-btn:hover {
+  border-color: var(--gold);
+  background: var(--scripture-bg);
+  color: var(--navy);
+}
+.tool-btn[aria-pressed="true"] {
+  background: var(--navy);
+  color: #ffffff;
+  border-color: var(--navy);
+}
+html[data-theme="dark"] .tool-btn[aria-pressed="true"] { color: #14171c; }
+.tool-btn--toc { display: none; }
+.tool-btn--scripture {
+  border-color: var(--badge-border);
+  background: var(--badge-bg);
+  color: var(--badge-ink);
+}
+.tool-btn--scripture:hover {
+  border-color: var(--gold);
+  background: var(--scripture-bg);
+}
+
+.ic-sun, .lbl-light { display: none; }
+html[data-theme="dark"] .ic-moon,
+html[data-theme="dark"] .lbl-dark { display: none; }
+html[data-theme="dark"] .ic-sun,
+html[data-theme="dark"] .lbl-light { display: inline-block; }
+.nowrap { white-space: nowrap; }
+
+.read-progress {
+  position: absolute;
+  left: 0;
+  bottom: -1px;
+  height: 2.5px;
+  width: 0;
+  background: linear-gradient(90deg, var(--gold), var(--navy));
+  transition: width 0.08s linear;
+  pointer-events: none;
+}
+
+.layout {
+  max-width: 1320px;
+  margin: 0 auto;
+  padding: 24px 20px 56px;
+  display: grid;
+  grid-template-columns: var(--sidebar-w) minmax(0, 1fr);
+  gap: 28px;
+  align-items: start;
+}
+
+.sidebar {
+  position: sticky;
+  top: calc(var(--topbar-h) + 18px);
+  max-height: calc(100vh - var(--topbar-h) - 36px);
+  overflow-y: auto;
+  scrollbar-width: thin;
+  background: var(--sheet-bg);
+  border: 1px solid var(--rule);
+  border-top: 3px solid var(--navy);
+  border-radius: 8px;
+  padding: 14px 12px 16px;
+  box-shadow: var(--shadow-sheet);
+  font-family: var(--font-sans);
+}
+.sidebar__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 6px 10px;
+  margin-bottom: 8px;
+  border-bottom: 1px solid var(--rule);
+}
+.sidebar__title {
+  margin: 0;
+  font-size: 11.5px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--gold-text);
+}
+.sidebar__close {
+  display: none;
+  appearance: none;
+  border: 1px solid var(--rule);
+  background: transparent;
+  color: var(--ink);
+  border-radius: 5px;
+  padding: 4px;
+  cursor: pointer;
+}
+.toc-list { list-style: none; margin: 0; padding: 0; }
+.toc-group + .toc-group {
+  margin-top: 6px;
+  padding-top: 6px;
+  border-top: 1px solid var(--rule);
+}
+.toc-link {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 6px;
+  padding: 5px 8px;
+  border-left: 2.5px solid transparent;
+  border-radius: 0 5px 5px 0;
+  color: var(--ink-soft);
+  transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+.toc-link:hover { background: var(--surface-tint); color: var(--navy); }
+.toc-link--major {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--navy);
+  line-height: 1.32;
+}
+.toc-time {
+  flex: none;
+  font-size: 11px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: var(--gold-text);
+}
+.toc-sub { list-style: none; margin: 2px 0 0; padding: 0 0 0 8px; }
+.toc-link--sub {
+  font-size: 12.2px;
+  font-weight: 500;
+  line-height: 1.35;
+  padding: 3.5px 8px;
+  color: var(--muted);
+}
+.toc-sub--trinity { color: var(--navy); font-weight: 600; }
+.toc-sub--application { color: var(--gold-text); font-weight: 600; }
+.toc-sub--prayer { color: var(--prayer-title); font-weight: 600; }
+.toc-link.is-active {
+  border-left-color: var(--gold);
+  background: var(--scripture-bg);
+  color: var(--navy);
+  font-weight: 700;
+}
+.toc-backdrop { display: none; }
+
+.sheet {
+  background: var(--sheet-bg);
+  border: 1px solid var(--rule);
+  border-radius: 8px;
+  box-shadow: var(--shadow-sheet);
+  padding: clamp(26px, 4vw, 52px) clamp(22px, 4.5vw, 58px);
+  min-width: 0;
+}
+
+.doc-header { margin-bottom: 20px; }
+.doc-topbar {
+  height: 3.5px;
+  background: var(--navy);
+  border-radius: 2px;
+  margin-bottom: 14px;
+}
+.doc-kicker {
+  margin: 0 0 6px;
+  font-family: var(--font-sans);
+  font-size: 0.68em;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--gold-text);
+}
+.doc-title {
+  margin: 0 0 8px;
+  font-family: var(--font-serif);
+  font-size: clamp(1.55em, 2.5vw, 2.05em);
+  font-weight: 700;
+  line-height: 1.16;
+  color: var(--navy);
+  letter-spacing: -0.01em;
+}
+.doc-subtitle {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 1.12em;
+  line-height: 1.4;
+  color: var(--muted);
+}
+.doc-subtitle strong { font-weight: 600; color: inherit; }
+.doc-rule {
+  height: 1.5px;
+  background: var(--gold);
+  margin-top: 16px;
+  opacity: 0.85;
+}
+
+.table-wrap {
+  margin: 14px 0 20px;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+.tbl {
+  width: 100%;
+  border-collapse: collapse;
+  font-family: var(--font-sans);
+  font-size: 0.84em;
+  line-height: 1.45;
+  border-top: 2px solid var(--navy);
+  border-bottom: 2px solid var(--navy);
+}
+.tbl thead th {
+  text-align: left;
+  font-weight: 700;
+  color: var(--navy);
+  padding: 9px 11px;
+  border-bottom: 1.5px solid var(--navy);
+  background: var(--surface-tint);
+  white-space: nowrap;
+}
+.tbl tbody td {
+  padding: 8px 11px;
+  border-bottom: 1px solid var(--rule);
+  vertical-align: top;
+  color: var(--ink);
+}
+.tbl tbody tr:last-child td { border-bottom: none; }
+.tbl tbody tr:hover td { background: var(--surface-tint); }
+.tbl .col-key { width: 24%; white-space: nowrap; color: var(--navy); }
+.tbl .col-num { white-space: nowrap; font-variant-numeric: tabular-nums; color: var(--ink-soft); }
+.tbl .col-ref { white-space: nowrap; color: var(--muted); }
+.tbl .col-vref { white-space: nowrap; color: var(--navy); }
+.plan-link {
+  color: inherit;
+  border-bottom: 1px dashed transparent;
+  transition: color 0.15s ease, border-color 0.15s ease;
+}
+.plan-link:hover { color: var(--gold-text); border-bottom-color: var(--gold); }
+
+.sermon-section {
+  margin-top: 34px;
+  scroll-margin-top: calc(var(--topbar-h) + 18px);
+}
+.section-fiche { margin-top: 26px; }
+.section-refs {
+  margin-top: 24px;
+  padding: 18px 22px 20px;
+  background: var(--surface-tint);
+  border: 1px solid var(--rule-warm);
+  border-top: 3px solid var(--gold);
+  border-radius: 6px;
+}
+.section-refs .sec-head {
+  margin-bottom: 14px;
+  padding-bottom: 7px;
+  border-bottom: 1.5px solid var(--rule-warm);
+}
+.section-refs .sec-title {
+  font-size: 1.2em;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.sec-ic { color: var(--gold-text); display: inline-flex; align-items: center; }
+.ref-list { list-style: none; counter-reset: ref-counter; margin: 0; padding: 0; }
+.ref-list > li {
+  position: relative;
+  counter-increment: ref-counter;
+  padding: 7px 0 7px 2.15em;
+  border-bottom: 1px solid var(--rule);
+  line-height: 1.56;
+  font-size: 0.96em;
+}
+.ref-list > li:first-child { padding-top: 2px; }
+.ref-list > li:last-child { border-bottom: none; padding-bottom: 0; }
+.ref-list > li::before {
+  content: counter(ref-counter);
+  position: absolute;
+  left: 0;
+  top: 0.48em;
+  width: 1.55em;
+  height: 1.55em;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 4px;
+  background: var(--navy);
+  color: #ffffff;
+  font-family: var(--font-sans);
+  font-size: 0.76em;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+.ref-list > li:first-child::before { top: 0.16em; }
+html[data-theme="dark"] .ref-list > li::before { color: #14171c; }
+.ref-list > li > strong:first-child { color: var(--navy); }
+
+.sec-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  padding-bottom: 8px;
+  margin-bottom: 18px;
+  border-bottom: 2px solid var(--gold);
+}
+.sec-title {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: 1.38em;
+  font-weight: 700;
+  line-height: 1.24;
+  color: var(--navy);
+  flex: 1 1 260px;
+}
+.timing-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--font-sans);
+  font-size: 0.72em;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  font-variant-numeric: tabular-nums;
+  color: var(--badge-ink);
+  background: var(--badge-bg);
+  border: 1px solid var(--badge-border);
+  border-radius: 999px;
+  padding: 4px 11px;
+  white-space: nowrap;
+}
+
+.sub-head {
+  margin: 26px 0 10px;
+  font-family: var(--font-serif);
+  font-size: 1.12em;
+  font-weight: 700;
+  line-height: 1.3;
+  color: var(--navy);
+  scroll-margin-top: calc(var(--topbar-h) + 20px);
+}
+
+.body-para, .fiche-para { margin: 0 0 13px; }
+.fiche-para strong:first-child { color: var(--navy); }
+.table-caption {
+  margin: 18px 0 6px;
+  font-family: var(--font-sans);
+  font-size: 0.92em;
+  color: var(--navy);
+}
+
+.notes-list { list-style: none; margin: 8px 0 16px; padding: 0; }
+.notes-list > li {
+  position: relative;
+  padding-left: 1.25em;
+  margin-bottom: 10px;
+}
+.notes-list > li:last-child { margin-bottom: 0; }
+.notes-list > li::before {
+  content: "";
+  position: absolute;
+  left: 0.18em;
+  top: 0.66em;
+  width: 0.36em;
+  height: 0.36em;
+  border-radius: 50%;
+  background: var(--navy);
+}
+.sub-list { list-style: none; margin: 8px 0 4px; padding: 0; }
+.sub-list > li {
+  position: relative;
+  padding-left: 1.15em;
+  margin-bottom: 7px;
+  color: var(--ink-soft);
+}
+.sub-list > li:last-child { margin-bottom: 0; }
+.sub-list > li::before {
+  content: "";
+  position: absolute;
+  left: 0.15em;
+  top: 0.68em;
+  width: 0.3em;
+  height: 0.3em;
+  border-radius: 50%;
+  background: var(--gold);
+}
+
+.heb {
+  font-family: var(--font-serif);
+  font-style: italic;
+  color: var(--heb-ink);
+  white-space: nowrap;
+}
+.inline-code {
+  font-family: var(--font-sans);
+  font-size: 0.86em;
+  font-weight: 600;
+  color: var(--badge-ink);
+  background: var(--badge-bg);
+  border-radius: 4px;
+  padding: 1px 6px;
+}
+
+.scripture-box {
+  margin: 0 0 22px;
+  padding: 16px 20px 18px;
+  background: var(--scripture-bg);
+  border: 1px solid var(--rule-warm);
+  border-left: 4px solid var(--scripture-border);
+  border-radius: 0 6px 6px 0;
+}
+.scripture-head {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin-bottom: 10px;
+  font-family: var(--font-sans);
+  font-size: 0.68em;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--gold-text);
+}
+.scripture-lines + .scripture-lines {
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 1px dashed var(--rule-warm);
+}
+.scripture-lines .verse-line {
+  margin: 0 0 7px;
+  line-height: 1.58;
+  color: var(--ink);
+}
+.scripture-lines .verse-line:last-child { margin-bottom: 0; }
+.scripture-lines .vnum {
+  color: var(--gold-text);
+  font-family: var(--font-sans);
+  font-size: 0.84em;
+  font-weight: 700;
+  margin-right: 4px;
+  font-variant-numeric: tabular-nums;
+}
+
+.verse-excerpt {
+  margin: 8px 0 14px;
+  padding: 9px 15px;
+  background: var(--scripture-bg);
+  border-left: 3.5px solid var(--scripture-border);
+  border-radius: 0 5px 5px 0;
+  color: var(--ink);
+  line-height: 1.56;
+}
+.verse-excerpt p { margin: 0 0 8px; }
+.verse-excerpt p:last-child { margin-bottom: 0; }
+
+.callout {
+  display: flex;
+  align-items: flex-start;
+  gap: 11px;
+  margin: 16px 0 20px;
+  padding: 13px 16px;
+  border-radius: 0 6px 6px 0;
+}
+.callout-ic { flex: none; margin-top: 2px; }
+.callout-body { flex: 1; min-width: 0; }
+.callout--note {
+  background: var(--note-bg);
+  border: 1px solid var(--rule);
+  border-left: 4px solid var(--note-border);
+  font-size: 0.92em;
+  line-height: 1.56;
+}
+.callout--note .callout-ic { color: var(--navy); }
+.callout--transition {
+  background: var(--transition-bg);
+  border: 1px solid var(--rule-warm);
+  border-left: 4px solid var(--gold);
+  margin-top: 20px;
+  font-size: 0.97em;
+  line-height: 1.6;
+}
+.callout--transition .callout-ic { color: var(--gold-text); }
+
+.pulpit-cue {
+  display: flex;
+  align-items: flex-start;
+  gap: 11px;
+  margin: 16px 0;
+  padding: 12px 16px;
+  background: var(--scripture-bg);
+  border: 1px dashed var(--gold);
+  border-radius: 6px;
+}
+.pulpit-cue .cue-ic { color: var(--gold-text); margin-top: 3px; }
+.pulpit-cue p { margin: 0; }
+
+.panel {
+  margin: 22px 0 18px;
+  padding: 16px 20px 18px;
+  border-radius: 0 6px 6px 0;
+  scroll-margin-top: calc(var(--topbar-h) + 20px);
+}
+.panel-title {
+  margin: 0 0 12px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-sans);
+  font-size: 0.8em;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  line-height: 1.35;
+}
+.panel .notes-list { margin: 0; }
+.panel--trinity {
+  background: var(--note-bg);
+  border: 1px solid var(--rule);
+  border-left: 4px solid var(--note-border);
+}
+.panel--trinity .panel-title { color: var(--navy); }
+.panel--application {
+  background: var(--apply-bg);
+  border: 1px solid var(--rule-warm);
+  border-left: 4px solid var(--apply-border);
+}
+.panel--application .panel-title { color: var(--gold-text); }
+.panel--prayer {
+  background: var(--prayer-bg);
+  border: 1px solid var(--rule);
+  border-left: 4px solid var(--prayer-border);
+}
+.panel--prayer .panel-title { color: var(--prayer-title); }
+.panel--prayer .notes-list > li::before { background: var(--prayer-border); }
+
+.sheet-footer {
+  margin-top: 36px;
+  padding-top: 14px;
+  border-top: 1px solid var(--rule);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  font-family: var(--font-sans);
+  font-size: 0.74em;
+  color: var(--muted);
+}
+
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  background: rgba(15, 22, 34, 0.58);
+  backdrop-filter: blur(3px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+.modal-overlay[hidden] { display: none; }
+.modal-card {
+  width: min(760px, 100%);
+  max-height: 88vh;
+  display: flex;
+  flex-direction: column;
+  background: var(--sheet-bg);
+  border: 1px solid var(--rule);
+  border-top: 4px solid var(--gold);
+  border-radius: 10px;
+  box-shadow: 0 18px 48px rgba(0, 0, 0, 0.3);
+  overflow: hidden;
+}
+.modal-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 20px;
+  background: var(--surface-tint);
+  border-bottom: 1px solid var(--rule);
+  font-family: var(--font-sans);
+}
+.modal-head h2 {
+  margin: 0;
+  font-size: 15.5px;
+  font-weight: 700;
+  color: var(--navy);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.modal-head h2 .ic { color: var(--gold-text); }
+.modal-body {
+  padding: 22px 26px 26px;
+  overflow-y: auto;
+  font-family: var(--font-serif);
+  font-size: calc(19px * var(--scale));
+  line-height: 1.72;
+}
+.modal-stanza + .modal-stanza {
+  margin-top: 18px;
+  padding-top: 16px;
+  border-top: 1px dashed var(--rule-warm);
+}
+.modal-body .verse-line { margin: 0 0 8px; }
+.modal-body .vnum {
+  color: var(--gold-text);
+  font-family: var(--font-sans);
+  font-size: 0.8em;
+  font-weight: 700;
+  margin-right: 6px;
+}
+
+.back-top {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  z-index: 35;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 1px solid var(--rule);
+  background: var(--sheet-bg);
+  color: var(--navy);
+  box-shadow: var(--shadow-bar);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(8px);
+  transition: opacity 0.2s ease, transform 0.2s ease, border-color 0.15s ease;
+}
+.back-top.is-visible { opacity: 1; pointer-events: auto; transform: none; }
+.back-top:hover { border-color: var(--gold); background: var(--scripture-bg); }
+
+@media (max-width: 1079px) {
+  .layout { grid-template-columns: 1fr; padding: 16px 14px 48px; gap: 0; }
+  .tool-btn--toc { display: inline-flex; }
+  .lutrin-bar__sub { display: none; }
+  .sidebar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    z-index: 55;
+    width: min(320px, 86vw);
+    max-height: 100vh;
+    border-radius: 0 10px 10px 0;
+    transform: translateX(-105%);
+    transition: transform 0.24s cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+  .sidebar.is-open { transform: translateX(0); }
+  .sidebar__close { display: inline-flex; align-items: center; justify-content: center; }
+  .toc-backdrop.is-open {
+    display: block;
+    position: fixed;
+    inset: 0;
+    z-index: 50;
+    background: rgba(15, 22, 34, 0.45);
+  }
+}
+
+@media (max-width: 640px) {
+  body { font-size: calc(16.5px * var(--scale)); }
+  .lutrin-bar__inner { padding: 0 10px; gap: 6px; }
+  .lutrin-bar__brand { font-size: 13.5px; }
+  .tool-btn { padding: 6px 8px; font-size: 12px; }
+  .tool-btn .btn-txt-hide-sm { display: none; }
+  .sheet { padding: 20px 16px 28px; border-radius: 6px; }
+  .scripture-box, .panel { padding: 13px 14px; }
+  .tbl { font-size: 0.8em; }
+  .tbl thead th, .tbl tbody td { padding: 7px 8px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { transition: none !important; }
+}
+
+@page {
+  size: letter;
+  margin: 0.7in 0.7in 0.74in 0.7in;
+
+  @top-left {
+    content: "Psaume 139 · Connaître le Dieu qui nous sonde et nous conduit";
+    font-family: "Cambria", serif;
+    font-style: italic;
+    font-size: 8.2pt;
+    color: #525860;
+    border-bottom: 0.5pt solid #d1d4da;
+    padding-bottom: 4pt;
+    margin-bottom: 8pt;
+    vertical-align: bottom;
+    white-space: nowrap;
+  }
+  @top-right {
+    content: "NEG79";
+    font-family: "Segoe UI", sans-serif;
+    font-size: 8.2pt;
+    font-weight: 700;
+    color: #b8893a;
+    border-bottom: 0.5pt solid #d1d4da;
+    padding-bottom: 4pt;
+    margin-bottom: 8pt;
+    vertical-align: bottom;
+    white-space: nowrap;
+  }
+  @bottom-left {
+    content: "André-Guy Bruneau · Notes de prédication expositive (lutrin)";
+    font-family: "Cambria", serif;
+    font-size: 8.3pt;
+    color: #525860;
+    border-top: 0.5pt solid #d1d4da;
+    padding-top: 5pt;
+    margin-top: 8pt;
+    vertical-align: top;
+    white-space: nowrap;
+  }
+  @bottom-right {
+    content: "Page " counter(page) " / " counter(pages);
+    font-family: "Segoe UI", sans-serif;
+    font-size: 8.3pt;
+    font-weight: 700;
+    color: #1a2a40;
+    border-top: 0.5pt solid #d1d4da;
+    padding-top: 5pt;
+    margin-top: 8pt;
+    vertical-align: top;
+    white-space: nowrap;
+  }
+}
+
+@page :first {
+  margin-top: 0.56in;
+  @top-left { content: none; border: none; }
+  @top-right { content: none; border: none; }
+}
+
+@media print {
+  * {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+  html, html[data-theme="dark"] {
+    --navy: #1a2a40;
+    --gold: #b8893a;
+    --gold-text: #8c6320;
+    --ink: #1b1b1b;
+    --ink-soft: #2d3136;
+    --muted: #525860;
+    --page-bg: #ffffff;
+    --sheet-bg: #ffffff;
+    --surface-tint: #f8f6f1;
+    --rule: #d1d4da;
+    --rule-warm: #dfd2bc;
+    --note-bg: #f2f4f9;
+    --note-border: #1a2a40;
+    --scripture-bg: #f6f2e9;
+    --scripture-border: #b8893a;
+    --apply-bg: #fbf8f0;
+    --apply-border: #b8893a;
+    --prayer-bg: #f3f6f4;
+    --prayer-border: #2c5545;
+    --prayer-title: #214537;
+    --transition-bg: #ffffff;
+    --heb-ink: #1a2a40;
+    --badge-bg: transparent;
+    --badge-border: transparent;
+    --badge-ink: #8c6320;
+    --scale: 1;
+    background: #ffffff !important;
+  }
+  body {
+    background: #ffffff !important;
+    color: #1b1b1b;
+    font-size: 10.6pt;
+    line-height: 1.46;
+  }
+  .lutrin-bar, .sidebar, .toc-backdrop, .modal-overlay, .back-top, .sheet-footer {
+    display: none !important;
+  }
+  .layout { display: block; max-width: none; padding: 0; background: #ffffff !important; }
+  .sheet {
+    border: none;
+    border-radius: 0;
+    box-shadow: none;
+    padding: 0;
+    background: #ffffff !important;
+  }
+  .sermon-section { margin-top: 0; }
+  .section-intro, .section-movement, .section-conclusion, .section-annexe {
+    break-before: page;
+  }
+  .section-refs {
+    padding: 9pt 13pt 10pt;
+    margin-top: 11pt;
+    break-inside: avoid;
+  }
+  .section-refs .sec-head { margin-bottom: 6pt; padding-bottom: 4pt; }
+  .ref-list > li { padding: 3.2pt 0 3.2pt 2em; font-size: 9.7pt; line-height: 1.4; }
+  .ref-list > li::before { top: 0.4em; background: #1a2a40; color: #ffffff; }
+  .ref-list > li:first-child::before { top: 0.16em; }
+  .section-fiche { break-before: page; margin-top: 0; }
+  .sec-head { margin-bottom: 12pt; padding-bottom: 5pt; }
+  .sub-head { margin: 15pt 0 6pt; }
+  .scripture-box { margin: 0 0 13pt; padding: 11pt 14pt 12pt; }
+  .panel { margin: 13pt 0 11pt; padding: 11pt 14pt 12pt; }
+  .callout { margin: 11pt 0 12pt; padding: 9pt 13pt; }
+  .notes-list { margin: 5pt 0 10pt; }
+  .notes-list > li { margin-bottom: 6pt; orphans: 3; widows: 3; }
+  .notes-list > li.has-sub { break-inside: avoid; }
+  p { orphans: 3; widows: 3; }
+  .sec-head, .sub-head, .panel-title, .table-caption { break-after: avoid; }
+  .table-wrap, .scripture-box, .verse-excerpt, .callout, .pulpit-cue, .panel {
+    break-inside: avoid;
+  }
+  .timing-badge { padding: 0; border: none; }
+  .plan-link { text-decoration: none; color: inherit; }
+}
+</style>
+</head>
+<body>
+
+<header class="lutrin-bar" role="banner">
+  <div class="lutrin-bar__inner">
+    <div class="lutrin-bar__left">
+      <button type="button" class="tool-btn tool-btn--toc" id="btnTocOpen" aria-controls="sidebar" aria-expanded="false" aria-label="Ouvrir le sommaire">
+        <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="4" y1="6" x2="20" y2="6"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="18" x2="15" y2="18"/></svg><span>Sommaire</span>
+      </button>
+      <a class="lutrin-bar__brand" href="#en-tete">Psaume 139</a>
+      <span class="lutrin-bar__sub">Notes de lutrin · NEG79 · 40 min</span>
+    </div>
+    <div class="lutrin-bar__tools" role="toolbar" aria-label="Outils de lutrin">
+      <div class="tool-group" role="group" aria-label="Taille de police">
+        <button type="button" class="tool-btn" id="btnFontDown" aria-label="Réduire la taille du texte" title="Réduire le texte">A&#8722;</button>
+        <button type="button" class="tool-btn" id="btnFontReset" aria-label="Rétablir la taille normale" title="Taille normale">A</button>
+        <button type="button" class="tool-btn" id="btnFontUp" aria-label="Agrandir la taille du texte" title="Agrandir le texte">A+</button>
+      </div>
+      <button type="button" class="tool-btn tool-btn--scripture" id="btnScripture" title="Ouvrir le texte biblique complet (NEG79) pour la lecture publique">
+        <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 5.5A2.5 2.5 0 0 1 4.5 3H10a2 2 0 0 1 2 2v15a2 2 0 0 0-2-2H4.5A2.5 2.5 0 0 0 2 20.5V5.5Z"/><path d="M22 5.5A2.5 2.5 0 0 0 19.5 3H14a2 2 0 0 0-2 2v15a2 2 0 0 1 2-2h5.5a2.5 2.5 0 0 1 2.5 2.5V5.5Z"/></svg><span class="btn-txt-hide-sm">Texte 139</span>
+      </button>
+      <button type="button" class="tool-btn" id="btnTheme" aria-pressed="false" title="Basculer entre le mode clair et le mode sombre">
+        <svg class="ic ic-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A8.5 8.5 0 1 1 11.2 3a6.8 6.8 0 0 0 9.8 9.8Z"/></svg><svg class="ic ic-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2.5 12h2M19.5 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><span class="btn-txt-hide-sm"><span class="lbl-dark">Nuit</span><span class="lbl-light">Clair</span></span>
+      </button>
+      <button type="button" class="tool-btn" id="btnPrint" title="Imprimer les notes (Lettre US)">
+        <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 6 3 18 3 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="7"/></svg><span class="btn-txt-hide-sm">Imprimer</span>
+      </button>
+    </div>
+  </div>
+  <div class="read-progress" id="readProgress" aria-hidden="true"></div>
+</header>
+
+<div class="toc-backdrop" id="tocBackdrop" aria-hidden="true"></div>
+
+<div class="layout">
+  <aside class="sidebar" id="sidebar" aria-label="Sommaire de la prédication">
+    <div class="sidebar__head">
+      <h2 class="sidebar__title">Plan au lutrin</h2>
+      <button type="button" class="sidebar__close" id="btnTocClose" aria-label="Fermer le sommaire"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="6" y1="6" x2="18" y2="18"/><line x1="18" y1="6" x2="6" y2="18"/></svg></button>
+    </div>
+    <nav aria-label="Sections de la prédication">
+<ol class="toc-list">
+<li class="toc-group">
+<a class="toc-link toc-link--major" href="#fiche-de-chaire" data-target="fiche-de-chaire"><span class="toc-label">Fiche de chaire</span></a>
+</li>
+<li class="toc-group">
+<a class="toc-link toc-link--major" href="#introduction" data-target="introduction"><span class="toc-label">Introduction</span><span class="toc-time">0:00–0:04</span></a>
+</li>
+<li class="toc-group">
+<a class="toc-link toc-link--major" href="#section-1" data-target="section-1"><span class="toc-label">I. L&#x27;omniscience qui convainc… (139.1‑6)</span><span class="toc-time">0:04–0:13</span></a>
+<ul class="toc-sub">
+<li><a class="toc-link toc-link--sub" href="#verset-1-une-enquete-accomplie-sans-effort-ni-ignorance" data-target="verset-1-une-enquete-accomplie-sans-effort-ni-ignorance">v. 1 · Une enquête accomplie…</a></li>
+<li><a class="toc-link toc-link--sub" href="#versets-2-a-3-gestes-quotidiens-pensees-lointaines-et-voies-vannees" data-target="versets-2-a-3-gestes-quotidiens-pensees-lointaines-et-voies-vannees">v. 2-3 · Gestes quotidiens…</a></li>
+<li><a class="toc-link toc-link--sub" href="#verset-4-la-parole-connue-avant-la-langue" data-target="verset-4-la-parole-connue-avant-la-langue">v. 4 · La parole connue avant…</a></li>
+<li><a class="toc-link toc-link--sub" href="#versets-5-a-6-l-etreinte-souveraine-et-la-doxologie" data-target="versets-5-a-6-l-etreinte-souveraine-et-la-doxologie">v. 5-6 · L&#x27;étreinte souveraine et…</a></li>
+<li><a class="toc-link toc-link--sub toc-sub--trinity" href="#revelation-progressive-l-omniscience-revelee-dans-le-fils" data-target="revelation-progressive-l-omniscience-revelee-dans-le-fils">L&#x27;omniscience révélée dans…</a></li>
+<li><a class="toc-link toc-link--sub toc-sub--application" href="#application-139-1-6" data-target="application-139-1-6">Application (139.1-6)</a></li>
+</ul>
+</li>
+<li class="toc-group">
+<a class="toc-link toc-link--major" href="#section-2" data-target="section-2"><span class="toc-label">II. L&#x27;omniprésence jusque dans… (139.7‑12)</span><span class="toc-time">0:13–0:21</span></a>
+<ul class="toc-sub">
+<li><a class="toc-link toc-link--sub" href="#verset-7-deux-questions-sans-issue" data-target="verset-7-deux-questions-sans-issue">v. 7 · Deux questions sans issue</a></li>
+<li><a class="toc-link toc-link--sub" href="#verset-8-des-cieux-jusqu-au-sejour-des-morts" data-target="verset-8-des-cieux-jusqu-au-sejour-des-morts">v. 8 · Des cieux jusqu&#x27;au…</a></li>
+<li><a class="toc-link toc-link--sub" href="#versets-9-a-10-de-l-aurore-a-la-mer-sa-droite-saisit" data-target="versets-9-a-10-de-l-aurore-a-la-mer-sa-droite-saisit">v. 9-10 · De l&#x27;aurore à la mer, sa…</a></li>
+<li><a class="toc-link toc-link--sub" href="#versets-11-a-12-quand-la-nuit-devient-lumiere" data-target="versets-11-a-12-quand-la-nuit-devient-lumiere">v. 11-12 · Quand la nuit devient…</a></li>
+<li><a class="toc-link toc-link--sub toc-sub--trinity" href="#revelation-progressive-du-sanctuaire-a-christ-emmanuel-et-a-l-esprit" data-target="revelation-progressive-du-sanctuaire-a-christ-emmanuel-et-a-l-esprit">Du sanctuaire à Christ…</a></li>
+<li><a class="toc-link toc-link--sub toc-sub--application" href="#application-139-7-12" data-target="application-139-7-12">Application (139.7-12)</a></li>
+</ul>
+</li>
+<li class="toc-group">
+<a class="toc-link toc-link--major" href="#section-3" data-target="section-3"><span class="toc-label">III. La création dans le secret… (139.13‑18)</span><span class="toc-time">0:21–0:30</span></a>
+<ul class="toc-sub">
+<li><a class="toc-link toc-link--sub" href="#verset-13-former-les-reins-et-tisser-dans-le-sein-maternel" data-target="verset-13-former-les-reins-et-tisser-dans-le-sein-maternel">v. 13 · Former les reins et…</a></li>
+<li><a class="toc-link toc-link--sub" href="#verset-14-une-creature-merveilleuse-qui-loue-son-createur" data-target="verset-14-une-creature-merveilleuse-qui-loue-son-createur">v. 14 · Une créature…</a></li>
+<li><a class="toc-link toc-link--sub" href="#versets-15-a-16-broderie-secrete-embryon-et-livre-des-jours" data-target="versets-15-a-16-broderie-secrete-embryon-et-livre-des-jours">v. 15-16 · Broderie secrète…</a></li>
+<li><a class="toc-link toc-link--sub" href="#versets-17-a-18-des-pensees-precieuses-jusqu-au-reveil" data-target="versets-17-a-18-des-pensees-precieuses-jusqu-au-reveil">v. 17-18 · Des pensées précieuses…</a></li>
+<li><a class="toc-link toc-link--sub toc-sub--trinity" href="#revelation-progressive-le-createur-incarne-et-la-resurrection" data-target="revelation-progressive-le-createur-incarne-et-la-resurrection">Le Créateur incarné et la…</a></li>
+<li><a class="toc-link toc-link--sub toc-sub--application" href="#application-139-13-18" data-target="application-139-13-18">Application (139.13-18)</a></li>
+</ul>
+</li>
+<li class="toc-group">
+<a class="toc-link toc-link--major" href="#section-4" data-target="section-4"><span class="toc-label">IV. La rupture avec le mal et la… (139.19‑24)</span><span class="toc-time">0:30–0:37</span></a>
+<ul class="toc-sub">
+<li><a class="toc-link toc-link--sub" href="#versets-19-a-20-indignation-contre-le-blaspheme-et-rupture-d-avec-les-impies" data-target="versets-19-a-20-indignation-contre-le-blaspheme-et-rupture-d-avec-les-impies">v. 19-20 · Indignation contre le…</a></li>
+<li><a class="toc-link toc-link--sub" href="#versets-21-a-22-la-parfaite-haine-zele-loyal-sans-vengeance-privee" data-target="versets-21-a-22-la-parfaite-haine-zele-loyal-sans-vengeance-privee">v. 21-22 · La « parfaite haine »…</a></li>
+<li><a class="toc-link toc-link--sub" href="#versets-23-a-24-l-inclusion-finale-du-mal-exterieur-a-l-examen-du-c-ur" data-target="versets-23-a-24-l-inclusion-finale-du-mal-exterieur-a-l-examen-du-c-ur">v. 23-24 · L&#x27;inclusion finale — du…</a></li>
+<li><a class="toc-link toc-link--sub toc-sub--trinity" href="#revelation-progressive-justice-remise-a-christ-et-sanctification-par-l-esprit" data-target="revelation-progressive-justice-remise-a-christ-et-sanctification-par-l-esprit">Justice remise à Christ et…</a></li>
+<li><a class="toc-link toc-link--sub toc-sub--application" href="#application-139-19-24" data-target="application-139-19-24">Application (139.19-24)</a></li>
+</ul>
+</li>
+<li class="toc-group">
+<a class="toc-link toc-link--major" href="#conclusion" data-target="conclusion"><span class="toc-label">Conclusion et prière</span><span class="toc-time">0:37–0:40</span></a>
+<ul class="toc-sub">
+<li><a class="toc-link toc-link--sub" href="#synthese-finale" data-target="synthese-finale">Synthèse finale</a></li>
+<li><a class="toc-link toc-link--sub toc-sub--prayer" href="#canevas-de-priere-de-cloture" data-target="canevas-de-priere-de-cloture">Canevas de prière de clôture</a></li>
+</ul>
+</li>
+</ol>
+    </nav>
+  </aside>
+
+  <main class="sheet" id="sermonMain">
+<header class="doc-header" id="en-tete"><div class="doc-topbar" aria-hidden="true"></div><p class="doc-kicker" aria-hidden="true">Prédication expositive verset par verset · Notes de lutrin</p><h1 class="doc-title">Notes de prédication expositive : Psaume 139</h1><p class="doc-subtitle"><strong>Connaître le Dieu qui nous sonde et nous conduit</strong></p><div class="doc-rule" aria-hidden="true"></div></header>
+<div class="table-wrap table-wrap--meta"><table class="tbl tbl--meta"><thead><tr><th scope="col">Repère</th><th scope="col">Détail</th></tr></thead><tbody><tr><td class="col-key"><strong>Texte</strong></td><td>Psaume 139 (NEG79)</td></tr><tr><td class="col-key"><strong>Prédicateur</strong></td><td>André-Guy Bruneau</td></tr><tr><td class="col-key"><strong>Durée visée</strong></td><td>40 minutes (plage 35 à 45 minutes)</td></tr><tr><td class="col-key"><strong>Base exégétique</strong></td><td><em>Recherche-Reformee-Psaume-139.md</em> (niveau 1 : H.B. Charles Jr., Gill, Spurgeon, Calvin, Henry, Poole; Confession baptiste de Londres de 1689)</td></tr></tbody></table></div>
+<aside class="callout callout--note" role="note"><span class="callout-ic"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><line x1="12" y1="10.5" x2="12" y2="16.5"/><circle cx="12" cy="7.5" r="0.7" fill="currentColor"/></svg></span><div class="callout-body"><strong>Note de numérotation au lutrin.</strong> Aucun décalage sur les 24 versets du Psaume 139 entre la NEG79, l&#x27;hébreu massorétique, la LSG, la S21, la NBS, la Darby et les Bibles anglaises (H.B. Charles Jr., Gill, Spurgeon, Calvin, Henry, Poole) : la suscription « Au chef des chantres. De David. Psaume. » fait partie du v. 1 en NEG79 et en hébreu (hors numérotation en anglais). Dans la Septante et la Vulgate, ce psaume est numéroté <strong>Psaume 138</strong>, avec déplacement du v. 4b en tête du v. 5 dans Rahlfs. Les autres psaumes cités (Ps 1.6, 23.4, 91.4, 101.3) suivent la NEG79.</div></aside>
+<section class="sermon-section section-fiche" id="fiche-de-chaire">
+<div class="sec-head sec-head--plain"><h2 class="sec-title">Fiche de chaire</h2></div>
+<p class="fiche-para"><strong>Proposition centrale.</strong> Dans le Psaume 139, David adore l&#x27;Éternel dont l&#x27;omniscience, l&#x27;omniprésence et la souveraineté créatrice embrassent toute sa vie dès le sein maternel, et répond à cette connaissance parfaite en se séparant des ennemis de Dieu pour livrer son cœur à son examen sanctifiant.</p>
+<p class="fiche-para"><strong>Visée pastorale.</strong> Conduire l&#x27;assemblée de la crainte révérencielle à l&#x27;assurance joyeuse devant le Dieu trinitaire qui nous connaît en Christ, afin que chacun rejette l&#x27;hypocrisie, honore la vie humaine et s&#x27;abandonne avec confiance à sa sanctification par l&#x27;Esprit.</p>
+<p class="table-caption"><strong>Plan et minutage (40 minutes)</strong></p>
+<div class="table-wrap table-wrap--plan"><table class="tbl tbl--plan"><thead><tr><th scope="col">Temps</th><th scope="col">Repère</th><th scope="col">Section</th><th scope="col">Passage</th></tr></thead><tbody><tr><td class="col-num">4 min</td><td class="col-num">0:00 à 0:04</td><td><a class="plan-link" href="#introduction">Introduction et lecture du texte</a></td><td class="col-ref">Psaume 139.1-24</td></tr><tr><td class="col-num">9 min</td><td class="col-num">0:04 à 0:13</td><td><a class="plan-link" href="#section-1"><strong>I. L&#x27;omniscience qui convainc et qui garde</strong></a></td><td class="col-ref">Psaume 139.1-6</td></tr><tr><td class="col-num">8 min</td><td class="col-num">0:13 à 0:21</td><td><a class="plan-link" href="#section-2"><strong>II. L&#x27;omniprésence jusque dans la nuit</strong></a></td><td class="col-ref">Psaume 139.7-12</td></tr><tr><td class="col-num">9 min</td><td class="col-num">0:21 à 0:30</td><td><a class="plan-link" href="#section-3"><strong>III. La création dans le secret et le livre des jours</strong></a></td><td class="col-ref">Psaume 139.13-18</td></tr><tr><td class="col-num">7 min</td><td class="col-num">0:30 à 0:37</td><td><a class="plan-link" href="#section-4"><strong>IV. La rupture avec le mal et la prière d&#x27;examen</strong></a></td><td class="col-ref">Psaume 139.19-24</td></tr><tr><td class="col-num">3 min</td><td class="col-num">0:37 à 0:40</td><td><a class="plan-link" href="#conclusion">Conclusion et prière de clôture</a></td><td class="col-ref">Synthèse</td></tr></tbody></table></div>
+</section>
+<section class="sermon-section section-intro" id="introduction">
+<div class="sec-head"><h2 class="sec-title">Introduction</h2><span class="timing-badge"><svg class="ic ic-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><polyline points="12 7 12 12 15.5 14"/></svg><span>[4 min · 0:00 à 0:04]</span></span></div>
+<ul class="notes-list"><li><strong>Accroche pastorale.</strong> Notre époque cherche son identité dans un miroir. Le Psaume 139 renverse cette quête : H.B. Charles Jr. y voit une théologie appliquée dont la leçon première est qu&#x27;on ne peut se connaître soi-même avant de connaître son Dieu.</li><li><strong>Une prière intime remise au culte public.</strong> La suscription « Au chef des chantres. De David. Psaume. » (<em class="heb">lamnaṣṣēaḥ</em>, « au chef des chantres ») appartient au texte inspiré (H.B. Charles Jr.; Spurgeon; Henry). David confie sa méditation personnelle à l&#x27;assemblée : les vérités sur Dieu prennent toute leur force lorsqu&#x27;elles sont priées et chantées plutôt que disputées (Henry).</li><li><strong>Occasion davidique.</strong> Contre ceux qui contestent David pour quelques aramaïsmes (fonds patriarcal, Spurgeon), Gill et Poole situent le psaume sous de graves calomnies — Saül ou Absalom (Gill cite aussi Schimeï, 2 Samuel 16.5) — quand nul tribunal humain ne tranche le cœur. Si le cœur des rois échappe aux sujets (Proverbes 25.3, Henry), David sait le sien ouvert devant Dieu.</li><li><strong>Quatre strophes et une inclusion.</strong> Quatre mouvements égaux de six versets (v. 1-6, 7-12, 13-18, 19-24), bouclés par l&#x27;inclusion du constat initial (« tu me sondes et tu me connais », v. 1) à la prière finale (« Sonde-moi, ô Dieu, et connais mon cœur », v. 23).</li></ul>
+<div class="pulpit-cue pulpit-cue--reading"><span class="cue-ic"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 5.5A2.5 2.5 0 0 1 4.5 3H10a2 2 0 0 1 2 2v15a2 2 0 0 0-2-2H4.5A2.5 2.5 0 0 0 2 20.5V5.5Z"/><path d="M22 5.5A2.5 2.5 0 0 0 19.5 3H14a2 2 0 0 0-2 2v15a2 2 0 0 1 2-2h5.5a2.5 2.5 0 0 1 2.5 2.5V5.5Z"/></svg></span><p><strong>Lecture publique du texte.</strong> <em>Lire Psaume 139.1-24 en entier dans la NEG79, avec une pause brève après les v. 6, 12 et 18 et un ralentissement aux v. 23-24.</em></p></div>
+</section>
+<section class="sermon-section section-movement" id="section-1">
+<div class="sec-head"><h2 class="sec-title">I. L&#x27;omniscience qui convainc et qui garde <span class="nowrap">(139.1-6)</span></h2><span class="timing-badge"><svg class="ic ic-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><polyline points="12 7 12 12 15.5 14"/></svg><span>[9 min · 0:04 à 0:13]</span></span></div>
+<blockquote class="scripture-box" data-passage-group="1" data-tag="TEXTE BIBLIQUE · NEG79"><div class="scripture-head" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 5.5A2.5 2.5 0 0 1 4.5 3H10a2 2 0 0 1 2 2v15a2 2 0 0 0-2-2H4.5A2.5 2.5 0 0 0 2 20.5V5.5Z"/><path d="M22 5.5A2.5 2.5 0 0 0 19.5 3H14a2 2 0 0 0-2 2v15a2 2 0 0 1 2-2h5.5a2.5 2.5 0 0 1 2.5 2.5V5.5Z"/></svg><span>Texte biblique · NEG79</span></div><div class="scripture-lines"><p class="verse-line" data-verse="1"><strong class="vnum">1</strong> <span class="vtxt">Au chef des chantres. De David. Psaume. Eternel! tu me sondes et tu me connais,</span></p><p class="verse-line" data-verse="2"><strong class="vnum">2</strong> <span class="vtxt">Tu sais quand je m’assieds et quand je me lève, Tu pénètres de loin ma pensée;</span></p><p class="verse-line" data-verse="3"><strong class="vnum">3</strong> <span class="vtxt">Tu sais quand je marche et quand je me couche, Et tu pénètres toutes mes voies.</span></p><p class="verse-line" data-verse="4"><strong class="vnum">4</strong> <span class="vtxt">Car la parole n’est pas sur ma langue, Que déjà, ô Eternel! tu la connais entièrement.</span></p><p class="verse-line" data-verse="5"><strong class="vnum">5</strong> <span class="vtxt">Tu m’entoures par derrière et par devant, Et tu mets ta main sur moi.</span></p><p class="verse-line" data-verse="6"><strong class="vnum">6</strong> <span class="vtxt">Une science aussi merveilleuse est au-dessus de ma portée, Elle est trop élevée pour que je puisse la saisir.</span></p></div></blockquote>
+<h3 class="sub-head" id="verset-1-une-enquete-accomplie-sans-effort-ni-ignorance">Verset 1 : Une enquête accomplie sans effort ni ignorance</h3>
+<ul class="notes-list"><li><strong>Connaissance déjà acquise.</strong> Sous le nom <em>Éternel!</em>, le couple <em class="heb">ḥăqartanî wattēdāʿ</em> (« tu m&#x27;as sondé et tu me connais ») énonce une inspection achevée.</li><li><strong>Le verbe <em class="heb">ḥāqar</em> (« explorer à fond, sonder »).</strong> Selon BDB, <em class="heb">ḥāqar</em> évoque l&#x27;exploration d&#x27;un pays (Juges 18.2), le creusement d&#x27;une mine (Job 28.3) ou l&#x27;instruction judiciaire (Deutéronome 13.14). H.B. Charles Jr. reprend ces images (mineurs, scribes, espions), en précisant que Dieu sonde sans aucun effort.</li><li><strong>Garde-fou doctrinal.</strong> Gill et Spurgeon rappellent l&#x27;anthropomorphisme : nulle ignorance préalable n&#x27;existe en Dieu, dont la science est infinie, infaillible et indépendante de la créature (1689, ch. 2.2). Calvin y lit le renoncement à l&#x27;hypocrisie; Gill ajoute en lecture canonique la connaissance élective et approbatrice des siens (Matthieu 7.23).</li></ul>
+<h3 class="sub-head" id="versets-2-a-3-gestes-quotidiens-pensees-lointaines-et-voies-vannees">Versets 2 à 3 : Gestes quotidiens, pensées lointaines et voies vannées</h3>
+<ul class="notes-list"><li><strong>Toute la journée exposée.</strong> Le pronom emphatique <em class="heb">ʾattāh</em> (« toi », v. 2) accentue « c&#x27;est toi seul qui sais », suivi de deux mérismes couvrant l&#x27;existence active et passive : s&#x27;asseoir et se lever (v. 2), marcher et se coucher (v. 3).</li><li class="has-sub"><strong>« Tu pénètres de loin ma pensée » (v. 2b).</strong> Le nom rare <em class="heb">rēaʿ</em> (« dessein, pensée », BDB) n&#x27;apparaît qu&#x27;ici (v. 2) et au v. 17 pour les pensées de Dieu.<ul class="sub-list"><li><strong>Sens temporel :</strong> Dieu connaît nos pensées avant même qu&#x27;elles naissent, depuis l&#x27;éternité (H.B. Charles Jr.; Poole; Gill).</li><li><strong>Sens spatial :</strong> contre les épicuriens, Calvin rappelle que Dieu n&#x27;est pas relégué au ciel, indifférent aux affaires humaines.</li></ul></li><li><strong>Vanner le sentier et le gîte (v. 3).</strong> Derrière « tu sais » (NEG79), le verbe <em class="heb">zērîtā</em> (de <em class="heb">zārāh</em>, « vanner, passer au crible ») montre Dieu triant notre marche et notre repos comme le grain sur l&#x27;aire de battage (H.B. Charles Jr.; Spurgeon; Calvin; Gill; Henry), suivi de <em class="heb">hiskantāh</em> (« tu es intimement familier avec » mes voies).</li></ul>
+<h3 class="sub-head" id="verset-4-la-parole-connue-avant-la-langue">Verset 4 : La parole connue avant la langue</h3>
+<ul class="notes-list"><li><strong>Responsables du non-dit.</strong> Avant qu&#x27;un mot franchisse nos lèvres, l&#x27;Éternel le connaît entièrement : nous répondons des paroles retenues autant que des paroles prononcées (H.B. Charles Jr.), car seul l&#x27;Éternel « éprouve le cœur » et « sonde les reins » (Jérémie 17.9-10, NEG79).</li></ul>
+<h3 class="sub-head" id="versets-5-a-6-l-etreinte-souveraine-et-la-doxologie">Versets 5 à 6 : L&#x27;étreinte souveraine et la doxologie</h3>
+<ul class="notes-list"><li class="has-sub"><strong>Siège souverain et garde paternelle (v. 5).</strong> Le verbe <em class="heb">ṣûr</em> (« assiéger, encercler » — Calvin et Gill écartent « façonner » de la Septante) offre deux volets :<ul class="sub-list"><li><strong>Emprise incontournable :</strong> comme un prisonnier tenu par l&#x27;officier (Calvin; Poole; premier temps de Spurgeon).</li><li><strong>Main bienveillante :</strong> faveur, protection et soutien pour le croyant (H.B. Charles Jr., Genèse 48.14, 17; Exode 33.22; Gill, rejetant une main afflictive; second temps de Spurgeon; médecin prenant le pouls, Henry).</li></ul></li><li><strong>L&#x27;incompréhensibilité qui adore (v. 6).</strong> L&#x27;adjectif rare <em class="heb">pilʾîyāh</em> (famille de <em class="heb">pālāʾ</em>, « surpasser l&#x27;entendement, être merveilleux », ailleurs seulement en Juges 13.18, BDB) appelle la louange. Calvin condamne la folie de mesurer Dieu à notre esprit (1689, ch. 2.1), et H.B. Charles Jr. y rejoint Romains 11.33 : « O profondeur de la richesse, de la sagesse et de la science de Dieu! Que ses jugements sont insondables, et ses voies incompréhensibles! » (NEG79).</li></ul>
+<div class="panel panel--trinity" id="revelation-progressive-l-omniscience-revelee-dans-le-fils">
+<h3 class="panel-title"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8.2" r="4.6"/><circle cx="8.1" cy="15" r="4.6"/><circle cx="15.9" cy="15" r="4.6"/></svg><span>Révélation progressive : l&#x27;omniscience révélée dans le Fils</span></h3>
+<ul class="notes-list"><li><strong>Prérogative divine accomplie en Christ.</strong> Sonder le cœur et les reins appartenait à l&#x27;Éternel seul (Jérémie 17.10). Dans la Nouvelle Alliance, Jésus discerne les pensées (Matthieu 9.3-4, Gill), reçoit la confession de Pierre — « Seigneur, tu sais toutes choses, tu sais que je t’aime » (Jean 21.17, NEG79) — et proclame : « toutes les Eglises connaîtront que je suis celui qui sonde les reins et les cœurs » (Apocalypse 2.23, NEG79), tribunal devant lequel chacun rendra compte (Hébreux 4.12-13; 1689, ch. 32.1).</li></ul>
+</div>
+<div class="panel panel--application" id="application-139-1-6">
+<h3 class="panel-title"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><polygon points="15.5 8.5 13.7 13.7 8.5 15.5 10.3 10.3 15.5 8.5"/></svg><span>Application (139.1-6)</span></h3>
+<ul class="notes-list"><li><strong>Loi : fin de l&#x27;hypocrisie.</strong> L&#x27;omniscience est « convaincante pour l&#x27;injuste et consolante pour le juste » (H.B. Charles Jr.). « Nulle créature n’est cachée devant lui, mais tout est nu et découvert » (Hébreux 4.13, NEG79) : nos masques et notre propre justice s&#x27;effondrent.</li><li><strong>Évangile : connu sans reste et aimé en Christ.</strong> À la croix, Christ a porté tous nos péchés connus et secrets. Pour le racheté, la main du v. 5 protège et libère pour une piété vraie.</li></ul>
+</div>
+<div class="callout callout--transition" data-tag="TRANSITION"><span class="callout-ic"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></span><div class="callout-body"><em>Transition : Puisque Dieu connaît chaque pensée, peut-on fuir sa présence ou se cacher dans le noir? Les versets 7 à 12 ferment toutes les issues.</em></div></div>
+</section>
+<section class="sermon-section section-movement" id="section-2">
+<div class="sec-head"><h2 class="sec-title">II. L&#x27;omniprésence jusque dans la nuit <span class="nowrap">(139.7-12)</span></h2><span class="timing-badge"><svg class="ic ic-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><polyline points="12 7 12 12 15.5 14"/></svg><span>[8 min · 0:13 à 0:21]</span></span></div>
+<blockquote class="scripture-box" data-passage-group="2" data-tag="TEXTE BIBLIQUE · NEG79"><div class="scripture-head" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 5.5A2.5 2.5 0 0 1 4.5 3H10a2 2 0 0 1 2 2v15a2 2 0 0 0-2-2H4.5A2.5 2.5 0 0 0 2 20.5V5.5Z"/><path d="M22 5.5A2.5 2.5 0 0 0 19.5 3H14a2 2 0 0 0-2 2v15a2 2 0 0 1 2-2h5.5a2.5 2.5 0 0 1 2.5 2.5V5.5Z"/></svg><span>Texte biblique · NEG79</span></div><div class="scripture-lines"><p class="verse-line" data-verse="7"><strong class="vnum">7</strong> <span class="vtxt">Où irais-je loin de ton Esprit, Et où fuirais-je loin de ta face?</span></p><p class="verse-line" data-verse="8"><strong class="vnum">8</strong> <span class="vtxt">Si je monte aux cieux, tu es là; Si je me couche au séjour des morts, te voilà.</span></p><p class="verse-line" data-verse="9"><strong class="vnum">9</strong> <span class="vtxt">Si je prends les ailes de l’aurore, Et que j’aille habiter à l’extrémité de la mer,</span></p><p class="verse-line" data-verse="10"><strong class="vnum">10</strong> <span class="vtxt">Là aussi ta main me conduira, Et ta droite me saisira.</span></p><p class="verse-line" data-verse="11"><strong class="vnum">11</strong> <span class="vtxt">Si je dis: Au moins les ténèbres me couvriront, La nuit devient lumière autour de moi;</span></p><p class="verse-line" data-verse="12"><strong class="vnum">12</strong> <span class="vtxt">Même les ténèbres ne sont pas obscures pour toi, La nuit brille comme le jour, Et les ténèbres comme la lumière.</span></p></div></blockquote>
+<h3 class="sub-head" id="verset-7-deux-questions-sans-issue">Verset 7 : Deux questions sans issue</h3>
+<ul class="notes-list"><li><strong>Nulle part où fuir.</strong> La double question rhétorique appelle un « nulle part » absolu : Dieu n&#x27;est jamais absent ni en retard (H.B. Charles Jr.), très pur esprit et immense (1689, ch. 2.1).</li><li class="has-sub"><strong>Comment lire « ton Esprit »? Sobriété réformée :</strong><ul class="sub-list"><li><strong>Sens pneumatologique (Gill; 1re option de Poole) :</strong> la troisième Personne de la Trinité, qui procède du Père et du Fils et partage leur immensité (1689, ch. 2.3), avec une piste christologique en option sur « ta face ».</li><li><strong>Sens spirituel et sobre (Henry, Spurgeon, Calvin) :</strong> présence immédiate du Dieu Esprit (Henry; Spurgeon); Calvin y lit plutôt l&#x27;intelligence et le regard de Dieu (parallèle à « face ») sans forcer le verset isolé.</li><li>En chaire, tenons cette présence spirituelle universelle que la Nouvelle Alliance dévoile en plénitude dans la personne du Saint-Esprit.</li></ul></li></ul>
+<h3 class="sub-head" id="verset-8-des-cieux-jusqu-au-sejour-des-morts">Verset 8 : Des cieux jusqu&#x27;au séjour des morts</h3>
+<ul class="notes-list"><li><strong>Au-dessus des dieux territoriaux.</strong> Contre les divinités locales païennes, David couvre tout l&#x27;axe vertical : des cieux au <em class="heb">šĕʾôl</em> (« séjour des morts, tombe »).</li><li><strong>Tombeau et présence judiciaire.</strong> Calvin, Poole et Gill retiennent d&#x27;abord la tombe (où Dieu garde la poussière des saints, Gill). H.B. Charles Jr., Gill, Spurgeon et Henry ajoutent que le lieu des damnés reste sous la présence judiciaire de Dieu — béatitude au ciel, terreur en enfer (Spurgeon; 1689, ch. 31.1) — comme en Amos 9.2 : « S’ils pénètrent dans le séjour des morts, Ma main les en arrachera; S’ils montent aux cieux, Je les en ferai descendre » (NEG79).</li></ul>
+<h3 class="sub-head" id="versets-9-a-10-de-l-aurore-a-la-mer-sa-droite-saisit">Versets 9 à 10 : De l&#x27;aurore à la mer, sa droite saisit</h3>
+<ul class="notes-list"><li><strong>Axe horizontal sans échappatoire (v. 9).</strong> Des premiers rayons de l&#x27;aurore à l&#x27;est jusqu&#x27;au bout de la Méditerranée à l&#x27;ouest, nulle distance n&#x27;éloigne de Dieu.</li><li><strong>Main qui rattrape et soutient (v. 10).</strong> « Là aussi » (<em class="heb">gam-šām</em>) introduit deux certitudes : Calvin y souligne la puissance qui rattrape le fugitif; H.B. Charles Jr. y goûte la conduite secourable et les bras éternels qui soutiennent les siens (Deutéronome 33.27).</li></ul>
+<h3 class="sub-head" id="versets-11-a-12-quand-la-nuit-devient-lumiere">Versets 11 à 12 : Quand la nuit devient lumière</h3>
+<ul class="notes-list"><li><strong>Nuance hébraïque orale (v. 11).</strong> Le verbe rare <em class="heb">yĕšûpēnî</em> (de <em class="heb">šûp</em>, « écraser, briser » en Genèse 3.15 et Job 9.17) est rendu « me couvriront » (NEG79) et « me submergeront » (NBS) : que la nuit voile le pécheur ou submerge l&#x27;affligé, rien ne le dérobe à Dieu.</li><li><strong>Ténèbres impuissantes (v. 12).</strong> « La nuit brille comme le jour » : Dieu voit sans lampe créée et ne perd jamais ses brebis dans la vallée de l&#x27;ombre de la mort (H.B. Charles Jr.; Psaume 23.4).</li></ul>
+<div class="panel panel--trinity" id="revelation-progressive-du-sanctuaire-a-christ-emmanuel-et-a-l-esprit">
+<h3 class="panel-title"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8.2" r="4.6"/><circle cx="8.1" cy="15" r="4.6"/><circle cx="15.9" cy="15" r="4.6"/></svg><span>Révélation progressive : du sanctuaire à Christ Emmanuel et à l&#x27;Esprit</span></h3>
+<ul class="notes-list"><li><strong>Présence sans confinement.</strong> Jamais enfermé au temple (1 Rois 8.27), Dieu n&#x27;est « pas loin de chacun de nous, car en lui nous avons la vie, le mouvement, et l’être » (Actes 17.27-28, NEG79).</li><li><strong>Accomplissement trinitaire.</strong> Cette présence culmine en Christ Emmanuel, « lumière du monde » (Jean 8.12, H.B. Charles Jr.), et par l&#x27;habitation permanente du Saint-Esprit dans les croyants et l&#x27;Église (1689, ch. 2.3).</li></ul>
+</div>
+<div class="panel panel--application" id="application-139-7-12">
+<h3 class="panel-title"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><polygon points="15.5 8.5 13.7 13.7 8.5 15.5 10.3 10.3 15.5 8.5"/></svg><span>Application (139.7-12)</span></h3>
+<ul class="notes-list"><li><strong>Loi : vaincre l&#x27;athéisme pratique.</strong> Spurgeon dénonce l&#x27;« athéisme pratique » qui pèche en cachette comme si le noir éteignait les yeux de Dieu. Nul isolement ni aucun écran secret n&#x27;échappe à sa face.</li><li><strong>Évangile : paix dans nos nuits.</strong> Même quand la lumière sensible de Dieu semble obscurcie par l&#x27;épreuve (1689, ch. 17.1), Dieu ne change pas : la nuit brille devant lui comme le jour, et la droite de Christ tient ses enfants.</li></ul>
+</div>
+<div class="callout callout--transition" data-tag="TRANSITION"><span class="callout-ic"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></span><div class="callout-body"><em>Transition : Pourquoi l&#x27;Éternel nous connaît-il si intimement et nous accompagne-t-il partout? Le verset 13 répond par un mot décisif (« Car c&#x27;est toi… ») : il est notre Créateur.</em></div></div>
+</section>
+<section class="sermon-section section-movement" id="section-3">
+<div class="sec-head"><h2 class="sec-title">III. La création dans le secret et le livre des jours <span class="nowrap">(139.13-18)</span></h2><span class="timing-badge"><svg class="ic ic-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><polyline points="12 7 12 12 15.5 14"/></svg><span>[9 min · 0:21 à 0:30]</span></span></div>
+<blockquote class="scripture-box" data-passage-group="3" data-tag="TEXTE BIBLIQUE · NEG79"><div class="scripture-head" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 5.5A2.5 2.5 0 0 1 4.5 3H10a2 2 0 0 1 2 2v15a2 2 0 0 0-2-2H4.5A2.5 2.5 0 0 0 2 20.5V5.5Z"/><path d="M22 5.5A2.5 2.5 0 0 0 19.5 3H14a2 2 0 0 0-2 2v15a2 2 0 0 1 2-2h5.5a2.5 2.5 0 0 1 2.5 2.5V5.5Z"/></svg><span>Texte biblique · NEG79</span></div><div class="scripture-lines"><p class="verse-line" data-verse="13"><strong class="vnum">13</strong> <span class="vtxt">C’est toi qui as formé mes reins, Qui m’as tissé dans le sein de ma mère.</span></p><p class="verse-line" data-verse="14"><strong class="vnum">14</strong> <span class="vtxt">Je te loue de ce que je suis une créature si merveilleuse. Tes œuvres sont admirables, Et mon âme le reconnaît bien.</span></p><p class="verse-line" data-verse="15"><strong class="vnum">15</strong> <span class="vtxt">Mon corps n’était point caché devant toi, Lorsque j’ai été fait dans un lieu secret, Tissé dans les profondeurs de la terre.</span></p><p class="verse-line" data-verse="16"><strong class="vnum">16</strong> <span class="vtxt">Quand je n’étais qu’une masse informe, tes yeux me voyaient; Et sur ton livre étaient tous inscrits Les jours qui m’étaient destinés, Avant qu’aucun d’eux existe.</span></p><p class="verse-line" data-verse="17"><strong class="vnum">17</strong> <span class="vtxt">Que tes pensées, ô Dieu, me semblent impénétrables! Que le nombre en est grand!</span></p><p class="verse-line" data-verse="18"><strong class="vnum">18</strong> <span class="vtxt">Si je les compte, elles sont plus nombreuses que les grains de sable. Je m’éveille, et je suis encore avec toi.</span></p></div></blockquote>
+<h3 class="sub-head" id="verset-13-former-les-reins-et-tisser-dans-le-sein-maternel">Verset 13 : Former les reins et tisser dans le sein maternel</h3>
+<ul class="notes-list"><li><strong>Le « car » fondateur.</strong> L&#x27;hébreu ouvre par <em class="heb">kî-ʾattāh</em> (« car c&#x27;est toi seul ») : la preuve que Dieu nous connaît et demeure avec nous, c&#x27;est qu&#x27;il nous a faits (H.B. Charles Jr.; Henry).</li><li><strong>« Mes reins » (<em class="heb">kilyōtay</em>) sous son autorité.</strong> Le verbe <em class="heb">qānîtā</em> (« former, posséder ») place les reins — siège secret des affections et pensées (NBS « profondeurs de mon être »; Jérémie 17.10) — sous sa propriété royale (Calvin; Gill; Poole).</li><li class="has-sub"><strong>« Qui m&#x27;as tissé » (<em class="heb">sākak</em>).</strong> BDB relève deux racines homographes complémentaires sous <em class="heb">sākak</em> (<em class="heb">tĕsukkēnî</em>) :<ul class="sub-list"><li><strong>Tisser, entrelacer</strong> (NEG79, LSG, S21, Darby), en parallèle exact avec Job 10.11 — « Tu m’as tissé d’os et de nerfs » (NEG79) — et le v. 15 (H.B. Charles Jr.).</li><li><strong>Couvrir, abriter</strong> (NBS « tenu caché »; Exode 25.20; Psaume 91.4), retenu par Gill et Poole pour la garde du sein maternel.</li><li>La providence agit directement sans abolir les causes secondes biologiques (Henry; 1689, ch. 4.1-2; 5.1-2).</li></ul></li></ul>
+<h3 class="sub-head" id="verset-14-une-creature-merveilleuse-qui-loue-son-createur">Verset 14 : Une créature merveilleuse qui loue son Créateur</h3>
+<ul class="notes-list"><li><strong>Passivité de la créature et merveille redoutable.</strong> Après l&#x27;action active du v. 13, les verbes passifs des v. 14-16 rappellent que nous sommes entièrement façonnés. L&#x27;hébreu porte la 1re personne (<em class="heb">niplêtî</em>, forme parallèle de <em class="heb">pālāʾ</em> « être merveilleux », avec <em class="heb">nôrāʾôt</em> « de manière redoutable », Darby « étrange et admirable manière ») suivie de <em class="heb">niplāʾîm</em> (« admirables »), écho du v. 6 (BDB). Cette merveille arracha l&#x27;admiration au médecin païen Galien (Gill; Poole); chez David, elle fonde notre identité dans le Créateur et éclate en louange (Calvin; H.B. Charles Jr.).</li></ul>
+<h3 class="sub-head" id="versets-15-a-16-broderie-secrete-embryon-et-livre-des-jours">Versets 15 à 16 : Broderie secrète, embryon et livre des jours</h3>
+<ul class="notes-list"><li><strong>Brodé dans le secret (v. 15).</strong> Le passif intensif <em class="heb">ruqqamtî</em> (de <em class="heb">rāqam</em>, « broder avec finesse ») dépeint le corps tissé dans le sein maternel, comparé aux « profondeurs de la terre » (Poole; Spurgeon; Calvin).</li><li><strong>« Mon embryon » (<em class="heb">gōlem</em>, v. 16a).</strong> L&#x27;hapax <em class="heb">gōlem</em> (« embryon, masse non façonnée », BDB; vase inachevé, Gill; Spurgeon) porte le suffixe <em class="heb">gālmî</em> (« mon embryon ») : dès la conception, l&#x27;enfant est connu de Dieu (H.B. Charles Jr., avec Jérémie 1.5 : « Avant que je t’aie formé dans le ventre de ta mère, je te connaissais », NEG79).</li><li><strong>Le livre des jours (v. 16b).</strong> La NEG79 suit le texte consonantique hébreu (« Avant qu&#x27;aucun d&#x27;eux existe », Calvin). Le « livre » évoque les registres royaux (Calvin) et le plan de l&#x27;architecte (Poole; Spurgeon) pour confesser le décret et la providence (1689, ch. 3.1-2; 5.1) — « personne ne meurt avant son heure » (H.B. Charles Jr.) — sans spéculer sur sa syntaxe serrée (Spurgeon). Tous établissent d&#x27;abord ce sens littéral embryonnaire; les prolongements de Gill (conception virginale du second Adam, Éphésiens 4.9) et de Spurgeon (formation de l&#x27;Église) relèvent de la typologie secondaire.</li></ul>
+<h3 class="sub-head" id="versets-17-a-18-des-pensees-precieuses-jusqu-au-reveil">Versets 17 à 18 : Des pensées précieuses jusqu&#x27;au réveil</h3>
+<ul class="notes-list"><li><strong>Nuance orale sur la NEG79 (v. 17).</strong> On retrouve <em class="heb">rēaʿ</em> (« pensées, desseins ») du v. 2 (Calvin et Gill écartent « tes amis » de la Septante). Le verbe <em class="heb">yāqĕrû</em> signifie d&#x27;abord « être précieux » (Darby) et par extension « pesant, impénétrable » (NEG79) : des desseins à la fois trop hauts et infiniment bons! Gill y lit des pensées de paix en Christ (Jérémie 29.11), Henry relève une omniscience qui veille pour notre bien (Jérémie 31.28), et Spurgeon l&#x27;oppose à un destin mécanique.</li><li><strong>« Je m&#x27;éveille, et je suis encore avec toi » (v. 18).</strong> Plus nombreuses que le sable, ces pensées accompagnent chaque réveil matinal (Calvin; Poole; Henry), et les trois voix baptistes (H.B. Charles Jr., Gill, Spurgeon) prolongent cette assurance jusqu&#x27;au réveil de la résurrection corporelle (1689, ch. 31.2-3).</li></ul>
+<div class="panel panel--trinity" id="revelation-progressive-le-createur-incarne-et-la-resurrection">
+<h3 class="panel-title"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8.2" r="4.6"/><circle cx="8.1" cy="15" r="4.6"/><circle cx="15.9" cy="15" r="4.6"/></svg><span>Révélation progressive : le Créateur incarné et la résurrection</span></h3>
+<ul class="notes-list"><li><strong>Du Créateur au Rédempteur incarné.</strong> Enracinée en Genèse 1-2, Job 10.8-12 et Jérémie 1.5 (1689, ch. 3.7; 4.2; 5.7), cette souveraineté culmine en Christ : le Médiateur de la création a lui-même été tissé dans le sein d&#x27;une mère pour racheter les élus et garantir leur résurrection corporelle au dernier jour (1689, ch. 31.2-3).</li></ul>
+</div>
+<div class="panel panel--application" id="application-139-13-18">
+<h3 class="panel-title"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><polygon points="15.5 8.5 13.7 13.7 8.5 15.5 10.3 10.3 15.5 8.5"/></svg><span>Application (139.13-18)</span></h3>
+<ul class="notes-list"><li><strong>Loi : respect inviolable de la vie.</strong> Puisque Dieu voit déjà « mon embryon » (<em class="heb">gālmî</em>), toute vie humaine lui appartient dès la conception : ferme rejet de l&#x27;avortement, du suicide et de l&#x27;euthanasie (H.B. Charles Jr.), comme de l&#x27;orgueil d&#x27;autonomie.</li><li><strong>Évangile : repos dans le Père.</strong> Ni hasard aveugle (Spurgeon) ni angoisse d&#x27;avenir : en Christ, chaque jour inscrit dans son livre est un don de grâce, et même la mort ouvre sur un réveil avec lui.</li></ul>
+</div>
+<div class="callout callout--transition" data-tag="TRANSITION"><span class="callout-ic"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></span><div class="callout-body"><em>Transition : Après dix-huit versets d&#x27;adoration, le verset 19 frappe comme un coup de tonnerre : comment ce Dieu saint répond-il au blasphème — et qu&#x27;en est-il du mal en notre propre cœur?</em></div></div>
+</section>
+<section class="sermon-section section-movement" id="section-4">
+<div class="sec-head"><h2 class="sec-title">IV. La rupture avec le mal et la prière d&#x27;examen <span class="nowrap">(139.19-24)</span></h2><span class="timing-badge"><svg class="ic ic-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><polyline points="12 7 12 12 15.5 14"/></svg><span>[7 min · 0:30 à 0:37]</span></span></div>
+<blockquote class="scripture-box" data-passage-group="4" data-tag="TEXTE BIBLIQUE · NEG79"><div class="scripture-head" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 5.5A2.5 2.5 0 0 1 4.5 3H10a2 2 0 0 1 2 2v15a2 2 0 0 0-2-2H4.5A2.5 2.5 0 0 0 2 20.5V5.5Z"/><path d="M22 5.5A2.5 2.5 0 0 0 19.5 3H14a2 2 0 0 0-2 2v15a2 2 0 0 1 2-2h5.5a2.5 2.5 0 0 1 2.5 2.5V5.5Z"/></svg><span>Texte biblique · NEG79</span></div><div class="scripture-lines"><p class="verse-line" data-verse="19"><strong class="vnum">19</strong> <span class="vtxt">O Dieu, puisses-tu faire mourir le méchant! Hommes de sang, éloignez-vous de moi!</span></p><p class="verse-line" data-verse="20"><strong class="vnum">20</strong> <span class="vtxt">Ils parlent de toi d’une manière criminelle, Ils prennent ton nom pour mentir, eux, tes ennemis!</span></p><p class="verse-line" data-verse="21"><strong class="vnum">21</strong> <span class="vtxt">Eternel, n’aurais-je pas de la haine pour ceux qui te haïssent, Du dégoût pour ceux qui s’élèvent contre toi?</span></p><p class="verse-line" data-verse="22"><strong class="vnum">22</strong> <span class="vtxt">Je les hais d’une parfaite haine; Ils sont pour moi des ennemis.</span></p><p class="verse-line" data-verse="23"><strong class="vnum">23</strong> <span class="vtxt">Sonde-moi, ô Dieu, et connais mon cœur! Eprouve-moi, et connais mes pensées!</span></p><p class="verse-line" data-verse="24"><strong class="vnum">24</strong> <span class="vtxt">Regarde si je suis sur une mauvaise voie, Et conduis-moi sur la voie de l’éternité!</span></p></div></blockquote>
+<h3 class="sub-head" id="versets-19-a-20-indignation-contre-le-blaspheme-et-rupture-d-avec-les-impies">Versets 19 à 20 : Indignation contre le blasphème et rupture d&#x27;avec les impies</h3>
+<ul class="notes-list"><li><strong>Sommet cohérent du psaume.</strong> Cette strophe découle des trois premières : le Dieu omniscient, omniprésent et Créateur est aussi très juste et hait tout péché (H.B. Charles Jr.; Gill; 1689, ch. 2.1).</li><li><strong>Séparation et blasphème.</strong> L&#x27;optatif « puisses-tu faire mourir le méchant! » (lu au conditionnel par Calvin comme avertissement poussant à fuir les impies) précède la rupture d&#x27;avec les « hommes de sang » (Poole). Malgré un hébreu rare lu « tes villes » par la Septante, le TM suivi en français vise des adversaires violant le 3e commandement en prenant le nom de Dieu pour mentir (Exode 20.7; H.B. Charles Jr.; Poole; 1689, ch. 19.5).</li></ul>
+<h3 class="sub-head" id="versets-21-a-22-la-parfaite-haine-zele-loyal-sans-vengeance-privee">Versets 21 à 22 : La « parfaite haine », zèle loyal sans vengeance privée</h3>
+<ul class="notes-list"><li class="has-sub"><strong>Ligne de partage unanime :</strong><ul class="sub-list"><li><strong>Zéro vendetta privée :</strong> Calvin dénonce notre ardeur pour nos injures face à notre froideur pour l&#x27;honneur de Dieu; Spurgeon juge pécheresse toute haine née d&#x27;un tort personnel.</li><li><strong>Zèle saint avec bienveillance :</strong> Gill précise « non leurs personnes, mais leurs œuvres », rappelant l&#x27;ordre d&#x27;aimer et prier pour nos ennemis; Spurgeon oppose amour de bienveillance (dû à tous) et amour de complaisance (coupable envers le mal); Henry résume avec Psaume 101.3 : « le péché est haï et les pécheurs sont pleurés ».</li></ul></li></ul>
+<h3 class="sub-head" id="versets-23-a-24-l-inclusion-finale-du-mal-exterieur-a-l-examen-du-c-ur">Versets 23 à 24 : L&#x27;inclusion finale — du mal extérieur à l&#x27;examen du cœur</h3>
+<ul class="notes-list"><li><strong>Retourner la lumière vers soi.</strong> David passe du mal extérieur à son propre cœur (H.B. Charles Jr.). Six impératifs Qal referment l&#x27;inclusion du v. 1 pour révéler au croyant son cœur en vue de sa sanctification (Calvin; Gill; Spurgeon).</li></ul>
+<div class="table-wrap table-wrap--generic"><table class="tbl tbl--generic"><thead><tr><th scope="col">Mot-crochet</th><th scope="col">Ouverture</th><th scope="col">Clôture</th></tr></thead><tbody><tr><td><strong>Sonder / connaître</strong> (<em class="heb">ḥāqar</em>, <em class="heb">yādaʿ</em>)</td><td>« tu me sondes et tu me connais » (v. 1)</td><td>« Sonde-moi… connais mon cœur » (v. 23)</td></tr><tr><td><strong>Pensées</strong> (<em class="heb">rēaʿ</em> / pensées)</td><td>« ma pensée » (v. 2), « tes pensées » (v. 17)</td><td>« connais mes pensées » (v. 23)</td></tr><tr><td><strong>Voies</strong></td><td>« toutes mes voies » (v. 3)</td><td>« mauvaise voie » / « voie de l&#x27;éternité » (v. 24)</td></tr><tr><td><strong>Conduire</strong></td><td>« ta main me conduira » (v. 10)</td><td>« conduis-moi » (v. 24)</td></tr></tbody></table></div>
+<ul class="notes-list"><li><strong>Passer au creuset (v. 23).</strong> <em class="heb">bāḥan</em> (« éprouver » au feu, Jérémie 17.10; H.B. Charles Jr.) s&#x27;unit à <em class="heb">ḥāqar</em> (« sonder ») sur le cœur et les pensées anxieuses. Sans prétendre être sans péché (Calvin; Gill), David veut « connaître le pire de lui-même » (Henry).</li><li class="has-sub"><strong>Deux chemins opposés (v. 24) :</strong><ul class="sub-list"><li><strong>« Mauvaise voie » (<em class="heb">derek-ʿōṣev</em>) :</strong> selon BDB, <em class="heb">ʿōṣev</em> signifie « douleur, peine » (Darby « voie de chagrin »; Calvin; Poole; Gill) et par homographe « idole » (convoitises du cœur, Gill avec Ézéchiel 14.4) — toute voie qui attriste Dieu ou autrui (H.B. Charles Jr.).</li><li><strong>« Voie de l&#x27;éternité » (<em class="heb">derek ʿōlām</em>) :</strong> selon BDB, <em class="heb">ʿōlām</em> unit les « sentiers anciens » (Jérémie 6.16; NBS « voie de toujours ») et la voie perpétuelle opposée à celle des méchants qui périt (Psaume 1.6; Gill; Spurgeon; Poole; Henry; Calvin pour cette vie sans exclure l&#x27;au-delà). On manque la conduite de Dieu quand on prie « conduis-moi » sans « sonde-moi » et « éprouve-moi » (H.B. Charles Jr.).</li></ul></li></ul>
+<div class="panel panel--trinity" id="revelation-progressive-justice-remise-a-christ-et-sanctification-par-l-esprit">
+<h3 class="panel-title"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8.2" r="4.6"/><circle cx="8.1" cy="15" r="4.6"/><circle cx="15.9" cy="15" r="4.6"/></svg><span>Révélation progressive : justice remise à Christ et sanctification par l&#x27;Esprit</span></h3>
+<ul class="notes-list"><li><strong>Rétribution et promesse.</strong> Dans la Nouvelle Alliance, le jugement final appartient à Christ (1689, ch. 32.1-2); sans glaive civil, l&#x27;Église allie fermeté contre le mal et prière pour ses ennemis (Gill). Le v. 24 anticipe la promesse de l&#x27;Esprit qui fait marcher dans les lois de Dieu (Ézéchiel 36.27; 1689, ch. 19.7) et culmine en Christ, voie éternelle (Gill).</li></ul>
+</div>
+<div class="panel panel--application" id="application-139-19-24">
+<h3 class="panel-title"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><polygon points="15.5 8.5 13.7 13.7 8.5 15.5 10.3 10.3 15.5 8.5"/></svg><span>Application (139.19-24)</span></h3>
+<ul class="notes-list"><li><strong>Loi et Évangile : zèle humble.</strong> La loi morale oblige à jamais (1689, ch. 19.5), mais la croix rappelle que nous étions ennemis avant la grâce : haïr le péché, pleurer sur le pécheur (Henry), refuser toute vengeance (Calvin).</li><li><strong>Troisième usage de la loi morale (1689, ch. 5.5; 13.1-3; 19.6-7).</strong> Justifié sans condamnation, le croyant accueille la providence qui découvre ses corruptions pour l&#x27;humilier : ni moralisme ni introspection morbide, mais l&#x27;Esprit qui nous tire hors de toute <em class="heb">derek-ʿōṣev</em> (voie de chagrin ou d&#x27;idole) sur la <em class="heb">derek ʿōlām</em> (voie de l&#x27;éternité).</li></ul>
+</div>
+<div class="callout callout--transition" data-tag="TRANSITION"><span class="callout-ic"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></span><div class="callout-body"><em>Transition : Du premier verset au dernier, le Psaume 139 conduit de l&#x27;émerveillement à l&#x27;abandon paisible. Rassemblons ces vérités avant de prier.</em></div></div>
+</section>
+<section class="sermon-section section-conclusion" id="conclusion">
+<div class="sec-head"><h2 class="sec-title">Conclusion</h2><span class="timing-badge"><svg class="ic ic-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><polyline points="12 7 12 12 15.5 14"/></svg><span>[3 min · 0:37 à 0:40]</span></span></div>
+<h3 class="sub-head sub-head--synthesis" id="synthese-finale">Synthèse finale</h3>
+<ul class="notes-list"><li class="has-sub"><strong>Connaître Dieu pour se connaître soi-même :</strong><ul class="sub-list"><li><strong>Il sonde tout (v. 1-6) :</strong> son omniscience brise l&#x27;hypocrisie et sa main garde en Christ.</li><li><strong>Il est partout (v. 7-12) :</strong> des cieux jusqu&#x27;aux nuits épaisses, sa droite saisit.</li><li><strong>Il façonne tout (v. 13-18) :</strong> tissés dans le secret et inscrits sur son livre, nous honorons chaque vie jusqu&#x27;à la résurrection.</li><li><strong>Il purifie son peuple (v. 19-24) :</strong> séparés du blasphème sans vengeance, nous ouvrons nos cœurs à son creuset vers la voie de l&#x27;éternité.</li></ul></li><li><strong>L&#x27;appel final.</strong> Si vous fuyez encore Dieu, cessez de vous cacher : celui qui connaît toutes vos pensées offre sa grâce en Jésus-Christ, mort et ressuscité. Et nous qui lui appartenons, prions : « Sonde-moi, ô Dieu… et conduis-moi sur la voie de l&#x27;éternité! »</li></ul>
+<div class="panel panel--prayer" id="canevas-de-priere-de-cloture">
+<h3 class="panel-title"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v16"/><path d="M7.5 9h9"/><circle cx="12" cy="12" r="9.5" stroke-width="1.4" opacity="0.65"/></svg><span>Canevas de prière de clôture</span></h3>
+<ul class="notes-list"><li><strong>Adoration trinitaire :</strong> louer le Père incompréhensible dans sa science et sa providence; adorer le Fils, lumière du monde qui sonde les reins et les cœurs; bénir l&#x27;Esprit qui demeure en nous et nous conduit.</li><li><strong>Action de grâces :</strong> remercier Dieu de nous avoir tissés dès le sein maternel, d&#x27;avoir inscrit nos jours et de tourner vers nous en Christ des pensées de paix plus nombreuses que le sable.</li><li><strong>Intercession :</strong> prier que Dieu sonde nos cœurs, déracine toute voie de chagrin ou d&#x27;idole, console les éprouvés dans leur nuit, affermisse notre respect de la vie et notre compassion pour les pécheurs, et attire à Christ ceux qui le fuient.</li><li><strong>Doxologie :</strong> conclure à la gloire du Père, du Fils et du Saint-Esprit, au nom de Jésus-Christ. Amen.</li></ul>
+</div>
+</section>
+    <footer class="sheet-footer" aria-hidden="true">
+      <span>André-Guy Bruneau · Notes de prédication expositive (lutrin)</span>
+      <span>Psaume 139 · NEG79 · 40 min</span>
+    </footer>
+  </main>
+</div>
+
+<div class="modal-overlay" id="scriptureModal" role="dialog" aria-modal="true" aria-labelledby="scriptureModalTitle" hidden>
+  <div class="modal-card">
+    <div class="modal-head">
+      <h2 id="scriptureModalTitle"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 5.5A2.5 2.5 0 0 1 4.5 3H10a2 2 0 0 1 2 2v15a2 2 0 0 0-2-2H4.5A2.5 2.5 0 0 0 2 20.5V5.5Z"/><path d="M22 5.5A2.5 2.5 0 0 0 19.5 3H14a2 2 0 0 0-2 2v15a2 2 0 0 1 2-2h5.5a2.5 2.5 0 0 1 2.5 2.5V5.5Z"/></svg><span>Lecture publique — Psaume 139 (NEG79)</span></h2>
+      <button type="button" class="tool-btn" id="btnModalClose" aria-label="Fermer la fenêtre de lecture"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="6" y1="6" x2="18" y2="18"/><line x1="18" y1="6" x2="6" y2="18"/></svg><span>Fermer</span></button>
+    </div>
+    <div class="modal-body" id="scriptureModalBody"></div>
+  </div>
+</div>
+
+<button type="button" class="back-top" id="btnBackTop" aria-label="Revenir en haut" title="Revenir en haut"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m18 15-6-6-6 6"/></svg></button>
+
+<script>
+(function () {
+  "use strict";
+  var root = document.documentElement;
+  var STORAGE_SCALE = "sermon_lutrin_scale";
+  var STORAGE_THEME = "sermon_lutrin_theme";
+
+  function safeGet(key) {
+    try { return window.localStorage.getItem(key); } catch (_) { return null; }
+  }
+  function safeSet(key, val) {
+    try { window.localStorage.setItem(key, val); } catch (_) {}
+  }
+
+  var scale = parseFloat(safeGet(STORAGE_SCALE) || "1");
+  if (!isFinite(scale) || scale < 0.85 || scale > 1.4) scale = 1;
+  var scaleDisplay = document.getElementById("btnFontReset");
+
+  function applyScale(next) {
+    scale = Math.round(Math.min(1.36, Math.max(0.84, next)) * 100) / 100;
+    root.style.setProperty("--scale", String(scale));
+    safeSet(STORAGE_SCALE, String(scale));
+    if (scaleDisplay) {
+      scaleDisplay.setAttribute("title", "Taille normale (" + Math.round(scale * 100) + " %)");
+    }
+  }
+  applyScale(scale);
+
+  var btnDown = document.getElementById("btnFontDown");
+  var btnUp = document.getElementById("btnFontUp");
+  if (btnDown) btnDown.addEventListener("click", function () { applyScale(scale - 0.08); });
+  if (scaleDisplay) scaleDisplay.addEventListener("click", function () { applyScale(1); });
+  if (btnUp) btnUp.addEventListener("click", function () { applyScale(scale + 0.08); });
+
+  var themeBtn = document.getElementById("btnTheme");
+  function applyTheme(t) {
+    if (t === "dark") {
+      root.setAttribute("data-theme", "dark");
+      if (themeBtn) themeBtn.setAttribute("aria-pressed", "true");
+    } else {
+      root.removeAttribute("data-theme");
+      if (themeBtn) themeBtn.setAttribute("aria-pressed", "false");
+    }
+    safeSet(STORAGE_THEME, t);
+  }
+  if (safeGet(STORAGE_THEME) === "dark") applyTheme("dark");
+  if (themeBtn) {
+    themeBtn.addEventListener("click", function () {
+      applyTheme(root.getAttribute("data-theme") === "dark" ? "light" : "dark");
+    });
+  }
+
+  var printBtn = document.getElementById("btnPrint");
+  if (printBtn) {
+    printBtn.addEventListener("click", function () { window.print(); });
+  }
+
+  var sidebar = document.getElementById("sidebar");
+  var backdrop = document.getElementById("tocBackdrop");
+  var btnTocOpen = document.getElementById("btnTocOpen");
+  var btnTocClose = document.getElementById("btnTocClose");
+
+  function setDrawer(open) {
+    if (!sidebar || !backdrop) return;
+    sidebar.classList.toggle("is-open", open);
+    backdrop.classList.toggle("is-open", open);
+    if (btnTocOpen) btnTocOpen.setAttribute("aria-expanded", String(open));
+  }
+  if (btnTocOpen) btnTocOpen.addEventListener("click", function () { setDrawer(!sidebar.classList.contains("is-open")); });
+  if (btnTocClose) btnTocClose.addEventListener("click", function () { setDrawer(false); });
+  if (backdrop) backdrop.addEventListener("click", function () { setDrawer(false); });
+
+  if (sidebar) {
+    sidebar.addEventListener("click", function (e) {
+      if (e.target && e.target.closest("a.toc-link")) {
+        setDrawer(false);
+      }
+    });
+  }
+
+  var btnScripture = document.getElementById("btnScripture");
+  var modal = document.getElementById("scriptureModal");
+  var modalBody = document.getElementById("scriptureModalBody");
+  var btnModalClose = document.getElementById("btnModalClose");
+  var modalBuilt = false;
+
+  function buildScriptureModal() {
+    if (modalBuilt || !modalBody) return;
+    var groups = document.querySelectorAll(".scripture-box .scripture-lines");
+    groups.forEach(function (g) {
+      var wrap = document.createElement("div");
+      wrap.className = "modal-stanza";
+      wrap.innerHTML = g.innerHTML;
+      modalBody.appendChild(wrap);
+    });
+    modalBuilt = true;
+  }
+
+  function setModal(open) {
+    if (!modal) return;
+    if (open) {
+      buildScriptureModal();
+      modal.hidden = false;
+      if (btnModalClose) btnModalClose.focus();
+    } else {
+      modal.hidden = true;
+      if (btnScripture) btnScripture.focus();
+    }
+  }
+  if (btnScripture) btnScripture.addEventListener("click", function () { setModal(true); });
+  if (btnModalClose) btnModalClose.addEventListener("click", function () { setModal(false); });
+  if (modal) {
+    modal.addEventListener("click", function (e) {
+      if (e.target === modal) setModal(false);
+    });
+  }
+
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape") {
+      setDrawer(false);
+      if (modal && !modal.hidden) setModal(false);
+    }
+  });
+
+  var tocLinks = Array.prototype.slice.call(document.querySelectorAll(".toc-link[data-target]"));
+  var targets = tocLinks
+    .map(function (a) { return document.getElementById(a.getAttribute("data-target")); })
+    .filter(Boolean);
+  var progressBar = document.getElementById("readProgress");
+  var backTop = document.getElementById("btnBackTop");
+
+  function setActive(id) {
+    var activeEl = null;
+    tocLinks.forEach(function (a) {
+      var match = a.getAttribute("data-target") === id;
+      a.classList.toggle("is-active", match);
+      if (match) activeEl = a;
+    });
+    if (activeEl && sidebar && window.innerWidth >= 1080) {
+      var sRect = sidebar.getBoundingClientRect();
+      var aRect = activeEl.getBoundingClientRect();
+      if (aRect.top < sRect.top + 48 || aRect.bottom > sRect.bottom - 32) {
+        activeEl.scrollIntoView({ block: "nearest", behavior: "auto" });
+      }
+    }
+  }
+
+  function onScroll() {
+    var docH = document.documentElement.scrollHeight - window.innerHeight;
+    var pct = docH > 0 ? Math.min(100, Math.max(0, (window.scrollY / docH) * 100)) : 0;
+    if (progressBar) progressBar.style.width = pct.toFixed(1) + "%";
+    if (backTop) backTop.classList.toggle("is-visible", window.scrollY > 420);
+
+    var threshold = 110;
+    var currentId = targets.length ? targets[0].id : "";
+    for (var k = 0; k < targets.length; k++) {
+      var rect = targets[k].getBoundingClientRect();
+      if (rect.top <= threshold) {
+        currentId = targets[k].id;
+      } else {
+        break;
+      }
+    }
+    if (docH > 0 && window.scrollY >= docH - 24 && targets.length) {
+      currentId = targets[targets.length - 1].id;
+    }
+    if (currentId) setActive(currentId);
+  }
+
+  var ticking = false;
+  window.addEventListener("scroll", function () {
+    if (!ticking) {
+      window.requestAnimationFrame(function () {
+        onScroll();
+        ticking = false;
+      });
+      ticking = true;
+    }
+  }, { passive: true });
+
+  if (backTop) {
+    backTop.addEventListener("click", function () {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+  }
+  onScroll();
+})();
+</script>
+</body>
+</html>
