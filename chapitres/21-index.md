@@ -1,0 +1,1798 @@
+# Index
+
+## A
+
+- **A/B testing** — 564
+  - database — 565
+  - traffic distribution — 565
+  - web server fleet — 565
+- **accelerated processing units (APUs)** — 352
+- **access management** — 391
+- **accountability** — 731
+- **ACID-compliant database** — 686
+- **ACID principles** — 602
+- **Active Directory (AD)** — 386
+- **Active Directory Authentication Library (ADAL)** — 395
+- **Active Directory Certificate Services (AD CS)** — 395
+- **Active Directory Domain Services (AD DS)** — 395
+- **Active Directory Federation Services (AD FS)** — 395
+- **Active Directory Lightweight Directory Services (AD LDS)** — 395
+- **Active Server Pages (ASP)** — 210
+- **AD Connector** — 396
+- **adaptive thinking** — 733
+  - adaptability — 734, 735
+  - flexibility — 734, 735
+  - thinking big — 734
+- **Advanced Encryption Standard (AES)** — 413
+- **agent** — 189
+- **agent-based solutions** — 180
+- **agent council pattern** — 309
+- **agent handoff pattern** — 309
+- **agent harness** — 297
+- **agent registry** — 326
+- **agent registry and platform services model** — 326
+- **agent security controls**
+  - automating — 425
+- **agent skills and registration model** — 323
+- **agent sprawl** — 332
+- **agent workflow**
+  - defending — 422
+- **AgentCore Gateway** — 685
+- **agentic AI** — 51–53, 657
+  - assistance selection — 670
+  - evaluation strategy — 135–137
+  - testing — 135–137
+  - usage — 53–55
+  - using, in cloud migration — 195, 196
+  - versus AI agent — 55–58
+  - versus generative AI (GenAI) — 55–58
+- **agentic AI application design pattern** — 296
+  - questions — 300, 301
+  - selecting — 299
+  - significance — 297, 298
+- **agentic AI applications**
+  - performance considerations — 373
+  - performance controls — 377, 378
+  - performance metrics — 378–380
+  - securing — 419
+- **agentic AI architecture**
+  - anti-patterns — 330
+  - banking and financial services — 328
+  - in cloud — 160
+  - customer support — 327
+  - enterprise IT — 328
+  - healthcare operations — 328
+  - manufacturing — 329
+  - principles, versus patterns — 298
+  - retail and supply chain — 329
+  - site reliability engineering (SRE) — 328
+  - well-architected review checklist — 336–339
+- **agentic AI architecture anti-patterns** — 141
+  - agent sprawl — 332
+  - direct access to enterprise systems — 331
+  - direct database access — 142
+  - memory without governance — 142
+  - no evaluation loop — 143, 332
+  - one giant agent — 142, 331
+  - prompt-only agent — 331
+  - prompt-only architecture — 141, 142
+  - unbounded autonomy — 142
+  - uncontrolled multi-agent chat — 332
+  - unmanaged memory — 332
+- **agentic AI-based solutions** — 180
+- **agentic AI design**
+  - objective — 109, 110
+- **agentic AI, for modernization lifecycle** — 657, 658
+  - legacy application assessment — 658, 659
+  - modernization approach, defining — 660–662
+  - modernization waves — 662
+  - portfolio and application assessment — 660
+  - target architecture — 662
+- **agentic AI modernization factory**
+  - business-function discovery — 681
+  - coexistence — 683
+  - cutover — 684
+  - data modernization — 683
+  - forward engineering — 682, 683
+  - integration contracts — 683
+  - operations — 680
+  - portfolio assessment — 681
+  - requirements — 682
+  - reverse engineering — 681, 682
+  - rollback — 684
+  - target architecture — 682
+  - testing — 684
+- **agentic AI modernization program**
+  - governing — 684
+- **agentic AI security events**
+  - preparing for — 425
+- **agentic AI solutions**
+  - documenting — 721, 723
+- **agentic AI systems**
+  - adoption, key drivers — 110
+  - architecture — 108, 109
+  - architecture patterns, applying — 248–250
+  - architecture review checklist — 147
+  - architecture types — 112, 113
+  - assistive copilot architecture — 112–114
+  - core architectural principles — 123–125
+  - critic-based architecture — 117
+  - deployment models — 147
+  - design patterns by industry — 138, 139
+  - design philosophy — 111
+  - design trade-offs — 139–141
+  - event-driven autonomous operations architecture — 119
+  - gradual autonomy — 112
+  - human-in-the-loop regulated architecture — 119, 120
+  - multi-agent architecture — 113, 117, 118
+  - non-functional requirements — 133, 134
+  - operating model — 150
+  - operational readiness — 137
+  - planner-executor architecture — 113, 116, 117
+  - RAG-grounded agent architecture — 112, 115
+  - reference architecture — 130
+  - reflective architecture — 117
+  - right architecture type, selecting — 120–123
+  - team responsibilities — 150
+  - tool-using single-agent architecture — 112–115
+  - workflow-orchestrated agent architecture — 112, 115
+- **agentic AI workflows**
+  - security architecture — 419–421
+- **agentic AI workloads** — 289–291
+- **agentic architecture**
+  - for bank ledger reconciliation — 145, 146
+- **agentic workflow** — 523
+- **agentic workflow orchestration patterns** — 304
+  - evaluator-optimizer pattern — 306
+  - parallel review pattern — 305
+  - planner-executor-evaluator pattern — 306
+  - request routing pattern — 305
+  - sequential workflow pattern — 305
+  - task ledger pattern — 306
+- **agentless solutions** — 180
+- **agentless techniques** — 190
+- **Agent2Agent (A2A) protocol** — 128, 316, 422
+- **aggregate** — 231
+- **Agile model** — 30
+- **AI agent**
+  - versus agentic AI — 55–58
+  - versus generative AI (GenAI) — 55–58
+- **AI-assisted SAD workflow** — 720, 721
+- **AI-assisted solutions** — 180
+- **AI-Driven Development Lifecycle (AI-DLC)** — 689, 714–716
+- **AI systems**
+  - evolution — 40
+- **alert fatigue** — 479
+- **alerts**
+  - handling — 479
+  - severity — 479
+- **Amazon API Gateway** — 685
+- **Amazon Application Recovery Controller** — 455
+- **Amazon Aurora PostgreSQL** — 686
+- **Amazon Bedrock** — 685
+- **Amazon Bedrock AgentCore** — 685
+- **Amazon CloudFront** — 218, 221, 222, 404
+- **Amazon CloudWatch** — 161, 489, 643, 686
+- **Amazon Cognito** — 400
+- **Amazon DocumentDB** — 606
+- **Amazon DynamoDB** — 222, 257, 311, 606
+- **Amazon DynamoDB Accelerator (DAX)** — 364
+- **Amazon EC2 instance** — 70, 243
+- **Amazon ECS for Docker** — 241
+- **Amazon EKS cluster** — 242
+- **Amazon EKS for Kubernetes** — 241
+- **Amazon Elastic Block Store (Amazon EBS)** — 361
+- **Amazon Elastic Container Registry (Amazon ECR)** — 354
+- **Amazon Elastic Container Service ((Amazon ECS)** — 239, 275
+- **Amazon Elastic Container Service (Amazon ECS)** — 354
+- **Amazon Elastic File System (Amazon EFS)** — 361
+- **Amazon Elastic Kubernetes Service (EKS)** — 239, 275
+- **Amazon ElastiCache** — 218, 222, 227
+- **Amazon ElastiCache Redis** — 242
+- **Amazon EventBridge** — 686
+- **Amazon Fargate** — 275
+- **Amazon Inspector** — 406
+- **Amazon Kinesis** — 287
+- **Amazon Macie** — 484, 643
+- **Amazon Managed Service for Apache Flink** — 612
+- **Amazon Neptune** — 312, 606
+- **Amazon OpenSearch Service** — 311, 489
+- **Amazon QuickSight** — 618
+- **Amazon Redshift** — 603
+- **Amazon Relational Database Service (Amazon RDS)** — 186
+- **Amazon Route 53** — 218, 221, 268, 369
+- **Amazon S3** — 218, 221, 257, 311, 360, 686
+- **Amazon Simple Notification Service (Amazon SNS)** — 304
+- **Amazon Simple Queue Service (Amazon SQS)** — 162, 281, 316
+- **Amazon SNS** — 286
+- **Amazon VPC** — 199, 242, 407
+- **Amazon Web Services (AWS)** — 9, 670
+- **Angular** — 210
+- **Ansible** — 470, 547
+- **anti-patterns** — 247, 248
+- **Apache Airflow** — 617
+- **Apache Beam** — 595, 617
+- **Apache Cassandra** — 606
+- **Apache Flink** — 595, 612, 617
+- **Apache Hadoop** — 616
+- **Apache HBase** — 606
+- **Apache Kafka** — 594, 612
+- **Apache Lucene** — 366
+- **Apache Parquet** — 623
+- **Apache Spark** — 617
+- **Apache Spark Streaming** — 612
+- **API and serving layer** — 527
+- **API calls** — 342
+- **APIs**
+  - securing — 416–418
+- **app caching pattern** — 225, 226
+- **application architect** — 8
+- **application architecture**
+  - database handling — 242, 243
+- **application caching** — 220
+- **application complexity** — 210
+- **application deployment**
+  - with container — 236, 237
+- **application hardening** — 405
+- **Application Load Balancer** — 242, 370
+- **application modernization**
+  - benefits — 655, 656
+- **application monitoring** — 473, 474
+  - metrics — 474
+- **application optimization**
+  - in cloud — 196, 197
+- **application security testing (AST)** — 555, 556
+- **application-specific integrated circuits (ASICs)** — 350, 352
+- **applications**
+  - accessibility — 92, 93
+  - interoperability — 97
+  - portability — 98
+  - usability — 92
+- **architect evangelist** — 10
+- **architectural reliability**
+  - technology selection — 440
+- **architecture communication** — 726–728
+- **architecture constraints** — 26, 27
+  - overcoming — 101, 102
+- **architecture decision record (ADR)** — 123, 691
+- **architecture-driven modernization** — 661
+- **architecture patterns**
+  - applying to agentic AI systems — 248–250
+- **Artificial intelligence for IT operations (AIOps)** — 487, 491, 492
+  - design considerations — 493–495
+- **assistive copilot architecture** — 112–114
+- **asymmetric-key encryption** — 413
+- **asynchronous replication** — 442
+- **attribute-based policies** — 392
+- **A2A-based agent collaboration** — 317
+- **audit** — 483, 484
+- **audit trail** — 584
+- **auditing** — 388, 483
+- **authentication** — 386, 416
+- **Authentication Server (AS)** — 393
+- **authorization** — 386, 416
+- **Auto Scaling group** — 64
+- **automation** — 388, 437, 539
+  - applying — 99
+- **autoscaling**
+  - applying — 370, 371
+- **Availability Zones** — 186, 454
+- **AWS App Mesh** — 274
+  - Legacy e-commerce service mesh pattern — 275
+- **AWS Cloud Development Kit (AWS CDK)** — 488, 547
+- **AWS CloudFormation** — 547
+- **AWS CloudHSM** — 414
+- **AWS CloudShell** — 565
+- **AWS CloudTrail** — 161, 578, 643, 686
+- **AWS CodeBuild** — 569
+- **AWS CodeDeploy** — 570
+  - CodeDeployDefault.AllAtOnce — 570
+  - CodeDeployDefault.HalfAtATime — 570
+  - CodeDeployDefault.OneAtATime — 570
+  - custom configuration — 570
+  - deployment lifecycle — 571
+- **AWS Config** — 578
+- **AWS Directory Service** — 395
+- **AWS Elastic Beanstalk** — 218
+- **AWS Elastic Compute Cloud (EC2)** — 568
+- **AWS Elastic Disaster Recovery** — 455
+- **AWS Elastic Load Balancing** — 370
+- **AWS Fargate** — 241, 674
+- **AWS Fault Injection Service** — 455, 459, 481
+- **AWS Glue** — 625
+- **AWS IAM Identity Center** — 386
+- **AWS Identity and Access Management (AWS IAM)** — 163, 643
+- **AWS Inferentia** — 352
+- **AWS Key Management Service (AWS KMS)** — 312, 413, 643
+- **AWS Lambda** — 489, 686
+- **AWS Lambda SnapStart** — 259
+- **AWS Resilience Hub** — 454
+- **AWS Serverless Application Model (AWS SAM)** — 258
+- **AWS Step Functions** — 686
+- **AWS streaming services** — 612
+- **AWS Systems Manager** — 406, 488
+- **AWS Systems Manager Parameter Store** — 574
+- **AWS Trainium** — 352
+- **AWS Trusted Advisor** — 488
+  - dashboard — 470
+- **AWS Well-Architected Agentic AI Lens**
+  - URL — 339
+- **AWS Well-Architected Tool** — 488
+- **AXELOS**
+  - URL — 471
+- **Azure Container Registry** — 354
+- **Azure Kubernetes Service (AKS)** — 239, 355
+- **Azure Resource Manager** — 547
+- **Azure Synapse Analytics** — 603
+
+## B
+
+- **backend for frontend pattern** — 288, 289
+  - e-commerce application — 289
+- **backup strategy** — 445–447
+- **backups** — 442
+- **Bamboo** — 470
+- **bank ledger reconciliation**
+  - agentic architecture — 145, 146
+- **bastion host** — 409
+- **BI teams** — 587
+- **big-bang approach** — 656
+- **big data architecture** — 588–590
+  - best practices — 642, 643
+  - data lake architecture — 623–626
+  - data mesh architecture — 629–631
+  - designing — 619–623
+  - lakehouse architecture — 626–628
+  - selection — 633, 634
+  - streaming data architecture — 631, 632
+  - validating — 643, 646
+- **big data processing pipelines**
+  - designing — 590–593
+- **Billing context** — 232
+- **blackboard pattern** — 314
+- **blast radius**
+  - reducing — 388
+- **block-level replication** — 443
+- **block storage** — 358–360
+- **botnet** — 401
+- **bounded context** — 264, 265
+- **budget** — 501
+- **buffer overflow** — 403
+- **build phase** — 537
+- **bulkhead pattern** — 234
+  - implementing — 234
+- **business capability**
+  - reimagining — 667–669
+- **business continuity** — 77–79
+- **business continuity planning (BCP)** — 712
+- **business intelligence (BI)** — 14
+
+## C
+
+- **C-level executives**
+  - presenting to — 729–731
+- **cache-based architecture**
+  - app caching pattern — 225, 226
+  - building — 219, 220
+  - cache distribution pattern — 221, 222
+  - cache proxy pattern — 223
+  - rename distribution pattern — 222, 223
+  - rewrite proxy pattern — 224
+- **cache hit rate** — 228
+- **cache miss** — 228
+- **cache proxy pattern** — 223
+- **caching** — 348, 524
+- **caching engines** — 226
+  - Memcached — 227
+  - Redis OSS — 227
+  - Valkey — 227
+- **caching mechanisms**
+  - application caching — 220
+  - client-side caching — 220
+  - database caching — 220
+  - web content caching — 220
+- **canary release** — 564
+- **capacity planning** — 438, 466
+- **capital expenditure** — 155
+- **capital expenditure (CapEx)** — 255, 498
+- **CD strategy implementation** — 556
+  - blue-green deployment — 557, 558
+  - immutable deployment — 560
+  - in-place deployment — 557
+  - red-black deployment — 559
+  - rolling deployment — 557
+  - selection guidelines — 560, 561
+- **Center of Excellence (CoE)** — 176
+- **change data capture (CDC)** — 189
+- **change management** — 469, 470
+- **charge-back mechanism** — 504
+- **check-and-balance approach** — 505
+- **checkpointing** — 321, 458
+- **Chef** — 470, 547
+- **chief executive officer (CEO)** — 730
+- **chief financial officer (CFO)** — 730
+- **chief information officer (CIO)** — 730
+- **chief technology officer (CTO)** — 730
+- **CI/CD** — 543–545
+  - continuous monitoring — 546
+  - improvement — 546
+- **CI/CD pipelines** — 16, 186, 387
+- **CI server** — 567–569
+- **circuit breaker pattern** — 233
+- **Classless Inter-Domain Routing (CIDR)** — 407
+- **Claude Code** — 566, 668
+- **clean architecture** — 245, 246
+  - adapters — 246
+  - entities — 245
+  - frameworks and drivers — 246
+  - interfaces — 246
+  - use cases — 245
+- **client-side caching** — 220
+- **cloud**
+  - agentic AI architecture — 160
+  - application optimization — 196, 197
+- **cloud architect** — 9
+- **cloud automation**
+  - advantages — 202
+- **cloud computing models** — 157
+  - function as a service (FaaS) — 157
+  - Infrastructure as a Service (IaaS) — 157
+  - Platform as a Service (PaaS) — 157
+  - Software as a Service (SaaS) — 157
+- **cloud data migration** — 188
+- **cloud data storage** — 360, 612, 613, 615
+  - data analytics — 615, 616
+  - data processing — 615, 616
+  - tools for data processing — 616, 617
+- **cloud deployment model** — 154
+- **cloud migration**
+  - agentic AI, using — 195, 196
+  - generative AI, using — 195, 196
+- **cloud migration, steps** — 176, 177
+  - analyze — 181
+  - design — 183–187
+  - discover — 178–180
+  - integrate — 191–193
+  - migrate — 187–190
+  - operate — 194, 195
+  - optimize — 196
+  - plan — 182, 183
+  - validate — 191
+- **cloud migration strategy**
+  - cloud-native — 169–171
+  - creating — 163–166
+  - lift and shift — 167, 168
+  - retain — 172
+  - retire — 172
+  - selecting — 173–176
+- **cloud migration strategy, for legacy systems**
+  - defining — 670–672
+  - documentation and support plans — 673
+- **cloud-native applications**
+  - principles — 254, 255
+- **cloud-native approach** — 169
+  - refactor — 169, 170
+  - reimagine — 170
+  - repurchase — 171
+- **cloud-native architecture** — 158–160, 254–256
+  - anti-patterns — 291–293
+  - designing — 161–163
+- **cloud skills** — 741
+- **CloudOps** — 202, 203, 490, 491
+  - benefits — 202
+  - features — 490
+  - pillars — 203, 204
+- **COBOL** — 665
+- **COBOL programming code** — 658
+- **code pipeline** — 572
+- **Codex** — 668
+- **commercial off-the-shelf (COTS)** — 666
+- **communication**
+  - role in solution architecture — 726
+- **component failure**
+  - addressing — 74, 75
+- **compute** — 350
+- **computer-generated data sources** — 588
+- **concurrency** — 346
+- **ConfigMaps** — 574
+- **configuration drift** — 437
+- **configuration items (CIs)** — 468
+- **configuration management** — 468–471, 551, 552
+- **configuration management database (CMDB)** — 180, 468, 514
+- **consistency**
+  - in multi-agent orchestration — 458
+- **Consul by HashiCorp** — 574
+- **Consul Connect** — 274
+- **consumer** — 280
+- **container-based architecture**
+  - building — 240–242
+- **container deployment** — 239, 240
+- **containerization method** — 190
+- **containerized agent runtime** — 324
+- **containers** — 350
+  - for application deployment — 236, 237
+  - benefits — 238
+  - working with — 353
+- **content and knowledge generation**
+  - with RAG — 46, 47
+- **content delivery network (CDN)** — 65, 66, 220, 343, 387
+- **context** — 311
+  - protecting — 423
+- **context compaction pattern** — 315, 638
+- **context window** — 610
+- **continuous assessment** — 470
+- **continuous delivery (CD)** — 159
+- **continuous evaluation** — 425
+- **continuous improvement** — 481
+- **continuous integration (CI)** — 159
+- **continuous learning** — 740
+  - in generative AI era — 740–742
+- **continuous monitoring** — 470
+- **continuous testing**
+  - implementing, in CI/CD pipeline — 562, 563
+- **controlled service access layer** — 420
+- **conventional web hosting architecture** — 221
+- **coordinator** — 269
+- **core architectural principles, agentic AI systems**
+  - autonomy — 124–126
+  - collaboration — 124, 127
+  - composability — 126
+  - context and memory — 124, 127
+  - decision-making — 128
+  - ethics — 130
+  - goal alignment — 125, 126
+  - governance — 125, 129
+  - modularity — 124, 126
+  - multi-agent orchestration — 127
+  - reasoning — 125, 128
+  - safety — 130
+- **correlation identifiers** — 474
+- **cost-benefit analysis (CBA)** — 652
+- **cost drivers**
+  - in agentic AI architectures — 523, 525
+- **cost optimization**
+  - design principles — 498–506
+- **cost optimization, for agentic AI applications** — 521, 522
+  - budgeting — 524
+  - caching — 524
+  - context window usage — 523
+  - continuous cost optimization — 524
+  - cost drivers — 523
+  - inference frequency, optimizing — 523
+  - model selection — 523
+  - monitoring — 524
+  - right-sizing — 523
+  - scaling strategies — 524
+- **cost optimization techniques** — 507
+  - architectural complexity, reducing — 507–509
+  - cost usage monitoring — 516
+  - governance — 512
+  - IT efficiency, increasing — 509–511
+  - reports — 517–521
+  - resource cost tagging — 514–516
+  - standardization — 512
+- **Couchbase** — 606
+- **CPUs** — 350, 352
+- **critic-based architecture** — 117
+- **cross-site request forgery (CSRF) attack** — 402
+- **cross-site scripting (XSS)** — 402, 478
+- **CRUD operations** — 215
+- **cryptographic agility** — 414
+- **CSS** — 210
+- **Cursor** — 566, 668
+- **Customer Engineer** — 10
+- **Customer Information Control System (CICS) transactions** — 665
+- **customer relationship management (CRM) APIs** — 249
+- **customer relationship management (CRM) system** — 166, 332, 719
+- **customer support refund agent**
+  - example — 333, 334
+- **cutover process** — 191, 192
+- **cyberattacks** — 401
+  - buffer overflow — 403
+  - cross-site request forgery (CSRF) — 402
+  - cross-site scripting (XSS) — 402
+  - DDoS — 401
+  - denial-of-service (DoS) — 401
+  - memory corruption — 403
+  - SQL injection (SQLi) — 402
+
+## D
+
+- **d.school resource** — 737
+- **Dagster** — 617
+- **dark launch** — 559
+- **dashboards** — 471
+- **data affinity** — 357
+- **data architect** — 13
+- **data classification** — 411, 412
+- **data de-identification** — 412
+- **data-driven design** — 88, 89
+- **data encryption** — 413
+- **data encryption at rest** — 390, 412
+- **Data Encryption Standard (DES)** — 413
+- **data engineering, for agentic AI** — 635
+  - agent actions — 639, 640
+  - agentic AI data health, measuring — 641
+  - agentic AI data lifecycle — 635
+  - authoritative data, separating from derived AI data — 635, 636
+  - context — 638
+  - data governance — 640, 641
+  - enterprise knowledge for retrieval — 638
+  - evaluation datasets — 640
+  - feedback, managing — 640
+  - governed data foundation, for agents — 636, 637
+  - memory — 638
+  - privacy — 640, 641
+  - real-time data, providing — 639
+  - security — 640, 641
+  - tool calls — 639, 640
+  - workflow state — 639
+- **data in transit** — 390, 415
+- **data in use** — 390
+- **data ingestion** — 593–595, 599
+  - patterns — 594
+- **data lake** — 623–626
+  - benefits — 624
+- **data masking** — 412
+- **data mesh architecture** — 629–631
+- **data protection** — 389
+- **data replication** — 442
+- **data search functionality**
+  - building — 365
+- **data security** — 411
+- **data storage** — 599–601
+  - NoSQL databases — 604
+  - object storage — 608
+  - search data stores — 607
+  - structured data stores — 602
+  - technology choices — 601
+  - unstructured data stores — 607
+- **data stores**
+  - streaming — 611, 612
+- **data tier** — 211
+- **data visualization** — 618
+  - platforms — 618
+- **data warehouses** — 603, 604
+- **database**
+  - selecting — 362
+- **database caching** — 220
+- **database handling, in application architecture** — 242, 244
+  - high-availability database pattern — 244, 245
+- **database-level isolation** — 213
+- **database-native replication** — 443
+- **database sharding** — 242
+- **database transaction** — 363
+- **dbt** — 617
+- **DDoS attack** — 401
+- **DDoS mitigation** — 403, 404
+- **DDoS protection** — 368, 387
+- **Debezium** — 595
+- **decision boundary** — 670
+- **defense in depth** — 387
+- **demand-led approach** — 503
+- **demand management** — 503
+- **denial-of-service (DoS) attack** — 401
+- **deployment** — 322
+- **deployment model** — 322
+- **deployment models, agentic AI systems** — 147
+  - enterprise private cloud — 148
+  - full cloud-native agent platform — 149
+  - hybrid architecture — 148
+  - local agent runtime — 149
+  - on-premises — 149
+  - SaaS-hosted agent platform — 148
+- **design principles, cost optimization** — 498
+  - budget planning — 500, 501
+  - continuous cost optimization — 505
+  - demands, managing — 503, 504
+  - forecast — 500–502
+  - service catalogs — 503, 504
+  - total cost of ownership (TCO), calculating — 498–500
+  - track of expenditure, keeping — 504
+- **design principles, high-performance architecture**
+  - caching, applying — 348
+  - concurrency handling — 346, 347
+  - latency, defining — 342
+  - latency, reducing — 342, 343
+  - performance goals, defining — 342
+  - throughput, improving — 344, 345
+- **design principles, operational excellence**
+  - failures, predicting — 464
+  - manual tasks, automating — 462, 463
+  - operational optimization — 463, 464
+  - root cause analysis (RCA) — 464
+  - runbook — 464
+- **design thinking** — 735–737
+  - iterative modes — 737, 738
+  - principles — 736
+- **DevOps** — 535, 536
+  - benefits — 537, 538
+  - best practices — 573–575
+  - building in cloud — 576–578
+  - components — 539
+- **DevOps architect** — 16
+  - responsibilities — 16
+- **DevOps, for generative AI and agentic AI applications** — 578
+  - agent instructions — 581
+  - agent skills — 582
+  - agentic AI delivery pipeline — 579, 580
+  - CI for agentic systems — 580, 581
+  - continuous deployment — 583
+  - continuous improvement — 584
+  - extending, beyond application code — 579
+  - integrations — 582
+  - model configuration — 581
+  - production feedback — 584
+  - progressive delivery — 583
+  - prompts, managing — 581
+  - recovery — 584
+  - retrieval and knowledge changes — 582
+  - rollback — 584
+  - testing tools — 582
+  - workflows monitoring — 583
+- **DevOps-related metrics**
+  - examples — 546
+- **DevOps tools, for CI/CD** — 565
+  - AI-assisted development environments — 565–567
+  - CI server — 567–569
+  - code deployment — 570–572
+  - code editors — 565–567
+  - code pipeline — 572, 573
+  - source code management — 567
+- **DevSecOps** — 536, 552
+  - building in cloud — 576–578
+  - for security — 553
+  - software supply chain controls — 585
+- **DevSecOps and CI/CD integration** — 553–555
+- **digital signal processors (DSPs)** — 352
+- **direct-attached storage (DAS)** — 360
+- **directed acyclic graphs (DAGs)** — 617
+- **disaster recovery (DR)** — 444
+  - best practices, applying — 453, 454
+  - planning — 444
+- **disaster recovery plans** — 78, 79
+- **disaster recovery replication technique** — 190
+- **disk copy method** — 190
+- **distributed denial-of-service(DDoS) attack** — 91, 401, 478
+- **distributed system**
+  - creating — 437
+- **distributed tracing** — 474
+- **DNS routing strategy**
+  - defining — 368
+- **Docker** — 241, 353–355
+- **Docker container** — 238, 353
+- **Docker container images** — 353
+- **Docker images** — 353
+- **Docker Swarm secrets** — 574
+- **Domain-Driven Design (DDD)** — 230
+  - aggregate — 231
+  - anti-corruption layer — 232
+  - bounded contexts — 231
+  - domain — 231
+  - domain events — 232
+  - entities — 231
+  - factories — 232
+  - Healthcare Management System (HMS) example — 230
+  - implementation — 230, 231, 233
+  - repositories — 232
+  - services — 232
+  - ubiquitous language — 231
+  - value objects — 231
+- **Domain Name System (DNS)** — 13, 387
+  - lookup — 342
+  - records — 557
+  - routing — 162
+  - service — 70
+- **DStreams** — 612
+- **dynamic application security testing (DAST)** — 556
+- **DynamoDB** — 218
+- **DynamoDB Streams** — 267
+
+## E
+
+- **e-commerce refund agent**
+  - securing — 426
+- **edge computing** — 367
+- **edge or local agent runtime** — 325
+- **edges** — 606
+- **effective communication** — 727
+- **Elastic Container Service (ECS)** — 353
+- **Elastic Load Balancing (ELB)** — 222, 225
+- **elasticity** — 62
+- **Elasticsearch** — 366, 618
+- **Elasticsearch, Logstash, and Kibana (ELK)** — 366
+- **embeddings**
+  - protecting — 423
+- **encapsulation** — 663
+- **encryption** — 417
+- **encryption key management** — 413
+- **endurance testing** — 381
+- **enforcement lane** — 420
+- **enterprise agentic AI platform services** — 143, 144
+  - evaluation services — 145
+  - memory service — 145
+  - model gateway — 144
+  - observability services — 145
+  - policy registry — 144
+  - prompt registry — 144
+  - tool gateway — 145
+- **enterprise data**
+  - protecting — 423
+- **enterprise data warehouse (EDW)** — 628
+- **enterprise IT incident agent**
+  - example — 335
+- **enterprise private cloud** — 148
+- **enterprise resource planning (ERP) systems** — 719
+- **enterprise resources layer** — 420
+- **enterprise solutions architect** — 7
+- **enterprise-wide compliance monitoring** — 471
+- **error budgets** — 440
+- **evaluation** — 322
+- **evaluation services** — 145
+- **evaluator-optimizer pattern** — 306
+- **event-driven architecture (EDA)** — 285
+- **event-driven autonomous operations architecture** — 119
+- **event-driven serverless agent runtime** — 324
+- **event-driven tool execution pattern** — 318
+- **event sourcing** — 287
+- **event stream model** — 286, 287
+  - challenges — 287
+- **explanation of benefits (EOB)** — 231
+- **extendable architecture**
+  - building — 94–96
+- **extract, transform, and load (ETL) pipeline** — 483
+- **extract, transform, and load (ETL) workloads** — 161
+
+## F
+
+- **failover routing policy** — 369
+- **failover strategies** — 458
+- **fallback** — 321
+- **fan-in phase** — 272
+- **fan-out/fan-in pattern** — 271
+  - benefits — 272
+  - example — 272
+  - working — 271
+- **fan-out phase** — 271
+- **Fargate** — 674
+- **Fast Identity Online (FIDO)** — 386
+- **fault injection** — 459
+- **fault tolerance** — 457
+- **fault-tolerant architecture** — 75–77
+- **federated domain agent model** — 326
+- **federated identity management (FIM)** — 392
+- **Field CTO** — 10
+- **field-programmable gate arrays (FPGAs)** — 350, 352
+- **file storage** — 359, 360
+- **filters** — 284
+- **FLAIR data principles** — 591
+- **Flink** — 607
+- **floating IP pattern**
+  - creating — 235, 236
+- **flow logs** — 409
+- **Fluent Bit** — 595
+- **Fluentd** — 594, 595
+- **forecast** — 501
+- **Forward-Deployed Engineer (FDE)** — 20
+- **foundation model (FM)** — 36, 37
+  - versus large language model (LLM) — 38
+- **full cloud-native agent platform** — 149
+- **function as a service (FaaS)** — 157, 257
+- **functional requirements (FRs)** — 22
+- **future-proof architecture**
+  - building — 94–96
+
+## G
+
+- **Gemini Enterprise Agent Platform** — 158
+- **GenAI and agentic AI architect** — 19
+- **GenAI application architecture**
+  - building blocks — 41–43
+- **GenAI model architectures** — 43–45
+- **General Data Protection Regulation (GDPR)** — 90
+- **generalist solutions architects** — 6, 7
+  - application architect — 8
+  - architect evangelist — 10
+  - cloud architect — 9
+  - enterprise solutions architect — 7
+  - pre-sales solutions architect — 10, 11
+- **Generative Adversarial Networks (GANs)** — 43
+- **generative AI** — 18, 36, 289–291, 740
+  - documenting — 721, 723
+  - risks and architectural mitigations — 48–51
+  - solutions architect role evolution — 18
+  - usage, for solutions architects — 38, 39
+  - using, in cloud migration — 195, 196
+- **generative AI (GenAI)** — 35
+  - versus agentic AI — 55, 56, 58
+  - versus AI agent — 55, 56, 58
+- **generative AI applications**
+  - performance considerations — 373
+  - securing — 419
+- **generative AI, for solution architecture documentation** — 720
+- **geolocation routing policy** — 369
+- **geoproximity routing policy** — 369
+- **GitHub Codespaces** — 565
+- **GitOps** — 550, 551
+- **Global Positioning System (GPS)** — 654
+- **Go-To-Market (GTM) solutions architect** — 10
+- **golden path** — 540
+- **Google BigQuery** — 603
+- **Google Cloud** — 670
+- **Google Cloud Bigtable** — 606
+- **Google Cloud Platform (GCP)** — 9
+- **Google Kubernetes Engine (GKE)** — 239, 353, 355
+- **Google Maps** — 654
+- **governed API** — 218
+- **graceful degradation** — 322
+- **GraphDB** — 606
+- **graphics processing units (GPUs)** — 350, 352
+- **green computing** — 531
+- **Green IT** — 531
+
+## H
+
+- **Hadoop clusters** — 595
+- **Hadoop Distributed File System (HDFS) datasets** — 595
+- **hard limits** — 438
+- **hardware security module (HSM)** — 414
+- **Health Insurance Portability and Accountability Act (HIPAA)** — 90, 478
+- **Healthcare Management System (HMS)** — 230
+- **Hexagonal Architecture** — 245
+- **hierarchical agent pattern** — 310
+- **high availability** — 436
+- **high-availability database pattern** — 244, 245
+- **high-performance architecture**
+  - design principles — 341–348
+- **high-risk agent actions**
+  - autonomy and human approval, governing — 423
+- **highly available architecture** — 71
+- **horizontal scaling** — 63, 242
+- **host-based IDS** — 410
+- **HS256** — 400
+- **HTML** — 210
+- **HTTP methods**
+  - DELETE — 216
+  - GET — 215
+  - POST — 215
+  - PUT — 216
+- **human-computer interaction (HCI)** — 564
+- **human-generated data** — 588
+- **human-in-the-loop governance** — 721
+- **human-in-the-loop pattern** — 319
+- **human-in-the-loop regulated architecture** — 119, 120
+- **human resources and training costs** — 500
+- **hybrid architecture** — 148, 166
+- **hybrid cloud** — 155
+- **hybrid cloud architecture**
+  - creating — 197–199
+- **hybrid cloud model**
+  - benefits — 200
+  - risks — 200
+- **hybrid multisite disaster recovery architecture** — 78
+
+## I
+
+- **identity** — 421
+- **identity and access management** — 391
+- **Identity and Access Management (IAM) roles** — 578
+- **identity provider (IdP)** — 392
+- **image-based replication** — 444
+- **immutable architecture**
+  - creating — 81, 82
+- **incident** — 481
+- **incident response** — 479, 480
+- **industry architect** — 17
+  - examples — 17
+- **Information Technology Infrastructure Library (ITIL)** — 195, 471
+- **Information Technology Service Management (ITSM)** — 195, 471
+- **infrastructure and GPU layer** — 528
+- **infrastructure architect** — 11, 12
+- **Infrastructure as a Service (IaaS)** — 157
+- **infrastructure as code (IaC)** — 16, 204, 463, 488, 512, 546, 547, 549, 550
+- **infrastructure monitoring** — 473
+  - metrics — 473
+- **input/output operations per second (IOPS)** — 80, 345, 473
+- **integration tests** — 191
+- **interactive application security testing (IAST)** — 556
+- **internal developer platform (IDP)** — 539
+  - architecture — 541
+  - self-service capabilities — 540
+  - shared services — 541
+  - success measurement — 543
+  - treating, as internal product — 541
+- **Internet DNS cache** — 220
+- **internet gateway (IGW)** — 409
+- **Internet of Things (IoT)** — 13, 364
+- **intrusion detection system (IDS)** — 13, 388, 409
+- **intrusion prevention system (IPS)** — 13, 388, 409
+- **IoT devices** — 594
+- **IPsec VPN** — 199
+- **ISO 19770 compliance** — 468
+- **Istio** — 274
+- **IT asset management (ITAM)** — 467
+  - integrate — 468
+  - maintain — 468
+  - plan — 468
+  - procure — 468
+  - retire — 468
+- **IT audit** — 484
+- **IT operations analytics (ITOA)** — 481–483
+- **IT procurement documentation** — 717
+
+## J
+
+- **JanusGraph** — 606
+- **Jaspersoft** — 619
+- **JavaScript Object Notation (JSON)** — 214
+- **JavaServer Pages (JSP)** — 210
+- **Jenkins** — 178
+- **Jenkins Controller** — 569
+- **JetBrains** — 565
+- **Job Control Language (JCL) jobs** — 665
+- **job observer pattern** — 282, 283
+- **JSON Web Token (JWT)** — 399, 400
+- **Jupyter** — 617
+
+## K
+
+- **Kafka Connect** — 595
+- **Kerberos** — 393, 394
+- **Key Distribution Center (KDC)** — 393
+- **Kibana** — 618
+- **Kiro** — 566, 668
+- **knowledge graph** — 315
+- **knowledge graph context pattern** — 315
+- **Kruchten's 4+1 model** — 693
+- **kubelet** — 355
+- **Kubernetes** — 241, 354, 355
+- **KV cache layer** — 528
+
+## L
+
+- **lakehouse architecture** — 626–628
+- **large language model (LLM)** — 36, 37
+  - versus foundation model (FM) — 38
+- **latency** — 342
+  - issues — 374
+  - in multi-agent architecture — 375–377
+- **latency routing policy** — 369
+- **lazy caching** — 226
+- **learning management systems (LMSs)** — 717
+- **least privilege** — 421
+- **legacy application assessment** — 658
+  - architecture assessment — 659
+  - code and dependency assessment — 659
+  - operational assessment — 659
+  - technology assessment — 658
+- **legacy system modernization**
+  - strategy, defining — 656
+- **legacy system modernization techniques** — 663
+  - encapsulation — 663, 664
+  - rearchitecting — 664, 665
+  - redsigning — 666, 667
+  - refactoring — 664, 665
+  - rehosting — 663, 664
+  - reimagining — 667–669
+  - replacing — 666, 667
+  - replatforming — 663, 664
+- **legacy systems**
+  - challenges — 650–656
+  - cloud migration strategy — 670–673
+- **lift and shift migration** — 167
+  - rehost — 167
+  - relocate — 168
+  - replatform — 167, 168
+- **Lightweight Directory Access Protocol (LDAP)** — 394, 395
+- **line of business (LoBs)** — 730
+- **Linkerd** — 274
+- **live migration cutover** — 192
+- **load balancer** — 370
+  - application — 370
+  - applying — 369
+  - network — 369
+- **load balancing** — 453
+- **load testing** — 381
+- **local agent runtime** — 149
+- **local area networks (LANs)** — 13
+- **log analytics** — 489
+- **log monitoring** — 476
+- **logic tier** — 210
+- **long-term memory pattern** — 312–314
+- **loose coupling** — 82–85
+
+## M
+
+- **machine image** — 190
+- **machine learning (ML)** — 14
+- **machine learning operations (MLOps)** — 161
+- **MACsec** — 200
+- **magnetic tape** — 361
+- **mainframe application migration, with shared code** — 675
+  - application decoupling, with message queues — 676–678
+  - application decoupling, with shared library — 676
+  - application decoupling, with standalone API — 675, 676
+- **mainframe modernization** — 673
+  - mainframe applications, migrating with shared code — 675
+  - public cloud, leveraging — 678, 679
+  - standalone mainframe applications, migrating — 673, 674
+- **man-in-the-middle (MITM) attack** — 415
+- **managed agent platform model** — 325
+- **massively parallel processing (MPP)** — 365, 603
+- **master data management (MDM)** — 591
+- **mazon OpenSearch Service** — 686
+- **MCP-based tool and context integration** — 317
+- **Memcached** — 221, 227
+- **memory**
+  - protecting — 423
+- **memory corruption attacks** — 403
+- **memory patterns** — 311
+- **memory retention policy** — 579
+- **memory service** — 145
+- **mentorship** — 742
+- **Mermaid** — 692
+- **message** — 280
+- **message broker** — 280
+- **metrics** — 471
+- **microservice architecture** — 87
+- **microservices** — 254, 264
+  - advantage — 264
+  - best practices — 265, 266
+  - real-time voting application architecture on AWS — 267, 268
+- **Microsoft Active Directory** — 395
+- **Microsoft Authentication Library (MSAL)** — 395
+- **Microsoft Azure** — 9, 670
+- **Microsoft Entra ID** — 386
+- **Microsoft Visio** — 692
+- **migration waves** — 182
+- **minimum viable product (MVP) approach** — 102–104
+- **ML architect** — 14
+- **mobile applications**
+  - performance considerations — 371–373
+- **Mobile BFF** — 289
+- **Model Context Protocol (MCP)** — 98, 128, 316
+  - tools — 419
+- **model gateway** — 144, 581
+- **model layer** — 528
+- **model routing** — 523
+- **model-view-controller architecture** — 228
+  - advantages — 229
+  - applying to online bookstore — 229
+  - Controller — 229
+  - Model — 228
+  - View — 228
+- **modernization** — 660
+  - architecture-driven modernization — 661
+  - migration and incremental enhancement — 662
+  - system re-engineering — 661
+- **modernization wave**
+  - planning — 662
+- **MongoDB** — 606
+- **monitoring** — 388, 479
+- **monolithic architecture** — 87
+- **MoSCoW** — 103
+- **multi-agent architecture** — 113, 117, 118
+  - latency — 375–377
+- **multi-agent coordination patterns** — 308
+  - agent council pattern — 309
+  - hierarchical agent pattern — 310
+  - supervisor-worker pattern — 309
+  - swarm coordination pattern — 310
+- **multi-agent orchestration**
+  - consistency, ensuring — 458
+- **multi-cloud strategy**
+  - advantages — 201
+  - challenges — 201
+- **multi-factor authentication (MFA)** — 386, 392
+- **multi-site strategy** — 452, 453
+- **multi-tenancy model** — 156
+- **multi-tenant SaaS architecture**
+  - creating — 212, 213
+- **mutual TLS (mTLS) encryption** — 274
+- **MySQL** — 243
+
+## N
+
+- **n-tier layered architecture** — 209
+  - application layer — 210
+  - building — 209, 210
+  - database layer — 211
+  - web layer — 210
+- **Neo4j** — 606
+- **Network Access Control List (NACL)** — 408
+- **network architect** — 13
+- **network-attached storage (NAS)** — 359, 412
+- **network-based IDS** — 410
+- **network boundary** — 211
+- **Network Interface Card (NIC)** — 235
+- **network layer** — 528
+- **network load balancer** — 369
+- **network performance**
+  - improving — 366
+- **network security** — 406, 407
+- **NIST AI Risk Management Framework's Measure function systems** — 135
+- **non-functional requirements (NFRs)** — 3, 23, 690
+- **non-functional requirements, agentic AI systems** — 133, 134
+  - change management — 135
+  - cost — 135
+  - maintainability — 135
+  - performance — 135
+  - privacy — 134, 135
+  - reliability — 134
+  - resilience — 134
+  - security — 134
+- **non-relational databases** — 364
+- **NoSQL databases** — 364, 604
+  - document and key-value databases — 606
+  - graph databases — 606
+  - in-memory key-value stores — 606
+  - types — 606, 607
+  - vector databases — 607
+  - versus SQL — 605, 606
+  - wide-column databases — 606
+- **Notebooks** — 617
+
+## O
+
+- **OAuth 2.0** — 397–399
+- **object storage** — 359, 360, 608
+- **observability** — 322
+- **observability services** — 145
+- **OKRs** — 732, 733
+  - superpowers — 733
+- **OLAP applications** — 603
+- **OLTP applications** — 602
+- **on-premises cloud** — 155
+- **on-premises deployment** — 149
+- **one giant agent** — 331
+- **one-to-one mentor relationship** — 742
+- **Online Analytical Processing (OLAP)** — 361, 365
+- **Online Transaction Processing (OLTP)** — 361, 363
+- **OpenAI Codex** — 566
+- **OpenID Connect (OIDC)** — 387, 397
+- **OpenSearch** — 618
+- **OpenShift** — 241
+- **OpenTelemetry** — 595
+- **operating system (OS)** — 157
+- **operating system hardening** — 405
+- **operational and maintenance costs** — 499
+- **operational design**
+  - alerting mechanisms — 100
+  - automation — 101
+  - deployment strategies — 101
+  - documentation — 101
+  - incident response — 101
+  - knowledge sharing — 101
+  - logging and monitoring — 100
+  - maintenance strategies — 101
+  - observability — 100
+  - security and compliance — 101
+- **operational excellence** — 100, 101, 462
+  - for agentic AI applications — 484, 485
+  - in agentic AI systems — 486
+  - application monitoring — 473, 474
+  - automation — 486
+  - capacity planning — 466
+  - change management — 487
+  - configuration management — 468–471
+  - continuous improvement — 487
+  - culture of learning and optimization — 488
+  - deployment practices — 487
+  - functioning — 471
+  - improving — 481
+  - incident management — 487
+  - infrastructure monitoring — 473
+  - IT asset management — 467, 468
+  - log monitoring — 476
+  - monitoring — 487
+  - observable and measurable agent workflows, designing — 486
+  - planning — 465, 466
+  - platform monitoring — 475
+  - in public cloud — 488, 489
+  - root cause analysis, for agentic workflows — 487
+  - security monitoring — 477
+  - system health, monitoring — 472
+- **operational expenditure (OpEx)** — 155, 255, 498
+- **operational optimization** — 463
+- **Optimized Row Columnar (ORC)** — 623
+- **order processing context** — 265
+- **organizational units (OUs)** — 512
+- **OrientDB** — 606
+- **OS cloning technique** — 189
+- **OS copy method** — 189
+- **ownership** — 731
+
+## P
+
+- **parallel review pattern** — 305
+- **parallelism** — 346
+- **passkeys** — 386
+- **patterns** — 299
+- **payment card industry (PCI)** — 478
+- **Payment Card Industry Data Security Standard (PCI DSS)** — 90
+- **payment exception capability**
+  - modernizing — 685, 686
+- **performance**
+  - designing for — 79–81
+  - metrics — 181
+  - optimization — 349
+- **performance monitoring**
+  - managing — 382, 383
+- **performance testing** — 380
+  - endurance testing — 381
+  - load testing — 381
+  - spike testing — 381
+  - stress testing — 381
+  - tools — 382
+  - volume testing — 381
+- **personally identifiable information (PII)** — 390
+- **phased approach** — 656
+- **pilot light strategy** — 447–449
+- **pipes** — 284
+- **Pipes-and-Filters architecture** — 284
+  - advantage — 284
+  - implementation — 284
+- **planner-executor architecture** — 113, 116, 117
+- **planner-executor-evaluator pattern** — 306
+- **platform architecture model** — 323
+- **Platform as a Service (PaaS)** — 157, 355
+- **platform engineering** — 539
+  - agentic AI delivery — 542
+  - generative AI, supporting — 542
+  - golden paths, for application delivery — 540
+- **platform monitoring** — 475
+- **point-in-time recovery** — 442, 445
+- **policy as code** — 550, 551
+- **policy guardrails** — 320
+- **policy registry** — 144
+- **Ports and Adapters** — 245
+- **post-quantum readiness** — 414
+- **Power BI** — 619
+- **Pre-Sales Architect** — 10
+- **pre-sales skills**
+  - acquiring — 728
+  - active listening — 728
+  - compelling proposition — 729
+  - confidence — 729
+  - conviction — 729
+  - empathy — 728
+- **pre-sales solutions architect** — 10, 11
+- **predictive scaling** — 64
+- **principle of least privilege** — 386
+- **principles** — 299
+- **private cloud** — 155
+- **private data** — 412
+- **producer** — 280
+- **product catalog context** — 265
+- **production retrieval path** — 610
+- **prompt injection** — 248, 422
+- **prompt-only agent** — 331
+- **prompt registry** — 144
+- **Proof Key for Code Exchange (PKCE)** — 397
+- **proof of concept (POC)** — 28, 661, 691, 738
+- **prototype** — 28
+- **provisioned concurrency** — 259
+- **public cloud** — 154
+  - architecture — 156
+  - providers — 157, 158
+- **public cloud architecture** — 4
+- **public data** — 412
+- **publisher/subscriber (pub/sub) model** — 285
+  - for photo studio application — 286
+- **pull request** — 550
+- **Puppet** — 470, 547
+- **purchase and setup costs** — 499
+
+## Q
+
+- **quality assurance (QA) teams** — 535
+- **queue** — 280
+- **queue-based architecture** — 280
+- **queuing chain pattern** — 280, 281
+  - benefits — 282
+- **quotas** — 527
+
+## R
+
+- **RAG-grounded agent architecture** — 112, 113, 115
+- **rate limiting** — 416
+- **React** — 210
+- **reactive architecture** — 276–278
+  - example — 278
+  - implementing — 278
+  - principles — 277
+- **reactive scaling** — 64, 65
+- **rearchitecting** — 664
+- **reasoning-and-acting (ReAct) pattern** — 303
+- **recovery** — 321, 426
+- **recovery design** — 439
+- **recovery point objective (RPO)** — 16, 76, 244, 439, 441, 464
+- **recovery testing** — 439
+- **recovery time objective (RTO)** — 16, 76, 244, 439, 441, 464
+- **recovery validation**
+  - performing — 439
+- **Red Hat Enterprise Linux (RHEL) 8.0** — 468
+- **redesigning** — 666
+- **Redis** — 221
+- **Redis OSS** — 221, 227
+- **redundancy** — 72–74, 457
+- **refactor** — 169, 170
+- **refactoring** — 664
+- **reference architecture, agentic AI systems** — 130
+  - control and execution planes, separating — 130, 131
+  - layered agent architecture — 131–133
+- **reflective architecture** — 117
+- **rehosting** — 167, 663, 664
+- **reimagine pattern** — 170
+- **reimagining** — 667–669
+- **relational database** — 363
+- **relational database management system (RDBMS)** — 245, 594
+- **relational database sharding** — 243
+- **reliability** — 436
+  - in agentic AI systems — 456
+  - considerations, for agentic AI applications — 455, 456
+  - improving — 454, 455
+- **reliability testing** — 437, 459
+- **relocation** — 168
+- **rename distribution pattern** — 222, 223
+- **replacing** — 666, 667
+- **replatforming** — 167, 168, 663, 664
+- **replication**
+  - asynchronous replication — 442
+  - block-level replication — 443
+  - database-native replication — 443
+  - image-based replication — 444
+  - storage-native replication — 443
+  - synchronous replication — 442
+- **Replit** — 566
+- **reporting** — 484
+- **repurchase** — 171
+- **request for proposal (RFP) document** — 21
+- **request for x (RFx)** — 717
+- **request routing pattern** — 305
+- **requests for information (RFIs)** — 717
+- **requests for proposals (RFPs)** — 717
+- **requests for quotations (RFQs)** — 717, 718
+- **resilient architecture** — 71
+- **resilient distributed datasets (RDDs)** — 612
+- **RESTful e-commerce website architecture**
+  - building — 217, 218
+- **RESTful web service architecture** — 214
+  - client-server architecture — 215
+  - code on demand — 217
+  - layered system — 216
+  - representation of resources — 216
+  - resource-based — 216
+  - stateless — 215
+  - uniform interface — 215
+- **restore** — 445
+- **restricted data** — 411
+- **retain** — 172
+- **retire** — 172
+- **retrieval-augmented generation (RAG)** — 607
+- **retrieval-grounded agent pattern** — 303
+- **return on investment (ROI)** — 171, 652, 730
+- **reusable architecture**
+  - building — 94–96
+- **rewrite proxy pattern** — 224
+- **RFx documents** — 717, 718
+- **right-sizing** — 523
+- **Rivest-Shamir-Adleman (RSA)** — 400, 413
+- **role-based access control** — 392
+- **root cause analysis (RCA)** — 464, 483
+- **route table** — 408
+- **routing policies** — 369
+  - failover — 369
+  - geolocation — 369
+  - geoproximity — 369
+  - latency — 369
+  - simple — 369
+  - weighted — 369
+- **row-level isolation** — 213
+- **runbook** — 464
+
+## S
+
+- **SaaS-hosted agent platform** — 148
+- **SAD lifecycle**
+  - phase — 713, 714
+- **SAD structure** — 694
+  - appendix — 712
+  - business context — 699–701
+  - conceptual solution overview — 701–703
+  - solution architecture — 703
+  - solution delivery — 710, 711
+  - solution management — 711
+  - solution overview — 696–699
+- **SAD views** — 692
+  - business view — 693
+  - data view — 694
+  - deployment view — 693
+  - implementation view — 693
+  - logical view — 693
+  - operational view — 694
+  - process view — 693
+- **Saga pattern** — 268, 271
+  - order processing flow — 269, 271
+  - working — 268, 269
+- **Sales Engineer** — 10
+- **scalability** — 62
+- **scalable architecture design**
+  - building — 62–65
+  - database scaling — 67
+  - elastic architecture, building — 69, 70
+  - session management, for application server scaling — 66, 67
+  - sharding — 68, 69
+  - static content, scaling — 65, 66
+- **scaling** — 405
+  - horizontal scaling — 63
+  - predictive scaling — 64
+  - reactive scaling — 64, 65
+  - vertical scaling — 63, 64
+- **scheduled backups** — 442
+- **Secrets** — 574
+- **secure agentic AI design**
+  - architecture guidance — 426
+- **secure code** — 406
+- **Secure Sockets Layer (SSL)** — 578
+- **security** — 386, 477
+  - adding — 90, 91
+- **security architect** — 15
+- **Security Assertion Markup Language (SAML)** — 396, 397
+- **security compliance** — 427
+- **security incidents**
+  - responding to — 390
+- **security monitoring** — 477, 478
+- **self-healing agent** — 457
+- **self-healing design** — 436
+- **self-hosted LLM inference**
+  - workload layer — 527
+- **self-service** — 540
+- **sequential workflow pattern** — 305
+- **serverless architecture**
+  - building — 256, 257
+  - considerations — 259–261
+  - example — 257, 258
+- **serverless computing** — 254, 356, 357
+- **Service 3** — 234
+- **service catalog management** — 504
+- **service-led approach** — 504
+- **service-level agreement (SLA)** — 201, 342, 464, 546, 694
+- **service-level indicator (SLI)** — 440
+- **service-level objective (SLO)** — 76, 342, 440
+- **service mesh pattern** — 273
+  - example — 275
+  - features — 273, 274
+- **service-oriented architecture (SOA)** — 214
+- **service-oriented mindset** — 86, 87
+- **session state pattern** — 312
+- **sharding technique** — 242, 243
+- **shared security responsibility model** — 428–430
+- **short-term memory pattern** — 312–314
+- **show-back mechanism** — 504
+- **sidecar proxies** — 274
+- **signature-based detection** — 410
+- **Simple Object Access Protocol (SOAP)** — 214
+- **simple routing policy** — 369
+- **single-agent application patterns** — 301
+  - reasoning-and-acting (ReAct) pattern — 303
+  - retrieval-grounded agent pattern — 303
+  - single-agent-with-tools pattern — 302
+- **single-agent-with-tools pattern** — 302
+- **single sign-on (SSO)** — 386, 392, 393
+- **site reliability engineering (SRE)** — 328
+- **Smart TV BFF** — 289
+- **snapshot** — 189
+- **Snowflake** — 603
+- **soft limits** — 438
+- **soft skills** — 726
+  - significance in solution architecture — 726
+- **Software as a Service (SaaS)** — 157, 659
+- **software bill of materials (SBOM)** — 389
+- **software composition analysis (SCA)** — 555
+- **software development life cycle (SDLC)** — 689
+  - extending, with AI-driven development — 714–716
+- **software supply chain**
+  - securing — 389
+- **software vulnerability mitigation** — 406
+- **solid-state drives (SSDs)** — 343
+- **solution architecture** — 2, 155
+  - anti-patterns — 247, 248
+  - benefits — 2, 4
+  - IT procurement documentation — 717–719
+  - public cloud architecture — 4
+- **solution architecture document (SAD)** — 689
+  - best practices — 716
+  - common pitfalls — 716, 717
+  - lifecycle — 713, 714
+  - purpose — 690, 691
+  - structure — 694, 695
+  - views — 692
+- **solution architecture section, SAD** — 703
+  - application architecture — 705, 706
+  - data architecture — 706, 707
+  - information architecture — 704
+  - infrastructure architecture — 709
+  - integration architecture — 708, 709
+  - security architecture — 709
+- **solution delivery lifecycle** — 5
+- **solutions architect** — 5, 6, 10
+  - in agile organization — 30, 31
+  - building — 738, 739
+  - challenges — 31, 32
+  - continuous learning — 740
+  - emerging technologies, leveraging — 739
+  - evolution with generative AI — 18
+  - Forward-Deployed Engineer (FDE) — 20
+  - GenAI and agentic AI architect — 19
+  - generalist solutions architects — 7
+  - innovating — 739
+  - skill development — 32, 33
+  - specialist solutions architects — 11
+  - trends, leveraging — 739
+- **solutions architect responsibilities** — 21, 22
+  - architecture constraints — 26, 27
+  - functional requirements (FRs) analysis — 22, 23
+  - NFRs definition — 23, 24
+  - POC, developing — 28
+  - post-launch maintenance — 29
+  - post-launch operability — 29
+  - prototype, developing — 28
+  - solution design and delivery — 29
+  - solution scaling — 30
+  - stakeholders — 25
+  - stakeholders engagement — 25
+  - technology evangelism — 30
+  - technology selections — 28
+- **Spark** — 606, 607
+- **specialist solutions architects (SSAs)** — 6, 11
+  - data architect — 13, 14
+  - DevOps architect — 16
+  - industry architect — 17, 18
+  - infrastructure architect — 11, 12
+  - ML architect — 14, 15
+  - network architect — 13
+  - security architect — 15
+- **spike testing** — 381
+- **Spotfire** — 618
+- **SQL database** — 246
+  - versus NoSQL databases — 605, 606
+- **SQL injection (SQLi)** — 402
+- **SSL certificate** — 479
+- **SSL negotiation attack** — 401
+- **stakeholder** — 25
+- **state** — 311
+- **stateful application** — 261, 262
+- **stateful architecture** — 262
+- **stateless application** — 261–263
+- **stateless architecture** — 263
+- **static application security testing (SAST)** — 555
+- **statistical anomaly-based detection** — 410
+- **sticky sessions** — 262
+- **stop controls** — 320
+- **storage** — 357
+  - considerations — 357
+  - for databases — 361
+- **storage area network (SAN)** — 188, 358, 412
+- **storage-native replication** — 443
+- **strategy execution** — 732
+- **streaming data architecture** — 631, 632
+- **stress testing** — 381
+- **STRIDE** — 432
+- **structured data stores** — 602
+  - data warehousing — 603, 604
+  - relational databases — 602
+- **subnets** — 407, 409
+- **supervisor-worker pattern** — 309
+  - agent handoff pattern — 309
+- **swarm** — 310
+- **swarm coordination pattern** — 310
+- **symmetric-key encryption** — 413
+- **SYN floods** — 402
+- **synchronous replication** — 442
+- **System and Organization Controls (SOC)** — 90
+- **system modernization** — 655
+- **system of record** — 611
+- **system re-engineering** — 661
+
+## T
+
+- **table-level isolation** — 213
+- **Tableau** — 618
+- **tag resources** — 514
+- **target architecture** — 662
+- **task ledger pattern** — 306
+- **technology evangelism** — 743
+- **technology evangelist** — 10
+- **Terraform** — 547
+- **Thought Machine** — 667
+- **threat analysis** — 431
+- **threat identification** — 431
+- **threat modeling** — 431
+  - components — 431, 432
+  - extending, to agentic AI — 432
+- **throughput** — 344
+- **Ticket-Granting Server (TGS)** — 393
+- **Ticket-Granting Ticket (TGT)** — 394
+- **tightly coupled architecture** — 83
+- **time to live (TTL)** — 66, 220
+- **token economy** — 523
+- **tool gateway** — 145
+- **tool-using single-agent architecture** — 112–115
+- **total cost of ownership (TCO)** — 498, 731
+  - analysis — 672
+- **traceability**
+  - maintaining — 424
+- **traffic management** — 453
+- **transformer-based models** — 43
+- **Transmission Control Protocol (TCP)** — 402
+- **Transport Layer Security (TLS)** — 342, 390
+- **Trino** — 607, 617
+- **Trusted execution environments (TEEs)** — 390
+- **Twelve-Factor App** — 575
+- **Twilio** — 267
+- **two-phase commit (2PC)** — 268
+
+## U
+
+- **unbounded data stream** — 612
+- **uncontrolled multi-agent chat** — 332
+- **Unified Modeling Language (UML)** — 692
+- **unstructured data** — 607
+- **user acceptance testing** — 562
+- **user acceptance tests (UATs)** — 191
+- **user account context** — 264
+- **User Datagram Protocol (UDP) reflection** — 402
+- **user experience (UX)** — 210
+- **user management** — 391
+- **UX designers** — 703, 704
+
+## V
+
+- **Valkey** — 221, 227
+- **Variational Autoencoders (VAEs)** — 43
+- **vector databases** — 608
+  - retrieval path, designing — 610
+- **vector indexes** — 608
+- **vector ingestion pipeline** — 610
+  - building — 610
+- **vector search** — 608
+  - working — 608
+- **vector storage**
+  - selection — 609
+- **versioning** — 418
+- **vertical scaling** — 63, 64
+- **virtual local area network (VLAN)** — 199
+- **virtual machines (VMs)** — 154, 237
+- **virtual private cloud** — 156
+- **virtual private gateway (VGW)** — 199
+- **virtual private network (VPN)** — 13
+- **Visual Studio Code** — 565
+- **vLLM runtime layer** — 527
+- **VM copy method** — 190
+- **vMotion** — 168
+- **volume testing** — 381
+
+## W
+
+- **warm standby** — 449–451
+- **watchdog pattern** — 320
+- **Web Application Firewall (WAF)** — 368, 387, 403, 417
+- **web application firewalls (WAFs)** — 403
+- **Web BFF** — 289
+- **web content caching** — 220
+- **web security**
+  - handling — 400
+- **web security mitigation** — 403
+- **weighted routing policy** — 369
+- **wide area network (WAN)** — 13, 199, 362
+- **Windsurf** — 566
+- **workflow automation** — 489
+- **workflow-orchestrated agent architecture** — 112, 115
+- **workload layer** — 527
+- **workload rationalization** — 171
+- **write-through caching** — 226
+
+## Z
+
+- **zero-trust approach** — 387
