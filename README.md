@@ -6,6 +6,7 @@
 
 - **Document Word exhaustif (format gabarit PDF arXiv.org)** : [`Impact_IA_Intelligence_Humaine_2026_2031_arXiv.docx`](./Impact_IA_Intelligence_Humaine_2026_2031_arXiv.docx)
 - **Aperçu PDF fidèle (compilé depuis le `.docx` via LibreOffice)** : [`Impact_IA_Intelligence_Humaine_2026_2031_arXiv.pdf`](./Impact_IA_Intelligence_Humaine_2026_2031_arXiv.pdf)
+- **Présentation PowerPoint exécutive-académique (16:9, gabarit arXiv)** : [`Impact_IA_Intelligence_Humaine_2026_2031_arXiv.pptx`](./Impact_IA_Intelligence_Humaine_2026_2031_arXiv.pptx) — 27 diapositives couvrant les 10 sections, intégrant les 7 figures scientifiques 300 DPI, le tampon vertical arXiv, les 3 équations formelles rendues en PNG 300 DPI (STIX) et des notes de présentateur structurées sur chaque diapositive.
 
 ## Caractéristiques du document
 
