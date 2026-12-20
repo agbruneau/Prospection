@@ -7,6 +7,9 @@
 - **Document Word exhaustif (format gabarit PDF arXiv.org)** : [`Impact_IA_Intelligence_Humaine_2026_2031_arXiv.docx`](./Impact_IA_Intelligence_Humaine_2026_2031_arXiv.docx)
 - **Aperçu PDF fidèle (compilé depuis le `.docx` via LibreOffice)** : [`Impact_IA_Intelligence_Humaine_2026_2031_arXiv.pdf`](./Impact_IA_Intelligence_Humaine_2026_2031_arXiv.pdf)
 - **Présentation PowerPoint exécutive-académique (16:9, gabarit arXiv)** : [`Impact_IA_Intelligence_Humaine_2026_2031_arXiv.pptx`](./Impact_IA_Intelligence_Humaine_2026_2031_arXiv.pptx) — 27 diapositives couvrant les 10 sections, intégrant les 7 figures scientifiques 300 DPI, le tampon vertical arXiv, les 3 équations formelles rendues en PNG 300 DPI (STIX) et des notes de présentateur structurées sur chaque diapositive.
+- **Magazine grand public illustré (*Horizon Cognitif* — Hors-série n° 01, version finale validée à 9,0/10)** : [`magazine/Horizon_Cognitif_Magazine_FINAL.pdf`](./magazine/Horizon_Cognitif_Magazine_FINAL.pdf) — 26 pages US Letter réécrites en style magazine accessible (français canadien), enrichies de 5 illustrations éditoriales sur mesure et 7 infographies personnalisées 300 DPI, fiche détachable en 5 règles, glossaire et repères scientifiques.
+  - Grille d'évaluation : [`magazine/METRIQUES.md`](./magazine/METRIQUES.md) · Journal des itérations : [`magazine/JOURNAL_ITERATIONS.md`](./magazine/JOURNAL_ITERATIONS.md)
+  - Versions archivées avec évaluations indépendantes : [`v1` (8,1/10)](./magazine/v1/Horizon_Cognitif_Magazine_v1.pdf) · [`v2` (8,7/10)](./magazine/v2/Horizon_Cognitif_Magazine_v2.pdf) · [`v3` (9,0/10 — retenue)](./magazine/v3/Horizon_Cognitif_Magazine_v3.pdf)
 
 ## Caractéristiques du document
 
