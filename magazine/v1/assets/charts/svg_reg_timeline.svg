@@ -1,0 +1,164 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 518" width="900" height="518" role="img" aria-label="Convergence prudentielle 2027 : Canada/Québec, UE et É.-U.">
+<defs>
+  <marker id="arr-navy" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M1,1 L9,5 L1,9 z" fill="#0D1B2A"/></marker>
+  <marker id="arr-copper" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M1,1 L9,5 L1,9 z" fill="#C84B31"/></marker>
+  <marker id="arr-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M1,1 L9,5 L1,9 z" fill="#1D6F78"/></marker>
+  <marker id="arr-gold" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M1,1 L9,5 L1,9 z" fill="#9A6E1F"/></marker>
+</defs>
+<rect x="1" y="1" width="898" height="516" rx="10" fill="#FAF8F4" stroke="#DDD5C7" stroke-width="1.5"/>
+<rect x="1" y="1" width="898" height="5" rx="3" fill="#0D1B2A"/>
+<rect x="1" y="1" width="130" height="5" rx="3" fill="#C84B31"/>
+<text x="28" y="28" font-family="'Segoe UI', Inter, Arial, sans-serif" font-size="10" font-weight="700" letter-spacing="1.4" fill="#C84B31">CALENDRIER RÉGLEMENTAIRE &amp; INFRASTRUCTURES • 2025–2028</text>
+<text x="28" y="51" font-family="Georgia, 'Playfair Display', 'Times New Roman', serif" font-size="19.5" font-weight="700" fill="#0D1B2A">Convergence prudentielle 2027 : Canada/Québec, UE et É.-U.</text>
+<text x="28" y="69" font-family="'Segoe UI', Inter, Arial, sans-serif" font-size="11.2" fill="#5A6472">Échéances légales et jalons d&#x27;infrastructure déjà promulgués et vérifiés au 20 décembre 2026</text>
+<line x1="28" y1="79" x2="872" y2="79" stroke="#DDD5C7" stroke-width="1"/>
+<rect x="678" y="15" width="194" height="22" rx="11" fill="#E8F3F4" stroke="#134E55" stroke-width="1"/>
+<text x="775.0" y="29.5" text-anchor="middle" font-family="'Segoe UI', Inter, Arial, sans-serif" font-size="9.5" font-weight="700" fill="#134E55">DATES PROMULGUÉES • VÉRIFIÉ</text>
+<rect x="140" y="88" width="186" height="390" fill="#FAF8F4"/>
+<line x1="140" y1="88" x2="140" y2="478" stroke="#DDD5C7" stroke-width="1"/>
+<rect x="140" y="88" width="186" height="22" fill="#F1ECE2"/>
+<text x="233.0" y="102.8" text-anchor="middle" font-family="Consolas, 'JetBrains Mono', 'Courier New', monospace" font-size="11" font-weight="700" fill="#0D1B2A">2025</text>
+<rect x="326" y="88" width="232" height="390" fill="#F6F2EA"/>
+<line x1="326" y1="88" x2="326" y2="478" stroke="#DDD5C7" stroke-width="1"/>
+<rect x="326" y="88" width="232" height="22" fill="#F1ECE2"/>
+<text x="442.0" y="102.8" text-anchor="middle" font-family="Consolas, 'JetBrains Mono', 'Courier New', monospace" font-size="11" font-weight="700" fill="#0D1B2A">2026</text>
+<rect x="558" y="88" width="224" height="390" fill="#FAF8F4"/>
+<line x1="558" y1="88" x2="558" y2="478" stroke="#DDD5C7" stroke-width="1"/>
+<rect x="558" y="88" width="224" height="22" fill="#0D1B2A"/>
+<text x="670.0" y="102.8" text-anchor="middle" font-family="Consolas, 'JetBrains Mono', 'Courier New', monospace" font-size="11" font-weight="700" fill="#D4A24C">2027</text>
+<rect x="782" y="88" width="90" height="390" fill="#F6F2EA"/>
+<line x1="782" y1="88" x2="782" y2="478" stroke="#DDD5C7" stroke-width="1"/>
+<rect x="782" y="88" width="90" height="22" fill="#F1ECE2"/>
+<text x="827.0" y="102.8" text-anchor="middle" font-family="Consolas, 'JetBrains Mono', 'Courier New', monospace" font-size="11" font-weight="700" fill="#0D1B2A">2028</text>
+<rect x="140" y="88" width="732" height="390" fill="none" stroke="#DDD5C7" stroke-width="1"/>
+<line x1="552" y1="110" x2="552" y2="478" stroke="#1D6F78" stroke-width="1.5" stroke-dasharray="4,3"/>
+<rect x="508" y="461" width="88" height="15" rx="3" fill="#1D6F78"/>
+<text x="552" y="471.5" text-anchor="middle" font-family="Consolas, 'JetBrains Mono', 'Courier New', monospace" font-size="8.4" font-weight="700" fill="#FFFFFF">20 DÉC. 2026</text>
+<rect x="623" y="110" width="6" height="368" fill="#C84B31" opacity="0.18"/>
+<line x1="626" y1="110" x2="626" y2="478" stroke="#C84B31" stroke-width="1.8" stroke-dasharray="5,3"/>
+<rect x="28" y="114" width="106" height="112" rx="6" fill="#1D6F78"/>
+<text x="81" y="162.0" text-anchor="middle" font-family="'Segoe UI', Inter, Arial, sans-serif" font-size="10.8" font-weight="700" fill="#FFFFFF">CANADA &amp;</text>
+<text x="81" y="177.0" text-anchor="middle" font-family="'Segoe UI', Inter, Arial, sans-serif" font-size="10.8" font-weight="700" fill="#FFFFFF">QUÉBEC</text>
+<text x="81" y="193.0" text-anchor="middle" font-family="'Segoe UI', Inter, Arial, sans-serif" font-size="8.4" fill="#DCE5EE">BSIF • AMF • Loi 25</text>
+<line x1="140" y1="170.0" x2="872" y2="170.0" stroke="#1D6F78" stroke-width="1.4" opacity="0.45"/>
+<rect x="28" y="232" width="106" height="112" rx="6" fill="#0D1B2A"/>
+<text x="81" y="280.0" text-anchor="middle" font-family="'Segoe UI', Inter, Arial, sans-serif" font-size="10.8" font-weight="700" fill="#FFFFFF">UNION</text>
+<text x="81" y="295.0" text-anchor="middle" font-family="'Segoe UI', Inter, Arial, sans-serif" font-size="10.8" font-weight="700" fill="#FFFFFF">EUROPÉENNE</text>
+<text x="81" y="311.0" text-anchor="middle" font-family="'Segoe UI', Inter, Arial, sans-serif" font-size="8.4" fill="#DCE5EE">AI Act • DORA • FiDA</text>
+<line x1="140" y1="288.0" x2="872" y2="288.0" stroke="#0D1B2A" stroke-width="1.4" opacity="0.45"/>
+<rect x="28" y="350" width="106" height="102" rx="6" fill="#9A6E1F"/>
+<text x="81" y="393.0" text-anchor="middle" font-family="'Segoe UI', Inter, Arial, sans-serif" font-size="10.8" font-weight="700" fill="#FFFFFF">ÉTATS-UNIS &amp;</text>
+<text x="81" y="408.0" text-anchor="middle" font-family="'Segoe UI', Inter, Arial, sans-serif" font-size="10.8" font-weight="700" fill="#FFFFFF">MONDE</text>
+<text x="81" y="424.0" text-anchor="middle" font-family="'Segoe UI', Inter, Arial, sans-serif" font-size="8.4" fill="#DCE5EE">Fed • NIST • FSB</text>
+<line x1="140" y1="401.0" x2="872" y2="401.0" stroke="#9A6E1F" stroke-width="1.4" opacity="0.45"/>
+<line x1="195" y1="170.0" x2="195" y2="161.0" stroke="#1D6F78" stroke-width="1.3"/>
+<circle cx="195" cy="170.0" r="3.5" fill="#1D6F78" stroke="#FFFFFF" stroke-width="1.2"/>
+<rect x="144.0" y="124.0" width="112" height="37" rx="4.5" fill="#FFFFFF" stroke="#1D6F78" stroke-width="1"/>
+<text x="150.0" y="135.0" font-family="Consolas, 'JetBrains Mono', 'Courier New', monospace" font-size="8.2" font-weight="700" fill="#1D6F78">6 JANV. 2025</text>
+<text x="150.0" y="146.0" font-family="'Segoe UI', Inter, Arial, sans-serif" font-size="8.8" font-weight="700" fill="#0D1B2A">C-27 (AIDA) caduc</text>
+<text x="150.0" y="156.5" font-family="'Segoe UI', Inter, Arial, sans-serif" font-size="8.2" fill="#5A6472">Socle Loi 25 art. 12.1 actif</text>
+<line x1="266" y1="170.0" x2="266" y2="179.0" stroke="#1D6F78" stroke-width="1.3"/>
+<circle cx="266" cy="170.0" r="3.5" fill="#1D6F78" stroke="#FFFFFF" stroke-width="1.2"/>
+<rect x="207.0" y="179.0" width="118" height="37" rx="4.5" fill="#FFFFFF" stroke="#1D6F78" stroke-width="1"/>
+<text x="213.0" y="190.0" font-family="Consolas, 'JetBrains Mono', 'Courier New', monospace" font-size="8.2" font-weight="700" fill="#1D6F78">11 SEPT. / 10 DÉC.</text>
+<text x="213.0" y="201.0" font-family="'Segoe UI', Inter, Arial, sans-serif" font-size="8.8" font-weight="700" fill="#0D1B2A">BSIF E-23 finale</text>
+<text x="213.0" y="211.5" font-family="'Segoe UI', Inter, Arial, sans-serif" font-size="8.2" fill="#5A6472">&amp; ACVM/OCRI 31-368</text>
+<line x1="385" y1="170.0" x2="385" y2="161.0" stroke="#1D6F78" stroke-width="1.3"/>
+<circle cx="385" cy="170.0" r="3.5" fill="#1D6F78" stroke="#FFFFFF" stroke-width="1.2"/>
+<rect x="326.0" y="124.0" width="118" height="37" rx="4.5" fill="#FFFFFF" stroke="#1D6F78" stroke-width="1"/>
+<text x="332.0" y="135.0" font-family="Consolas, 'JetBrains Mono', 'Courier New', monospace" font-size="8.2" font-weight="700" fill="#1D6F78">26 &amp; 30 MARS 2026</text>
+<text x="332.0" y="146.0" font-family="'Segoe UI', Inter, Arial, sans-serif" font-size="8.8" font-weight="700" fill="#0D1B2A">CDBA &amp; AMF IA</text>
+<text x="332.0" y="156.5" font-family="'Segoe UI', Inter, Arial, sans-serif" font-size="8.2" fill="#5A6472">Open banking + ligne AMF</text>
+<line x1="482" y1="170.0" x2="482" y2="179.0" stroke="#1D6F78" stroke-width="1.3"/>
+<circle cx="482" cy="170.0" r="3.5" fill="#1D6F78" stroke="#FFFFFF" stroke-width="1.2"/>
+<rect x="422.0" y="179.0" width="120" height="37" rx="4.5" fill="#FFFFFF" stroke="#1D6F78" stroke-width="1"/>
+<text x="428.0" y="190.0" font-family="Consolas, 'JetBrains Mono', 'Courier New', monospace" font-size="8.2" font-weight="700" fill="#1D6F78">9 &amp; 20 NOV. 2026</text>
+<text x="428.0" y="201.0" font-family="'Segoe UI', Inter, Arial, sans-serif" font-size="8.8" font-weight="700" fill="#0D1B2A">RTR lancé &amp; FDX TSB</text>
+<text x="428.0" y="211.5" font-family="'Segoe UI', Inter, Arial, sans-serif" font-size="8.2" fill="#5A6472">B-10 amendé • CNA déc.</text>
+<line x1="626" y1="170.0" x2="626" y2="161.0" stroke="#C84B31" stroke-width="1.3"/>
+<circle cx="626" cy="170.0" r="4.5" fill="#C84B31" stroke="#FFFFFF" stroke-width="1.2"/>
+<rect x="559.0" y="124.0" width="134" height="37" rx="4.5" fill="#C84B31" stroke="#C84B31" stroke-width="1.5"/>
+<text x="565.0" y="135.0" font-family="Consolas, 'JetBrains Mono', 'Courier New', monospace" font-size="8.2" font-weight="700" fill="#D4A24C">1er MAI 2027</text>
+<text x="565.0" y="146.0" font-family="'Segoe UI', Inter, Arial, sans-serif" font-size="8.8" font-weight="700" fill="#FFFFFF">BSIF E-23 + AMF IA</text>
+<text x="565.0" y="156.5" font-family="'Segoe UI', Inter, Arial, sans-serif" font-size="8.2" fill="#FDE8E2">Entrée en vigueur conjointe</text>
+<line x1="722" y1="170.0" x2="722" y2="179.0" stroke="#1D6F78" stroke-width="1.3"/>
+<circle cx="722" cy="170.0" r="3.5" fill="#1D6F78" stroke="#FFFFFF" stroke-width="1.2"/>
+<rect x="665.0" y="179.0" width="114" height="37" rx="4.5" fill="#FFFFFF" stroke="#1D6F78" stroke-width="1"/>
+<text x="671.0" y="190.0" font-family="Consolas, 'JetBrains Mono', 'Courier New', monospace" font-size="8.2" font-weight="700" fill="#1D6F78">T3–NOV. 2027</text>
+<text x="671.0" y="201.0" font-family="'Segoe UI', Inter, Arial, sans-serif" font-size="8.8" font-weight="700" fill="#0D1B2A">RTR plein volume</text>
+<text x="671.0" y="211.5" font-family="'Segoe UI', Inter, Arial, sans-serif" font-size="8.2" fill="#5A6472">&gt;9/10 Canadiens couverts</text>
+<line x1="202" y1="288.0" x2="202" y2="279.0" stroke="#0D1B2A" stroke-width="1.3"/>
+<circle cx="202" cy="288.0" r="3.5" fill="#0D1B2A" stroke="#FFFFFF" stroke-width="1.2"/>
+<rect x="144.0" y="242.0" width="122" height="37" rx="4.5" fill="#FFFFFF" stroke="#0D1B2A" stroke-width="1"/>
+<text x="150.0" y="253.0" font-family="Consolas, 'JetBrains Mono', 'Courier New', monospace" font-size="8.2" font-weight="700" fill="#0D1B2A">9 &amp; 17 JANV. 2025</text>
+<text x="150.0" y="264.0" font-family="'Segoe UI', Inter, Arial, sans-serif" font-size="8.8" font-weight="700" fill="#0D1B2A">DORA &amp; SEPA Instant</text>
+<text x="150.0" y="274.5" font-family="'Segoe UI', Inter, Arial, sans-serif" font-size="8.2" fill="#5A6472">Résilience TIC, 4h/24h/72h</text>
+<line x1="392" y1="288.0" x2="392" y2="279.0" stroke="#0D1B2A" stroke-width="1.3"/>
+<circle cx="392" cy="288.0" r="3.5" fill="#0D1B2A" stroke="#FFFFFF" stroke-width="1.2"/>
+<rect x="331.0" y="242.0" width="122" height="37" rx="4.5" fill="#FFFFFF" stroke="#0D1B2A" stroke-width="1"/>
+<text x="337.0" y="253.0" font-family="Consolas, 'JetBrains Mono', 'Courier New', monospace" font-size="8.2" font-weight="700" fill="#0D1B2A">27 JUILL. 2026</text>
+<text x="337.0" y="264.0" font-family="'Segoe UI', Inter, Arial, sans-serif" font-size="8.8" font-weight="700" fill="#0D1B2A">Règl. 2026/1744</text>
+<text x="337.0" y="274.5" font-family="'Segoe UI', Inter, Arial, sans-serif" font-size="8.2" fill="#5A6472">Digital Omnibus (+16 mois)</text>
+<line x1="479" y1="288.0" x2="479" y2="297.0" stroke="#0D1B2A" stroke-width="1.3"/>
+<circle cx="479" cy="288.0" r="3.5" fill="#0D1B2A" stroke="#FFFFFF" stroke-width="1.2"/>
+<rect x="417.0" y="297.0" width="124" height="37" rx="4.5" fill="#FFFFFF" stroke="#0D1B2A" stroke-width="1"/>
+<text x="423.0" y="308.0" font-family="Consolas, 'JetBrains Mono', 'Courier New', monospace" font-size="8.2" font-weight="700" fill="#0D1B2A">4 NOV. &amp; 16 DÉC.</text>
+<text x="423.0" y="319.0" font-family="'Segoe UI', Inter, Arial, sans-serif" font-size="8.8" font-weight="700" fill="#0D1B2A">Retrait FiDA • 19 CTPPs</text>
+<text x="423.0" y="329.5" font-family="'Segoe UI', Inter, Arial, sans-serif" font-size="8.2" fill="#5A6472">Open Finance limité PSD3</text>
+<line x1="666" y1="288.0" x2="666" y2="297.0" stroke="#0D1B2A" stroke-width="1.3"/>
+<circle cx="666" cy="288.0" r="3.5" fill="#0D1B2A" stroke="#FFFFFF" stroke-width="1.2"/>
+<rect x="610.0" y="297.0" width="112" height="37" rx="4.5" fill="#FFFFFF" stroke="#0D1B2A" stroke-width="1"/>
+<text x="616.0" y="308.0" font-family="Consolas, 'JetBrains Mono', 'Courier New', monospace" font-size="8.2" font-weight="700" fill="#0D1B2A">11 OCT. 2027</text>
+<text x="616.0" y="319.0" font-family="'Segoe UI', Inter, Arial, sans-serif" font-size="8.8" font-weight="700" fill="#0D1B2A">Transition T+1</text>
+<text x="616.0" y="329.5" font-family="'Segoe UI', Inter, Arial, sans-serif" font-size="8.2" fill="#5A6472">UE / R.-U. / Suisse (CSDR)</text>
+<line x1="724" y1="288.0" x2="724" y2="279.0" stroke="#0D1B2A" stroke-width="1.3"/>
+<circle cx="724" cy="288.0" r="3.5" fill="#0D1B2A" stroke="#FFFFFF" stroke-width="1.2"/>
+<rect x="662.0" y="242.0" width="124" height="37" rx="4.5" fill="#FFFFFF" stroke="#0D1B2A" stroke-width="1"/>
+<text x="668.0" y="253.0" font-family="Consolas, 'JetBrains Mono', 'Courier New', monospace" font-size="8.2" font-weight="700" fill="#0D1B2A">2 DÉC. 2027</text>
+<text x="668.0" y="264.0" font-family="'Segoe UI', Inter, Arial, sans-serif" font-size="8.8" font-weight="700" fill="#0D1B2A">EU AI Act Ann. III</text>
+<text x="668.0" y="274.5" font-family="'Segoe UI', Inter, Arial, sans-serif" font-size="8.2" fill="#5A6472">Crédit 5(b) &amp; Vie/Santé 5(c)</text>
+<line x1="826" y1="288.0" x2="826" y2="297.0" stroke="#0D1B2A" stroke-width="1.3"/>
+<circle cx="826" cy="288.0" r="3.5" fill="#0D1B2A" stroke="#FFFFFF" stroke-width="1.2"/>
+<rect x="784.0" y="297.0" width="84" height="37" rx="4.5" fill="#FFFFFF" stroke="#0D1B2A" stroke-width="1"/>
+<text x="790.0" y="308.0" font-family="Consolas, 'JetBrains Mono', 'Courier New', monospace" font-size="8.2" font-weight="700" fill="#0D1B2A">2 AOÛT 2028</text>
+<text x="790.0" y="319.0" font-family="'Segoe UI', Inter, Arial, sans-serif" font-size="8.8" font-weight="700" fill="#0D1B2A">AI Act Ann. I</text>
+<text x="790.0" y="329.5" font-family="'Segoe UI', Inter, Arial, sans-serif" font-size="8.2" fill="#5A6472">Produits régl.</text>
+<line x1="206" y1="401.0" x2="206" y2="410.0" stroke="#9A6E1F" stroke-width="1.3"/>
+<circle cx="206" cy="401.0" r="3.5" fill="#9A6E1F" stroke="#FFFFFF" stroke-width="1.2"/>
+<rect x="147.0" y="410.0" width="118" height="37" rx="4.5" fill="#FFFFFF" stroke="#9A6E1F" stroke-width="1"/>
+<text x="153.0" y="421.0" font-family="Consolas, 'JetBrains Mono', 'Courier New', monospace" font-size="8.2" font-weight="700" fill="#9A6E1F">12 JUIN / 14 JUIL.</text>
+<text x="153.0" y="432.0" font-family="'Segoe UI', Inter, Arial, sans-serif" font-size="8.8" font-weight="700" fill="#0D1B2A">Retrait SEC PDA</text>
+<text x="153.0" y="442.5" font-family="'Segoe UI', Inter, Arial, sans-serif" font-size="8.2" fill="#5A6472">&amp; Fedwire ISO 20022</text>
+<line x1="284" y1="401.0" x2="284" y2="392.0" stroke="#9A6E1F" stroke-width="1.3"/>
+<circle cx="284" cy="401.0" r="3.5" fill="#9A6E1F" stroke="#FFFFFF" stroke-width="1.2"/>
+<rect x="227.0" y="355.0" width="114" height="37" rx="4.5" fill="#FFFFFF" stroke="#9A6E1F" stroke-width="1"/>
+<text x="233.0" y="366.0" font-family="Consolas, 'JetBrains Mono', 'Courier New', monospace" font-size="8.2" font-weight="700" fill="#9A6E1F">22 NOV. / 9 DÉC.</text>
+<text x="233.0" y="377.0" font-family="'Segoe UI', Inter, Arial, sans-serif" font-size="8.8" font-weight="700" fill="#0D1B2A">SWIFT CBPR+ fin</text>
+<text x="233.0" y="387.5" font-family="'Segoe UI', Inter, Arial, sans-serif" font-size="8.2" fill="#5A6472">OWASP ASI &amp; AAIF</text>
+<line x1="372" y1="401.0" x2="372" y2="410.0" stroke="#9A6E1F" stroke-width="1.3"/>
+<circle cx="372" cy="401.0" r="3.5" fill="#9A6E1F" stroke="#FFFFFF" stroke-width="1.2"/>
+<rect x="318.0" y="410.0" width="108" height="37" rx="4.5" fill="#FFFFFF" stroke="#9A6E1F" stroke-width="1"/>
+<text x="324.0" y="421.0" font-family="Consolas, 'JetBrains Mono', 'Courier New', monospace" font-size="8.2" font-weight="700" fill="#9A6E1F">17 FÉVR. 2026</text>
+<text x="324.0" y="432.0" font-family="'Segoe UI', Inter, Arial, sans-serif" font-size="8.8" font-weight="700" fill="#0D1B2A">NIST CAISI</text>
+<text x="324.0" y="442.5" font-family="'Segoe UI', Inter, Arial, sans-serif" font-size="8.2" fill="#5A6472">Standards identité agents</text>
+<line x1="438" y1="401.0" x2="438" y2="392.0" stroke="#9A6E1F" stroke-width="1.3"/>
+<circle cx="438" cy="401.0" r="3.5" fill="#9A6E1F" stroke="#FFFFFF" stroke-width="1.2"/>
+<rect x="377.0" y="355.0" width="122" height="37" rx="4.5" fill="#FFFFFF" stroke="#9A6E1F" stroke-width="1"/>
+<text x="383.0" y="366.0" font-family="Consolas, 'JetBrains Mono', 'Courier New', monospace" font-size="8.2" font-weight="700" fill="#9A6E1F">17 AVR. 2026</text>
+<text x="383.0" y="377.0" font-family="'Segoe UI', Inter, Arial, sans-serif" font-size="8.8" font-weight="700" fill="#0D1B2A">Fed SR 26-2 (É.-U.)</text>
+<text x="383.0" y="387.5" font-family="'Segoe UI', Inter, Arial, sans-serif" font-size="8.2" fill="#5A6472">Exclut GenAI/agents MRM</text>
+<line x1="492" y1="401.0" x2="492" y2="410.0" stroke="#9A6E1F" stroke-width="1.3"/>
+<circle cx="492" cy="401.0" r="3.5" fill="#9A6E1F" stroke="#FFFFFF" stroke-width="1.2"/>
+<rect x="436.0" y="410.0" width="112" height="37" rx="4.5" fill="#FFFFFF" stroke="#9A6E1F" stroke-width="1"/>
+<text x="442.0" y="421.0" font-family="Consolas, 'JetBrains Mono', 'Courier New', monospace" font-size="8.2" font-weight="700" fill="#9A6E1F">15 OCT. 2026</text>
+<text x="442.0" y="432.0" font-family="'Segoe UI', Inter, Arial, sans-serif" font-size="8.8" font-weight="700" fill="#0D1B2A">FSB 12 Pratiques</text>
+<text x="442.0" y="442.5" font-family="'Segoe UI', Inter, Arial, sans-serif" font-size="8.2" fill="#5A6472">Endossé BSIF le jour même</text>
+<rect x="642" y="362" width="222" height="78" rx="6" fill="#FAF4E6" stroke="#D4A24C" stroke-width="1"/>
+<text x="653" y="378" font-family="'Segoe UI', Inter, Arial, sans-serif" font-size="9" font-weight="700" letter-spacing="0.8" fill="#9A6E1F">DIVERGENCE TRANSATLANTIQUE</text>
+<text x="653" y="393.0" text-anchor="start" font-family="'Segoe UI', Inter, Arial, sans-serif" font-size="8.9" font-weight="400" fill="#1F242D">Canada/Québec &amp; UE : encadrement</text>
+<text x="653" y="405.2" text-anchor="start" font-family="'Segoe UI', Inter, Arial, sans-serif" font-size="8.9" font-weight="400" fill="#1F242D">prudentiel explicite (E-23, AMF, AI Act).</text>
+<text x="653" y="417.4" text-anchor="start" font-family="'Segoe UI', Inter, Arial, sans-serif" font-size="8.9" font-weight="400" fill="#1F242D">États-Unis : Fed SR 26-2 exclut GenAI</text>
+<text x="653" y="429.6" text-anchor="start" font-family="'Segoe UI', Inter, Arial, sans-serif" font-size="8.9" font-weight="400" fill="#1F242D">du MRM formel (divergence majeure).</text>
+<line x1="28" y1="490" x2="872" y2="490" stroke="#DDD5C7" stroke-width="1"/>
+<text x="28" y="507" font-family="'Segoe UI', Inter, Arial, sans-serif" font-size="9.6" fill="#5A6472">Sources : BSIF (E-23, B-10, B-13), AMF Québec, Loi 25 (en vigueur depuis sept. 2023), JOUE (DORA, Règl. 2026/1744), Fed SR 26-2, FSB • Vérifié au 20 déc. 2026.</text>
+</svg>

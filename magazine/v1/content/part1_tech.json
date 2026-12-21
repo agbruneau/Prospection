@@ -1,0 +1,430 @@
+{
+  "part": "part1_tech",
+  "magazine_meta": {
+    "title": "HORIZON AGENTIQUE",
+    "subtitle": "Interopérabilité et automatisation agentique dans les services financiers et l'assurance",
+    "issue_line": "HORS-SÉRIE SPÉCIAL • DÉCEMBRE 2026 • PROSPECTIVE 2027–2031",
+    "edition_note": "Ancrage Canada / Québec & perspectives internationales • Données vérifiées au 20 décembre 2026"
+  },
+  "cover": {
+    "kicker": "DOSSIER SPÉCIAL • FINANCE & ASSURANCE",
+    "headline": "Agents IA : la finance passe à l'action",
+    "subhead": "Protocoles ouverts, mur déterministe et cap du 1er mai 2027 : l'état des lieux vérifié et cinq ans de prospective.",
+    "asset_id": "cover_hero.png",
+    "coverlines": [
+      {
+        "tag": "TECHNOLOGIE",
+        "text": "MCP, A2A et mur déterministe : la fin du mythe du protocole unique"
+      },
+      {
+        "tag": "TERRAINS",
+        "text": "Banque 24/7, patrimoine, vie et IARD : qui passe vraiment à l'échelle ?"
+      },
+      {
+        "tag": "CAP 1ER MAI 2027",
+        "text": "BSIF E-23, AMF et AI Act : l'étau prudentiel se referme sur les agents"
+      },
+      {
+        "tag": "HORIZON 2031",
+        "text": "Trois scénarios et 12 signaux faibles pour survivre à la purge des pilotes"
+      }
+    ]
+  },
+  "articles": [
+    {
+      "id": "edito",
+      "section": "OUVERTURE",
+      "target_pages": 1,
+      "kicker": "ÉDITORIAL",
+      "title": "De l'assistant bavard à l'infrastructure invisible",
+      "deck": "En deux ans, l'IA financière a quitté le stade du résumé. Elle agit désormais sur des outils, sous le regard serré des régulateurs.",
+      "reading_time": "2 min",
+      "verified_tag": "Vérifié au 20 déc. 2026 & Prospective 2027–2031",
+      "lead_visual": null,
+      "blocks": [
+        {
+          "type": "lead_paragraph",
+          "text": "Il y a deux ans, l'intelligence artificielle (IA) rédactionnelle rassurait les banques et les assureurs. Un copilote résumait un compte rendu ou corrigeait un courriel, sans jamais toucher aux comptes. En décembre 2026, cette frontière tombe. Les nouveaux agents découpent un mandat, appellent des logiciels métiers et se passent le relais."
+        },
+        {
+          "type": "paragraph",
+          "text": "L'année 2026 marque un tournant rare : les tuyaux ouverts se sont enfin soudés. La Linux Foundation abrite désormais les standards de dialogue entre agents et outils. Au Canada, les paiements en temps réel (RTR) viennent d'être lancés, et la finance ouverte a son organisme officiel. Le terrain est prêt, mais les essais en laboratoire refroidissent l'euphorie."
+        },
+        {
+          "type": "sidebar",
+          "tag": "MODE D'EMPLOI PROBATOIRE",
+          "title": "Deux temps, zéro confusion",
+          "body": "Ce hors-série s'appuie sur 288 sources primaires (dont 83 études arXiv vérifiées par API) et sépare deux régimes de preuve :",
+          "bullets": [
+            "**Vérifié au 20 déc. 2026** (repère sarcelle) : lois promulguées, normes actives, chiffres d'essais et déploiements publiés.",
+            "**Prospective 2027–2031** (repère cuivre) : prévisions, fourchettes de gains, feuilles de route et scénarios futurs.",
+            "**Quatre paliers de sources** : textes de loi, normes officielles, études scientifiques et rapports primaires d'institutions."
+          ]
+        },
+        {
+          "type": "subhead",
+          "text": "Un mur déterministe au cœur de la confiance"
+        },
+        {
+          "type": "paragraph",
+          "text": "C'est le fil rouge de ce hors-série. Aucun protocole magique ne va unifier seul toute la finance : les firmes assemblent une pile de six couches. Surtout, un modèle probabiliste ne doit jamais signer seul un virement, une prime ou un refus de prestation. Chaque action exige un **mur déterministe** de règles fixes qui vérifie et valide."
+        },
+        {
+          "type": "paragraph",
+          "text": "Le calendrier presse, surtout au Canada et au Québec. Le **1er mai 2027**, les règles sur l'IA du BSIF (Bureau du surintendant des institutions financières) et de l'AMF (Autorité des marchés financiers) entrent en force ensemble. Ce numéro démêle le vrai du bruit marketing pour aider les dirigeants à bâtir juste."
+        },
+        {
+          "type": "stat_strip",
+          "variant": "dark",
+          "title": "QUATRE REPÈRES QUI CADRENT L'ENJEU",
+          "items": [
+            {
+              "value": "> 40 %",
+              "label": "des projets agentiques menacés d'arrêt fin 2027",
+              "source_note": "Prospective • Gartner"
+            },
+            {
+              "value": "72,0 %",
+              "label": "d'échecs silencieux sur tâches quantitatives",
+              "source_note": "Vérifié déc. 2026 • SWE-Quant"
+            },
+            {
+              "value": "1er mai 2027",
+              "label": "entrée en vigueur conjointe BSIF E-23 et AMF IA",
+              "source_note": "Date promulguée • CA / QC"
+            },
+            {
+              "value": "6 %",
+              "label": "de grandes firmes tirant ≥ 5 % de bénéfice EBIT",
+              "source_note": "Vérifié déc. 2026 • McKinsey"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sommaire",
+      "section": "SOMMAIRE",
+      "target_pages": 1,
+      "kicker": "AU SOMMAIRE",
+      "title": "Sommaire",
+      "deck": "Trois grands dossiers pour passer des pilotes aux systèmes financiers fiables, du 20 décembre 2026 à l'horizon 2031.",
+      "reading_time": "",
+      "verified_tag": "28 pages • 3 dossiers",
+      "lead_visual": null,
+      "blocks": [
+        {
+          "type": "sidebar",
+          "tag": "PARCOURS PAR RÔLE",
+          "title": "Comment lire ce hors-série selon votre rôle",
+          "body": "Chaque lecteur peut entrer dans ce numéro selon ses priorités du trimestre :",
+          "bullets": [
+            "**Direction générale** — Commencez par l'Édito, l'Économie FinOps et la Prospective 2031 pour trancher vos budgets.",
+            "**Technologie & Architecture** — Plongez dans le curseur L0–L5 et le dossier Protocoles & mur déterministe.",
+            "**Risques, Juridique & Sécurité** — Ciblez le cap du 1er mai 2027, OWASP ASI et la défense en six couches.",
+            "**Lignes d'affaires** — Allez droit sur votre terrain : Banque, Patrimoine, Assurance de personnes ou IARD."
+          ]
+        },
+        {
+          "type": "sidebar",
+          "tag": "CARTE DU NUMÉRO",
+          "title": "Trois dossiers, du concret à 2031",
+          "body": "Les numéros de pages de ce sommaire sont synchronisés sur l'édition finale :",
+          "bullets": [
+            "**Partie I — Ouverture & Technologie** : échelle L0–L5, pile MCP/A2A, fiabilité composée et patron Strangler Fig.",
+            "**Partie II — Terrains sectoriels** : banque 24/7, patrimoine, vie/santé collective et IARD/réassurance.",
+            "**Partie III — Gouvernance & 2031** : lois 2027, modèle FinOps, six métiers clés, scénarios et glossaire."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ouverture-autonomie",
+      "section": "DOSSIER I • AUTONOMIE",
+      "target_pages": 2,
+      "kicker": "CHAPITRE 1 • REPÈRES",
+      "title": "Du copilote bavard à l'agent qui agit : le vrai curseur L0–L5",
+      "deck": "Le niveau d'autonomie ne se mesure pas au QI du modèle, mais au contrôle exact que garde l'humain sur chaque effet métier.",
+      "reading_time": "5 min",
+      "verified_tag": "Vérifié au 20 déc. 2026 & Cible 2031",
+      "lead_visual": null,
+      "blocks": [
+        {
+          "type": "lead_paragraph",
+          "text": "Un conseiller passe encore près de sept heures sur dix loin de ses clients, coincé entre cinq écrans. Un expert en sinistres croule sous les photos après chaque tempête. Pour briser ce mur quotidien, la finance passe en 2026 du copilote au système d'**IA agentique** (*Agentic AI*)."
+        },
+        {
+          "type": "paragraph",
+          "text": "Piloté par un grand modèle de langage (LLM), un agent planifie des étapes et appelle des interfaces de programmation (API). Il garde en mémoire l'état d'un dossier et se coordonne avec d'autres agents. Ce virage survient au moment où quatre grands secteurs renouvellent leurs socles."
+        },
+        {
+          "type": "pullquote",
+          "text": "L'autonomie d'un agent n'est pas un don du modèle. C'est un choix d'architecture qui fixe où s'arrête la machine et où commence la signature humaine.",
+          "attribution": "Principe canonique L0–L5 • adapté de Feng, McDonald & Zhang (2025)"
+        },
+        {
+          "type": "visual",
+          "asset_id": "svg_autonomy_l0_l5.svg",
+          "title": "Échelle canonique L0–L5 de l'autonomie agentique en finance et assurance",
+          "caption": "De l'exécution fixe sans IA (L0) à la supervision temps réel (L5), chaque palier déplace le rôle humain face aux effets externes.",
+          "source": "Vérifié au 20 déc. 2026 & cible 2031 • Feng et al. (2025), AGAC et dossiers sectoriels",
+          "layout": "full"
+        },
+        {
+          "type": "subhead",
+          "text": "Quatre terrains prêts pour l'action, mais sous pression"
+        },
+        {
+          "type": "paragraph",
+          "text": "En banque, la tuyauterie temps réel est enfin posée. Le réseau SWIFT CBPR+ a bouclé sa bascule **ISO 20022** en novembre 2025 (> 98 % d'adoption, > 4,77 millions d'ordres/jour), après Fedwire en juillet 2025. Au Canada, les paiements en temps réel (**RTR**) sont lancés depuis les 8 et 9 novembre 2026. Le 20 novembre, Ottawa a désigné **FDX** (*Financial Data Exchange*) sous la loi **CDBA** pour bannir la capture d'écran."
+        },
+        {
+          "type": "paragraph",
+          "text": "Ailleurs, l'urgence est économique. En gestion de patrimoine (98,3 billions $ US fortunés), seuls **17 %** des clients vivent un parcours fluide ; Morgan Stanley, RBC, BMO, BNC et BNY déploient déjà des assistants actifs. En assurance de personnes (**157 G$ CAD** de prestations au Canada), de vieux mainframes COBOL freinent tout. En dommages (**IARD**), les pertes climatiques canadiennes dépassent **9,2 G$ CAD** en 2024 (8,5 G$ initial) et **2,4 G$** en 2025. L'été 2026 franchit déjà **3,7 G$**, selon le Bureau d'assurance du Canada (BAC) et CatIQ."
+        },
+        {
+          "type": "subhead",
+          "text": "Ne plus confondre capacité du modèle et droit d'agir"
+        },
+        {
+          "type": "paragraph",
+          "text": "Un piège courant confond la puissance d'un LLM et le droit qu'on lui donne en production. En juin 2025, Feng, McDonald et Zhang ont classé l'autonomie selon le **rôle humain** : *Opérateur* (L1), *Collaborateur* (L2), *Consultant* (L3), *Approbateur* (L4) et *Observateur* (L5)."
+        },
+        {
+          "type": "paragraph",
+          "text": "Nous y ajoutons le socle **L0 (Déterministe)**, sans aucun LLM en décision, arrimé au contrôle d'accès par effets (**AGAC**). Fin 2026, le **L1** est partout et le **L2** s'installe en production ciblée. Le **L3** sort tout juste des pilotes, le **L4** reste rare et le **L5** quasi absent."
+        },
+        {
+          "type": "sidebar",
+          "tag": "EN CLAIR",
+          "title": "Qu'est-ce qui change entre L2 et L4 ?",
+          "body": "La bascule des années 2027–2031 se joue entre ces trois paliers précis :",
+          "bullets": [
+            "**L2 (Collaborateur)** : l'humain valide chaque étape d'une note de crédit ou d'un plan fiscal.",
+            "**L3 (Consultant)** : l'agent traite seul des sous-tâches simples et escalade tout doute ou seuil légal.",
+            "**L4 (Approbateur)** : l'agent monte le dossier de bout en bout ; l'humain tranche à la porte finale sur preuves.",
+            "**Limite du L5** : la Loi 25 (art. 12.1) et l'AI Act bloquent tout refus médical ou conseil fiduciaire sans revue humaine réelle."
+          ]
+        },
+        {
+          "type": "table_card",
+          "title": "Taxonomie L0–L5 appliquée aux quatre secteurs (fin 2026 vs cible 2031)",
+          "headers": [
+            "Niveau & rôle",
+            "Contrôle d'effets",
+            "Exemples finance & assurance",
+            "État vérifié (2026)",
+            "Cible 2027–2031 [Prospective]"
+          ],
+          "rows": [
+            [
+              "**L0** · Exécutant",
+              "Règles fixes ; zéro LLM",
+              "Règlement ISO 20022, fiscalité, moteurs actuariels",
+              "Universel",
+              "Mur déterministe permanent"
+            ],
+            [
+              "**L1** · Opérateur",
+              "Lecture et brouillons",
+              "Résumés KYC (client), préparation (Debrief, RBC Assist)",
+              "Grande échelle",
+              "Commodité de base (2027)"
+            ],
+            [
+              "**L2** · Collaborateur",
+              "Co-exécution par étape",
+              "Enquête AML (blanchiment), plan fiscal, tri médical FHIR",
+              "Prod. ciblée",
+              "Standard dominant (2027–2028)"
+            ],
+            [
+              "**L3** · Consultant",
+              "Sous-tâches bornées",
+              "Exceptions SWIFT, déclaration photo FNOL, pré-adjudication",
+              "Pilotes / prod. init.",
+              "Déploiement large (2028–2029)"
+            ],
+            [
+              "**L4** · Approbateur",
+              "Chaîne complète + aval",
+              "Crédit plafonné, récolte fiscale TLH, sinistres (~55 % Lemonade)",
+              "Très sélectif",
+              "Déploiement gouverné (2029–2031)"
+            ],
+            [
+              "**L5** · Observateur",
+              "Continu + coupe-circuits",
+              "Fraude temps réel, paramétrique multi-oracles",
+              "Quasi absent",
+              "Cantonné aux flux réversibles"
+            ]
+          ],
+          "footnote": "Vérifié au 20 déc. 2026 (état 2026) & Prospective 2027–2031 (cible) • Feng et al., AGAC, Lemonade 10-K, BSIF E-23."
+        },
+        {
+          "type": "takeaway_box",
+          "title": "À retenir — Trois boussoles avant d'automatiser",
+          "points": [
+            "**Préserver le socle L0** : aucun agent ne remplace le grand livre comptable ni le moteur actuariel certifié.",
+            "**Viser L2–L3 d'abord** : le gain 2027–2028 vient des flux bornés et auditables, pas d'une course au L5.",
+            "**Préparer le 1er mai 2027** : BSIF E-23 et l'AMF exigeront un inventaire et un niveau de risque clair par agent."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dossier-technologie",
+      "section": "DOSSIER II • TECHNOLOGIE",
+      "target_pages": 3,
+      "kicker": "CHAPITRE 2 • ARCHITECTURE",
+      "title": "Sous le capot des agents : protocoles ouverts et mur déterministe",
+      "deck": "MCP et A2A s'imposent sous la Linux Foundation, mais la mathématique de la fiabilité interdit toute autonomie sans verrou.",
+      "reading_time": "7 min",
+      "verified_tag": "Vérifié au 20 déc. 2026 & Cible 2031",
+      "lead_visual": {
+        "asset_id": "art_tech_protocols.png",
+        "title": "Ponts protocolaires entre systèmes hétérogènes",
+        "caption": "Plutôt qu'un protocole unique, la finance assemble une pile ouverte reliant agents, outils métiers et cœurs transactionnels.",
+        "source": "Illustration éditoriale Horizon Agentique"
+      },
+      "blocks": [
+        {
+          "type": "lead_paragraph",
+          "text": "L'industrie a longtemps rêvé d'un câble universel reliant tous les agents IA. Fin 2026, ce mythe tombe. Des chercheurs d'Oxford l'ont prouvé par le **trilemme protocolaire** : aucun standard unique ne gagne à la fois en souplesse (**versatilité**), en vitesse (**efficacité**) et en ouverture (**portabilité**)."
+        },
+        {
+          "type": "paragraph",
+          "text": "L'audit de Sander et al. sur neuf protocoles ouverts tranche en 2026 : la finance converge vers une **pile fédérée en six couches**. Elle empile les cœurs fixes L0, le bus événementiel et les standards métiers (FIBO, BIAN 14.0, ISO 20022, FDX, ACORD, CSIO, HL7 FHIR). Au sommet prennent place les protocoles de la Linux Foundation."
+        },
+        {
+          "type": "subhead",
+          "text": "Linux Foundation : le duopole ouvert MCP et A2A"
+        },
+        {
+          "type": "paragraph",
+          "text": "Créée le 9 décembre 2025 sous la Linux Foundation, l'**Agentic AI Foundation (AAIF)** réunit **10 projets ouverts** en octobre 2026. Côté outils, **MCP** (*Model Context Protocol*, créé par Anthropic) domine. Sa refonte **sans état (*stateless*)** du **28 juillet 2026** ramène la connexion de 3 RTT (230 ms) à **2 RTT** (ou **0 RTT** à chaud), sous OAuth 2.1. Attention : 200 outils coûtent **24 à 107 jetons** chacun, soit **11 %** d'une fenêtre de 200 000 jetons avant de lire le dossier."
+        },
+        {
+          "type": "paragraph",
+          "text": "Sur l'axe horizontal (agent vers agent), **A2A** (*Agent2Agent*, lancé par Google) a absorbé **ACP** (ex-IBM BeeAI) le 25 août 2025. Stable en **v1.0.0** depuis le 12 mars 2026, il repose sur `a2a.proto` (JSON-RPC, gRPC, REST) en **1 RTT (61 ms)** avec manifestes signés (`AgentCard`). En périphérie, **ANP** (*Agent Network Protocol*) mise sur les identifiants W3C DID pair-à-pair. **Agora** adapte le canal selon la fréquence et **AP2** signe les mandats de paiement."
+        },
+        {
+          "type": "visual",
+          "asset_id": "svg_protocol_stack.svg",
+          "title": "La pile ouverte en six couches et les protocoles consolidés fin 2026",
+          "caption": "De la couche patrimoniale L0 (C1) à la supervision humaine (C6), MCP et A2A reposent sur Kafka/CloudEvents et les standards sectoriels.",
+          "source": "Vérifié au 20 déc. 2026 • AAIF / Linux Foundation, Sander et al., BIAN, FDX, ACORD, CSIO",
+          "layout": "full"
+        },
+        {
+          "type": "subhead",
+          "text": "La fracture des bancs d'essai et la loi des erreurs composées"
+        },
+        {
+          "type": "paragraph",
+          "text": "Les bancs d'essai indépendants de 2026 refroidissent les promesses d'autonomie libre. Sur **Finance Last Exam**, les 89 portes critiques font chuter les huit grands modèles de **49,8 à 27,6** sur 100. Sur **SWE-Quant** (200 tâches, 26 847 tests), **72,0 %** des échecs sont des erreurs quantitatives silencieuses : un chiffre plausible, mais faux. Sur **BankGateBench**, le meilleur modèle résout **46,6 %** des cas et rate jusqu'à **26,7 %** des validations humaines requises."
+        },
+        {
+          "type": "paragraph",
+          "text": "Les maths expliquent ce gouffre en deux chiffres. À **90 %** de succès par étape (`p = 0,90`), une chaîne libre de **10 étapes** plonge à **34,87 %** (`p^10`), et à **59,87 %** même à `p = 0,95`. Si la porte ne capte que la moitié des fautes (`δ = 0,50`), même des réessais infinis plafonnent à **59,87 %**. Avec une **porte déterministe** à **`δ = 0,99`**, deux réessais hissent la fiabilité à **98,03 %** (et **99,38 %** à `p = 0,95`)."
+        },
+        {
+          "type": "pullquote",
+          "text": "Améliorer légèrement le modèle ne sauve pas une chaîne de dix étapes. Seul un mur déterministe captant 99 % des fautes brise le plafond d'erreur silencieuse.",
+          "attribution": "Modèle de fiabilité composée • calibré sur SWE-Quant & Locksmith (2026)"
+        },
+        {
+          "type": "visual",
+          "asset_id": "svg_reliability_curve.svg",
+          "title": "Fiabilité composée et plafond de défaillance silencieuse (k = 10 étapes)",
+          "caption": "Sans porte (δ = 0), la chaîne s'effondre à 34,87 % (p = 0,90). Une porte déterministe δ = 0,99 avec 2 réessais remonte à 98,03 % (99,38 % à p = 0,95).",
+          "source": "Vérifié au 20 déc. 2026 • Équations 2.1–2.3 calibrées sur SWE-Quant et Locksmith",
+          "layout": "full"
+        },
+        {
+          "type": "table_card",
+          "title": "Six bancs d'essai financiers et assurantiels qui tranchent le débat (2026)",
+          "headers": [
+            "Étude (2026)",
+            "Périmètre",
+            "Résultat vérifié (≤ déc. 2026)",
+            "Conséquence directe"
+          ],
+          "rows": [
+            [
+              "**Finance Last Exam**",
+              "28 mandats, 89 portes",
+              "Score chute **49,8 → 27,6** ; *playbooks* **+12,2 à +23,8 pts**",
+              "Cahiers opératoires stricts et revue sénior"
+            ],
+            [
+              "**BankGateBench**",
+              "558 scénarios bancaires",
+              "Max **46,6 %** ; **26,7 %** d'approbations omises",
+              "Sortir les seuils légaux du LLM"
+            ],
+            [
+              "**SWE-Quant**",
+              "200 tâches, 26 847 tests",
+              "Résolution **< 60 %** ; **72,0 %** d'échecs silencieux",
+              "Invariants décimaux *fail-closed*"
+            ],
+            [
+              "**NovaHarness**",
+              "Essais répétés",
+              "Écart-type **10 pts** ; variance jetons jusqu'à **9,24×**",
+              "Plafonds budgétaires en vol (*Two-Ledger*)"
+            ],
+            [
+              "**Credit Multi-Agent**",
+              "300 notes (1 vs 3 agents)",
+              "**2,2–2,4×** jetons et hausse des faux positifs (4/4)",
+              "Multi-agents pour isoler les droits"
+            ],
+            [
+              "**Muse (Assurance)**",
+              "Devis par agent client",
+              "**80 %** des soumissions reposent sur faits inventés",
+              "Courtier agréé détenteur du risque E&O"
+            ]
+          ],
+          "footnote": "Faits vérifiés au 20 déc. 2026 • E&O : erreurs et omissions • Prépublications arXiv 2025–2026 vérifiées par API."
+        },
+        {
+          "type": "subhead",
+          "text": "Zero Trust, menaces MCP et patron Agentic Strangler Fig"
+        },
+        {
+          "type": "paragraph",
+          "text": "En sécurité **Zero Trust**, les clés API statiques disparaissent. **SPIFFE/SPIRE** et **IETF WIMSE** attestent chaque agent par jetons rotatifs, tandis que **W3C DID/VC 2.0** fédère les partenaires. **OAuth 2.1 + RFC 8693** lie l'humain (`sub`) et l'agent (`act`), sous le verrou **RFC 8707**. L'atténuation monotone et les baux *CapProof* (185/200 attaques stoppées) bornent chaque droit."
+        },
+        {
+          "type": "paragraph",
+          "text": "Face aux mainframes COBOL, le patron ***Agentic Strangler Fig*** remplace le *Big Bang*. La capture de changements (CDC) nourrit **Kafka**, **CloudEvents 1.0** et **AsyncAPI 3.0** vers des serveurs MCP bornés (**BIAN 14.0**, **ACORD**, **CSIO**). Les tests 2026 valident cette voie hybride : l'orchestration déterministe COBOL brûle **3,5× moins de jetons**, et ***Scaffold, Fill, Verify*** coupe les coûts de **49,3 % à 74,2 %**. Surtout, ***Locksmith*** (47,6 % de bogues semés captés) rate les erreurs d'arrondi : tout calcul financier exige des **assertions décimales fixes** hors LLM."
+        },
+        {
+          "type": "sidebar",
+          "tag": "SÉCURITÉ ZERO TRUST",
+          "title": "OWASP ASI & MCP-38 : quatre angles morts",
+          "body": "Les audits 2026 face aux risques **OWASP ASI** et **MCP-38** pointent quatre urgences :",
+          "bullets": [
+            "**Serveurs publics** : > 50 % fragiles (*MCPCrawler*) ; seules **37,2 %** des *MCPApps* imposent un aval humain.",
+            "**Chaînages cachés** : **31,05 %** des failles sur 10 121 serveurs viennent d'outils combinés (*SCAN-MCP*) ; **30 failles** à la jonction MCP+A2A (*AgentThread*) ; **72,8 %** d'empoisonnement (*MCPTox*).",
+            "**Défense noyau** : séparation **CaMeL**, règles **OPA/Cedar** hors LLM et sondes noyau eBPF/ETW (**LotAGuard**, 16/16).",
+            "**Audit scellé** : traces **OpenTelemetry GenAI** (`gen_ai.agent.*`, `mcp.*`, `a2a.*`) en capsules **NovaFabric** (+1,9 %) et **Exhibit** (36/36 réponses)."
+          ]
+        },
+        {
+          "type": "takeaway_box",
+          "title": "À retenir — Trois actifs durables pour 2027–2031 [Prospective]",
+          "points": [
+            "**Façades canoniques** : adosser MCP sans état et A2A aux standards BIAN, ISO 20022, FDX, ACORD, CSIO et FHIR.",
+            "**Identité par effets** : déployer SPIFFE, OAuth 2.1/RFC 8693, OPA/Cedar et baux consommables à droits décroissants.",
+            "**Mur déterministe** : imposer des invariants décimaux fixes (δ ≥ 0,99) et des traces OpenTelemetry scellées."
+          ]
+        }
+      ]
+    }
+  ]
+}
