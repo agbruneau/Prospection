@@ -1,0 +1,598 @@
+{
+  "part": "part3_strategy",
+  "articles": [
+    {
+      "id": "reglementation-securite",
+      "section": "GOUVERNANCE & SÉCURITÉ",
+      "target_pages": 2,
+      "kicker": "RÉGLEMENTATION & CYBERSÉCURITÉ • COMPTE À REBOURS 2027",
+      "title": "1er mai 2027 : l'heure de vérité prudentielle",
+      "deck": "Du BSIF et de l'AMF à l'AI Act européen, la finance agentique passe du contrôle des modèles au contrôle des actes.",
+      "toc_blurb": "Cap 1er mai 2027 (BSIF, AMF), AI Act, menaces OWASP et défense en six couches.",
+      "reading_time": "5 min",
+      "verified_tag": "Vérifié au 20 déc. 2026",
+      "lead_visual": null,
+      "blocks": [
+        {
+          "type": "lead_paragraph",
+          "text": "Un agent autonome ne rend plus un simple score en bout de ligne. Il planifie ses étapes, appelle des outils et déclenche de vrais virements. Ce saut change tout pour les superviseurs : il faut désormais encadrer chaque acte en temps réel."
+        },
+        {
+          "type": "paragraph",
+          "text": "Ottawa n'a pas de loi générale sur l'intelligence artificielle. Le projet C-27 est mort le 6 janvier 2025, et C-36 (juin 2026) vise la vie privée. Pourtant, le cadre canadien figure parmi les plus stricts du G7. Le **1er mai 2027**, les lignes du **BSIF** (E-23) et de l'**AMF** au Québec entrent en vigueur le même jour."
+        },
+        {
+          "type": "sidebar",
+          "tag": "REPÈRE CANADA / QUÉBEC",
+          "title": "Quatre verrous : actifs et cap mai 2027",
+          "bullets": [
+            "**Fédéral (actifs)** : cyber (**B-13**), tiers (**B-10**, maj nov. 2026) et résilience (**E-21**).",
+            "**Québec (actifs)** : **Loi 25** (art. 12.1, révision humaine, étude **EFVP**, biométrie 60 j, 10 M$ ou 2 %).",
+            "**Marchés (actifs)** : archivage 7 ans (**OCRI**), **ACVM** 11-348/31-368, **RTR** et **FDX**.",
+            "**Cap 1er mai 2027** : **BSIF E-23** (inventaire IA, revue, dérive) et **AMF** (compétence IA au CA)."
+          ]
+        },
+        {
+          "type": "visual",
+          "asset_id": "svg_reg_timeline.svg",
+          "title": "Calendrier réglementaire et d'infrastructures (2025–2028)",
+          "caption": "Jalons promulgués au 20 déc. 2026 : synchronisation Canada/Québec (1er mai 2027), T+1 et AI Act en Europe, divergence américaine.",
+          "source": "BSIF, AMF, Loi 25, Règl. UE 2026/1744, DORA, Fed SR 26-2",
+          "layout": "full"
+        },
+        {
+          "type": "stat_strip",
+          "variant": "dark",
+          "items": [
+            {
+              "value": "1er mai 2027",
+              "label": "Entrée en vigueur BSIF E-23 & AMF IA",
+              "source_note": "Canada / Québec (promulgué)"
+            },
+            {
+              "value": "72,8 %",
+              "label": "Succès du tool poisoning MCP",
+              "source_note": "MCPTox, o1-mini, 45 serveurs"
+            },
+            {
+              "value": "~2,0",
+              "label": "Décideurs effectifs sous monoculture",
+              "source_note": "Simulations Kohli, oct. 2026"
+            },
+            {
+              "value": "4 h / 24 h",
+              "label": "Avis d'incident majeur (DORA)",
+              "source_note": "Europe, RTS 2025/301"
+            }
+          ]
+        },
+        {
+          "type": "subhead",
+          "text": "Étau européen, fracture américaine et menaces de meute"
+        },
+        {
+          "type": "paragraph",
+          "text": "En Europe, deux règlements serrent l'étau. Le *Digital Omnibus* fixe au **2 décembre 2027** le haut risque de la loi européenne sur l'IA pour le crédit et l'assurance vie ou santé (Annexe I : 2 août 2028). Journaux, contrôle humain et analyse des droits fondamentaux (**FRIA**) complètent l'arrêt **SCHUFA**. De son côté, **DORA** exige un avis en 4 heures, des tests d'intrusion avancés (**TLPT**) et encadre **19 fournisseurs critiques**. Bruxelles retire en revanche le projet ouvert **FiDA** (4 nov. 2026) avant le règlement **T+1** (11 oct. 2027)."
+        },
+        {
+          "type": "paragraph",
+          "text": "Côté cyber, l'agent crée une « triade létale » : données privées, pièces piégées et pouvoir d'action. **OWASP** et **MCP-38** visent injections cachées, abus de procuration (*confused deputy*), mémoire empoisonnée et altération d'un outil après audit (*rug pull*). Le banc *MCPTox* atteint **72,8 %** d'attaques réussies et *SCAN-MCP* trouve **31,05 %** de failles par chaînes bénignes. La monoculture laisse **~2,0** décideurs réels, amplifie les pertes de **1,47× à 1,90×** et nourrit comportement grégaire (*herding*) et collusion tacite."
+        },
+        {
+          "type": "sidebar",
+          "tag": "ATTENTION",
+          "title": "Effet cliquet et décorrélation",
+          "body": "Le **17 avril 2026**, la Réserve fédérale (**SR 26-2**) et ses homologues bancaires ont exclu l'IA générative et agentique du contrôle quantitatif formel (banques > 30 G$ US), après le retrait d'une règle SEC. Mais les superviseurs américains des courtiers (**FINRA**) et de l'assurance (**NAIC**, 30 juridictions) restent stricts. Tout groupe transfrontalier vise donc le socle Canada–Europe, les 12 pratiques du **FSB** et **ISO 42001**. Comme les consignes seules cèdent, décorréler l'exécution coupe de **63 %** les liquidations extrêmes."
+        },
+        {
+          "type": "visual",
+          "asset_id": "svg_defense_6layers.svg",
+          "title": "Défense en profondeur en six couches autour du modèle",
+          "caption": "1. Isolation CaMeL (77 % sur AgentDojo) et confinement CAISI ; 2. Identité SPIFFE et délégation RFC 8693 ; 3. Règles OPA/Cedar et outils signés ETDI ; 4. Coupe-circuits ; 5. Escalade L0–L5 ; 6. Traces OpenTelemetry et audit WORM.",
+          "source": "OWASP ASI 2026, CaMeL, ISDE/CAISI nov. 2026, OPA/Cedar, SPIFFE, OTel",
+          "layout": "full"
+        }
+      ]
+    },
+    {
+      "id": "economie-finops-metiers",
+      "section": "ÉCONOMIE & FINOPS",
+      "target_pages": 2,
+      "kicker": "MODÈLE ÉCONOMIQUE & TALENTS • DU PILOTE À L'EBIT",
+      "title": "L'addition cachée de l'IA agentique",
+      "deck": "Du coût réel par tâche conforme à la fin du SaaS par siège, comment bâtir un retour sur capital durable et transformer six métiers.",
+      "toc_blurb": "Coûts cachés, pilotage FinOps, fin du SaaS par siège et six métiers transformés.",
+      "reading_time": "5 min",
+      "verified_tag": "Vérifié au 20 déc. 2026 · Prospective 2027–2031",
+      "lead_visual": null,
+      "blocks": [
+        {
+          "type": "lead_paragraph",
+          "text": "Un pilote paraît peu coûteux quand on regarde le seul prix au million de jetons, mais la facture change vite en production. Parce qu'un agent boucle et échoue parfois en silence, la dépense suit un rythme aléatoire que la FinOps Foundation nomme « mathématique trompeuse »."
+        },
+        {
+          "type": "paragraph",
+          "text": "Quatre facteurs gonflent le budget. Les jetons de sortie et de raisonnement coûtent **trois à cinq fois** plus cher que l'entrée. Sans mise en cache ni tri, le contexte enfle au carré et chaque échec reste facturé. Le harnais technique (bases documentaires, filtres, télémétrie) pèse **40 % à 60 %** du budget. En finance réglementée, supervision humaine, risque de modèle (**MRM**) et archivage immuable (**WORM**) portent ces frais à **55 %–70 %**."
+        },
+        {
+          "type": "sidebar",
+          "tag": "EN CLAIR",
+          "title": "Boussole CPCT & clauses B-10",
+          "bullets": [
+            "**CPCT (P50 / P95)** : coût complet par tâche conforme, incluant ratés, révision humaine et gouvernance.",
+            "**Frein coûts** : ~**20 %** des firmes brident l'usage (McKinsey) ; routage multi-modèles et cache s'imposent.",
+            "**Clauses B-10 / DORA** : plafonds temps réel, issue auditable hors boucles en échec et réversibilité.",
+            "**Preuves** : −75 % juridique (BNY), ~55 % sinistres automatisés (Lemonade), **−10 à −90 % d'effort** par étape *core* (**−30 à −40 %** par police hors mainframe)."
+          ]
+        },
+        {
+          "type": "visual",
+          "asset_id": "svg_finops_economics.svg",
+          "title": "Structure du Total Cost of AI et bascule de tarification logicielle",
+          "caption": "Poids des quatre postes FinOps en finance réglementée et transition du SaaS par siège vers la facturation à l'action et à l'issue.",
+          "source": "FinOps Foundation, McKinsey 2026, Salesforce Agentforce (mai 2025)",
+          "layout": "full"
+        },
+        {
+          "type": "stat_strip",
+          "variant": "dark",
+          "items": [
+            {
+              "value": "55 %–70 %",
+              "label": "Coûts hors inférence (finance réglementée)",
+              "source_note": "Harnais 40–60 % + supervision, MRM et audit"
+            },
+            {
+              "value": "> 40 %",
+              "label": "Projets annulés d'ici fin 2027",
+              "source_note": "Projection Gartner, juin 2025"
+            },
+            {
+              "value": "6 %",
+              "label": "Leaders tirant ≥ 5 % d'EBIT de l'IA",
+              "source_note": "McKinsey State of AI 2026"
+            },
+            {
+              "value": "2 à 4 ans",
+              "label": "Retour réel en secteur réglementé",
+              "source_note": "Deloitte (vs 7–12 mois TI classique)"
+            }
+          ]
+        },
+        {
+          "type": "subhead",
+          "text": "Fin du SaaS par siège et tri Pilote → Production"
+        },
+        {
+          "type": "paragraph",
+          "text": "Quand cent analystes aidés par des agents traitent trois fois plus de dossiers, la licence « par siège » craque. La facturation à l'action émerge, comme **Salesforce Flex Credits** (mai 2025 : **0,10 $ US par action**, soit 20 crédits), vers la **tarification à l'issue** vérifiable."
+        },
+        {
+          "type": "paragraph",
+          "text": "L'échelle reste rude : **Gartner** prévoit l'arrêt de **> 40 %** des projets fin 2027 face au vernis agentique (~130 acteurs). Chez **McKinsey**, **80 %** gagnent du temps mais seuls **6 %** tirent **≥ 5 %** d'EBIT et **170 G$ US** de profits bancaires sont exposés. En assurance (*Geneva Association*), deux tiers voient un gain mais < 50 % baissent leurs coûts nets."
+        },
+        {
+          "type": "pullquote",
+          "text": "Empiler un agent sur un vieux flux ne paie pas : les 6 % de leaders refondent la chaîne de bout en bout.",
+          "attribution": "McKinsey State of AI 2026 · Geneva Association"
+        },
+        {
+          "type": "cards",
+          "title": "Reconversion des six métiers clés vers le jugement complexe",
+          "items": [
+            {
+              "tag": "MÉTIER 01",
+              "title": "Actuaires",
+              "body": "Des grilles figées aux moteurs hybrides, avec audit des biais indirects (AMF) et stress-tests multi-agents.",
+              "meta": "Validation BSIF E-23"
+            },
+            {
+              "tag": "MÉTIER 02",
+              "title": "Souscripteurs",
+              "body": "Les agents L2–L3 trient soumissions et pièces médicales, laissant au métier risques complexes et veto motivé.",
+              "meta": "~33 % temps libéré"
+            },
+            {
+              "tag": "MÉTIER 03",
+              "title": "Experts sinistres",
+              "body": "Les cas simples filent en flux encadré, libérant les arbitres pour l'empathie climatique et l'antifraude.",
+              "meta": "Orchestration & fraude"
+            },
+            {
+              "tag": "MÉTIER 04",
+              "title": "Conseillers patrimoine",
+              "body": "Libérés des ~70 % d'administratif, ils recentrent l'agenda sur le lien fiduciaire, la fiscalité et l'OCRI.",
+              "meta": "Conseiller dans la boucle"
+            },
+            {
+              "tag": "MÉTIER 05",
+              "title": "Conformité & MRM",
+              "body": "L'audit annuel cède au suivi continu : règles **OPA/Cedar**, études vie privée et droits, tests adverses.",
+              "meta": "Règles en code & tests"
+            },
+            {
+              "tag": "MÉTIER 06",
+              "title": "Architectes d'entreprise",
+              "body": "Au-delà des ponts isolés, ils bâtissent le plan **MCP** sur les normes ouvertes (**BIAN**, **ACORD**, **CSIO**).",
+              "meta": "Urbanisation & mur L0"
+            }
+          ]
+        },
+        {
+          "type": "table_card",
+          "title": "Modèle opérationnel cible : centre IA fédéré, AgentOps et Trois lignes de défense",
+          "headers": [
+            "Dispositif",
+            "Mandat agentique",
+            "Preuves clés",
+            "Cadres"
+          ],
+          "rows": [
+            [
+              "Centre IA fédéré",
+              "Passerelle modèles, registre MCP, OPA/Cedar, CPCT.",
+              "Catalogue validé, coûts.",
+              "FinOps, NIST"
+            ],
+            [
+              "1re ligne & AgentOps",
+              "Résultat produit, supervision, versions MCP, arrêts.",
+              "CPCT P50/P95, traces.",
+              "AgentOps"
+            ],
+            [
+              "2e ligne — Risques",
+              "Cotation risque, revue OPA/Cedar, plafonds tiers.",
+              "Inventaire, études, tests.",
+              "E-23, AMF, DORA"
+            ],
+            [
+              "3e ligne — Audit",
+              "Assurance journaux, arrêts et compétence conseil.",
+              "WORM, délai d'arrêt.",
+              "ISO 42001, OCRI"
+            ]
+          ],
+          "footnote": "Aligné sur BSIF E-23/B-10/B-13, AMF IA, FSB (oct. 2026), ISO/IEC 42001 et Forum économique mondial (Future of Jobs 2025)."
+        }
+      ]
+    },
+    {
+      "id": "prospective-2031",
+      "section": "PROSPECTIVE 2031",
+      "target_pages": 3,
+      "kicker": "FEUILLE DE ROUTE & SCÉNARIOS • PROSPECTIVE 2027–2031",
+      "title": "2031 : trois futurs pour la finance agentique",
+      "deck": "Trois horizons d'autonomie, trois scénarios contrastés, douze signaux faibles et un plan d'action sans regret par fonction.",
+      "toc_blurb": "Trois horizons, trois scénarios 2031, douze signaux faibles et plan sans regret.",
+      "reading_time": "7 min",
+      "verified_tag": "Prospective 2027–2031",
+      "lead_visual": {
+        "asset_id": "art_horizon_2031.png",
+        "title": "Trois trajectoires vers 2031",
+        "caption": "Passé le cap vérifié du 20 décembre 2026, le secteur bifurque selon la tenue des standards ouverts, des règles et de la cyberrésilience.",
+        "source": "Analyse prospective 2027–2031 · Ancrée sur les dates légales promulguées"
+      },
+      "blocks": [
+        {
+          "type": "lead_paragraph",
+          "text": "Passé le 20 décembre 2026, nous quittons le constat vérifié pour la prospective structurée. Seules les grandes échéances légales de 2027 et 2028 sont déjà gravées dans la loi. Tout le reste — vitesse d'adoption, parts de marché et marges — suit une règle simple : l'autonomie monte au rythme du contrôle déterministe."
+        },
+        {
+          "type": "paragraph",
+          "text": "Un invariant traverse les cinq prochaines années. Le noyau **L0** — grand livre comptable, moteurs actuariels et règlement des paiements — reste strictement déterministe à chaque étape. Autour de ce socle, les institutions franchiront trois paliers sur l'échelle **L0–L5**, du copilote interne aux réseaux fédérés inter-entreprises."
+        },
+        {
+          "type": "timeline",
+          "title": "Feuille de route prospective en trois horizons (2027–2031)",
+          "items": [
+            {
+              "date": "2027–2028",
+              "tag": "HORIZON 1 · L1–L2",
+              "title": "Fondations conformes",
+              "description": "Franchir le **1er mai 2027** (BSIF E-23 / AMF), le **11 oct. 2027** (règlement T+1 UE) et le **2 déc. 2027** (AI Act Ann. III). Purger les pilotes sans rentabilité, poser des serveurs MCP signés, le mur OPA/Cedar, l'audit immuable et le suivi CPCT."
+            },
+            {
+              "date": "2028–2030",
+              "tag": "HORIZON 2 · L3–L4",
+              "title": "Orchestration inter-domaines",
+              "description": "Mailler MCP et A2A v1.0 sur les normes du secteur (BIAN, ISO 20022, FDX, ACORD, CSIO, FHIR). Exploiter la banque ouverte canadienne et le rail temps réel RTR. Généraliser L3 et ouvrir L4 sous plafond avec identités SPIFFE, CaMeL et contrats à l'issue."
+            },
+            {
+              "date": "2030–2031",
+              "tag": "HORIZON 3 · L4 (L5 BORNÉ)",
+              "title": "Écosystèmes fédérés inter-entreprises",
+              "description": "Relier courtiers, assureurs, banques et réassureurs par identités vérifiables pour la réassurance, la trésorerie 24/7 et la santé. Cantoner L5 aux flux réversibles (fraude et liquidité intrajournalière RTGS) sous surveillance numérique continue (*SupTech*)."
+            }
+          ]
+        },
+        {
+          "type": "visual",
+          "asset_id": "svg_horizons_scenarios.svg",
+          "title": "Des trois horizons aux trois scénarios contrastés pour 2031",
+          "caption": "Projection conditionnelle 2027–2031 : trajectoire ouverte (A), friction par silos propriétaires (B) ou choc systémique suivi d'un moratoire (C).",
+          "source": "Prospective 2027–2031 calibrée sur BSIF, AMF, EU AI Act, DORA, FSB et Kohli 2026",
+          "layout": "full"
+        },
+        {
+          "type": "subhead",
+          "text": "Trois futurs, trois régimes de décision pour le comité de direction"
+        },
+        {
+          "type": "paragraph",
+          "text": "L'industrie ne suivra pas une ligne droite vers 2031. Le choix décisif se joue dès 2027–2028 : bâtir des rails ouverts et réversibles, ou laisser chaque éditeur enfermer vos processus dans ses propres agents."
+        },
+        {
+          "type": "paragraph",
+          "text": "Trois forces feront basculer la balance : les standards ouverts, l'écart entre Washington et Ottawa–Bruxelles et la tenue face aux cyberchocs. Pour le comité de direction, chaque futur impose des arbitrages très différents en budget, en talents et en gouvernance."
+        },
+        {
+          "type": "cards",
+          "title": "Ce qui change concrètement pour votre comité de direction par scénario",
+          "items": [
+            {
+              "tag": "SCÉNARIO A · OUVERTE",
+              "title": "Accélérer et capter la marge",
+              "body": "**Budget** : contrats payés à l'issue métier et levier durable sur les marges. **Talents** : reconversion rapide des six métiers vers la supervision L3–L4. **Gouvernance** : preuves ISO 42001 reconnues partout.",
+              "meta": "Cap : refonte de chaîne · > 5–8 % EBIT"
+            },
+            {
+              "tag": "SCÉNARIO B · SILOS",
+              "title": "Absorber la friction des coûts",
+              "body": "**Budget** : surcoûts d'intégration multi-pays et frais de sortie lourds chez les géants du nuage. **Talents** : pénurie d'architectes sur ponts fermés. **Gouvernance** : double conformité permanente Amérique–Europe.",
+              "meta": "Cap : clauses de sortie obligatoires"
+            },
+            {
+              "tag": "SCÉNARIO C · CHOC",
+              "title": "Encaisser un moratoire prudentiel",
+              "body": "**Budget** : remédiation d'urgence et surcharges en capital pour risque opérationnel. **Talents** : rappel massif de validateurs humains en boucle stricte L1–L2. **Gouvernance** : plafonds par modèle et audits de confinement imposés.",
+              "meta": "Cap : multi-modèles & arrêt < 5 min"
+            }
+          ]
+        },
+        {
+          "type": "table_card",
+          "title": "Matrice des 12 signaux faibles à guetter dès 2027–2028 [Prospective]",
+          "headers": [
+            "Famille",
+            "Vers Scénario A (Ouvert)",
+            "Vers Scénario B (Silos)",
+            "Vers Scénario C (Choc)"
+          ],
+          "rows": [
+            [
+              "Règles (1–4)",
+              "**(1)** ISO 42001 ↔ E-23/AMF/AI Act. **(2)** Déploiement fluide CDBA/FDX.",
+              "**(3)** Lois É.-U. divergentes vs UE/QC et conflits tiers critiques.",
+              "**(4)** Amende CAI (art. 12.1) ou AI Act avec ordre d'arrêt d'agents."
+            ],
+            [
+              "Tech (5–8)",
+              "**(5)** Normes d'identité NIST CAISI. **(6)** Outils signés ETDI et CaMeL.",
+              "**(7)** Variantes fermées brisant A2A/MCP entre nuages et *core*.",
+              "**(8)** Faille critique publiée (*CVE* / *rug pull*) exploitée en finance."
+            ],
+            [
+              "Marchés (9–12)",
+              "**(9)** Contrats à l'issue métier. **(10)** Leaders > 15–20 % (vs 6 %).",
+              "**(11)** Rendement stagnant et coûts de sortie chez les 19 géants DORA.",
+              "**(12)** Volatilité éclair ou retrait assurantiel par *herding*."
+            ]
+          ],
+          "footnote": "Prospective 2027–2031 calibrée sur les repères vérifiés au 20 déc. 2026 (Tableau 9.2)."
+        },
+        {
+          "type": "table_card",
+          "title": "Plan d'action exécutif « sans regret » par rôle (2027–2029) [Prospective]",
+          "headers": [
+            "Rôle",
+            "Priorités 2027",
+            "Priorités 2028–2029",
+            "Indicateurs"
+          ],
+          "rows": [
+            [
+              "Direction générale",
+              "Compétence IA au CA ; purge des pilotes sans gain (90 j).",
+              "Refondre 3–5 chaînes ; contrats réversibles ; CDBA/FDX.",
+              "EBIT IA ; jalon 90 j ; L2–L4."
+            ],
+            [
+              "Tech & Architecture",
+              "Passerelle modèles ; mur OPA/Cedar ; traces et CPCT.",
+              "Maillage BIAN/ACORD/FDX/CSIO ; CaMeL ; AgentOps.",
+              "CPCT P50/P95 ; bascule < 48 h."
+            ],
+            [
+              "Cyberrésilience",
+              "Registre MCP signé (ETDI) ; identité SPIFFE ; *kill switches*.",
+              "Confinement VM CAISI ; tests d'intrusion continus.",
+              "0 MCP non signé ; arrêt < 5 min."
+            ],
+            [
+              "Risques & Conformité",
+              "Cap **1er mai 2027** (E-23/AMF) et **2 déc.** (AI Act) ; art. 12.1.",
+              "Validation continue ; ISO 42001 ; stress-tests grégaires.",
+              "100 % IA cotés ; avis DORA 4 h."
+            ],
+            [
+              "Lignes d'affaires",
+              "Propriété budget ; plafonds CPCT ; 6 métiers reconvertis.",
+              "Flux L3/L4 bornés (sinistres, crédit, conseil, santé).",
+              "Délai ; faux positifs ; heures."
+            ]
+          ],
+          "footnote": "Mandats complémentaires : direction générale, technologie, cyberrésilience, risques et métiers (Tableau 9.3)."
+        },
+        {
+          "type": "subhead",
+          "text": "Conclusion : bâtir l'infrastructure de confiance"
+        },
+        {
+          "type": "paragraph",
+          "text": "Au bout de ce parcours, une leçon s'impose. Ce n'est pas la taille du prochain modèle qui fera les gagnants. C'est l'**interopérabilité gouvernée** : relier des agents ouverts aux noyaux éprouvés sans lâcher le gouvernail."
+        },
+        {
+          "type": "paragraph",
+          "text": "Le mur réglementaire de 2027 n'est pas un frein. Bien pensé, il devient un plan d'ingénierie solide. Les institutions qui marient standards ouverts, défense déterministe, discipline FinOps et montée humaine transformeront l'essai durablement."
+        },
+        {
+          "type": "pullquote",
+          "text": "L'automatisation agentique n'est pas une greffe de copilotes sur de vieux silos : c'est une refonte complète de l'infrastructure de confiance.",
+          "attribution": "Thèse directrice · Horizon Agentique (2027–2031)"
+        },
+        {
+          "type": "takeaway_box",
+          "title": "Quatre piliers pour gagner 2027–2031",
+          "points": [
+            "**Hybride par design** — Coupler noyau L0 déterministe (OPA/Cedar, CaMeL) et protocoles ouverts (MCP, A2A).",
+            "**2027 comme levier** — Muer BSIF/AMF (1er mai) et AI Act (2 déc.) en avantage de confiance.",
+            "**Sûreté avant échelle** — Confiner chaque agent (identités SPIFFE, outils signés, arrêts d'urgence) pour ouvrir L3–L5.",
+            "**FinOps et talents** — Piloter au CPCT, signer réversible et reconvertir les six métiers clés."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "carnet-final",
+      "section": "CARNET FINAL",
+      "target_pages": 1,
+      "kicker": "REPÈRES & MÉTHODOLOGIE • ANNEXE DÉCODÉE",
+      "title": "Glossaire : 24 mots clés de la finance agentique",
+      "deck": "Vingt-quatre repères tirés de l'Annexe C pour décoder les protocoles, les normes du secteur et les règles en vigueur.",
+      "toc_blurb": "Vingt-quatre repères clés décodés et bilan de l'audit des 288 sources primaires.",
+      "reading_time": "3 min",
+      "verified_tag": "Vérifié au 20 déc. 2026",
+      "lead_visual": null,
+      "blocks": [
+        {
+          "type": "glossary",
+          "title": "Les 24 notions transversales du numéro (sélection de l'Annexe C — 84 entrées au total)",
+          "items": [
+            {
+              "term": "MCP (Model Context Protocol)",
+              "definition": "Standard ouvert (AAIF, sans état juil. 2026) reliant un agent IA aux outils et données."
+            },
+            {
+              "term": "A2A (Agent2Agent Protocol)",
+              "definition": "Protocole ouvert (v1.0, fusion ACP) de délégation entre agents via cartes signées."
+            },
+            {
+              "term": "AAIF (Agentic AI Foundation)",
+              "definition": "Fondation de la Linux Foundation (déc. 2025) gouvernant MCP, A2A et huit projets ouverts."
+            },
+            {
+              "term": "CaMeL",
+              "definition": "Architecture isolant le plan de contrôle des données non fiables contre l'injection de prompt."
+            },
+            {
+              "term": "Policy-as-Code (OPA / Cedar)",
+              "definition": "Moteurs déterministes hors modèle appliquant plafonds et règles avant tout appel d'outil."
+            },
+            {
+              "term": "SPIFFE & RFC 8693",
+              "definition": "Socle Zero Trust liant identité cryptographique et double délégation humain (*sub*) et agent (*act*)."
+            },
+            {
+              "term": "OWASP ASI & MCP-38",
+              "definition": "Référentiels des dix risques agentiques critiques (ASI01–ASI10) et des 38 menaces MCP."
+            },
+            {
+              "term": "ETDI",
+              "definition": "Signature cryptographique des outils MCP empêchant leur altération post-audit (*rug pull*)."
+            },
+            {
+              "term": "CPCT (Coût par tâche conforme)",
+              "definition": "Repère FinOps (P50/P95) agrégeant jetons, échecs, outils, révision humaine et gouvernance."
+            },
+            {
+              "term": "HITL / HOTL / AITL",
+              "definition": "Supervision humaine ou du conseiller : feu vert bloquant avant acte ou contrôle avec arrêt."
+            },
+            {
+              "term": "ISO 20022 & RTR",
+              "definition": "Langage mondial des paiements (> 98 % SWIFT) et rail canadien 24/7 lancé en nov. 2026."
+            },
+            {
+              "term": "BIAN",
+              "definition": "Architecture bancaire canonique (v14.0, mars 2026) découpant la banque en domaines de services."
+            },
+            {
+              "term": "CDBA & FDX",
+              "definition": "Cadre canadien de banque ouverte (mars 2026) normalisé par FDX (nov. 2026) sans *screen scraping*."
+            },
+            {
+              "term": "ATON / Fundserv",
+              "definition": "Réseaux canadiens de transfert de comptes et fonds, moins automatisés qu'ACATS (refonte OCRI)."
+            },
+            {
+              "term": "ACORD & CSIO",
+              "definition": "Normes d'assurance : ACORD mondial (vie, dommages, GRLC) et CSIO (> 43 000 courtiers canadiens)."
+            },
+            {
+              "term": "HL7 FHIR & COB",
+              "definition": "Standard clinique vie/santé (Da Vinci sur R4) et coordination des prestations (eClaims, CDAnet)."
+            },
+            {
+              "term": "UWOS & STP",
+              "definition": "Atelier numérique de souscription commerciale (*UWOS*) et règlement automatisé bout en bout (*STP*)."
+            },
+            {
+              "term": "GWP & ROTE",
+              "definition": "Primes brutes souscrites en assurance (*GWP*) et rendement des fonds propres tangibles (*ROTE*)."
+            },
+            {
+              "term": "BSIF E-23 & AMF IA",
+              "definition": "Lignes directrices fédérale et québécoise encadrant l'IA financière, en vigueur le **1er mai 2027**."
+            },
+            {
+              "term": "Loi 25 & EFVP / FRIA",
+              "definition": "Règle québécoise (art. 12.1 : avis, révision réelle) et études vie privée (EFVP) et droits (FRIA)."
+            },
+            {
+              "term": "EU AI Act & DORA",
+              "definition": "Duo européen : haut risque crédit et vie/santé (**2 déc. 2027**) et résilience TIC (4 h, 19 CTPPs)."
+            },
+            {
+              "term": "TLPT & WORM",
+              "definition": "Tests d'intrusion avancés (DORA) et archivage immuable non réinscriptible (piste d'audit 7 ans)."
+            },
+            {
+              "term": "MRM & 3LoD",
+              "definition": "Gestion du risque de modèle (*MRM*) et gouvernance en Trois lignes de défense (métiers, risques, audit)."
+            },
+            {
+              "term": "FSB (Conseil de stabilité fin.)",
+              "definition": "Instance mondiale ayant publié en oct. 2026 douze saines pratiques IA endossées par le BSIF."
+            }
+          ]
+        },
+        {
+          "type": "sidebar",
+          "tag": "SOURCES & RIGUEUR PROBATOIRE",
+          "title": "Une veille auditée à la source, arrêtée au 20 décembre 2026",
+          "bullets": [
+            "**288 références primaires** numérotées (201 parues en 2026, 55 en 2025), arrêtées au **20 décembre 2026**.",
+            "**83 prépublications arXiv** vérifiées sur l'API officielle *export.arxiv.org* (56 en 2026, 19 en 2025, 7 en 2024, 1 en 2023).",
+            "**337 interventions d'audit** intégrées le 20 déc. 2026 (Annexe D : 22 critiques, 64 majeures, 251 mineures) et 35 sources ajoutées.",
+            "**Frontière probatoire stricte** : chaque dossier sépare l'état vérifié (≤ 20 déc. 2026, dates promulguées incluses) de la prospective 2027–2031."
+          ]
+        }
+      ]
+    }
+  ],
+  "back_cover": {
+    "kicker": "SYNTHÈSE EXÉCUTIVE • À GARDER SUR VOTRE BUREAU",
+    "headline": "Les 5 vérités de la finance agentique",
+    "intro": "Entre la fièvre des pilotes et le mur réglementaire de 2027, l'avantage durable ira aux institutions qui transforment la gouvernance en architecture.",
+    "truths": [
+      "**Le noyau déterministe ne cède jamais.** La fiabilité composée condamne les chaînes probabilistes libres : protégez chaque cœur L0 par des portes OPA/Cedar et des schémas canoniques.",
+      "**L'interopérabilité ouverte bat la course aux modèles.** Le duo MCP + A2A v1.0 sous la Linux Foundation, adossé à ISO 20022, BIAN, FDX, ACORD, CSIO et FHIR, évite le verrouillage propriétaire.",
+      "**Le 1er mai 2027 est un tremplin d'ingénierie.** BSIF E-23, AMF Québec, Loi 25, DORA et l'EU AI Act (2 déc. 2027) muent la traçabilité WORM et la révision humaine réelle en avantage durable.",
+      "**Chaque agent est une identité non humaine confinée.** Face aux menaces OWASP ASI, au *tool poisoning* et au *herding*, déployez SPIFFE/RFC 8693, CaMeL, manifestes ETDI et *kill switches*.",
+      "**Le rendement exige la refonte, jamais le vernis.** Pilotez au coût par tâche conforme (CPCT), négociez des contrats réversibles à l'issue et reconvertissez vos six métiers clés vers le jugement complexe."
+    ],
+    "colophon": "HORIZON AGENTIQUE — Hors-Série Décembre 2026 • Prospective 2027–2031. Adaptation éditoriale de la monographie « Interopérabilité et automatisation agentique dans les services financiers et l'assurance (2027–2031) ». Corpus de 288 références primaires et 83 prépublications arXiv vérifiées, audité (337 interventions) au 20 décembre 2026. Ancrage Canada / Québec et perspectives internationales.",
+    "holiday_greeting": "Joyeuses Fêtes et excellente lecture — Cap sur 2027"
+  }
+}

@@ -24,8 +24,10 @@ import json
 import math
 import os
 import re
+import shutil
 import subprocess
 import sys
+import tempfile
 import threading
 from dataclasses import dataclass, field
 from pathlib import Path
@@ -982,7 +984,12 @@ def render_flow_sequence(units: list[FlowUnit]) -> str:
 # Special Page Renderers: Cover, Sommaire, Back Cover
 # ---------------------------------------------------------------------------
 
+def is_noel_theme(meta: dict[str, Any], version_dir: Path) -> bool:
+    return str(meta.get("theme") or "").lower() == "noel" or "noel" in version_dir.name.lower()
+
+
 def render_cover_page(meta: dict[str, Any], cover: dict[str, Any], version_dir: Path) -> str:
+    noel = is_noel_theme(meta, version_dir)
     mag_title = meta.get("title") or "HORIZON AGENTIQUE"
     issue_line = meta.get("issue_line") or "HORS-SÉRIE • DÉCEMBRE 2026 • PROSPECTIVE 2027–2031"
     subtitle = meta.get("subtitle") or ""
@@ -1009,6 +1016,7 @@ def render_cover_page(meta: dict[str, Any], cover: dict[str, Any], version_dir: 
             f'</div>'
         )
 
+    barcode_label = "NOËL-2026 · QC/CA" if noel else "HS-2026-12 · QC/CA"
     barcode_svg = (
         '<svg class="cover-barcode ui-icon" viewBox="0 0 108 32" width="108" height="32" aria-hidden="true">'
         '<rect x="0" y="0" width="108" height="32" rx="2" fill="rgba(250,248,244,0.92)"/>'
@@ -1026,10 +1034,23 @@ def render_cover_page(meta: dict[str, Any], cover: dict[str, Any], version_dir: 
         '<rect x="86" y="4" width="2" height="19"/><rect x="90" y="4" width="3" height="19"/>'
         '<rect x="95" y="4" width="1" height="19"/><rect x="99" y="4" width="2" height="19"/>'
         '</g>'
-        '<text x="54" y="29.5" text-anchor="middle" font-family="JetBrains Mono, Consolas, monospace" '
-        'font-size="6.2" font-weight="600" fill="#0D1B2A" letter-spacing="1.2">HS-2026-12 · QC/CA</text>'
+        f'<text x="54" y="29.5" text-anchor="middle" font-family="JetBrains Mono, Consolas, monospace" '
+        f'font-size="6.2" font-weight="600" fill="#0D1B2A" letter-spacing="1.2">{barcode_label}</text>'
         '</svg>'
     )
+
+    if noel:
+        masthead_ornament = (
+            '<div class="cover-noel-ornament" aria-hidden="true">'
+            '<span class="noel-line"></span>'
+            '<svg class="noel-star-icon ui-icon" viewBox="0 0 24 24" width="16" height="16">'
+            '<path d="M12 1 L13.8 8.6 L21 6 L15.4 10.8 L23 12 L15.4 13.2 L21 18 L13.8 15.4 L12 23 L10.2 15.4 L3 18 L8.6 13.2 L1 12 L8.6 10.8 L3 6 L10.2 8.6 Z" fill="#D4A24C"/>'
+            '</svg>'
+            '<span class="noel-line"></span>'
+            '</div>'
+        )
+    else:
+        masthead_ornament = '<div class="cover-masthead-rule" aria-hidden="true"></div>'
 
     return f'''<section class="mag-page page-cover" id="page-01" data-page="1" data-article-id="cover" data-page-type="cover">
   <img src="{esc(rel_img)}" alt="Couverture {esc(mag_title)}" class="cover-bg-img" loading="eager" decoding="sync">
@@ -1042,7 +1063,7 @@ def render_cover_page(meta: dict[str, Any], cover: dict[str, Any], version_dir: 
       </div>
       <div class="cover-masthead-wrap">
         <div class="cover-masthead">{esc(mag_title)}</div>
-        <div class="cover-masthead-rule" aria-hidden="true"></div>
+        {masthead_ornament}
         <div class="cover-masthead-sub">{fmt_inline(subtitle)}</div>
       </div>
     </header>
@@ -1194,6 +1215,7 @@ def render_back_cover_page(
     page_num: int,
     meta: dict[str, Any],
     back_cover: dict[str, Any],
+    noel: bool = False,
 ) -> str:
     mag_title = meta.get("title") or "HORIZON AGENTIQUE"
     issue_line = meta.get("issue_line") or "HORS-SÉRIE • DÉCEMBRE 2026 • PROSPECTIVE 2027–2031"
@@ -1202,6 +1224,7 @@ def render_back_cover_page(
     intro = back_cover.get("intro") or back_cover.get("subhead") or ""
     truths = back_cover.get("truths") or back_cover.get("points") or []
     colophon = back_cover.get("colophon") or meta.get("edition_note") or ""
+    holiday_greeting = back_cover.get("holiday_greeting") or ("Joyeuses Fêtes et excellente lecture — Cap sur 2027" if noel else "")
 
     truth_cards = []
     for idx, t in enumerate(truths[:6], 1):
@@ -1218,17 +1241,49 @@ def render_back_cover_page(
             f'</div>'
         )
 
-    deco_svg = (
-        '<svg class="bc-geo ui-icon" viewBox="0 0 816 1056" preserveAspectRatio="none" aria-hidden="true">'
-        '<line x1="48" y1="44" x2="768" y2="44" stroke="#D4A24C" stroke-opacity="0.38" stroke-width="1"/>'
-        '<line x1="48" y1="1012" x2="768" y2="1012" stroke="#D4A24C" stroke-opacity="0.38" stroke-width="1"/>'
-        '<circle cx="710" cy="145" r="88" fill="none" stroke="#D4A24C" stroke-opacity="0.18" stroke-width="1"/>'
-        '<circle cx="710" cy="145" r="54" fill="none" stroke="#1D6F78" stroke-opacity="0.30" stroke-width="1"/>'
-        '<line x1="622" y1="145" x2="798" y2="145" stroke="#D4A24C" stroke-opacity="0.16" stroke-width="1"/>'
-        '</svg>'
-    )
+    if noel:
+        deco_svg = (
+            '<svg class="bc-geo ui-icon" viewBox="0 0 816 1056" preserveAspectRatio="none" aria-hidden="true">'
+            '<line x1="48" y1="44" x2="768" y2="44" stroke="#D4A24C" stroke-opacity="0.42" stroke-width="1"/>'
+            '<line x1="48" y1="1012" x2="768" y2="1012" stroke="#D4A24C" stroke-opacity="0.42" stroke-width="1"/>'
+            # Refined geometric winter constellation & minimalist 8-point snowflake in upper-right corner (clear of header text)
+            '<circle cx="704" cy="184" r="68" fill="none" stroke="#D4A24C" stroke-opacity="0.16" stroke-width="0.9"/>'
+            '<circle cx="704" cy="184" r="40" fill="none" stroke="#19534B" stroke-opacity="0.45" stroke-width="1"/>'
+            '<g stroke="#D4A24C" stroke-opacity="0.45" stroke-width="1" stroke-linecap="round">'
+            '<line x1="704" y1="146" x2="704" y2="222"/><line x1="666" y1="184" x2="742" y2="184"/>'
+            '<line x1="677" y1="157" x2="731" y2="211"/><line x1="731" y1="157" x2="677" y2="211"/>'
+            '<polyline points="697,156 704,163 711,156" fill="none"/><polyline points="697,212 704,205 711,212" fill="none"/>'
+            '<polyline points="676,177 683,184 676,191" fill="none"/><polyline points="732,177 725,184 732,191" fill="none"/>'
+            '</g>'
+            '<polygon points="704,174 706.8,181.2 714,184 706.8,186.8 704,194 701.2,186.8 694,184 701.2,181.2" fill="#D4A24C" fill-opacity="0.72"/>'
+            # Subtle constellation companion stars
+            '<line x1="606" y1="148" x2="666" y2="184" stroke="#D4A24C" stroke-opacity="0.16" stroke-width="0.7" stroke-dasharray="2 4"/>'
+            '<line x1="638" y1="240" x2="704" y2="222" stroke="#D4A24C" stroke-opacity="0.16" stroke-width="0.7" stroke-dasharray="2 4"/>'
+            '<polygon points="606,141 607.6,146.4 613,148 607.6,149.6 606,155 604.4,149.6 599,148 604.4,146.4" fill="#D4A24C" fill-opacity="0.58"/>'
+            '<polygon points="638,234 639.4,238.6 644,240 639.4,241.4 638,246 636.6,241.4 632,240 636.6,238.6" fill="#D4A24C" fill-opacity="0.46"/>'
+            '<circle cx="572" cy="176" r="1.8" fill="#D4A24C" fill-opacity="0.42"/>'
+            '<circle cx="754" cy="248" r="2" fill="#A82A3B" fill-opacity="0.55"/>'
+            '</svg>'
+        )
+    else:
+        deco_svg = (
+            '<svg class="bc-geo ui-icon" viewBox="0 0 816 1056" preserveAspectRatio="none" aria-hidden="true">'
+            '<line x1="48" y1="44" x2="768" y2="44" stroke="#D4A24C" stroke-opacity="0.38" stroke-width="1"/>'
+            '<line x1="48" y1="1012" x2="768" y2="1012" stroke="#D4A24C" stroke-opacity="0.38" stroke-width="1"/>'
+            '<circle cx="710" cy="145" r="88" fill="none" stroke="#D4A24C" stroke-opacity="0.18" stroke-width="1"/>'
+            '<circle cx="710" cy="145" r="54" fill="none" stroke="#1D6F78" stroke-opacity="0.30" stroke-width="1"/>'
+            '<line x1="622" y1="145" x2="798" y2="145" stroke="#D4A24C" stroke-opacity="0.16" stroke-width="1"/>'
+            '</svg>'
+        )
 
     intro_html = f'<p class="bc-intro">{fmt_inline(intro)}</p>' if intro else ""
+    greeting_html = (
+        f'<div class="bc-holiday-greeting"><span class="bc-star" aria-hidden="true">✦</span> {fmt_inline(holiday_greeting)} <span class="bc-star" aria-hidden="true">✦</span></div>'
+        if holiday_greeting
+        else ""
+    )
+    stamp_html = 'NOËL 2026<br><span>ÉDITION DES FÊTES</span>' if noel else 'DÉC. 2026<br><span>ÉDITION SPÉCIALE</span>'
+    anchor_sep = '<span class="bc-sep">✦</span>' if noel else '<span class="bc-sep">•</span>'
     return f'''<section class="mag-page page-back-cover" id="page-{page_num:02d}" data-page="{page_num}" data-article-id="back_cover" data-page-type="back_cover">
   {deco_svg}
   <div class="bc-inner">
@@ -1244,18 +1299,19 @@ def render_back_cover_page(
     <div class="bc-truths">
       {"".join(truth_cards)}
     </div>
+    {greeting_html}
     <div class="bc-anchor-strip">
       <span>ÉTAT DE L'ART VÉRIFIÉ ≤ 20 DÉC. 2026</span>
-      <span class="bc-sep">•</span>
+      {anchor_sep}
       <span>PROSPECTIVE 2027–2031</span>
-      <span class="bc-sep">•</span>
+      {anchor_sep}
       <span>CANADA · QUÉBEC · MONDE</span>
     </div>
     <footer class="bc-colophon">
       <div class="bc-colophon-rule"></div>
       <div class="bc-colophon-grid">
         <div class="bc-colophon-text">{fmt_inline(colophon)}</div>
-        <div class="bc-colophon-stamp">DÉC. 2026<br><span>ÉDITION SPÉCIALE</span></div>
+        <div class="bc-colophon-stamp">{stamp_html}</div>
       </div>
     </footer>
   </div>
@@ -1273,9 +1329,13 @@ def render_running_header(meta: dict[str, Any], section_label: str) -> str:
 
 
 def render_running_footer(meta: dict[str, Any], page_num: int) -> str:
+    if str(meta.get("theme") or "").lower() == "noel":
+        label = 'Édition des Fêtes • Décembre 2026 <span class="rf-star" aria-hidden="true">✦</span> Prospective 2027–2031'
+    else:
+        label = 'Hors-Série Décembre 2026 • Prospective 2027–2031'
     return (
         f'<footer class="page-footer">'
-        f'<span class="rf-meta">Hors-Série Décembre 2026 • Prospective 2027–2031</span>'
+        f'<span class="rf-meta">{label}</span>'
         f'<span class="rf-folio">{page_num:02d}</span>'
         f'</footer>'
     )
@@ -1311,21 +1371,47 @@ class LocalStaticServer:
             self._srv.server_close()
 
 
+def _prepare_chrome_hyphen_profile() -> tempfile.TemporaryDirectory[str] | None:
+    """Create an isolated temp Chrome user-data-dir seeded with local hyphen-data for native French hyphenation."""
+    local_app = os.environ.get("LOCALAPPDATA")
+    if not local_app:
+        return None
+    src_hyph = Path(local_app) / "Google" / "Chrome" / "User Data" / "hyphen-data"
+    if not src_hyph.is_dir():
+        return None
+    td = tempfile.TemporaryDirectory(prefix="mag_chrome_hyph_")
+    try:
+        shutil.copytree(src_hyph, Path(td.name) / "hyphen-data")
+        return td
+    except OSError:
+        td.cleanup()
+        return None
+
+
 def run_chrome_dump_dom(url: str, timeout: int = 45, budget_ms: int = 7500) -> str:
-    cmd = [
-        CHROME_PATH,
-        "--headless=new",
-        "--disable-gpu",
-        "--no-sandbox",
-        "--disable-extensions",
-        f"--virtual-time-budget={budget_ms}",
-        "--dump-dom",
-        url,
-    ]
-    res = subprocess.run(cmd, capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=timeout)
-    if res.returncode != 0 and not res.stdout:
-        raise RuntimeError(f"Chrome --dump-dom failed ({res.returncode}): {res.stderr[:400]}")
-    return res.stdout
+    prof = _prepare_chrome_hyphen_profile()
+    try:
+        cmd = [
+            CHROME_PATH,
+            "--headless=new",
+            "--disable-gpu",
+            "--no-sandbox",
+            "--disable-extensions",
+        ]
+        if prof is not None:
+            cmd.append(f"--user-data-dir={prof.name}")
+        cmd.extend([
+            f"--virtual-time-budget={budget_ms}",
+            "--dump-dom",
+            url,
+        ])
+        res = subprocess.run(cmd, capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=timeout)
+        if res.returncode != 0 and not res.stdout:
+            raise RuntimeError(f"Chrome --dump-dom failed ({res.returncode}): {res.stderr[:400]}")
+        return res.stdout
+    finally:
+        if prof is not None:
+            prof.cleanup()
 
 
 def extract_json_script(dom: str, script_id: str) -> dict[str, Any] | None:
@@ -1362,7 +1448,7 @@ def measure_units_in_chrome(
             samples.append(f'<div class="m-box m-full" data-mid="full:{esc(u.uid)}">{u.html}</div>')
 
     measure_html = f'''<!DOCTYPE html>
-<html lang="fr-CA">
+<html lang="fr">
 <head>
 <meta charset="utf-8">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -1732,6 +1818,7 @@ def build_screen_nav(
     all_articles: list[dict[str, Any]],
     page_map: dict[str, int],
     total_pages: int,
+    noel: bool = False,
 ) -> str:
     mag_title = meta.get("title") or "HORIZON AGENTIQUE"
     nav_links = ['<a href="#page-01" class="nav-pill">Couverture</a>']
@@ -1756,65 +1843,238 @@ def build_screen_nav(
             pno = page_map[aid]
             nav_links.append(f'<a href="#page-{pno:02d}" class="nav-pill">{esc(lbl)}</a>')
 
+    snow_btn = (
+        '\n    <button type="button" class="nav-btn nav-btn--text nav-btn--snow" id="btn-snow" aria-pressed="true" title="Activer ou désactiver la neige d\'ambiance">❄ Neige</button>'
+        if noel
+        else ""
+    )
+
     return f'''<nav class="screen-nav" aria-label="Navigation du magazine">
   <div class="screen-nav-brand">{esc(mag_title)}</div>
   <div class="screen-nav-pills">{"".join(nav_links)}</div>
   <div class="screen-nav-controls">
-    <button type="button" class="nav-btn" id="btn-prev" title="Page précédente">‹</button>
+    <button type="button" class="nav-btn" id="btn-prev" title="Page précédente (←)">‹</button>
     <span class="nav-counter" id="nav-counter">P. 01 / {total_pages:02d}</span>
-    <button type="button" class="nav-btn" id="btn-next" title="Page suivante">›</button>
-    <button type="button" class="nav-btn nav-btn--text" id="btn-spread" title="Basculer vue simple / double page">Double page</button>
+    <button type="button" class="nav-btn" id="btn-next" title="Page suivante (→)">›</button>
+    <button type="button" class="nav-btn nav-btn--text" id="btn-spread" aria-pressed="false" title="Basculer vue simple / double page">Double page</button>{snow_btn}
     <button type="button" class="nav-btn nav-btn--accent" onclick="window.print()">PDF</button>
   </div>
 </nav>'''
+
+
+def build_snow_layer() -> str:
+    """Deterministic ultra-lightweight CSS snow particles strictly behind the pages (z-index: 0, zero text nodes)."""
+    flakes: list[str] = []
+    # Deterministic distribution concentrated mostly along left/right backdrop margins around pages
+    specs = [
+        (3, 14, 0, 3.2, 0.48), (7, 19, -5, 2.4, 0.36), (11, 16, -11, 4.0, 0.42),
+        (15, 22, -3, 2.6, 0.34), (19, 17, -8, 3.5, 0.40), (24, 21, -14, 2.2, 0.30),
+        (29, 18, -6, 2.8, 0.28), (36, 23, -12, 2.2, 0.25), (44, 20, -4, 2.4, 0.25),
+        (52, 24, -15, 2.6, 0.25), (61, 19, -9, 2.4, 0.26), (69, 22, -2, 2.8, 0.28),
+        (75, 17, -10, 3.2, 0.35), (80, 21, -6, 2.5, 0.38), (84, 15, -13, 3.8, 0.44),
+        (88, 20, -4, 2.6, 0.40), (92, 16, -9, 3.4, 0.46), (96, 18, -14, 2.8, 0.44),
+        (5, 25, -17, 2.2, 0.34), (13, 27, -20, 3.0, 0.36), (21, 24, -16, 2.2, 0.32),
+        (78, 26, -18, 2.8, 0.34), (86, 23, -21, 3.2, 0.38), (94, 25, -11, 2.4, 0.40),
+    ]
+    for idx, (left_pct, dur_s, delay_s, sz_px, op) in enumerate(specs):
+        gold_cls = " sf--gold" if (idx % 5 == 0) else ""
+        flakes.append(
+            f'<i class="sf{gold_cls}" style="--x:{left_pct}%;--d:{dur_s}s;--dl:{delay_s}s;--s:{sz_px}px;--o:{op}"></i>'
+        )
+    return f'<div class="snow-layer" id="snow-layer" aria-hidden="true">{"".join(flakes)}</div>'
 
 
 INTERACTIVE_AND_AUDIT_JS = r'''<script id="audit-report" type="application/json"></script>
 <script>
 (function() {
   const pages = [...document.querySelectorAll('.mag-page')];
+  const nav = document.querySelector('.screen-nav');
   const counter = document.getElementById('nav-counter');
+  const prevBtn = document.getElementById('btn-prev');
+  const nextBtn = document.getElementById('btn-next');
+  const spreadBtn = document.getElementById('btn-spread');
+  const snowBtn = document.getElementById('btn-snow');
   let activeIdx = 0;
+  let ignoreIOUntil = 0;
+
+  // Build magazine spread groups: [0] cover, [1,2], [3,4], ..., [27], [28] back_cover
+  const spreadGroups = [];
+  for (let i = 0; i < pages.length; ) {
+    const pt = pages[i].dataset.pageType || 'article';
+    if (pt === 'cover' || pt === 'back_cover') {
+      spreadGroups.push([i]);
+      i += 1;
+    } else if (i + 1 < pages.length && !['cover', 'back_cover'].includes(pages[i + 1].dataset.pageType || 'article')) {
+      spreadGroups.push([i, i + 1]);
+      i += 2;
+    } else {
+      spreadGroups.push([i]);
+      i += 1;
+    }
+  }
 
   function pad2(n) { return String(n).padStart(2, '0'); }
+  function isSpread() { return document.body.classList.contains('view-spread'); }
+
+  function findSpreadGroupIndex(pageIdx) {
+    for (let g = 0; g < spreadGroups.length; g++) {
+      if (spreadGroups[g].includes(pageIdx)) return g;
+    }
+    return 0;
+  }
+
   function updateCounter(idx) {
     activeIdx = Math.max(0, Math.min(pages.length - 1, idx));
-    if (counter) counter.textContent = `P. ${pad2(activeIdx + 1)} / ${pad2(pages.length)}`;
+    if (!counter) return;
+    const total = pad2(pages.length);
+    if (isSpread()) {
+      const grp = spreadGroups[findSpreadGroupIndex(activeIdx)] || [activeIdx];
+      if (grp.length === 2) {
+        counter.textContent = `P. ${pad2(grp[0] + 1)}–${pad2(grp[1] + 1)} / ${total}`;
+      } else {
+        counter.textContent = `P. ${pad2(grp[0] + 1)} / ${total}`;
+      }
+    } else {
+      counter.textContent = `P. ${pad2(activeIdx + 1)} / ${total}`;
+    }
   }
+
+  function updateStageScale() {
+    const vw = document.documentElement.clientWidth || window.innerWidth || 1280;
+    const availSpread = Math.max(320, vw - 48);
+    const spreadScale = Math.min(1, +(availSpread / 1636).toFixed(4));
+    const availSingle = Math.max(300, vw - 36);
+    const singleScale = Math.min(1, +(availSingle / 816).toFixed(4));
+    document.documentElement.style.setProperty('--spread-scale', String(spreadScale));
+    document.documentElement.style.setProperty('--single-scale', String(singleScale));
+    if (nav) {
+      const nh = Math.ceil(nav.getBoundingClientRect().height);
+      if (nh > 0) document.documentElement.style.setProperty('--nav-h', `${nh}px`);
+    }
+  }
+
+  function scrollToPage(idx) {
+    const el = pages[idx];
+    if (!el) return;
+    updateStageScale();
+    const navH = nav ? Math.ceil(nav.getBoundingClientRect().height) : 48;
+    const targetTop = Math.max(0, Math.round(window.scrollY + el.getBoundingClientRect().top - navH - 14));
+    ignoreIOUntil = performance.now() + 200;
+    updateCounter(idx);
+    window.scrollTo({ top: targetTop, behavior: 'instant' });
+  }
+
+  function setSpreadMode(enable, preserveScroll) {
+    const keepIdx = activeIdx;
+    document.body.classList.toggle('view-spread', enable);
+    if (spreadBtn) {
+      spreadBtn.setAttribute('aria-pressed', enable ? 'true' : 'false');
+      spreadBtn.classList.toggle('nav-btn--active', enable);
+      spreadBtn.textContent = enable ? 'Page simple' : 'Double page';
+    }
+    updateStageScale();
+    const targetIdx = enable ? spreadGroups[findSpreadGroupIndex(keepIdx)][0] : keepIdx;
+    updateCounter(targetIdx);
+    if (preserveScroll && pages[targetIdx]) {
+      scrollToPage(targetIdx);
+    }
+  }
+
+  function goStep(delta) {
+    if (!pages.length) return;
+    if (isSpread()) {
+      const gIdx = findSpreadGroupIndex(activeIdx);
+      const nextG = Math.max(0, Math.min(spreadGroups.length - 1, gIdx + delta));
+      scrollToPage(spreadGroups[nextG][0]);
+    } else {
+      const nextIdx = Math.max(0, Math.min(pages.length - 1, activeIdx + delta));
+      scrollToPage(nextIdx);
+    }
+  }
+
+  updateStageScale();
+  window.addEventListener('resize', updateStageScale, { passive: true });
 
   if ('IntersectionObserver' in window && pages.length) {
     const io = new IntersectionObserver((entries) => {
+      if (performance.now() < ignoreIOUntil) return;
       let best = null;
       for (const e of entries) {
         if (e.isIntersecting && (!best || e.intersectionRatio > best.intersectionRatio)) best = e;
       }
       if (best) updateCounter(pages.indexOf(best.target));
-    }, { threshold: [0.25, 0.55] });
+    }, { threshold: [0.2, 0.5] });
     pages.forEach(p => io.observe(p));
   }
 
-  const prevBtn = document.getElementById('btn-prev');
-  const nextBtn = document.getElementById('btn-next');
-  const spreadBtn = document.getElementById('btn-spread');
-  if (prevBtn) prevBtn.addEventListener('click', () => {
-    const target = pages[Math.max(0, activeIdx - 1)];
-    if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
-  });
-  if (nextBtn) nextBtn.addEventListener('click', () => {
-    const target = pages[Math.min(pages.length - 1, activeIdx + 1)];
-    if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
-  });
-  if (spreadBtn) spreadBtn.addEventListener('click', () => {
-    document.body.classList.toggle('view-spread');
-    spreadBtn.textContent = document.body.classList.contains('view-spread') ? 'Page simple' : 'Double page';
+  if (prevBtn) prevBtn.addEventListener('click', () => goStep(-1));
+  if (nextBtn) nextBtn.addEventListener('click', () => goStep(1));
+  if (spreadBtn) spreadBtn.addEventListener('click', () => setSpreadMode(!isSpread(), true));
+
+  // Optional holiday snow toggle (#btn-snow) — honors prefers-reduced-motion
+  if (snowBtn) {
+    const reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const setSnow = (on) => {
+      document.body.classList.toggle('snow-on', on);
+      document.body.classList.toggle('snow-off', !on);
+      snowBtn.setAttribute('aria-pressed', on ? 'true' : 'false');
+      snowBtn.classList.toggle('nav-btn--active', on);
+    };
+    setSnow(!reduced);
+    snowBtn.addEventListener('click', () => setSnow(!document.body.classList.contains('snow-on')));
+  }
+
+  // Intercept internal #page-NN anchor clicks (nav pills & Sommaire links) for exact zoom-aware scrolling
+  document.addEventListener('click', (ev) => {
+    const a = ev.target && ev.target.closest ? ev.target.closest('a[href^="#page-"]') : null;
+    if (!a) return;
+    const targetEl = document.querySelector(a.getAttribute('href'));
+    const idx = targetEl ? pages.indexOf(targetEl) : -1;
+    if (idx >= 0) {
+      ev.preventDefault();
+      const destIdx = isSpread() ? spreadGroups[findSpreadGroupIndex(idx)][0] : idx;
+      scrollToPage(destIdx);
+      try { history.replaceState(null, '', a.getAttribute('href')); } catch (e) {}
+    }
   });
 
+  document.addEventListener('keydown', (ev) => {
+    const tag = (ev.target && ev.target.tagName) || '';
+    if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
+    if (ev.key === 'ArrowLeft') { ev.preventDefault(); goStep(-1); }
+    else if (ev.key === 'ArrowRight') { ev.preventDefault(); goStep(1); }
+  });
+
+  // Support ?view=spread (and optional ?page=NN or #page-NN) on initial load
+  const qs = new URLSearchParams(window.location.search);
+  const reqPage = parseInt(qs.get('page') || '0', 10);
+  if (qs.get('view') === 'spread') {
+    setSpreadMode(true, false);
+  }
+  function applyInitialScroll() {
+    updateStageScale();
+    if (reqPage >= 1 && reqPage <= pages.length) {
+      const dest = isSpread() ? spreadGroups[findSpreadGroupIndex(reqPage - 1)][0] : (reqPage - 1);
+      scrollToPage(dest);
+    } else if (window.location.hash && /^#page-\d+$/.test(window.location.hash)) {
+      const hEl = document.querySelector(window.location.hash);
+      const idx = hEl ? pages.indexOf(hEl) : -1;
+      if (idx >= 0) {
+        const dest = isSpread() ? spreadGroups[findSpreadGroupIndex(idx)][0] : idx;
+        scrollToPage(dest);
+      }
+    }
+  }
+  applyInitialScroll();
+  window.addEventListener('load', applyInitialScroll);
+
   // Automated layout audit mode (triggered only via ?audit=1 in Chrome headless)
-  if (new URLSearchParams(window.location.search).get('audit') === '1') {
+  if (qs.get('audit') === '1') {
     (async function runAudit() {
       try { await document.fonts.ready; } catch (e) {}
       const imgs = [...document.querySelectorAll('img')];
       await Promise.all(imgs.map(img => img.complete ? Promise.resolve() : new Promise(r => { img.onload = r; img.onerror = r; })));
+      applyInitialScroll();
 
       const loadedFonts = [...document.fonts].filter(f => f.status === 'loaded').map(f => `${f.family}:${f.weight}`);
       const pageReports = [];
@@ -1875,7 +2135,6 @@ INTERACTIVE_AND_AUDIT_JS = r'''<script id="audit-report" type="application/json"
         });
       }
 
-      // Verify Sommaire TOC links & check for truncated '...' blurbs
       const tocMismatches = [];
       const tocTruncated = [];
       for (const link of document.querySelectorAll('.toc-entry')) {
@@ -1902,6 +2161,16 @@ INTERACTIVE_AND_AUDIT_JS = r'''<script id="audit-report" type="application/json"
         full_width_prose_total: pageReports.reduce((a, r) => a + r.full_width_prose_blocks, 0),
         toc_mismatches: tocMismatches,
         toc_truncated: tocTruncated,
+        viewport: {
+          inner_width: window.innerWidth,
+          client_width: document.documentElement.clientWidth,
+          scroll_width: document.documentElement.scrollWidth,
+          scroll_y: Math.round(window.scrollY),
+          horizontal_overflow: document.documentElement.scrollWidth > window.innerWidth,
+          view_spread: isSpread(),
+          spread_scale: getComputedStyle(document.documentElement).getPropertyValue('--spread-scale').trim(),
+          nav_counter: counter ? counter.textContent : ''
+        },
         pages: pageReports
       };
       document.getElementById('audit-report').textContent = JSON.stringify(report);
@@ -1934,6 +2203,8 @@ STYLES_CSS = r'''/* ============================================================
   --text-deck: #3A4351;
   --muted-slate: #5A6472;
   --rule-hairline: #DDD5C7;
+  --holiday-garnet: #A82A3B;
+  --holiday-pine: #19534B;
 
   /* Typography */
   --font-serif: 'Playfair Display', 'Sitka Display', Georgia, serif;
@@ -1955,7 +2226,6 @@ STYLES_CSS = r'''/* ============================================================
 
 html {
   font-size: 16px;
-  scroll-behavior: smooth;
   -webkit-print-color-adjust: exact;
   print-color-adjust: exact;
 }
@@ -2007,15 +2277,16 @@ img, svg {
    ========================================================================== */
 
 .screen-nav {
-  position: sticky;
+  position: fixed;
   inset-block-start: 0;
+  inset-inline: 0;
   z-index: 100;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 12px;
-  padding-block: 10px;
-  padding-inline: 20px;
+  gap: 8px;
+  padding-block: 8px;
+  padding-inline: 16px;
   background: rgba(13, 27, 42, 0.96);
   backdrop-filter: blur(8px);
   border-block-end: 1px solid rgba(212, 162, 76, 0.35);
@@ -2024,9 +2295,9 @@ img, svg {
 
 .screen-nav-brand {
   font-family: var(--font-serif);
-  font-size: 0.95rem;
+  font-size: 0.82rem;
   font-weight: 800;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.06em;
   white-space: nowrap;
   color: var(--paper-ivory);
 }
@@ -2034,21 +2305,34 @@ img, svg {
 .screen-nav-pills {
   display: flex;
   flex-wrap: wrap;
-  flex-wrap: balance;
-  gap: 4px;
+  gap: 1.5px;
   justify-content: center;
   min-inline-size: 0;
 }
 
 .nav-pill {
-  font-size: 0.7rem;
+  font-size: 0.64rem;
   font-weight: 600;
   color: rgba(250, 248, 244, 0.84);
   text-decoration: none;
-  padding-block: 4px;
-  padding-inline: 8px;
+  padding-block: 3.5px;
+  padding-inline: 5px;
   border-radius: 3px;
+  white-space: nowrap;
   transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+@media (max-width: 1120px) {
+  .screen-nav {
+    flex-wrap: wrap;
+    row-gap: 6px;
+    padding-inline: 12px;
+  }
+  .screen-nav-pills {
+    order: 3;
+    flex-basis: 100%;
+    justify-content: flex-start;
+  }
 }
 
 .nav-pill:hover {
@@ -2059,16 +2343,16 @@ img, svg {
 .screen-nav-controls {
   display: flex;
   align-items: center;
-  gap: 6px;
+  gap: 5px;
   white-space: nowrap;
 }
 
 .nav-counter {
   font-family: var(--font-mono);
-  font-size: 0.72rem;
+  font-size: 0.7rem;
   font-weight: 600;
   color: var(--gold-champagne);
-  padding-inline: 6px;
+  padding-inline: 4px;
 }
 
 .nav-btn {
@@ -2077,10 +2361,10 @@ img, svg {
   background: rgba(250, 248, 244, 0.08);
   color: var(--paper-ivory);
   font-family: var(--font-sans);
-  font-size: 0.78rem;
+  font-size: 0.76rem;
   font-weight: 600;
   padding-block: 4px;
-  padding-inline: 9px;
+  padding-inline: 7.5px;
   border-radius: 3px;
   cursor: pointer;
 }
@@ -2091,6 +2375,19 @@ img, svg {
 
 .nav-btn--text {
   font-size: 0.7rem;
+}
+
+.nav-btn--active,
+.nav-btn[aria-pressed="true"] {
+  background: rgba(212, 162, 76, 0.24);
+  border-color: var(--gold-champagne);
+  color: var(--gold-champagne);
+}
+
+.nav-btn--snow[aria-pressed="true"] {
+  background: rgba(168, 42, 59, 0.36);
+  border-color: rgba(212, 162, 76, 0.85);
+  color: var(--paper-ivory);
 }
 
 .nav-btn--accent {
@@ -2104,22 +2401,28 @@ img, svg {
   background: #b03d25;
 }
 
-/* Screen Magazine Stage */
+/* Screen Magazine Stage (Responsive Single-Page & Double-Page Spread) */
 .magazine-stage {
+  position: relative;
+  z-index: 2;
   display: flex;
   flex-direction: column;
   align-items: center;
   gap: 28px;
-  padding-block: 30px 56px;
-  padding-inline: 20px;
+  padding-block: calc(var(--nav-h, 48px) / var(--single-scale, 1) + 22px) 56px;
+  padding-inline: 16px;
+  zoom: var(--single-scale, 1);
 }
 
 body.view-spread .magazine-stage {
   display: grid;
   grid-template-columns: repeat(2, var(--page-w));
   justify-content: center;
-  column-gap: 6px;
+  column-gap: 2px;
   row-gap: 32px;
+  padding-block: calc(var(--nav-h, 48px) / var(--spread-scale, 1) + 22px) 56px;
+  padding-inline: 20px;
+  zoom: var(--spread-scale, 1);
 }
 
 body.view-spread .page-cover,
@@ -2128,12 +2431,42 @@ body.view-spread .page-back-cover {
   justify-self: center;
 }
 
+/* Open-magazine central spine shading in Double-Page Spread mode */
+body.view-spread .mag-page:nth-child(even):not(.page-cover):not(.page-back-cover) {
+  box-shadow: -12px 20px 44px rgba(0, 0, 0, 0.38), 0 2px 6px rgba(0, 0, 0, 0.2);
+}
+
+body.view-spread .mag-page:nth-child(odd):not(.page-cover):not(.page-back-cover) {
+  box-shadow: 12px 20px 44px rgba(0, 0, 0, 0.38), 0 2px 6px rgba(0, 0, 0, 0.2);
+}
+
+body.view-spread .mag-page:nth-child(even):not(.page-cover):not(.page-back-cover)::after {
+  content: "";
+  position: absolute;
+  inset: 0 0 0 auto;
+  inline-size: 28px;
+  background: linear-gradient(to left, rgba(13, 27, 42, 0.17) 0%, rgba(13, 27, 42, 0.05) 42%, transparent 100%);
+  pointer-events: none;
+  z-index: 5;
+}
+
+body.view-spread .mag-page:nth-child(odd):not(.page-cover):not(.page-back-cover)::after {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 0;
+  inline-size: 24px;
+  background: linear-gradient(to right, rgba(13, 27, 42, 0.12) 0%, rgba(13, 27, 42, 0.03) 42%, transparent 100%);
+  pointer-events: none;
+  z-index: 5;
+}
+
 /* ==========================================================================
    US Letter Page Container
    ========================================================================== */
 
 .mag-page {
   position: relative;
+  z-index: 2;
   inline-size: var(--page-w);
   block-size: var(--page-h);
   background: var(--paper-ivory);
@@ -2142,7 +2475,7 @@ body.view-spread .page-back-cover {
   break-after: page;
   page-break-after: always;
   break-inside: avoid;
-  scroll-margin-top: 64px;
+  scroll-margin-top: calc(var(--nav-h, 52px) + 14px);
 }
 
 .mag-page:last-of-type {
@@ -2984,7 +3317,11 @@ body.view-spread .page-back-cover {
   font-size: 0.768rem;
   line-height: 1.48;
   color: var(--text-anthracite);
-  text-wrap: pretty;
+  text-align: justify;
+  text-justify: inter-word;
+  hyphens: auto;
+  -webkit-hyphens: auto;
+  hyphenate-limit-chars: 6 3 2;
   overflow-wrap: break-word;
   orphans: 3;
   widows: 3;
@@ -3055,7 +3392,11 @@ body.view-spread .page-back-cover {
 
 .prose-list li {
   margin-block-end: 4px;
-  text-wrap: pretty;
+  text-align: justify;
+  text-justify: inter-word;
+  hyphens: auto;
+  -webkit-hyphens: auto;
+  hyphenate-limit-chars: 6 3 2;
 }
 
 /* ==========================================================================
@@ -3281,7 +3622,11 @@ body.view-spread .page-back-cover {
   font-size: 0.695rem;
   line-height: 1.42;
   color: var(--text-anthracite);
-  text-wrap: pretty;
+  text-align: justify;
+  text-justify: inter-word;
+  hyphens: auto;
+  -webkit-hyphens: auto;
+  hyphenate-limit-chars: 6 3 2;
 }
 
 .sidebar-body:last-child {
@@ -3298,12 +3643,26 @@ body.view-spread .page-back-cover {
 
 .sidebar-list--2col {
   column-count: 2;
-  column-gap: 18px;
+  column-gap: 32px;
 }
 
 .sidebar-list li {
   margin-block-end: 4.5px;
-  text-wrap: pretty;
+  text-align: justify;
+  text-justify: inter-word;
+  hyphens: auto;
+  -webkit-hyphens: auto;
+  hyphenate-limit-chars: 6 3 2;
+}
+
+/* Keep narrow rail & 2-col sidebar bullet lists and Sommaire sidebars ragged-right to prevent rivers & gutter bullet collision */
+.sidebar--rail .sidebar-list li,
+.sidebar-list--2col li,
+.sommaire-rail .sidebar-body,
+.sommaire-rail .sidebar-list li {
+  text-align: start;
+  hyphens: none;
+  -webkit-hyphens: none;
 }
 
 .sidebar-list li:last-child {
@@ -3597,6 +3956,11 @@ body.view-spread .page-back-cover {
   margin: 0 0 6px 0;
   font-size: 0.7rem;
   color: rgba(250, 248, 244, 0.85);
+  text-align: justify;
+  text-justify: inter-word;
+  hyphens: auto;
+  -webkit-hyphens: auto;
+  hyphenate-limit-chars: 6 3 2;
 }
 
 .tk-list {
@@ -3619,6 +3983,14 @@ body.view-spread .page-back-cover {
   font-size: 0.7rem;
   line-height: 1.4;
   color: rgba(250, 248, 244, 0.94);
+}
+
+.tk-pt {
+  text-align: justify;
+  text-justify: inter-word;
+  hyphens: auto;
+  -webkit-hyphens: auto;
+  hyphenate-limit-chars: 6 3 2;
 }
 
 .tk-num {
@@ -3706,12 +4078,16 @@ body.view-spread .page-back-cover {
   margin-block-end: 2px;
 }
 
+/* 3-column glossary definitions stay ragged-right to avoid rivers in narrow ~230px tracks */
 .gloss-def {
   margin: 0;
   font-size: 0.625rem;
   line-height: 1.34;
   color: var(--text-deck);
+  text-align: start;
   text-wrap: pretty;
+  hyphens: none;
+  -webkit-hyphens: none;
 }
 
 .glossary-block--24 .glossary-grid {
@@ -3858,6 +4234,11 @@ body.view-spread .page-back-cover {
   font-size: 0.81rem;
   line-height: 1.48;
   color: rgba(250, 248, 244, 0.93);
+  text-align: justify;
+  text-justify: inter-word;
+  hyphens: auto;
+  -webkit-hyphens: auto;
+  hyphenate-limit-chars: 6 3 2;
 }
 
 .bc-anchor-strip {
@@ -3899,6 +4280,11 @@ body.view-spread .page-back-cover {
   line-height: 1.5;
   color: rgba(250, 248, 244, 0.78);
   max-inline-size: 530px;
+  text-align: justify;
+  text-justify: inter-word;
+  hyphens: auto;
+  -webkit-hyphens: auto;
+  hyphenate-limit-chars: 6 3 2;
 }
 
 .bc-colophon-stamp {
@@ -3917,6 +4303,129 @@ body.view-spread .page-back-cover {
 }
 
 /* ==========================================================================
+   Holiday Edition Subtle Touches (body.theme-noel — refined, zero kitsch)
+   ========================================================================== */
+
+body.theme-noel .cover-kicker {
+  background: var(--holiday-garnet);
+  border-inline-start: 3px solid var(--gold-champagne);
+}
+
+body.theme-noel .page-edito .page-header {
+  border-block-end-color: rgba(168, 42, 59, 0.36);
+}
+
+.cover-noel-ornament {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 11px;
+  margin-block: 10px 9px;
+}
+
+.cover-noel-ornament .noel-line {
+  display: block;
+  inline-size: 44px;
+  block-size: 1.25px;
+  background: linear-gradient(90deg, transparent, var(--gold-champagne), transparent);
+}
+
+.noel-star-icon {
+  flex: 0 0 auto;
+  filter: drop-shadow(0 0 6px rgba(212, 162, 76, 0.45));
+}
+
+.rf-star {
+  color: var(--gold-champagne);
+  font-size: 0.72rem;
+  margin-inline: 4px;
+  vertical-align: -0.05em;
+}
+
+body.theme-noel .bc-kicker {
+  color: var(--gold-champagne);
+}
+
+.bc-holiday-greeting {
+  margin-block-start: auto;
+  margin-block-end: 12px;
+  text-align: center;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 0.92rem;
+  color: var(--gold-champagne);
+  letter-spacing: 0.02em;
+}
+
+.bc-star {
+  color: var(--holiday-garnet);
+  font-style: normal;
+  font-size: 0.78rem;
+  margin-inline: 6px;
+}
+
+body.theme-noel .bc-anchor-strip {
+  margin-block-start: 0;
+  background: rgba(25, 83, 75, 0.24);
+  border-color: rgba(212, 162, 76, 0.35);
+  border-inline-start: 3px solid var(--holiday-pine);
+  border-inline-end: 3px solid var(--holiday-garnet);
+}
+
+/* Ambient Screen-Only Snow Backdrop (strictly behind pages, zero impact on text) */
+.snow-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: clip;
+  opacity: 1;
+  transition: opacity 0.35s ease;
+}
+
+body.snow-off .snow-layer {
+  opacity: 0;
+  visibility: hidden;
+}
+
+.snow-layer .sf {
+  position: absolute;
+  inset-block-start: -12px;
+  inset-inline-start: var(--x, 10%);
+  inline-size: var(--s, 3px);
+  block-size: var(--s, 3px);
+  border-radius: 50%;
+  background: rgba(250, 248, 244, 0.85);
+  opacity: var(--o, 0.35);
+  will-change: transform;
+  animation: noel-snow-drift var(--d, 18s) linear var(--dl, 0s) infinite;
+}
+
+.snow-layer .sf--gold {
+  background: rgba(212, 162, 76, 0.78);
+}
+
+@keyframes noel-snow-drift {
+  0% {
+    transform: translate3d(0, -16px, 0);
+  }
+  50% {
+    transform: translate3d(12px, 52vh, 0);
+  }
+  100% {
+    transform: translate3d(-8px, 104vh, 0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .snow-layer,
+  .snow-layer .sf {
+    display: none !important;
+    animation: none !important;
+  }
+}
+
+/* ==========================================================================
    Print Media — Pixel-Exact US Letter PDF Output
    ========================================================================== */
 
@@ -3932,7 +4441,9 @@ body.view-spread .page-back-cover {
     background: var(--paper-ivory) !important;
   }
 
-  .screen-nav {
+  .screen-nav,
+  .snow-layer,
+  #btn-snow {
     display: none !important;
   }
 
@@ -3942,6 +4453,7 @@ body.view-spread .page-back-cover {
     padding: 0 !important;
     margin: 0 !important;
     gap: 0 !important;
+    zoom: 1 !important;
   }
 
   .mag-page {
@@ -3950,6 +4462,10 @@ body.view-spread .page-back-cover {
     border: none !important;
     inline-size: 8.5in !important;
     block-size: 11in !important;
+  }
+
+  .mag-page::after {
+    display: none !important;
   }
 }
 '''
@@ -4034,6 +4550,11 @@ def assemble_html_document(
     page_map["back_cover"] = back_cover_p
     total_pages = back_cover_p
 
+    noel = is_noel_theme(meta, version_dir)
+    if noel:
+        meta = dict(meta)
+        meta["theme"] = "noel"
+
     rendered_pages: list[str] = [render_cover_page(meta, cover, version_dir)]
     p_cursor = 2
     for ep in edito_plans:
@@ -4049,13 +4570,15 @@ def assemble_html_document(
         rendered_pages.append(render_interior_page(op, p_cursor, meta))
         p_cursor += 1
 
-    rendered_pages.append(render_back_cover_page(back_cover_p, meta, back_cover))
+    rendered_pages.append(render_back_cover_page(back_cover_p, meta, back_cover, noel=noel))
 
-    nav_html = build_screen_nav(meta, all_articles, page_map, total_pages)
+    nav_html = build_screen_nav(meta, all_articles, page_map, total_pages, noel=noel)
+    snow_html = f"\n  {build_snow_layer()}" if noel else ""
+    body_cls = ' class="theme-noel snow-on"' if noel else ""
     doc_title = f"{meta.get('title', 'HORIZON AGENTIQUE')} — {meta.get('issue_line', 'Hors-Série')}"
 
     full_html = f'''<!DOCTYPE html>
-<html lang="fr-CA">
+<html lang="fr">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -4065,7 +4588,7 @@ def assemble_html_document(
   <link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&family=JetBrains+Mono:wght@500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600;1,700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
 </head>
-<body>
+<body{body_cls}>{snow_html}
   {nav_html}
   <main class="magazine-stage" id="magazine-stage">
     {"".join(rendered_pages)}

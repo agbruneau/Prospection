@@ -1,0 +1,1358 @@
+{
+  "target_html": "C:\\Github\\Prospection\\magazine\\v3\\magazine.html",
+  "timestamp": "2026-12-21T07:41:06",
+  "overall_status": "PASS",
+  "passed_count": 8,
+  "total_count": 8,
+  "tests": [
+    {
+      "name": "1. Santé console, DOM & actifs (HTTP)",
+      "status": "PASS",
+      "passed": true,
+      "failures": [],
+      "details": {
+        "protocol": "HTTP",
+        "url": "http://127.0.0.1:59267/v3/magazine.html",
+        "page_count": 29,
+        "img_count": 14,
+        "unique_assets_count": 14,
+        "unique_assets": [
+          "assets/illustrations/cover_hero.png",
+          "assets/charts/svg_autonomy_l0_l5.svg",
+          "assets/illustrations/art_tech_protocols.png",
+          "assets/charts/svg_protocol_stack.svg",
+          "assets/charts/svg_reliability_curve.svg",
+          "assets/illustrations/art_banking_pulse.png",
+          "assets/illustrations/art_wealth_bridge.png",
+          "assets/illustrations/art_insurance_shield.png",
+          "assets/charts/svg_sectors_maturity.svg",
+          "assets/charts/svg_reg_timeline.svg",
+          "assets/charts/svg_defense_6layers.svg",
+          "assets/charts/svg_finops_economics.svg",
+          "assets/illustrations/art_horizon_2031.png",
+          "assets/charts/svg_horizons_scenarios.svg"
+        ],
+        "broken_images": [],
+        "loaded_fonts_count": 18,
+        "loaded_families": [
+          "Inter",
+          "JetBrains Mono",
+          "Playfair Display"
+        ],
+        "html_lang": "fr",
+        "title": "HORIZON AGENTIQUE — HORS-SÉRIE SPÉCIAL • DÉCEMBRE 2026 • PROSPECTIVE 2027–2031",
+        "console_errors": [],
+        "js_exceptions": [],
+        "log_errors": [
+          {
+            "source": "network",
+            "text": "Failed to load resource: the server responded with a status of 404 (File not found)",
+            "url": "http://127.0.0.1:59267/favicon.ico"
+          }
+        ]
+      }
+    },
+    {
+      "name": "1. Santé console, DOM & actifs (file:///)",
+      "status": "PASS",
+      "passed": true,
+      "failures": [],
+      "details": {
+        "protocol": "file:///",
+        "url": "file:///C:/Github/Prospection/magazine/v3/magazine.html",
+        "page_count": 29,
+        "img_count": 14,
+        "unique_assets_count": 14,
+        "unique_assets": [
+          "assets/illustrations/cover_hero.png",
+          "assets/charts/svg_autonomy_l0_l5.svg",
+          "assets/illustrations/art_tech_protocols.png",
+          "assets/charts/svg_protocol_stack.svg",
+          "assets/charts/svg_reliability_curve.svg",
+          "assets/illustrations/art_banking_pulse.png",
+          "assets/illustrations/art_wealth_bridge.png",
+          "assets/illustrations/art_insurance_shield.png",
+          "assets/charts/svg_sectors_maturity.svg",
+          "assets/charts/svg_reg_timeline.svg",
+          "assets/charts/svg_defense_6layers.svg",
+          "assets/charts/svg_finops_economics.svg",
+          "assets/illustrations/art_horizon_2031.png",
+          "assets/charts/svg_horizons_scenarios.svg"
+        ],
+        "broken_images": [],
+        "loaded_fonts_count": 18,
+        "loaded_families": [
+          "Inter",
+          "JetBrains Mono",
+          "Playfair Display"
+        ],
+        "html_lang": "fr",
+        "title": "HORIZON AGENTIQUE — HORS-SÉRIE SPÉCIAL • DÉCEMBRE 2026 • PROSPECTIVE 2027–2031",
+        "console_errors": [],
+        "js_exceptions": [],
+        "log_errors": []
+      }
+    },
+    {
+      "name": "2. Barre de navigation (.screen-nav) & liens Sommaire (P03)",
+      "status": "PASS",
+      "passed": true,
+      "failures": [],
+      "details": {
+        "pills_tested": 13,
+        "pills_passed": 13,
+        "toc_links_tested": 12,
+        "toc_links_passed": 12,
+        "spread_nav_checks": [
+          {
+            "viewport": "1440x900",
+            "href": "#page-02",
+            "nav_bottom": 42,
+            "target_top": 56.3,
+            "counter": "P. 02–03 / 29",
+            "at_bottom": false,
+            "expected_counter": "P. 02–03 / 29",
+            "ok": true
+          },
+          {
+            "viewport": "1440x900",
+            "href": "#page-13",
+            "nav_bottom": 42,
+            "target_top": 56,
+            "counter": "P. 12–13 / 29",
+            "at_bottom": false,
+            "expected_counter": "P. 12–13 / 29",
+            "ok": true
+          },
+          {
+            "viewport": "1440x900",
+            "href": "#page-28",
+            "nav_bottom": 42,
+            "target_top": 56,
+            "counter": "P. 28 / 29",
+            "at_bottom": false,
+            "expected_counter": "P. 28 / 29",
+            "ok": true
+          },
+          {
+            "viewport": "1280x800",
+            "href": "#page-02",
+            "nav_bottom": 64.2,
+            "target_top": 78.7,
+            "counter": "P. 02–03 / 29",
+            "at_bottom": false,
+            "expected_counter": "P. 02–03 / 29",
+            "ok": true
+          },
+          {
+            "viewport": "1280x800",
+            "href": "#page-13",
+            "nav_bottom": 64.2,
+            "target_top": 79.4,
+            "counter": "P. 12–13 / 29",
+            "at_bottom": false,
+            "expected_counter": "P. 12–13 / 29",
+            "ok": true
+          },
+          {
+            "viewport": "1280x800",
+            "href": "#page-28",
+            "nav_bottom": 64.2,
+            "target_top": 79.2,
+            "counter": "P. 28 / 29",
+            "at_bottom": false,
+            "expected_counter": "P. 28 / 29",
+            "ok": true
+          }
+        ],
+        "pills": [
+          {
+            "index": 0,
+            "text": "Couverture",
+            "href": "#page-01",
+            "nav_height": 42,
+            "nav_bottom": 42,
+            "target_top": 56,
+            "target_bottom": 1112,
+            "scroll_margin_top": "56px",
+            "counter": "P. 01 / 29",
+            "expected_counter": "P. 01 / 29",
+            "at_bottom": false,
+            "inner_height": 900,
+            "ok": true,
+            "reasons": []
+          },
+          {
+            "index": 1,
+            "text": "Édito",
+            "href": "#page-02",
+            "nav_height": 42,
+            "nav_bottom": 42,
+            "target_top": 56,
+            "target_bottom": 1112,
+            "scroll_margin_top": "56px",
+            "counter": "P. 02 / 29",
+            "expected_counter": "P. 02 / 29",
+            "at_bottom": false,
+            "inner_height": 900,
+            "ok": true,
+            "reasons": []
+          },
+          {
+            "index": 2,
+            "text": "Sommaire",
+            "href": "#page-03",
+            "nav_height": 42,
+            "nav_bottom": 42,
+            "target_top": 56,
+            "target_bottom": 1112,
+            "scroll_margin_top": "56px",
+            "counter": "P. 03 / 29",
+            "expected_counter": "P. 03 / 29",
+            "at_bottom": false,
+            "inner_height": 900,
+            "ok": true,
+            "reasons": []
+          },
+          {
+            "index": 3,
+            "text": "Autonomie L0–L5",
+            "href": "#page-04",
+            "nav_height": 42,
+            "nav_bottom": 42,
+            "target_top": 56,
+            "target_bottom": 1112,
+            "scroll_margin_top": "56px",
+            "counter": "P. 04 / 29",
+            "expected_counter": "P. 04 / 29",
+            "at_bottom": false,
+            "inner_height": 900,
+            "ok": true,
+            "reasons": []
+          },
+          {
+            "index": 4,
+            "text": "Protocoles",
+            "href": "#page-06",
+            "nav_height": 42,
+            "nav_bottom": 42,
+            "target_top": 56,
+            "target_bottom": 1112,
+            "scroll_margin_top": "56px",
+            "counter": "P. 06 / 29",
+            "expected_counter": "P. 06 / 29",
+            "at_bottom": false,
+            "inner_height": 900,
+            "ok": true,
+            "reasons": []
+          },
+          {
+            "index": 5,
+            "text": "Banque",
+            "href": "#page-10",
+            "nav_height": 42,
+            "nav_bottom": 42,
+            "target_top": 56,
+            "target_bottom": 1112,
+            "scroll_margin_top": "56px",
+            "counter": "P. 10 / 29",
+            "expected_counter": "P. 10 / 29",
+            "at_bottom": false,
+            "inner_height": 900,
+            "ok": true,
+            "reasons": []
+          },
+          {
+            "index": 6,
+            "text": "Patrimoine",
+            "href": "#page-13",
+            "nav_height": 42,
+            "nav_bottom": 42,
+            "target_top": 56,
+            "target_bottom": 1112,
+            "scroll_margin_top": "56px",
+            "counter": "P. 13 / 29",
+            "expected_counter": "P. 13 / 29",
+            "at_bottom": false,
+            "inner_height": 900,
+            "ok": true,
+            "reasons": []
+          },
+          {
+            "index": 7,
+            "text": "Vie & Collectif",
+            "href": "#page-16",
+            "nav_height": 42,
+            "nav_bottom": 42,
+            "target_top": 56,
+            "target_bottom": 1112,
+            "scroll_margin_top": "56px",
+            "counter": "P. 16 / 29",
+            "expected_counter": "P. 16 / 29",
+            "at_bottom": false,
+            "inner_height": 900,
+            "ok": true,
+            "reasons": []
+          },
+          {
+            "index": 8,
+            "text": "IARD",
+            "href": "#page-18",
+            "nav_height": 42,
+            "nav_bottom": 42,
+            "target_top": 56,
+            "target_bottom": 1112,
+            "scroll_margin_top": "56px",
+            "counter": "P. 18 / 29",
+            "expected_counter": "P. 18 / 29",
+            "at_bottom": false,
+            "inner_height": 900,
+            "ok": true,
+            "reasons": []
+          },
+          {
+            "index": 9,
+            "text": "Réglementation",
+            "href": "#page-21",
+            "nav_height": 42,
+            "nav_bottom": 42,
+            "target_top": 56,
+            "target_bottom": 1112,
+            "scroll_margin_top": "56px",
+            "counter": "P. 21 / 29",
+            "expected_counter": "P. 21 / 29",
+            "at_bottom": false,
+            "inner_height": 900,
+            "ok": true,
+            "reasons": []
+          },
+          {
+            "index": 10,
+            "text": "FinOps",
+            "href": "#page-23",
+            "nav_height": 42,
+            "nav_bottom": 42,
+            "target_top": 56,
+            "target_bottom": 1112,
+            "scroll_margin_top": "56px",
+            "counter": "P. 23 / 29",
+            "expected_counter": "P. 23 / 29",
+            "at_bottom": false,
+            "inner_height": 900,
+            "ok": true,
+            "reasons": []
+          },
+          {
+            "index": 11,
+            "text": "2031",
+            "href": "#page-25",
+            "nav_height": 42,
+            "nav_bottom": 42,
+            "target_top": 56,
+            "target_bottom": 1112,
+            "scroll_margin_top": "56px",
+            "counter": "P. 25 / 29",
+            "expected_counter": "P. 25 / 29",
+            "at_bottom": false,
+            "inner_height": 900,
+            "ok": true,
+            "reasons": []
+          },
+          {
+            "index": 12,
+            "text": "Glossaire",
+            "href": "#page-28",
+            "nav_height": 42,
+            "nav_bottom": 42,
+            "target_top": 56,
+            "target_bottom": 1112,
+            "scroll_margin_top": "56px",
+            "counter": "P. 28 / 29",
+            "expected_counter": "P. 28 / 29",
+            "at_bottom": false,
+            "inner_height": 900,
+            "ok": true,
+            "reasons": []
+          }
+        ],
+        "toc_links": [
+          {
+            "index": 0,
+            "href": "#page-02",
+            "text": "02 ÉDITORIAL De l'assistant bavard à l'infrastructure invisi",
+            "exists": true,
+            "nav_bottom": 42,
+            "target_top": 56,
+            "target_bottom": 1112,
+            "counter": "P. 02 / 29",
+            "expected_counter": "P. 02 / 29",
+            "at_bottom": false,
+            "inner_height": 900,
+            "ok": true,
+            "reasons": []
+          },
+          {
+            "index": 1,
+            "href": "#page-04",
+            "text": "04 CHAPITRE 1 • REPÈRES Du copilote bavard à l'agent qui agi",
+            "exists": true,
+            "nav_bottom": 42,
+            "target_top": 56,
+            "target_bottom": 1112,
+            "counter": "P. 04 / 29",
+            "expected_counter": "P. 04 / 29",
+            "at_bottom": false,
+            "inner_height": 900,
+            "ok": true,
+            "reasons": []
+          },
+          {
+            "index": 2,
+            "href": "#page-06",
+            "text": "06 CHAPITRE 2 • ARCHITECTURE Sous le capot des agents : prot",
+            "exists": true,
+            "nav_bottom": 42,
+            "target_top": 56,
+            "target_bottom": 1112,
+            "counter": "P. 06 / 29",
+            "expected_counter": "P. 06 / 29",
+            "at_bottom": false,
+            "inner_height": 900,
+            "ok": true,
+            "reasons": []
+          },
+          {
+            "index": 3,
+            "href": "#page-10",
+            "text": "10 BANQUE & PAIEMENTS Banque 24/7 : quand l'agent percute le",
+            "exists": true,
+            "nav_bottom": 42,
+            "target_top": 56,
+            "target_bottom": 1112,
+            "counter": "P. 10 / 29",
+            "expected_counter": "P. 10 / 29",
+            "at_bottom": false,
+            "inner_height": 900,
+            "ok": true,
+            "reasons": []
+          },
+          {
+            "index": 4,
+            "href": "#page-13",
+            "text": "13 GESTION DE PATRIMOINE Conseiller augmenté : briser le siè",
+            "exists": true,
+            "nav_bottom": 42,
+            "target_top": 56,
+            "target_bottom": 1112,
+            "counter": "P. 13 / 29",
+            "expected_counter": "P. 13 / 29",
+            "at_bottom": false,
+            "inner_height": 900,
+            "ok": true,
+            "reasons": []
+          },
+          {
+            "index": 5,
+            "href": "#page-16",
+            "text": "16 ASSURANCE DE PERSONNES Vie et santé collective : entre te",
+            "exists": true,
+            "nav_bottom": 42,
+            "target_top": 56,
+            "target_bottom": 1112,
+            "counter": "P. 16 / 29",
+            "expected_counter": "P. 16 / 29",
+            "at_bottom": false,
+            "inner_height": 900,
+            "ok": true,
+            "reasons": []
+          },
+          {
+            "index": 6,
+            "href": "#page-18",
+            "text": "18 ASSURANCE IARD & RÉASSURANCE IARD : sous la grêle climati",
+            "exists": true,
+            "nav_bottom": 42,
+            "target_top": 56,
+            "target_bottom": 1112,
+            "counter": "P. 18 / 29",
+            "expected_counter": "P. 18 / 29",
+            "at_bottom": false,
+            "inner_height": 900,
+            "ok": true,
+            "reasons": []
+          },
+          {
+            "index": 7,
+            "href": "#page-21",
+            "text": "21 RÉGLEMENTATION & CYBERSÉCURITÉ • COMPTE À REBOURS 2027 1e",
+            "exists": true,
+            "nav_bottom": 42,
+            "target_top": 56,
+            "target_bottom": 1112,
+            "counter": "P. 21 / 29",
+            "expected_counter": "P. 21 / 29",
+            "at_bottom": false,
+            "inner_height": 900,
+            "ok": true,
+            "reasons": []
+          },
+          {
+            "index": 8,
+            "href": "#page-23",
+            "text": "23 MODÈLE ÉCONOMIQUE & TALENTS • DU PILOTE À L'EBIT L'additi",
+            "exists": true,
+            "nav_bottom": 42,
+            "target_top": 56,
+            "target_bottom": 1112,
+            "counter": "P. 23 / 29",
+            "expected_counter": "P. 23 / 29",
+            "at_bottom": false,
+            "inner_height": 900,
+            "ok": true,
+            "reasons": []
+          },
+          {
+            "index": 9,
+            "href": "#page-25",
+            "text": "25 FEUILLE DE ROUTE & SCÉNARIOS • PROSPECTIVE 2027–2031 2031",
+            "exists": true,
+            "nav_bottom": 42,
+            "target_top": 56,
+            "target_bottom": 1112,
+            "counter": "P. 25 / 29",
+            "expected_counter": "P. 25 / 29",
+            "at_bottom": false,
+            "inner_height": 900,
+            "ok": true,
+            "reasons": []
+          },
+          {
+            "index": 10,
+            "href": "#page-28",
+            "text": "28 REPÈRES & MÉTHODOLOGIE • ANNEXE DÉCODÉE Glossaire : 24 mo",
+            "exists": true,
+            "nav_bottom": 42,
+            "target_top": 56,
+            "target_bottom": 1112,
+            "counter": "P. 28 / 29",
+            "expected_counter": "P. 28 / 29",
+            "at_bottom": false,
+            "inner_height": 900,
+            "ok": true,
+            "reasons": []
+          },
+          {
+            "index": 11,
+            "href": "#page-29",
+            "text": "29 Quatrième de couverture — Les 5 vérités à garder sur votr",
+            "exists": true,
+            "nav_bottom": 42,
+            "target_top": 56,
+            "target_bottom": 1112,
+            "counter": "P. 29 / 29",
+            "expected_counter": "P. 29 / 29",
+            "at_bottom": false,
+            "inner_height": 900,
+            "ok": true,
+            "reasons": []
+          }
+        ]
+      }
+    },
+    {
+      "name": "3. Boutons ‹ / › & clavier (Page simple + Double page)",
+      "status": "PASS",
+      "passed": true,
+      "failures": [],
+      "details": {
+        "single_trace": [
+          {
+            "action": "initial",
+            "got": "P. 01 / 29",
+            "expected": "P. 01 / 29"
+          },
+          {
+            "action": "btn-prev@P01",
+            "got": "P. 01 / 29",
+            "expected": "P. 01 / 29"
+          },
+          {
+            "action": "ArrowLeft@P01",
+            "got": "P. 01 / 29",
+            "expected": "P. 01 / 29"
+          },
+          {
+            "action": "btn-next",
+            "got": "P. 02 / 29",
+            "expected": "P. 02 / 29"
+          },
+          {
+            "action": "btn-next",
+            "got": "P. 03 / 29",
+            "expected": "P. 03 / 29"
+          },
+          {
+            "action": "btn-prev",
+            "got": "P. 02 / 29",
+            "expected": "P. 02 / 29"
+          },
+          {
+            "action": "btn-prev",
+            "got": "P. 01 / 29",
+            "expected": "P. 01 / 29"
+          },
+          {
+            "action": "ArrowRight",
+            "got": "P. 02 / 29",
+            "expected": "P. 02 / 29"
+          },
+          {
+            "action": "ArrowRight",
+            "got": "P. 03 / 29",
+            "expected": "P. 03 / 29"
+          },
+          {
+            "action": "ArrowLeft",
+            "got": "P. 02 / 29",
+            "expected": "P. 02 / 29"
+          },
+          {
+            "action": "ArrowLeft",
+            "got": "P. 01 / 29",
+            "expected": "P. 01 / 29"
+          },
+          {
+            "action": "jump@P29",
+            "got": "P. 29 / 29",
+            "expected": "P. 29 / 29"
+          },
+          {
+            "action": "btn-next@P29",
+            "got": "P. 29 / 29",
+            "expected": "P. 29 / 29"
+          },
+          {
+            "action": "ArrowRight@P29",
+            "got": "P. 29 / 29",
+            "expected": "P. 29 / 29"
+          },
+          {
+            "action": "btn-prev@P29",
+            "got": "P. 28 / 29",
+            "expected": "P. 28 / 29"
+          }
+        ],
+        "spread_trace": [
+          {
+            "action": "spread_init@P01",
+            "got": "P. 01 / 29",
+            "expected": "P. 01 / 29"
+          },
+          {
+            "action": "spread_ArrowLeft@P01",
+            "got": "P. 01 / 29",
+            "expected": "P. 01 / 29"
+          },
+          {
+            "action": "fwd#1:btn-next",
+            "got": "P. 02–03 / 29",
+            "expected": "P. 02–03 / 29"
+          },
+          {
+            "action": "fwd#2:ArrowRight",
+            "got": "P. 04–05 / 29",
+            "expected": "P. 04–05 / 29"
+          },
+          {
+            "action": "fwd#3:btn-next",
+            "got": "P. 06–07 / 29",
+            "expected": "P. 06–07 / 29"
+          },
+          {
+            "action": "fwd#4:ArrowRight",
+            "got": "P. 08–09 / 29",
+            "expected": "P. 08–09 / 29"
+          },
+          {
+            "action": "fwd#5:btn-next",
+            "got": "P. 10–11 / 29",
+            "expected": "P. 10–11 / 29"
+          },
+          {
+            "action": "fwd#6:ArrowRight",
+            "got": "P. 12–13 / 29",
+            "expected": "P. 12–13 / 29"
+          },
+          {
+            "action": "fwd#7:btn-next",
+            "got": "P. 14–15 / 29",
+            "expected": "P. 14–15 / 29"
+          },
+          {
+            "action": "fwd#8:ArrowRight",
+            "got": "P. 16–17 / 29",
+            "expected": "P. 16–17 / 29"
+          },
+          {
+            "action": "fwd#9:btn-next",
+            "got": "P. 18–19 / 29",
+            "expected": "P. 18–19 / 29"
+          },
+          {
+            "action": "fwd#10:ArrowRight",
+            "got": "P. 20–21 / 29",
+            "expected": "P. 20–21 / 29"
+          },
+          {
+            "action": "fwd#11:btn-next",
+            "got": "P. 22–23 / 29",
+            "expected": "P. 22–23 / 29"
+          },
+          {
+            "action": "fwd#12:ArrowRight",
+            "got": "P. 24–25 / 29",
+            "expected": "P. 24–25 / 29"
+          },
+          {
+            "action": "fwd#13:btn-next",
+            "got": "P. 26–27 / 29",
+            "expected": "P. 26–27 / 29"
+          },
+          {
+            "action": "fwd#14:ArrowRight",
+            "got": "P. 28 / 29",
+            "expected": "P. 28 / 29"
+          },
+          {
+            "action": "fwd#15:btn-next",
+            "got": "P. 29 / 29",
+            "expected": "P. 29 / 29"
+          },
+          {
+            "action": "spread_btn-next@P29",
+            "got": "P. 29 / 29",
+            "expected": "P. 29 / 29"
+          },
+          {
+            "action": "back#1:btn-prev",
+            "got": "P. 28 / 29",
+            "expected": "P. 28 / 29"
+          },
+          {
+            "action": "back#2:ArrowLeft",
+            "got": "P. 26–27 / 29",
+            "expected": "P. 26–27 / 29"
+          },
+          {
+            "action": "back#3:btn-prev",
+            "got": "P. 24–25 / 29",
+            "expected": "P. 24–25 / 29"
+          },
+          {
+            "action": "back#4:ArrowLeft",
+            "got": "P. 22–23 / 29",
+            "expected": "P. 22–23 / 29"
+          }
+        ]
+      }
+    },
+    {
+      "name": "4. Mode Double page & Responsive (4 viewports + resize dynamique + 800px simple)",
+      "status": "PASS",
+      "passed": true,
+      "failures": [],
+      "details": {
+        "toggle_check": {
+          "initial": "Double page",
+          "on": "Page simple",
+          "off": "Double page"
+        },
+        "viewports": {
+          "spread_1920x1080": {
+            "ok": true,
+            "errors": [],
+            "metrics": {
+              "inner_width": 1920,
+              "client_width": 1905,
+              "scroll_width": 1905,
+              "body_scroll_width": 1905,
+              "view_spread": true,
+              "spread_scale": "1",
+              "single_scale": "1",
+              "stage_zoom": "1",
+              "stage_display": "grid",
+              "btn_text": "Page simple",
+              "btn_aria_pressed": "true",
+              "btn_active_class": true,
+              "p01": {
+                "left": 544.5,
+                "right": 1360.5,
+                "top": 56,
+                "bottom": 1112,
+                "width": 816,
+                "height": 1056
+              },
+              "p02": {
+                "left": 135.5,
+                "right": 951.5,
+                "top": 1144,
+                "bottom": 2200,
+                "width": 816,
+                "height": 1056
+              },
+              "p03": {
+                "left": 953.5,
+                "right": 1769.5,
+                "top": 1144,
+                "bottom": 2200,
+                "width": 816,
+                "height": 1056
+              },
+              "p12": {
+                "left": 135.5,
+                "right": 951.5,
+                "top": 6584,
+                "bottom": 7640,
+                "width": 816,
+                "height": 1056
+              },
+              "p13": {
+                "left": 953.5,
+                "right": 1769.5,
+                "top": 6584,
+                "bottom": 7640,
+                "width": 816,
+                "height": 1056
+              },
+              "p28": {
+                "left": 135.5,
+                "right": 951.5,
+                "top": 15288,
+                "bottom": 16344,
+                "width": 816,
+                "height": 1056
+              },
+              "p29": {
+                "left": 544.5,
+                "right": 1360.5,
+                "top": 16376,
+                "bottom": 17432,
+                "width": 816,
+                "height": 1056
+              }
+            }
+          },
+          "spread_1440x900": {
+            "ok": true,
+            "errors": [],
+            "metrics": {
+              "inner_width": 1440,
+              "client_width": 1425,
+              "scroll_width": 1425,
+              "body_scroll_width": 1425,
+              "view_spread": true,
+              "spread_scale": "0.8417",
+              "single_scale": "1",
+              "stage_zoom": "0.8417",
+              "stage_display": "grid",
+              "btn_text": "Page simple",
+              "btn_aria_pressed": "true",
+              "btn_active_class": true,
+              "p01": {
+                "left": 369.08,
+                "right": 1055.89,
+                "top": 55.52,
+                "bottom": 944.34,
+                "width": 686.81,
+                "height": 888.83
+              },
+              "p02": {
+                "left": 24.84,
+                "right": 711.66,
+                "top": 971.27,
+                "bottom": 1860.09,
+                "width": 686.81,
+                "height": 888.83
+              },
+              "p03": {
+                "left": 713.33,
+                "right": 1400.14,
+                "top": 971.27,
+                "bottom": 1860.09,
+                "width": 686.81,
+                "height": 888.83
+              },
+              "p12": {
+                "left": 24.84,
+                "right": 711.66,
+                "top": 5550.02,
+                "bottom": 6438.84,
+                "width": 686.81,
+                "height": 888.83
+              },
+              "p13": {
+                "left": 713.33,
+                "right": 1400.14,
+                "top": 5550.02,
+                "bottom": 6438.84,
+                "width": 686.81,
+                "height": 888.83
+              },
+              "p28": {
+                "left": 24.84,
+                "right": 711.66,
+                "top": 12876.02,
+                "bottom": 13764.84,
+                "width": 686.81,
+                "height": 888.83
+              },
+              "p29": {
+                "left": 369.08,
+                "right": 1055.89,
+                "top": 13791.77,
+                "bottom": 14680.59,
+                "width": 686.81,
+                "height": 888.83
+              }
+            }
+          },
+          "spread_1280x800": {
+            "ok": true,
+            "errors": [],
+            "metrics": {
+              "inner_width": 1280,
+              "client_width": 1265,
+              "scroll_width": 1265,
+              "body_scroll_width": 1265,
+              "view_spread": true,
+              "spread_scale": "0.7439",
+              "single_scale": "1",
+              "stage_zoom": "0.7439",
+              "stage_display": "grid",
+              "btn_text": "Page simple",
+              "btn_aria_pressed": "true",
+              "btn_active_class": true,
+              "p01": {
+                "left": 328.98,
+                "right": 936,
+                "top": 79.36,
+                "bottom": 864.91,
+                "width": 607.02,
+                "height": 785.55
+              },
+              "p02": {
+                "left": 24.73,
+                "right": 631.75,
+                "top": 888.7,
+                "bottom": 1674.25,
+                "width": 607.02,
+                "height": 785.55
+              },
+              "p03": {
+                "left": 633.23,
+                "right": 1240.25,
+                "top": 888.7,
+                "bottom": 1674.25,
+                "width": 607.02,
+                "height": 785.55
+              },
+              "p12": {
+                "left": 24.73,
+                "right": 631.75,
+                "top": 4935.42,
+                "bottom": 5720.97,
+                "width": 607.02,
+                "height": 785.55
+              },
+              "p13": {
+                "left": 633.23,
+                "right": 1240.25,
+                "top": 4935.42,
+                "bottom": 5720.97,
+                "width": 607.02,
+                "height": 785.55
+              },
+              "p28": {
+                "left": 24.73,
+                "right": 631.75,
+                "top": 11410.17,
+                "bottom": 12195.72,
+                "width": 607.02,
+                "height": 785.55
+              },
+              "p29": {
+                "left": 328.98,
+                "right": 936,
+                "top": 12219.52,
+                "bottom": 13005.06,
+                "width": 607.02,
+                "height": 785.55
+              }
+            }
+          },
+          "spread_800x900": {
+            "ok": true,
+            "errors": [],
+            "metrics": {
+              "inner_width": 800,
+              "client_width": 785,
+              "scroll_width": 785,
+              "body_scroll_width": 785,
+              "view_spread": true,
+              "spread_scale": "0.4505",
+              "single_scale": "0.9179",
+              "stage_zoom": "0.4505",
+              "stage_display": "grid",
+              "btn_text": "Page simple",
+              "btn_aria_pressed": "true",
+              "btn_active_class": true,
+              "p01": {
+                "left": 208.69,
+                "right": 576.28,
+                "top": 105.91,
+                "bottom": 581.63,
+                "width": 367.59,
+                "height": 475.72
+              },
+              "p02": {
+                "left": 24.45,
+                "right": 392.05,
+                "top": 596.03,
+                "bottom": 1071.75,
+                "width": 367.59,
+                "height": 475.72
+              },
+              "p03": {
+                "left": 392.94,
+                "right": 760.53,
+                "top": 596.03,
+                "bottom": 1071.75,
+                "width": 367.59,
+                "height": 475.72
+              },
+              "p12": {
+                "left": 24.45,
+                "right": 392.05,
+                "top": 3046.66,
+                "bottom": 3522.38,
+                "width": 367.59,
+                "height": 475.72
+              },
+              "p13": {
+                "left": 392.94,
+                "right": 760.53,
+                "top": 3046.66,
+                "bottom": 3522.38,
+                "width": 367.59,
+                "height": 475.72
+              },
+              "p28": {
+                "left": 24.45,
+                "right": 392.05,
+                "top": 6967.66,
+                "bottom": 7443.38,
+                "width": 367.59,
+                "height": 475.72
+              },
+              "p29": {
+                "left": 208.69,
+                "right": 576.28,
+                "top": 7457.78,
+                "bottom": 7933.5,
+                "width": 367.59,
+                "height": 475.72
+              }
+            }
+          },
+          "single_800x900": {
+            "ok": true,
+            "errors": [],
+            "metrics": {
+              "inner_width": 800,
+              "client_width": 785,
+              "scroll_width": 785,
+              "body_scroll_width": 785,
+              "view_spread": false,
+              "spread_scale": "0.4505",
+              "single_scale": "0.9179",
+              "stage_zoom": "0.9179",
+              "stage_display": "flex",
+              "btn_text": "Double page",
+              "btn_aria_pressed": "false",
+              "btn_active_class": false,
+              "p01": {
+                "left": 18,
+                "right": 767,
+                "top": 116.19,
+                "bottom": 1085.48,
+                "width": 749,
+                "height": 969.3
+              },
+              "p02": {
+                "left": 18,
+                "right": 767,
+                "top": 1111.17,
+                "bottom": 2080.47,
+                "width": 749,
+                "height": 969.3
+              },
+              "p03": {
+                "left": 18,
+                "right": 767,
+                "top": 2106.16,
+                "bottom": 3075.45,
+                "width": 749,
+                "height": 969.3
+              },
+              "p12": {
+                "left": 18,
+                "right": 767,
+                "top": 11061.02,
+                "bottom": 12030.31,
+                "width": 749,
+                "height": 969.3
+              },
+              "p13": {
+                "left": 18,
+                "right": 767,
+                "top": 12056,
+                "bottom": 13025.3,
+                "width": 749,
+                "height": 969.3
+              },
+              "p28": {
+                "left": 18,
+                "right": 767,
+                "top": 26980.77,
+                "bottom": 27950.06,
+                "width": 749,
+                "height": 969.3
+              },
+              "p29": {
+                "left": 18,
+                "right": 767,
+                "top": 27975.75,
+                "bottom": 28945.05,
+                "width": 749,
+                "height": 969.3
+              }
+            }
+          }
+        },
+        "dynamic_resize": [
+          {
+            "viewport": "1920x1080",
+            "ok": true,
+            "errors": [],
+            "spread_scale": "1",
+            "scroll_width": 1905,
+            "inner_width": 1920,
+            "p02": {
+              "left": 135.5,
+              "right": 951.5,
+              "top": 1144,
+              "bottom": 2200,
+              "width": 816,
+              "height": 1056
+            },
+            "p03": {
+              "left": 953.5,
+              "right": 1769.5,
+              "top": 1144,
+              "bottom": 2200,
+              "width": 816,
+              "height": 1056
+            }
+          },
+          {
+            "viewport": "1280x800",
+            "ok": true,
+            "errors": [],
+            "spread_scale": "0.7439",
+            "scroll_width": 1265,
+            "inner_width": 1280,
+            "p02": {
+              "left": 24.73,
+              "right": 631.75,
+              "top": 882.7,
+              "bottom": 1668.25,
+              "width": 607.02,
+              "height": 785.55
+            },
+            "p03": {
+              "left": 633.23,
+              "right": 1240.25,
+              "top": 882.7,
+              "bottom": 1668.25,
+              "width": 607.02,
+              "height": 785.55
+            }
+          },
+          {
+            "viewport": "1440x900",
+            "ok": true,
+            "errors": [],
+            "spread_scale": "0.8417",
+            "scroll_width": 1425,
+            "inner_width": 1440,
+            "p02": {
+              "left": 24.84,
+              "right": 711.66,
+              "top": 968.27,
+              "bottom": 1857.09,
+              "width": 686.81,
+              "height": 888.83
+            },
+            "p03": {
+              "left": 713.33,
+              "right": 1400.14,
+              "top": 968.27,
+              "bottom": 1857.09,
+              "width": 686.81,
+              "height": 888.83
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "5. Justification gauche-droite, césure française & ?audit=1 (0 overflow)",
+      "status": "PASS",
+      "passed": true,
+      "failures": [],
+      "details": {
+        "lang": "fr",
+        "justified_summary": {
+          "lead_paragraph": {
+            "count": 10,
+            "badJustify": 0,
+            "badHyphens": 0
+          },
+          "body_paragraph": {
+            "count": 57,
+            "badJustify": 0,
+            "badHyphens": 0
+          },
+          "prose_list_li": {
+            "count": 0,
+            "badJustify": 0,
+            "badHyphens": 0
+          },
+          "sidebar_body_non_sommaire": {
+            "count": 13,
+            "badJustify": 0,
+            "badHyphens": 0
+          },
+          "takeaway_points": {
+            "count": 24,
+            "badJustify": 0,
+            "badHyphens": 0
+          },
+          "back_cover_truths": {
+            "count": 5,
+            "badJustify": 0,
+            "badHyphens": 0
+          }
+        },
+        "non_justified_summary": {
+          "headings": {
+            "count": 70,
+            "wronglyJustified": 0
+          },
+          "decks": {
+            "count": 13,
+            "wronglyJustified": 0
+          },
+          "pullquotes": {
+            "count": 16,
+            "wronglyJustified": 0
+          },
+          "kpis": {
+            "count": 96,
+            "wronglyJustified": 0
+          },
+          "tables": {
+            "count": 194,
+            "wronglyJustified": 0
+          },
+          "sommaire": {
+            "count": 31,
+            "wronglyJustified": 0
+          }
+        },
+        "audit_overflow_pages": [],
+        "audit_page_count": 29,
+        "audit_broken_images": 0
+      }
+    },
+    {
+      "name": "6. Mode Impression / bouton PDF (@media print sous Double page)",
+      "status": "PASS",
+      "passed": true,
+      "failures": [],
+      "details": {
+        "pdf_button_print_calls": 1,
+        "spread_active_before_print": true,
+        "nav_display": "none",
+        "stage_display": "block",
+        "stage_zoom": "1",
+        "page_count": 29,
+        "bad_page_sizes": [],
+        "sample_p01": {
+          "width": 816,
+          "height": 1056
+        }
+      }
+    },
+    {
+      "name": "7. Captures PNG réelles Chrome (prêtes pour inspection visuelle)",
+      "status": "PASS",
+      "passed": true,
+      "failures": [],
+      "details": {
+        "screenshots": [
+          {
+            "file": "C:\\Users\\agbru\\.gemini\\antigravity\\brain\\4038e7e7-d04d-495f-9cee-c8ba61bd7b52\\scratch\\screenshots\\spread_1440x900_p02_p03.png",
+            "viewport": "1440x900",
+            "spread": true,
+            "target": "page-02",
+            "description": "Mode Double page 1440x900 — P02-P03",
+            "bytes": 381350
+          },
+          {
+            "file": "C:\\Users\\agbru\\.gemini\\antigravity\\brain\\4038e7e7-d04d-495f-9cee-c8ba61bd7b52\\scratch\\screenshots\\spread_1440x900_p12_p13.png",
+            "viewport": "1440x900",
+            "spread": true,
+            "target": "page-12",
+            "description": "Mode Double page 1440x900 — P12-P13",
+            "bytes": 434206
+          },
+          {
+            "file": "C:\\Users\\agbru\\.gemini\\antigravity\\brain\\4038e7e7-d04d-495f-9cee-c8ba61bd7b52\\scratch\\screenshots\\spread_1280x800_p02_p03.png",
+            "viewport": "1280x800",
+            "spread": true,
+            "target": "page-02",
+            "description": "Mode Double page 1280x800 — P02-P03",
+            "bytes": 317713
+          },
+          {
+            "file": "C:\\Users\\agbru\\.gemini\\antigravity\\brain\\4038e7e7-d04d-495f-9cee-c8ba61bd7b52\\scratch\\screenshots\\single_1440x900_p06_justified.png",
+            "viewport": "1440x900",
+            "spread": false,
+            "target": "page-06",
+            "description": "Mode Page simple justifié 1440x900 — P06",
+            "bytes": 551884
+          },
+          {
+            "file": "C:\\Users\\agbru\\.gemini\\antigravity\\brain\\4038e7e7-d04d-495f-9cee-c8ba61bd7b52\\scratch\\screenshots\\single_800x900_p02.png",
+            "viewport": "800x900",
+            "spread": false,
+            "target": "page-02",
+            "description": "Mode Page simple étroit 800x900 — P02",
+            "bytes": 169434
+          }
+        ]
+      }
+    }
+  ]
+}

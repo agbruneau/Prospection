@@ -141,3 +141,32 @@ Remplacer la pastille beige/or générique par un codage strictement aligné sur
 - **Protection des césures & orphelins** : appliquer `white-space: nowrap` aux plages (`L0–L5`, `L3–L4`, `1–4`), sigles composés (`MCP-38`, `E-23`), unités (`jour 1`, `> 26 G$`) et parenthèses fermantes d'année (`2026)`).
 - **Infographies SVG `v2/assets/charts/`** : `FIG. 1` (`900×536`) et `FIG. 5` (`900×558`, incluant `CNA/ICA`) agrandissent leurs plus petits libellés de `+1,1` à `+1,4 px` ; `FIG. 3` (`900×480`) ajoute l'espace fine insécable avant `%` sur l'axe Y (`0 %`–`100 %`) ; espaces français canadien normalisés autour de `>` et `<` sur l'ensemble des graphiques.
 
+---
+
+## 8. Touche de Noël raffinée (`v4-noel` — Édition spéciale des Fêtes)
+
+L'édition `magazine/v4-noel/` décline l'identité *HORIZON AGENTIQUE* pour les Fêtes de décembre 2026 dans un esprit **hivernal architectural haut de gamme** (*Monocle Winter Special* / *The Economist Christmas Double Issue*) — **ZÉRO kitsch, ZÉRO clipart, ZÉRO altération des données ou du codage probatoire**.
+
+### 8.1 Micro-accents saisonniers (tokens CSS)
+Les deux teintes hivernales viennent en **micro-touches ponctuelles** sans jamais concurrencer les badges probatoires sarcelle (`#1D6F78`) / cuivre (`#C84B31`) :
+
+| Rôle saisonnier | Nom éditorial | HEX | Token CSS | Usage strictement borné |
+| :--- | :--- | :--- | :--- | :--- |
+| Accent festif principal | **Grenat hivernal** | `#A82A3B` | `--holiday-garnet` | Badge de couverture `NUMÉRO DE NOËL • FINANCE & ASSURANCE`, micro-filet festif sur P01/P02/P29, état actif subtil de `#btn-snow` |
+| Accent boréal secondaire | **Sapin boréal** | `#19534B` | `--holiday-pine` | Liseré ou pastille hivernale discrète en 4e de couverture (`P29`) et carte portail |
+| Or des Fêtes | **Or champagne** | `#D4A24C` | `--gold-champagne` | Fleuron géométrique étoile/flocon, constellation géométrique P29, filet sous masthead |
+
+### 8.2 Fleurons géométriques minimalistes (SVG / typographie)
+- **Fleuron d'étoile architecturale (`✦`)** : étoile à 8 branches fines en SVG géométrique (`stroke="#D4A24C"`, `stroke-width="1"`, rayon `7–9 px`) encadrée de deux filets dorés de `28 px` sous le masthead de **P01** (remplaçant le simple trait doré) et centrée en séparateur discret du pied de page courant : `Édition des Fêtes • Décembre 2026 ✦ Prospective 2027–2031`.
+- **Constellation géométrique P29 (4e de couverture)** : 3 à 5 étoiles/flocons géométriques fins (traits droits à 45°/90°, `#D4A24C` opacité `0.18–0.32`) logés dans l'angle supérieur droit de P29 sans jamais croiser le texte, accompagnant les vœux sobres *« Joyeuses Fêtes et excellente lecture — Cap sur 2027 »* juste au-dessus du colophon.
+
+### 8.3 Couverture hivernale (`v4-noel/assets/illustrations/cover_hero.png`)
+- Même grammaire architecturale isométrique (`864×1152`, ratio `3:4`, **zéro texte**), illuminée d'une atmosphère hivernale bleu nuit, or champagne, touches grenat `#A82A3B` et sapin `#19534B`, avec **haut 28 % sombre calme** (masthead) et **bas-gauche sombre** (titre + 4 accroches) renforcé par le scrim radial/linéaire WCAG AAA de la section 7.1.
+- Surtitre : `ÉDITION SPÉCIALE DES FÊTES • DÉCEMBRE 2026 • PROSPECTIVE 2027–2031`.
+- Badge de dossier : `NUMÉRO DE NOËL • FINANCE & ASSURANCE` (fond `--holiday-garnet` `#A82A3B`, texte `#FAF8F4`).
+
+### 8.4 Ambiance « ❄ Neige » écran uniquement (`.screen-nav`)
+- Bouton discret `#btn-snow` (`❄ Neige`, `aria-pressed`) dans `.screen-nav` permettant d'activer/désactiver de fins flocons CSS ultra-légers sur la scène sombre autour des pages.
+- **Règles d'intégrité visuelle** : flocons confinés à une couche arrière (`pointer-events: none; z-index: 0`) **jamais au-dessus du texte** (`.mag-page` à `z-index: 2`), respect strict de `@media (prefers-reduced-motion: reduce)` (désactivé par défaut si mouvement réduit) et masquage total en impression (`display: none !important` dans `@media print`).
+
+

@@ -20,9 +20,12 @@ import functools
 import html
 import http.server
 import json
+import os
 import re
+import shutil
 import subprocess
 import sys
+import tempfile
 import threading
 from pathlib import Path
 from typing import Any
@@ -127,6 +130,23 @@ def check_dollar_integrity(version_dir: Path, html_path: Path) -> dict[str, Any]
     }
 
 
+def _prepare_chrome_hyphen_profile() -> tempfile.TemporaryDirectory[str] | None:
+    """Create an isolated temp Chrome user-data-dir seeded with local hyphen-data for native French hyphenation."""
+    local_app = os.environ.get("LOCALAPPDATA")
+    if not local_app:
+        return None
+    src_hyph = Path(local_app) / "Google" / "Chrome" / "User Data" / "hyphen-data"
+    if not src_hyph.is_dir():
+        return None
+    td = tempfile.TemporaryDirectory(prefix="mag_chrome_hyph_")
+    try:
+        shutil.copytree(src_hyph, Path(td.name) / "hyphen-data")
+        return td
+    except OSError:
+        td.cleanup()
+        return None
+
+
 def render_and_check(version_dir: Path, zoom: float = 2.0, run_scorer: bool = True) -> int:
     version_dir = version_dir.resolve()
     html_path = version_dir / "magazine.html"
@@ -150,55 +170,63 @@ def render_and_check(version_dir: Path, zoom: float = 2.0, run_scorer: bool = Tr
 
     with LocalStaticServer(serve_root) as srv:
         base_url = f"http://127.0.0.1:{srv.port}/{rel_html}"
+        prof = _prepare_chrome_hyphen_profile()
+        try:
+            prof_flag = [f"--user-data-dir={prof.name}"] if prof is not None else []
 
-        # (a) Layout & overflow DOM audit in Chrome headless
-        print("[check] (a) Auditing DOM layout, occupancy & overflow via Chrome headless...")
-        audit_cmd = [
-            CHROME_PATH,
-            "--headless=new",
-            "--disable-gpu",
-            "--no-sandbox",
-            "--disable-extensions",
-            "--virtual-time-budget=9000",
-            "--dump-dom",
-            f"{base_url}?audit=1",
-        ]
-        res_dom = subprocess.run(
-            audit_cmd, capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=60
-        )
-        audit = extract_json_script(res_dom.stdout, "audit-report") or {}
-        html_page_count = int(audit.get("page_count") or 0)
-        underfilled = audit.get("underfilled_pages") or []
-        print(
-            f"[check] DOM audit: {html_page_count} pages | "
-            f"overflow={audit.get('overflow_pages', [])} | "
-            f"underfilled(<78%)={underfilled} | "
-            f"toc_trunc={len(audit.get('toc_truncated', []))} | "
-            f"1col_prose={audit.get('full_width_prose_total', 0)} | "
-            f"broken_imgs={audit.get('broken_images_count', -1)} | "
-            f"dollars_ok={dollar_check['ok']} ({dollar_check['html_currency_dollars']}/{dollar_check['json_currency_dollars']}) | "
-            f"fonts={len(audit.get('loaded_fonts', []))}"
-        )
+            # (a) Layout & overflow DOM audit in Chrome headless
+            print("[check] (a) Auditing DOM layout, occupancy & overflow via Chrome headless...")
+            audit_cmd = [
+                CHROME_PATH,
+                "--headless=new",
+                "--disable-gpu",
+                "--no-sandbox",
+                "--disable-extensions",
+                *prof_flag,
+                "--virtual-time-budget=9000",
+                "--dump-dom",
+                f"{base_url}?audit=1",
+            ]
+            res_dom = subprocess.run(
+                audit_cmd, capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=60
+            )
+            audit = extract_json_script(res_dom.stdout, "audit-report") or {}
+            html_page_count = int(audit.get("page_count") or 0)
+            underfilled = audit.get("underfilled_pages") or []
+            print(
+                f"[check] DOM audit: {html_page_count} pages | "
+                f"overflow={audit.get('overflow_pages', [])} | "
+                f"underfilled(<78%)={underfilled} | "
+                f"toc_trunc={len(audit.get('toc_truncated', []))} | "
+                f"1col_prose={audit.get('full_width_prose_total', 0)} | "
+                f"broken_imgs={audit.get('broken_images_count', -1)} | "
+                f"dollars_ok={dollar_check['ok']} ({dollar_check['html_currency_dollars']}/{dollar_check['json_currency_dollars']}) | "
+                f"fonts={len(audit.get('loaded_fonts', []))}"
+            )
 
-        # (b) Compile PDF via Chrome headless
-        print(f"[check] (b) Compiling {pdf_path.name} via Chrome headless...")
-        pdf_cmd = [
-            CHROME_PATH,
-            "--headless=new",
-            "--disable-gpu",
-            "--no-sandbox",
-            "--disable-extensions",
-            "--no-pdf-header-footer",
-            "--virtual-time-budget=10000",
-            f"--print-to-pdf={pdf_path}",
-            base_url,
-        ]
-        res_pdf = subprocess.run(
-            pdf_cmd, capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=90
-        )
-        if res_pdf.returncode != 0 or not pdf_path.is_file():
-            print(f"[error] Chrome PDF render failed (rc={res_pdf.returncode}): {res_pdf.stderr}", file=sys.stderr)
-            return 1
+            # (b) Compile PDF via Chrome headless
+            print(f"[check] (b) Compiling {pdf_path.name} via Chrome headless...")
+            pdf_cmd = [
+                CHROME_PATH,
+                "--headless=new",
+                "--disable-gpu",
+                "--no-sandbox",
+                "--disable-extensions",
+                *prof_flag,
+                "--no-pdf-header-footer",
+                "--virtual-time-budget=10000",
+                f"--print-to-pdf={pdf_path}",
+                base_url,
+            ]
+            res_pdf = subprocess.run(
+                pdf_cmd, capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=90
+            )
+            if res_pdf.returncode != 0 or not pdf_path.is_file():
+                print(f"[error] Chrome PDF render failed (rc={res_pdf.returncode}): {res_pdf.stderr}", file=sys.stderr)
+                return 1
+        finally:
+            if prof is not None:
+                prof.cleanup()
 
     # (c) Convert EVERY PDF page to PNG via PyMuPDF & inspect page geometry + blankness
     print(f"[check] (c) Rendering all PDF pages to PNG (zoom={zoom}) via PyMuPDF...")

@@ -1,0 +1,796 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HORIZON AGENTIQUE — Portail de publication | Magazine &amp; Monographie (2027–2031)</title>
+  <meta name="description" content="Portail unifié de publication : Magazine Hors-Série HORIZON AGENTIQUE (29 pages) et Monographie complète de recherche (43 851 mots, 288 sources primaires vérifiées).">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%230D1B2A'/%3E%3Crect x='4' y='4' width='56' height='56' rx='9' fill='none' stroke='%23D4A24C' stroke-width='2.5'/%3E%3Ctext x='32' y='43' text-anchor='middle' font-family='Georgia,serif' font-weight='700' font-size='30' fill='%23FAF8F4'%3EHA%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400;0,500;0,600;0,700;1,400&family=JetBrains+Mono:wght@500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --ink-navy: #0D1B2A;
+      --ink-navy-mid: #162B42;
+      --paper-ivory: #FAF8F4;
+      --paper-white: #FFFFFF;
+      --sand-warm: #F1ECE2;
+      --sand-tint: #F6F2EA;
+      --copper-vermilion: #C84B31;
+      --copper-dark: #9E341F;
+      --copper-tint: #FBF0EC;
+      --gold-champagne: #D4A24C;
+      --holiday-garnet: #A82A3B;
+      --holiday-pine: #19534B;
+      --teal-slate: #1D6F78;
+      --teal-dark: #134E55;
+      --teal-tint: #E8F3F4;
+      --text-anthracite: #1F242D;
+      --muted-slate: #5A6472;
+      --rule-hairline: #DDD5C7;
+
+      --font-serif: 'Playfair Display', Georgia, 'Times New Roman', serif;
+      --font-sans: 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif;
+      --font-mono: 'JetBrains Mono', Consolas, monospace;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      background: var(--paper-ivory);
+      color: var(--text-anthracite);
+      font-family: var(--font-sans);
+      line-height: 1.58;
+      overflow-x: clip;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ---------- Top Masthead Bar ---------- */
+    .portal-topbar {
+      background: var(--ink-navy);
+      color: var(--paper-ivory);
+      border-bottom: 2px solid var(--gold-champagne);
+    }
+    .portal-topbar-inner {
+      max-inline-size: 1240px;
+      margin-inline: auto;
+      padding: 0.85rem clamp(1.1rem, 3vw, 2.2rem);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+    .topbar-brand {
+      display: flex;
+      align-items: baseline;
+      gap: 0.65rem;
+      flex-wrap: wrap;
+    }
+    .topbar-masthead {
+      font-family: var(--font-serif);
+      font-weight: 800;
+      font-size: 1.15rem;
+      letter-spacing: 0.07em;
+      color: var(--paper-ivory);
+    }
+    .topbar-issue {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--gold-champagne);
+      letter-spacing: 0.08em;
+    }
+    .topbar-pills {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+    }
+    .ep-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      font-size: 0.72rem;
+      font-weight: 600;
+      padding: 0.24rem 0.65rem;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+    .ep-pill--verified {
+      background: rgba(29, 111, 120, 0.26);
+      color: #D9F1F3;
+      border: 1px solid rgba(59, 179, 191, 0.45);
+    }
+    .ep-pill--prospective {
+      background: rgba(200, 75, 49, 0.24);
+      color: #FCE2DA;
+      border: 1px solid rgba(200, 75, 49, 0.55);
+    }
+    .ep-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      display: inline-block;
+    }
+    .ep-dot--teal { background: #48C5D1; }
+    .ep-dot--copper { background: var(--copper-vermilion); }
+
+    /* ---------- Editorial Hero ---------- */
+    .portal-hero {
+      max-inline-size: 1240px;
+      margin-inline: auto;
+      padding: clamp(1.35rem, 2.5vw, 2.1rem) clamp(1.1rem, 3vw, 2.2rem) 1.1rem;
+      text-align: center;
+    }
+    .hero-kicker {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--copper-vermilion);
+      margin-bottom: 0.65rem;
+    }
+    .hero-title {
+      font-family: var(--font-serif);
+      font-size: clamp(1.95rem, 1.3rem + 2.1vw, 3rem);
+      font-weight: 800;
+      line-height: 1.12;
+      color: var(--ink-navy);
+      margin: 0 auto 0.9rem;
+      max-inline-size: 26ch;
+      text-wrap: balance;
+    }
+    .hero-deck {
+      font-size: clamp(0.98rem, 0.9rem + 0.3vw, 1.12rem);
+      line-height: 1.55;
+      color: #3A4351;
+      max-inline-size: 70ch;
+      margin: 0 auto;
+    }
+    .hero-rule {
+      width: 84px;
+      height: 3px;
+      background: linear-gradient(90deg, var(--teal-slate), var(--gold-champagne), var(--copper-vermilion));
+      border: none;
+      border-radius: 2px;
+      margin: 1.5rem auto 0;
+    }
+
+    /* ---------- Main Two-Edition Showcase Grid ---------- */
+    .portal-main {
+      max-inline-size: 1240px;
+      margin-inline: auto;
+      padding: 1.2rem clamp(1.1rem, 3vw, 2.2rem) 3.5rem;
+    }
+
+    .editions-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1.85rem;
+      align-items: stretch;
+    }
+
+    .edition-card {
+      background: var(--paper-white);
+      border: 1px solid var(--rule-hairline);
+      border-radius: 14px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 10px 28px rgba(13, 27, 42, 0.07);
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
+    }
+    .edition-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 16px 36px rgba(13, 27, 42, 0.11);
+    }
+    .edition-card--magazine {
+      border-top: 4px solid var(--holiday-garnet);
+    }
+    .edition-card--report {
+      border-top: 4px solid var(--teal-slate);
+    }
+
+    /* Visual headers of the two cards */
+    .card-visual {
+      position: relative;
+      height: 256px;
+      background: var(--ink-navy);
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1.1rem;
+    }
+
+    .card-visual--mag {
+      background:
+        radial-gradient(circle at 75% 25%, rgba(212, 162, 76, 0.18), transparent 55%),
+        linear-gradient(155deg, #0D1B2A 0%, #162B42 100%);
+    }
+    .mag-cover-frame {
+      position: relative;
+      height: 100%;
+      aspect-ratio: 3 / 4;
+      border-radius: 6px;
+      overflow: hidden;
+      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.45), 0 0 0 1px rgba(212, 162, 76, 0.45);
+      background: var(--ink-navy);
+    }
+    .mag-cover-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .mag-cover-overlay {
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(180deg, rgba(13, 27, 42, 0.82) 0%, rgba(13, 27, 42, 0.08) 34%, rgba(13, 27, 42, 0.16) 60%, rgba(13, 27, 42, 0.94) 100%);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 0.72rem 0.75rem;
+      color: var(--paper-ivory);
+    }
+    .mini-masthead {
+      font-family: var(--font-serif);
+      font-weight: 800;
+      font-size: 0.76rem;
+      letter-spacing: 0.08em;
+      text-align: center;
+      border-bottom: 1px solid rgba(212, 162, 76, 0.75);
+      padding-bottom: 0.25rem;
+    }
+    .mini-headline {
+      font-family: var(--font-serif);
+      font-weight: 700;
+      font-size: 0.84rem;
+      line-height: 1.15;
+    }
+    .mini-sub {
+      font-size: 0.6rem;
+      color: rgba(250, 248, 244, 0.82);
+      margin-top: 0.2rem;
+    }
+
+    .mag-visual-side {
+      margin-left: 1.35rem;
+      color: var(--paper-ivory);
+      max-inline-size: 220px;
+    }
+    .visual-badge {
+      display: inline-block;
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      color: var(--gold-champagne);
+      border: 1px solid rgba(212, 162, 76, 0.45);
+      border-radius: 4px;
+      padding: 0.18rem 0.48rem;
+      margin-bottom: 0.55rem;
+    }
+    .visual-tagline {
+      font-family: var(--font-serif);
+      font-size: 1.18rem;
+      line-height: 1.24;
+      margin: 0 0 0.65rem;
+      color: var(--paper-ivory);
+    }
+    .visual-bullets {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      font-size: 0.77rem;
+      color: rgba(250, 248, 244, 0.84);
+      display: grid;
+      gap: 0.3rem;
+    }
+
+    .card-visual--report {
+      background:
+        radial-gradient(circle at 20% 20%, rgba(29, 111, 120, 0.32), transparent 55%),
+        linear-gradient(150deg, #0D1B2A 0%, #152E3C 100%);
+      flex-direction: column;
+      align-items: stretch;
+      justify-content: space-between;
+      gap: 0.55rem;
+      padding: 1rem 1.3rem;
+    }
+    .report-preview-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      color: var(--paper-ivory);
+    }
+    .report-preview-title {
+      font-family: var(--font-serif);
+      font-size: 1.05rem;
+      font-weight: 700;
+      line-height: 1.25;
+      margin: 0;
+      color: var(--paper-ivory);
+    }
+    .report-fig-frame {
+      background: #FFFFFF;
+      border-radius: 7px;
+      padding: 0.4rem;
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.35);
+      border: 1px solid rgba(212, 162, 76, 0.4);
+      overflow: hidden;
+      flex: 1;
+      min-height: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .report-fig-preview {
+      max-height: 138px;
+      width: auto;
+      max-width: 100%;
+      display: block;
+      object-fit: contain;
+    }
+
+    /* Card body */
+    .card-body {
+      padding: 1.55rem 1.65rem 1.7rem;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+    .card-kicker {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      margin-bottom: 0.35rem;
+    }
+    .edition-card--magazine .card-kicker { color: var(--copper-vermilion); }
+    .edition-card--report .card-kicker { color: var(--teal-slate); }
+
+    .card-title {
+      font-family: var(--font-serif);
+      font-size: 1.5rem;
+      font-weight: 700;
+      line-height: 1.2;
+      color: var(--ink-navy);
+      margin: 0 0 0.75rem;
+    }
+
+    .card-desc {
+      font-size: 0.94rem;
+      line-height: 1.58;
+      color: #364152;
+      margin: 0 0 1.15rem;
+    }
+
+    .card-specs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      margin-bottom: 1.35rem;
+    }
+    .spec-chip {
+      font-family: var(--font-mono);
+      font-size: 0.73rem;
+      font-weight: 600;
+      background: var(--sand-warm);
+      color: var(--ink-navy);
+      padding: 0.25rem 0.58rem;
+      border-radius: 5px;
+      border: 1px solid var(--rule-hairline);
+    }
+
+    .card-actions {
+      margin-top: auto;
+      display: grid;
+      gap: 0.6rem;
+    }
+    .action-row-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.6rem;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45rem;
+      text-decoration: none;
+      font-family: var(--font-sans);
+      font-size: 0.87rem;
+      font-weight: 600;
+      padding: 0.72rem 1rem;
+      border-radius: 8px;
+      border: 1.5px solid transparent;
+      text-align: center;
+      transition: background 0.15s, border-color 0.15s, transform 0.12s;
+    }
+    .btn:hover { transform: translateY(-1px); }
+
+    .btn--copper {
+      background: var(--copper-vermilion);
+      color: #FFFFFF;
+    }
+    .btn--copper:hover { background: var(--copper-dark); }
+
+    .btn--teal {
+      background: var(--teal-slate);
+      color: #FFFFFF;
+    }
+    .btn--teal:hover { background: var(--teal-dark); }
+
+    .btn--navy {
+      background: var(--ink-navy);
+      color: var(--paper-ivory);
+    }
+    .btn--navy:hover { background: #1A314A; }
+
+    .btn--outline {
+      background: var(--sand-tint);
+      color: var(--ink-navy);
+      border-color: var(--rule-hairline);
+    }
+    .btn--outline:hover {
+      background: var(--sand-warm);
+      border-color: var(--ink-navy);
+    }
+
+    /* ---------- Key Metrics Strip ---------- */
+    .kpi-band {
+      margin-top: 2.25rem;
+      background: var(--ink-navy);
+      color: var(--paper-ivory);
+      border-radius: 12px;
+      padding: 1.4rem 1.75rem;
+      border-top: 3px solid var(--gold-champagne);
+    }
+    .kpi-kicker {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.13em;
+      color: var(--gold-champagne);
+      margin-bottom: 0.9rem;
+    }
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 1.2rem;
+    }
+    .kpi-item {
+      border-left: 2px solid rgba(212, 162, 76, 0.35);
+      padding-left: 0.9rem;
+    }
+    .kpi-val {
+      font-family: var(--font-mono);
+      font-size: 1.55rem;
+      font-weight: 700;
+      color: var(--gold-champagne);
+      line-height: 1.1;
+      margin-bottom: 0.3rem;
+    }
+    .kpi-lbl {
+      font-size: 0.83rem;
+      color: rgba(250, 248, 244, 0.88);
+      line-height: 1.38;
+    }
+
+    /* ---------- Thematic Cross-Navigation ---------- */
+    .pathways {
+      margin-top: 2.25rem;
+    }
+    .pathways-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 1rem;
+      padding-bottom: 0.55rem;
+      border-bottom: 1px solid var(--rule-hairline);
+    }
+    .pathways-title {
+      font-family: var(--font-serif);
+      font-size: 1.3rem;
+      color: var(--ink-navy);
+      margin: 0;
+    }
+    .pathways-sub {
+      font-size: 0.84rem;
+      color: var(--muted-slate);
+    }
+    .pathways-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 1rem;
+    }
+    .pathway-card {
+      background: var(--paper-white);
+      border: 1px solid var(--rule-hairline);
+      border-radius: 10px;
+      padding: 1.05rem 1.15rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+    .pathway-tag {
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      color: var(--copper-vermilion);
+    }
+    .pathway-name {
+      font-family: var(--font-serif);
+      font-size: 1.02rem;
+      font-weight: 700;
+      color: var(--ink-navy);
+      margin: 0;
+    }
+    .pathway-links {
+      margin-top: auto;
+      padding-top: 0.4rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.3rem;
+      font-size: 0.8rem;
+    }
+    .pathway-links a {
+      color: var(--teal-dark);
+      font-weight: 600;
+      text-decoration: none;
+    }
+    .pathway-links a:hover {
+      color: var(--copper-vermilion);
+      text-decoration: underline;
+    }
+
+    /* ---------- Footer ---------- */
+    .portal-footer {
+      border-top: 1px solid var(--rule-hairline);
+      background: var(--sand-warm);
+      padding: 1.5rem clamp(1.1rem, 3vw, 2.2rem);
+      font-size: 0.82rem;
+      color: var(--muted-slate);
+    }
+    .portal-footer-inner {
+      max-inline-size: 1240px;
+      margin-inline: auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.8rem;
+    }
+    .footer-brand {
+      font-family: var(--font-serif);
+      font-weight: 700;
+      color: var(--ink-navy);
+      letter-spacing: 0.04em;
+    }
+
+    /* ---------- Responsive Breakpoints ---------- */
+    @media (max-width: 980px) {
+      .editions-grid {
+        grid-template-columns: 1fr;
+      }
+      .kpi-grid, .pathways-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+    @media (max-width: 600px) {
+      .card-visual--mag {
+        flex-direction: column;
+        height: auto;
+        padding: 1.25rem;
+      }
+      .mag-cover-frame {
+        height: 220px;
+      }
+      .mag-visual-side {
+        margin-left: 0;
+        margin-top: 0.9rem;
+        max-inline-size: none;
+        text-align: center;
+      }
+      .action-row-2, .kpi-grid, .pathways-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="portal-topbar">
+    <div class="portal-topbar-inner">
+      <div class="topbar-brand">
+        <span class="topbar-masthead">HORIZON AGENTIQUE</span>
+        <span class="topbar-issue">PORTAIL • ÉDITION DES FÊTES 2026 ✦ HORIZON 2027–2031</span>
+      </div>
+      <div class="topbar-pills">
+        <span class="ep-pill ep-pill--verified"><span class="ep-dot ep-dot--teal" aria-hidden="true"></span>État de l'art vérifié ≤ 20 déc. 2026</span>
+        <span class="ep-pill ep-pill--prospective"><span class="ep-dot ep-dot--copper" aria-hidden="true"></span>Prospective 2027–2031</span>
+      </div>
+    </div>
+  </header>
+
+  <section class="portal-hero">
+    <div class="hero-kicker">DOSSIER COMPLET • SERVICES FINANCIERS, PATRIMOINE &amp; ASSURANCE</div>
+    <h1 class="hero-title">Interopérabilité et automatisation agentique&nbsp;: deux éditions complémentaires</h1>
+    <p class="hero-deck">
+      Accédez au magazine exécutif illustré <strong>HORIZON AGENTIQUE</strong> pour une synthèse visuelle en 29 pages, ou plongez dans la <strong>monographie de recherche complète</strong> de 43&nbsp;851&nbsp;mots adossée à 288 sources primaires vérifiées.
+    </p>
+    <hr class="hero-rule" aria-hidden="true">
+  </section>
+
+  <main class="portal-main">
+    <div class="editions-grid">
+      <!-- CARTE 1 : LE MAGAZINE HORIZON AGENTIQUE (ÉDITION DES FÊTES) -->
+      <article class="edition-card edition-card--magazine">
+        <div class="card-visual card-visual--mag">
+          <div class="mag-cover-frame">
+            <img src="magazine/assets/illustrations/cover_hero.png" alt="Couverture du magazine HORIZON AGENTIQUE — Édition des Fêtes décembre 2026" class="mag-cover-img" loading="eager">
+            <div class="mag-cover-overlay" aria-hidden="true">
+              <div class="mini-masthead">HORIZON AGENTIQUE ✦</div>
+              <div>
+                <div class="mini-headline">Agents IA&nbsp;: la finance passe à l'action</div>
+                <div class="mini-sub">Édition des Fêtes • 29 pages • Déc. 2026</div>
+              </div>
+            </div>
+          </div>
+          <div class="mag-visual-side">
+            <span class="visual-badge">ÉDITION DES FÊTES ✦</span>
+            <h2 class="visual-tagline">La revue illustrée prête pour le comité de direction</h2>
+            <ul class="visual-bullets">
+              <li>&#8226; 29 pages US Letter justifiées</li>
+              <li>&#8226; Couverture hivernale &amp; &#x2744; Neige</li>
+              <li>&#8226; 6 illustrations &amp; 8 infographies SVG</li>
+              <li>&#8226; Modes Page simple &amp; Double page</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="card-body">
+          <div class="card-kicker">LE MAGAZINE • ÉDITION DES FÊTES • DÉCEMBRE 2026</div>
+          <h2 class="card-title">HORIZON AGENTIQUE — Édition des Fêtes (29 pages)</h2>
+          <p class="card-desc">
+            Numéro de Noël en trois grands dossiers : échelle d'autonomie L0–L5 et pile MCP/A2A, terrains sectoriels (Banque 24/7, Gestion de patrimoine, Vie &amp; santé collective, IARD), cap du 1er mai 2027, économie FinOps, trois scénarios 2031 et glossaire de 24 repères.
+          </p>
+          <div class="card-specs">
+            <span class="spec-chip">Édition des Fêtes</span>
+            <span class="spec-chip">29 pages</span>
+            <span class="spec-chip">6 œuvres &amp; 8 SVG</span>
+            <span class="spec-chip">HTML + PDF</span>
+          </div>
+          <div class="card-actions">
+            <div class="action-row-2">
+              <a href="magazine/magazine.html" class="btn btn--copper">Ouvrir HTML · Page simple</a>
+              <a href="magazine/magazine.html?view=spread" class="btn btn--navy">Ouvrir HTML · Double page</a>
+            </div>
+            <a href="magazine/magazine.pdf" class="btn btn--outline">Télécharger le Magazine PDF — Édition des Fêtes</a>
+          </div>
+        </div>
+      </article>
+
+      <!-- CARTE 2 : LE RAPPORT COMPLET (MONOGRAPHIE) -->
+      <article class="edition-card edition-card--report">
+        <div class="card-visual card-visual--report">
+          <div class="report-preview-top">
+            <div>
+              <span class="visual-badge">MONOGRAPHIE DE RÉFÉRENCE</span>
+              <h2 class="report-preview-title">Architecture en 6 couches, modèles formels &amp; 288 sources</h2>
+            </div>
+          </div>
+          <div class="report-fig-frame">
+            <img src="rapport/media/image1.png" alt="Aperçu Figure 1 : Architecture de référence en six couches de l'interopérabilité agentique" class="report-fig-preview" loading="eager">
+          </div>
+        </div>
+
+        <div class="card-body">
+          <div class="card-kicker">LE RAPPORT DE RECHERCHE COMPLET</div>
+          <h2 class="card-title">Monographie complète (43&nbsp;851&nbsp;mots, 288 sources)</h2>
+          <p class="card-desc">
+            L'intégralité de l'étude technique et prospective : 9 chapitres approfondis, 59 tableaux analytiques, encadrés et équations formelles, 9 figures haute résolution avec zoom lightbox, 288 références cliquables (dont 83 prépublications arXiv vérifiées) et Annexes A à D.
+          </p>
+          <div class="card-specs">
+            <span class="spec-chip">43 851 mots</span>
+            <span class="spec-chip">59 tableaux &amp; équations</span>
+            <span class="spec-chip">9 figures HD</span>
+            <span class="spec-chip">288 sources · Annexes A–D</span>
+          </div>
+          <div class="card-actions">
+            <a href="rapport/rapport.html" class="btn btn--teal">Lire le Rapport HTML interactif</a>
+            <div class="action-row-2">
+              <a href="rapport/rapport.pdf" class="btn btn--navy">Télécharger le PDF</a>
+              <a href="rapport/Interoperabilite_Automatisation_Agentique_Services_Financiers_2027_2031.docx" class="btn btn--outline">Word révisé (.docx)</a>
+            </div>
+          </div>
+        </div>
+      </article>
+    </div>
+
+    <!-- BANDEAU CHIFFRES-CHOCS -->
+    <section class="kpi-band" aria-label="Repères clés de la publication">
+      <div class="kpi-kicker">REPÈRES VÉRIFIÉS AU 20 DÉCEMBRE 2026 &amp; JALONS CLÉS</div>
+      <div class="kpi-grid">
+        <div class="kpi-item">
+          <div class="kpi-val">288</div>
+          <div class="kpi-lbl">sources primaires vérifiées, dont 83 études arXiv extraites par API officielle</div>
+        </div>
+        <div class="kpi-item">
+          <div class="kpi-val">1er mai 2027</div>
+          <div class="kpi-lbl">entrée en vigueur conjointe des cadres IA du BSIF (E-23) et de l'AMF Québec</div>
+        </div>
+        <div class="kpi-item">
+          <div class="kpi-val">98,03&nbsp;%</div>
+          <div class="kpi-lbl">fiabilité sur 10 étapes avec porte déterministe à 99&nbsp;% (vs 34,87&nbsp;% sans porte)</div>
+        </div>
+        <div class="kpi-item">
+          <div class="kpi-val">4 secteurs</div>
+          <div class="kpi-lbl">Banque &amp; paiements, Gestion de patrimoine, Assurance de personnes et IARD</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PARCOURS THÉMATIQUES CROISÉS -->
+    <section class="pathways" aria-labelledby="pathways-heading">
+      <div class="pathways-head">
+        <h2 id="pathways-heading" class="pathways-title">Accès directs par thématique</h2>
+        <span class="pathways-sub">Passez directement de la synthèse magazine à l'analyse détaillée du rapport</span>
+      </div>
+      <div class="pathways-grid">
+        <div class="pathway-card">
+          <span class="pathway-tag">01 • FONDATIONS</span>
+          <h3 class="pathway-name">Autonomie L0–L5 &amp; pile MCP/A2A</h3>
+          <div class="pathway-links">
+            <a href="magazine/magazine.html#page-04">Magazine : Autonomie &amp; Protocoles (P. 04–09) &#8594;</a>
+            <a href="rapport/rapport.html#sec-ch2">Rapport : Chapitre 2 — Architecture &amp; Modèles &#8594;</a>
+          </div>
+        </div>
+        <div class="pathway-card">
+          <span class="pathway-tag">02 • TERRAINS</span>
+          <h3 class="pathway-name">Banque, Patrimoine, Vie &amp; IARD</h3>
+          <div class="pathway-links">
+            <a href="magazine/magazine.html#page-10">Magazine : 4 dossiers sectoriels (P. 10–20) &#8594;</a>
+            <a href="rapport/rapport.html#sec-ch3">Rapport : Chapitres 3 à 6 — Écosystèmes &#8594;</a>
+          </div>
+        </div>
+        <div class="pathway-card">
+          <span class="pathway-tag">03 • GOUVERNANCE</span>
+          <h3 class="pathway-name">Cap 1er mai 2027 &amp; OWASP ASI</h3>
+          <div class="pathway-links">
+            <a href="magazine/magazine.html#page-21">Magazine : Réglementation &amp; Cyber (P. 21–22) &#8594;</a>
+            <a href="rapport/rapport.html#sec-ch7">Rapport : Chapitre 7 — Gouvernance &amp; Risques &#8594;</a>
+          </div>
+        </div>
+        <div class="pathway-card">
+          <span class="pathway-tag">04 • STRATÉGIE</span>
+          <h3 class="pathway-name">FinOps, 3 scénarios 2031 &amp; Sources</h3>
+          <div class="pathway-links">
+            <a href="magazine/magazine.html#page-25">Magazine : Horizon 2031 &amp; Glossaire (P. 25–28) &#8594;</a>
+            <a href="rapport/rapport.html#sec-ch9">Rapport : Chapitre 9 &amp; 288 Références &#8594;</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="portal-footer">
+    <div class="portal-footer-inner">
+      <span class="footer-brand">HORIZON AGENTIQUE • DOSSIER DE PUBLICATION 2026–2031</span>
+      <span>Ancrage Canada / Québec &amp; perspectives internationales (UE, États-Unis, BRI/FSB) • Données vérifiées au 20 décembre 2026</span>
+    </div>
+  </footer>
+</body>
+</html>
