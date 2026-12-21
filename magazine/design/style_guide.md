@@ -103,3 +103,41 @@ Chargement Google Fonts recommandé (avec polices système de repli haute qualit
 - **Fond** : `#FAF8F4` (avec cadre subtil `#DDD5C7` rx `8`) ou `#F1ECE2` pour s'intégrer naturellement à la page ivoire.
 - **Polices** : `Inter, 'Segoe UI', Arial, sans-serif` pour les libellés, `Playfair Display, Georgia, serif` pour les titres internes si présents, `JetBrains Mono, Consolas, monospace` pour les chiffres et dates.
 - **Contrôle qualité obligatoire** : XML valide (`xml.etree.ElementTree`), rendu visuel vérifié en PNG à haute résolution via Chrome headless / PyMuPDF pour garantir **zéro chevauchement**, **zéro texte tronqué** et **exactitude absolue** des chiffres par rapport à `magazine/_source/key_facts.json`.
+
+---
+
+## 7. Directives éditoriales et visuelles `v2` (correctifs post-revue `v1`)
+
+Cette section complète les règles ci-dessus de façon rétrocompatible pour l'itération `v2` (`magazine/v2/`).
+
+### 7.1 Couverture pleine page (`P01`) — Cadrage et contraste WCAG AAA
+- **Visuel `v2/assets/illustrations/cover_hero.png`** (`864×1152`, ratio `3:4`) : le sujet architectural isométrique est remonté de `+82 px` (~7 %) afin de résorber l'espace bleu nuit vide sous le sous-titre du masthead et de dégager le pont doré de la ligne de base du titre principal, avec fondu bleu nuit progressif dans le quadrant inférieur gauche.
+- **Voile de contraste (scrim CSS) obligatoire sur `.cover-page`** : superposer au-dessus de `cover_hero.png` un dégradé combiné (radial bas-gauche + linéaire inférieur) pour garantir un contraste **WCAG AAA (≥ 10:1)** derrière `Agents IA : la finance passe à l'action` et les 4 accroches sans ternir l'architecture lumineuse du centre-droit :
+  ```css
+  background:
+    radial-gradient(ellipse 78% 54% at 22% 72%, rgba(13, 27, 42, 0.86) 0%, rgba(13, 27, 42, 0.45) 56%, rgba(13, 27, 42, 0) 100%),
+    linear-gradient(180deg, rgba(13, 27, 42, 0.72) 0%, rgba(13, 27, 42, 0.08) 26%, rgba(13, 27, 42, 0.12) 55%, rgba(13, 27, 42, 0.90) 86%, rgba(13, 27, 42, 0.97) 100%);
+  ```
+
+### 7.2 Trois gabarits d'ouverture distincts en Partie II (`opener_style`)
+Pour briser l'uniformité visuelle des ouvertures sectorielles illustrées (`art_banking_pulse.png`, `art_wealth_bridge.png`, `art_insurance_shield.png`) tout en éliminant tout vide inférieur (occupation DOM cible ≥ 82 % par page intérieure), appliquer trois gabarits distincts pilotés par `opener_style` dans `part2_sectors.json` :
+
+| Gabarit (`opener_style`) | Dossier recommandé | Géométrie de tête | Traitement du visuel 16:9 | Flux sous l'ouverture |
+| :--- | :--- | :--- | :--- | :--- |
+| **`hero-full`** | Banque 24/7 (`art_banking_pulse.png`) | Titre pleine largeur au-dessus d'un grand visuel encadré (`width: 100%`, hauteur calibrée `250–270 px`, filet fin `#DDD5C7`) | Plein cadre `object-fit: cover`, légende fine en pied | Corps immédiatement en **2 colonnes équilibrées** + bandeau KPI sombre ancré en bas de page |
+| **`split-asymmetric`** | Gestion de patrimoine (`art_wealth_bridge.png`) | Grille asymétrique 2 colonnes en tête : **colonne gauche `47 %`** occupée par l'illustration recadrée verticalement/4:3 (`height: 280–305 px`, `object-position: 38% 50%` centrant la silhouette et les sphères) ; **colonne droite `53 %`** recevant surtitre, grand titre H1, chapeau, métadonnées et lettrine d'amorce | Recadrage éditorial asymétrique avec filet cuivre vertical côté texte | Suite en **2 colonnes** + encadré `sidebar` ou bandeau KPI comblant toute la hauteur utile |
+| **`editorial-banner`** | IARD & Réassurance (`art_insurance_shield.png`) | Bandeau panoramique pleine largeur en tête (`height: 215–230 px`, `object-fit: cover; object-position: 50% 42%`) doté d'un cartouche sombre translucide (`rgba(13,27,42,0.88)`, bordure gauche cuivre `3 px`) ancré en bas-gauche/droite portant le surtitre, le chiffre-choc climatique ou la pastille probatoire, suivi du titre H1 compact | Bandeau cinématique plein cadre bordé haut `#0D1B2A` | **2 colonnes équilibrées** + bandeau chiffres-chocs ancré sans vide résiduel |
+
+### 7.3 Pastilles probatoires harmonisées (cohérentes avec l'Édito `P02`)
+Remplacer la pastille beige/or générique par un codage strictement aligné sur la légende « Mode d'emploi probatoire » de l'Édito :
+- **Vérifié ≤ 20 déc. 2026** (`.badge-verified`) : fond `#E8F3F4`, bordure `1 px solid #1D6F78`, texte `#134E55`, puce ronde `#1D6F78`.
+- **Prospective 2027–2031** (`.badge-prospective`) : fond `#FBF0EC`, bordure `1 px solid #C84B31`, texte `#9E341F`, puce ronde `#C84B31`.
+- **Double lecture — Vérifié & Prospective** (`.badge-dual`, utilisé sur l'Édito `P02` et l'ouverture `P04`) : **pastille bicolore sarcelle / cuivre** avec fond scindé net (`background: linear-gradient(90deg, #E8F3F4 0 50%, #FBF0EC 50% 100%)`), bordure neutre `#B8C5C8` (ou bordure gauche `#1D6F78` 3 px et droite `#C84B31` 3 px), double puce colorée (sarcelle à gauche + cuivre à droite) et texte `#0D1B2A` semi-gras.
+
+### 7.4 Micro-règles typographiques & infographies `v2`
+- **Zéro prose en 1 colonne pleine largeur** : tout paragraphe narratif (`lead_paragraph`, `paragraph`) s'inscrit dans une colonne de `≤ 348 px` (~62–68 car./ligne max) — jamais en pleine largeur `720 px`.
+- **Lettrines resserrées** : réduire `margin-inline-end` à `4–5 px` (et `2–3 px` pour les lettres étroites `I`, `U`, `P`) afin d'éliminer tout gouffre optique entre la lettrine et la deuxième lettre.
+- **Variables mathématiques & sigles dans le corps** : rendre les expressions (`p = 0,90`, `p^10`, `δ = 0,50`, `sub`, `act`) en *italique typographique propre* sans fond gris ni pilule code.
+- **Protection des césures & orphelins** : appliquer `white-space: nowrap` aux plages (`L0–L5`, `L3–L4`, `1–4`), sigles composés (`MCP-38`, `E-23`), unités (`jour 1`, `> 26 G$`) et parenthèses fermantes d'année (`2026)`).
+- **Infographies SVG `v2/assets/charts/`** : `FIG. 1` (`900×536`) et `FIG. 5` (`900×558`, incluant `CNA/ICA`) agrandissent leurs plus petits libellés de `+1,1` à `+1,4 px` ; `FIG. 3` (`900×480`) ajoute l'espace fine insécable avant `%` sur l'axe Y (`0 %`–`100 %`) ; espaces français canadien normalisés autour de `>` et `<` sur l'ensemble des graphiques.
+

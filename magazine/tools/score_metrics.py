@@ -12,6 +12,7 @@ et produit `metrics.json` et `metrics.md` conformément à `magazine/METRICS.md`
 from __future__ import annotations
 
 import argparse
+import html as html_lib
 import json
 import math
 import re
@@ -198,6 +199,69 @@ def compute_kandel_moles(sentences: list[str]) -> dict[str, Any]:
 
 
 # ---------------------------------------------------------------------------
+# 1b. Diagnostic de densité d'acronymes nus par paragraphe narratif (v2)
+# ---------------------------------------------------------------------------
+
+BARE_ACRONYM_RE = re.compile(
+    r"\b(?:"
+    r"[A-Z]{2,}(?:[&/\-][A-Z0-9]{1,})*(?:\d+[a-z]?)?s?"
+    r"|[A-Z]\d[A-Z]"
+    r"|\d[A-Z][a-z][A-Z]"
+    r"|(?:eBPF|gRPC|mTLS|pKYC|vLEI|LDEx|CDex|PDex|NGDS|CPhAPCS|CDAnet|OAuth|FinOps|SupTech|AgentOps|MLOps|DevSecOps|CaMeL|VoP|FiDA|SaaS)"
+    r")\b"
+)
+
+ACRONYM_IGNORE = {
+    # Chiffres romains, devises/unités courantes, sigles usuels de langue courante, marques bancaires
+    "I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X",
+    "CAD", "US", "USD", "AUD", "EUR",
+    "IA", "UE", "CA", "RH", "TI", "PME", "TV", "PDF", "URL", "HTML", "CSS", "OK",
+    "RBC", "BMO", "BNC", "BNY", "UBS", "AXA", "IBM", "AWS", "CCC", "SAP", "FIS", "CIBC", "TD",
+    "AI", "EN", "DE", "LE", "LA", "ET", "OU", "UN", "AU", "DU", "CE", "SE", "NE", "ON", "SI", "IL", "NO",
+    "T1", "T2", "T3", "T4", "Q1", "Q2", "Q3", "Q4",
+    "P1", "P2", "P3", "H1", "H2", "H3", "C1", "C2", "C3", "C4", "C5", "C6",
+    "L0", "L1", "L2", "L3", "L4", "L5", "P50", "P95", "FIG", "VP",
+}
+
+
+def find_bare_acronyms_in_paragraph(text: str) -> list[str]:
+    """
+    Identifie les sigles techniques/réglementaires « nus » (sans explication locale
+    entre parenthèses ou par incise) dans un paragraphe narratif.
+    """
+    bare: list[str] = []
+    seen: set[str] = set()
+    for m in BARE_ACRONYM_RE.finditer(text):
+        tok = m.group(0)
+        if tok in ACRONYM_IGNORE:
+            continue
+        # Ignorer les parenthèses courtes de glose (<= 2 sigles dans la parenthèse)
+        # ex. « analyse d'impact (FRIA) » ou « (BSIF E-23) » -> expliqué dans le contexte immédiat
+        left_open = text.rfind("(", max(0, m.start() - 35), m.start())
+        right_close = text.find(")", m.end(), min(len(text), m.end() + 35))
+        in_short_gloss = False
+        if left_open != -1 and right_close != -1 and ")" not in text[left_open:m.start()] and "(" not in text[m.end():right_close]:
+            paren_inner = text[left_open + 1:right_close]
+            acrs_in_paren = [x for x in BARE_ACRONYM_RE.findall(paren_inner) if x not in ACRONYM_IGNORE]
+            # Si <= 2 sigles dans la parenthèse et qu'il y a au moins un mot explicatif avant '('
+            if len(acrs_in_paren) <= 2 and left_open >= 4:
+                in_short_gloss = True
+
+        # Ou suivi directement d'une parenthèse explicative (> 6 car. de prose) ou incise « — ... »
+        ctx_after = text[m.end():min(len(text), m.end() + 45)]
+        followed_by_gloss = bool(
+            re.match(r"^\s*\([^)]{6,}\)", ctx_after)
+            or re.match(r"^\s*[—–]\s*[a-zà-öø-ÿ]{3,}", ctx_after)
+        )
+        if in_short_gloss or followed_by_gloss:
+            continue
+        if tok not in seen:
+            seen.add(tok)
+            bare.append(tok)
+    return bare
+
+
+# ---------------------------------------------------------------------------
 # 2. Parseur HTML éditorial (paragraphes, murs de texte, ancrages, actifs)
 # ---------------------------------------------------------------------------
 
@@ -305,6 +369,14 @@ class MagazineHTMLAnalyzer(HTMLParser):
         self._in_style_tag: bool = False
         self._style_chunks: list[str] = []
 
+        # Sommaire — détection des troncatures '...' / '…'
+        self.sommaire_found: bool = False
+        self._sommaire_depth: int = 0
+        self._in_toc_item: bool = False
+        self._toc_item_depth: int = 0
+        self._toc_item_chunks: list[str] = []
+        self.sommaire_entries: list[str] = []
+
     def _in_non_narrative_container(self) -> bool:
         for tag, cls, _ in self.stack:
             if tag in NON_NARRATIVE_CONTAINERS:
@@ -353,9 +425,23 @@ class MagazineHTMLAnalyzer(HTMLParser):
             self.page_count_html += 1
             self.current_page = self.page_count_html
             self._register_break("page")
+            if (
+                ad.get("data-article-id", "").lower() == "sommaire"
+                or ad.get("data-page-type", "").lower() == "sommaire"
+                or _has_any_substring(cls, ("page-sommaire", "toc-page", "sommaire-page"))
+            ):
+                self.sommaire_found = True
+                self._sommaire_depth = len(self.stack) + 1
 
         if t not in VOID_TAGS:
             self.stack.append((t, cls, ad))
+
+        # Capturer les entrées textuelles du Sommaire (pour détecter '...' / '…')
+        if self._sommaire_depth > 0 and not self._in_toc_item:
+            if _has_any_substring(cls, ("toc-art-deck", "toc-blurb", "toc-desc", "toc-art-title", "toc-summary")):
+                self._in_toc_item = True
+                self._toc_item_depth = len(self.stack)
+                self._toc_item_chunks = []
 
         # Suivi SVG inline
         if t == "svg":
@@ -511,9 +597,18 @@ class MagazineHTMLAnalyzer(HTMLParser):
         for idx in range(len(self.stack) - 1, -1, -1):
             st_tag, st_cls, _ = self.stack[idx]
             if st_tag == t:
+                if self._in_toc_item and len(self.stack) <= self._toc_item_depth:
+                    entry_txt = re.sub(r"\s+", " ", "".join(self._toc_item_chunks)).strip()
+                    if entry_txt:
+                        self.sommaire_entries.append(entry_txt)
+                    self._in_toc_item = False
+                    self._toc_item_depth = 0
+                    self._toc_item_chunks = []
                 if _has_any_substring(st_cls, ("table-card", "table_card")) and self._table_card_depth > 0:
                     self._table_card_depth -= 1
                 del self.stack[idx:]
+                if self._sommaire_depth > 0 and len(self.stack) < self._sommaire_depth:
+                    self._sommaire_depth = 0
                 break
 
     def handle_data(self, data: str) -> None:
@@ -526,6 +621,8 @@ class MagazineHTMLAnalyzer(HTMLParser):
             self.all_visible_chunks.append(data)
         if self.in_p:
             self.p_chunks.append(data)
+        if self._in_toc_item:
+            self._toc_item_chunks.append(data)
 
 
 def analyze_html(html_path: Path) -> dict[str, Any]:
@@ -586,6 +683,66 @@ def analyze_html(html_path: Path) -> dict[str, Any]:
     for p in paras:
         narrative_sentences.extend(split_french_sentences(p.text))
     readability = compute_kandel_moles(narrative_sentences)
+
+    # Contrôle v2 (c) — Diagnostic de densité d'acronymes nus par paragraphe narratif (> 5 signalés)
+    bare_acronym_threshold = 5
+    flagged_acronym_paras: list[dict[str, Any]] = []
+    all_distinct_bare: set[str] = set()
+    max_bare_in_para = 0
+    for p in paras:
+        bare = find_bare_acronyms_in_paragraph(p.text)
+        all_distinct_bare.update(bare)
+        if len(bare) > max_bare_in_para:
+            max_bare_in_para = len(bare)
+        if len(bare) > bare_acronym_threshold:
+            flagged_acronym_paras.append({
+                "page": p.page_index,
+                "count": len(bare),
+                "acronyms": bare,
+                "preview": p.text[:110],
+            })
+    bare_acronyms_report = {
+        "threshold_per_paragraph": bare_acronym_threshold,
+        "paragraphs_analyzed": len(paras),
+        "flagged_paragraphs_count": len(flagged_acronym_paras),
+        "max_bare_acronyms_in_paragraph": max_bare_in_para,
+        "total_bare_acronyms_distinct": len(all_distinct_bare),
+        "flagged_paragraphs": flagged_acronym_paras,
+        "passed": len(flagged_acronym_paras) == 0,
+    }
+
+    # Contrôle v2 (b) — Détection de troncature '...' ou '…' dans le Sommaire
+    toc_entries = list(parser.sommaire_entries)
+    if parser.sommaire_found and not toc_entries:
+        # Secours si un gabarit utilise d'autres noms de classes dans la section Sommaire
+        m_som = re.search(
+            r"<section\b[^>]*(?:sommaire|toc-page)[^>]*>(.*?)</section>",
+            html_text,
+            flags=re.S | re.I,
+        )
+        if m_som:
+            som_body = re.sub(r"<(header|footer)\b[^>]*>.*?</\1>", "", m_som.group(1), flags=re.S | re.I)
+            for m_ent in re.finditer(r"<(?:a|li|p|span)\b[^>]*>(.*?)</(?:a|li|p|span)>", som_body, flags=re.S | re.I):
+                txt = html_lib.unescape(re.sub(r"<[^>]+>", " ", m_ent.group(1)))
+                txt = re.sub(r"\s+", " ", txt).strip()
+                if len(txt) >= 12:
+                    toc_entries.append(txt)
+
+    truncated_toc: list[str] = []
+    seen_trunc: set[str] = set()
+    for ent in toc_entries:
+        if re.search(r"(?:\.\.\.|…)\s*$", ent):
+            if ent not in seen_trunc:
+                seen_trunc.add(ent)
+                truncated_toc.append(ent)
+
+    sommaire_truncation_report = {
+        "sommaire_found": parser.sommaire_found,
+        "entries_checked": len(toc_entries),
+        "truncated_entries_count": len(truncated_toc),
+        "truncated_entries": truncated_toc,
+        "passed": len(truncated_toc) == 0,
+    }
 
     # Validation intégrale des actifs locaux (images raster + SVG)
     base_dir = html_path.parent
@@ -689,6 +846,8 @@ def analyze_html(html_path: Path) -> dict[str, Any]:
             "uninterrupted_text_walls_gt_180": uninterrupted_walls,
         },
         "readability": readability,
+        "bare_acronyms": bare_acronyms_report,
+        "sommaire_truncation": sommaire_truncation_report,
         "anchors": parser.anchors.as_dict(),
         "assets": {
             "total_checked": len(assets_report),
@@ -855,6 +1014,199 @@ def analyze_pdf(pdf_path: Path) -> dict[str, Any]:
 
 
 # ---------------------------------------------------------------------------
+# 3b. Contrôles v2 complémentaires : intégrité '$' & occupation DOM (< 78 %)
+# ---------------------------------------------------------------------------
+
+CURRENCY_NUM_PART = r"(?:[0-9]{1,3}(?:[ \u00a0\u202f][0-9]{3})+|[0-9]+)(?:[,.][0-9]+)?"
+CURRENCY_EXPR_RE = re.compile(
+    rf"(?:{CURRENCY_NUM_PART}(?:[ \u00a0\u202f]?(?:[GMk]|milliards?|millions?|billions?))?[ \u00a0\u202f]*\$|\$[ \u00a0\u202f]*{CURRENCY_NUM_PART})"
+)
+BLOCK_HTML_TAG_RE = re.compile(
+    r"</?(?:div|p|li|ul|ol|td|th|tr|table|thead|tbody|h[1-6]|section|article|header|footer|aside|figcaption|figure|blockquote|br|hr)\b[^>]*>",
+    flags=re.I,
+)
+LATEX_MATH_DOLLAR_RE = re.compile(r"\$(?=[^$]*(?:[\\^_]|\\[a-zA-Z]+))[^$]{1,80}\$")
+SKIP_JSON_KEYS = {
+    "id", "asset_id", "layout", "type", "part", "section",
+    "opener_style", "target_pages", "toc_group", "theme", "color", "variant",
+}
+
+
+def _norm_currency(expr: str) -> str:
+    s = re.sub(r"[ \t\u00a0\u202f]+", " ", expr).strip()
+    # Normaliser espace optionnelle avant '$' lorsqu'il suit G/M/k (ex. '2,4 G$' vs '2,4 G $')
+    s = re.sub(r"([GMk])\s+\$", r"\1$", s)
+    return s
+
+
+def check_dollar_integrity(version_dir: Path, html_path: Path) -> dict[str, Any]:
+    """
+    Contrôle v2 (a) : vérifie qu'aucun signe monétaire '$' présent dans
+    `content/part*.json` n'a disparu lors du rendu dans `magazine.html`.
+    """
+    content_dir = version_dir / "content"
+    json_files = sorted(content_dir.glob("part*.json")) if content_dir.exists() else []
+    if not json_files or not html_path.exists():
+        return {
+            "checked": False,
+            "reason": "content/part*.json ou magazine.html absent",
+            "json_files": [f.name for f in json_files],
+            "json_dollar_count": 0,
+            "html_dollar_count": 0,
+            "lost_dollar_count": 0,
+            "lost_expressions": [],
+            "passed": True,
+        }
+
+    json_exprs: Counter[str] = Counter()
+    json_raw_dollar_total = 0
+
+    def walk(obj: Any) -> None:
+        nonlocal json_raw_dollar_total
+        if isinstance(obj, str):
+            # Exclure d'éventuelles formules LaTeX légitimes contenant \, ^, _
+            clean = LATEX_MATH_DOLLAR_RE.sub("", obj)
+            clean = re.sub(r"\*+", "", clean)
+            json_raw_dollar_total += clean.count("$")
+            for m in CURRENCY_EXPR_RE.finditer(clean):
+                json_exprs[_norm_currency(m.group(0))] += 1
+        elif isinstance(obj, dict):
+            for k, v in obj.items():
+                if k in SKIP_JSON_KEYS:
+                    continue
+                walk(v)
+        elif isinstance(obj, list):
+            for item in obj:
+                walk(item)
+
+    for jf in json_files:
+        try:
+            data = json.loads(jf.read_text(encoding="utf-8"))
+            walk(data)
+        except Exception:
+            continue
+
+    html_raw = html_path.read_text(encoding="utf-8")
+    # Supprimer blocs non visibles / SVG / nav
+    html_clean = re.sub(r"<(style|script|svg|nav)\b[^>]*>.*?</\1>", "\n", html_raw, flags=re.S | re.I)
+    # Retirer les balises inline sans insérer d'espace pour préserver « 9,2 G$ » même si balisé
+    html_clean = re.sub(r"</?(?:strong|em|b|i|span|code|a|mark|small|sup|sub|u)\b[^>]*>", "", html_clean, flags=re.I)
+    # Séparer les frontières de blocs par '\n' afin de ne jamais fusionner deux nombres adjacents (ex. '2026</div><div>157 G$')
+    html_clean = BLOCK_HTML_TAG_RE.sub("\n", html_clean)
+    html_text = html_lib.unescape(re.sub(r"<[^>]+>", " ", html_clean))
+    html_text_norm = re.sub(r"[ \t\u00a0\u202f]+", " ", html_text)
+
+    html_raw_dollar_total = html_text_norm.count("$")
+    html_exprs: Counter[str] = Counter()
+    for m in CURRENCY_EXPR_RE.finditer(html_text_norm):
+        html_exprs[_norm_currency(m.group(0))] += 1
+
+    lost_expressions: list[dict[str, Any]] = []
+    lost_from_exprs = 0
+    for expr, jcnt in sorted(json_exprs.items()):
+        hcnt = html_exprs.get(expr, 0)
+        if hcnt < jcnt:
+            delta = jcnt - hcnt
+            lost_from_exprs += delta
+            lost_expressions.append({
+                "expression": expr,
+                "json_count": jcnt,
+                "html_count": hcnt,
+                "missing_delta": delta,
+            })
+
+    lost_total = max(lost_from_exprs, max(0, json_raw_dollar_total - html_raw_dollar_total))
+    return {
+        "checked": True,
+        "json_files": [f.name for f in json_files],
+        "json_dollar_count": json_raw_dollar_total,
+        "html_dollar_count": html_raw_dollar_total,
+        "lost_dollar_count": lost_total,
+        "lost_expressions": lost_expressions,
+        "passed": lost_total == 0,
+    }
+
+
+def check_dom_occupancy(version_dir: Path, threshold_pct: float = 78.0) -> dict[str, Any]:
+    """
+    Contrôle v2 (d) : vérifie l'occupation DOM minimale par page intérieure
+    (< 78 % signalé) si `layout_check.json` est présent dans `version_dir`.
+    """
+    lc_path = version_dir / "layout_check.json"
+    if not lc_path.exists():
+        return {
+            "layout_check_present": False,
+            "threshold_pct": threshold_pct,
+            "interior_pages_checked": 0,
+            "min_interior_occupancy_pct": None,
+            "avg_interior_occupancy_pct": None,
+            "underfilled_pages_count": 0,
+            "critically_underfilled_lt_65_count": 0,
+            "underfilled_pages": [],
+            "passed": True,
+        }
+
+    try:
+        lc = json.loads(lc_path.read_text(encoding="utf-8"))
+        pages = lc.get("dom_audit", {}).get("pages", [])
+    except Exception as exc:
+        return {
+            "layout_check_present": True,
+            "error": str(exc),
+            "threshold_pct": threshold_pct,
+            "interior_pages_checked": 0,
+            "underfilled_pages_count": 0,
+            "critically_underfilled_lt_65_count": 0,
+            "underfilled_pages": [],
+            "passed": False,
+        }
+
+    interior_occ: list[float] = []
+    underfilled: list[dict[str, Any]] = []
+    crit_under_65 = 0
+
+    for pg in pages:
+        pnum = int(pg.get("page", 0))
+        ptype = str(pg.get("page_type", "")).lower()
+        aid = str(pg.get("article_id", "")).lower()
+        if pnum == 1 or ptype in ("cover", "back_cover") or aid in ("cover", "back_cover"):
+            continue
+        occ_raw = pg.get("occupancy")
+        if occ_raw is None:
+            avail = float(pg.get("avail_h", 0) or 0)
+            used = float(pg.get("used_h", 0) or 0)
+            occ_pct = round((used / avail) * 100.0, 1) if avail > 0 else 0.0
+        else:
+            occ_f = float(occ_raw)
+            occ_pct = round(occ_f * 100.0, 1) if occ_f <= 1.05 else round(occ_f, 1)
+
+        interior_occ.append(occ_pct)
+        if occ_pct < threshold_pct:
+            if occ_pct < 65.0:
+                crit_under_65 += 1
+            underfilled.append({
+                "page": pnum,
+                "article_id": pg.get("article_id", ""),
+                "page_type": pg.get("page_type", ""),
+                "occupancy_pct": occ_pct,
+                "used_h": pg.get("used_h"),
+                "avail_h": pg.get("avail_h"),
+            })
+
+    return {
+        "layout_check_present": True,
+        "threshold_pct": threshold_pct,
+        "interior_pages_checked": len(interior_occ),
+        "min_interior_occupancy_pct": min(interior_occ) if interior_occ else None,
+        "avg_interior_occupancy_pct": round(sum(interior_occ) / len(interior_occ), 1) if interior_occ else None,
+        "underfilled_pages_count": len(underfilled),
+        "critically_underfilled_lt_65_count": crit_under_65,
+        "underfilled_pages": underfilled,
+        "passed": len(underfilled) == 0,
+    }
+
+
+# ---------------------------------------------------------------------------
 # 4. Calcul des sous-scores automatisés (conformément à METRICS.md)
 # ---------------------------------------------------------------------------
 
@@ -932,7 +1284,11 @@ def _score_format_variety(distinct_types: int) -> float:
     return 0.20
 
 
-def compute_scores(html_data: dict[str, Any], pdf_data: dict[str, Any]) -> dict[str, Any]:
+def compute_scores(
+    html_data: dict[str, Any],
+    pdf_data: dict[str, Any],
+    v2_checks: dict[str, Any] | None = None,
+) -> dict[str, Any]:
     page_count = pdf_data.get("page_count_pdf") or html_data.get("page_count_html") or 0
     anchors = html_data.get("anchors", {})
     total_anchors = anchors.get("total_anchors", 0)
@@ -940,6 +1296,7 @@ def compute_scores(html_data: dict[str, Any], pdf_data: dict[str, Any]) -> dict[
 
     read = html_data.get("readability", {})
     np_data = html_data.get("narrative_paragraphs", {})
+    v2 = v2_checks or {}
 
     # Axe 1 — Lisibilité (automatisé = 3,0 / 3,5 pts ; 0,5 pt acronymes = revue éditoriale)
     s_11 = _score_sentence_length(read.get("avg_sentence_words", 0.0), read.get("pct_sentences_gt_30_words", 0.0))
@@ -965,6 +1322,15 @@ def compute_scores(html_data: dict[str, Any], pdf_data: dict[str, Any]) -> dict[
     pdf_pages = pdf_data.get("page_count_pdf", 0)
     page_sync_ok = (html_pages == 0 or pdf_pages == 0 or html_pages == pdf_pages)
 
+    dollar_chk = v2.get("dollar_integrity", {})
+    toc_chk = v2.get("sommaire_truncation", html_data.get("sommaire_truncation", {}))
+    dom_chk = v2.get("dom_occupancy", {})
+
+    dollar_failed = bool(dollar_chk.get("checked") and not dollar_chk.get("passed", True))
+    toc_failed = bool(toc_chk.get("sommaire_found") and not toc_chk.get("passed", True))
+    dom_under = int(dom_chk.get("underfilled_pages_count", 0) or 0)
+    dom_crit_65 = int(dom_chk.get("critically_underfilled_lt_65_count", 0) or 0)
+
     s_34 = 0.80
     if not assets_ok:
         s_34 -= 0.40
@@ -976,6 +1342,14 @@ def compute_scores(html_data: dict[str, Any], pdf_data: dict[str, Any]) -> dict[
         s_34 -= 0.10
     if not page_sync_ok:
         s_34 -= 0.15
+    if dollar_failed:
+        s_34 -= 0.35
+    if toc_failed:
+        s_34 -= 0.15
+    if dom_crit_65 > 0:
+        s_34 -= 0.20
+    elif dom_under > 0:
+        s_34 -= 0.10
     s_34 = round(max(0.0, s_34), 2)
 
     # Drapeaux de plafonnement automatisés (règle <= 8,0/10)
@@ -988,6 +1362,18 @@ def compute_scores(html_data: dict[str, Any], pdf_data: dict[str, Any]) -> dict[
         cap_triggers.append(f"{sparse_cnt} page(s) quasi vide(s) (< 40 mots hors couverture/visuel plein)")
     if not page_sync_ok:
         cap_triggers.append(f"Désynchronisation nb pages HTML ({html_pages}) vs PDF ({pdf_pages})")
+    if dollar_failed:
+        cap_triggers.append(
+            f"Intégrité des signes '$' compromise : {dollar_chk.get('lost_dollar_count', 0)} signe(s) perdu(s) entre content/*.json et magazine.html"
+        )
+    if toc_failed:
+        cap_triggers.append(
+            f"Sommaire tronqué : {toc_chk.get('truncated_entries_count', 0)} résumé(s) terminé(s) par '...' / '…'"
+        )
+    if dom_crit_65 > 0:
+        cap_triggers.append(
+            f"{dom_crit_65} page(s) intérieure(s) à moitié vide(s) (< 65 % d'occupation DOM)"
+        )
 
     # Note automatisée projetée sur 10 (en supposant plein score sur la portion manuelle à vérifier)
     auto_measured_max = 3.0 + 1.8 + 0.8  # 5,6 pts automatisés
@@ -1135,9 +1521,74 @@ def render_markdown_report(report: dict[str, Any]) -> str:
             lines.append(f"- Brisé : `{b['src']}` ({b['error']})")
         lines.append("")
 
+    # Section 4 — Contrôles qualité v2 (intégrité $, Sommaire, acronymes nus, occupation DOM)
+    v2 = report.get("v2_checks", {})
+    if v2:
+        dol = v2.get("dollar_integrity", {})
+        toc = v2.get("sommaire_truncation", {})
+        acr = v2.get("bare_acronyms", {})
+        dom = v2.get("dom_occupancy", {})
+
+        dol_val = (
+            f"{dol.get('lost_dollar_count', 0)} perdu(s) ({dol.get('json_dollar_count', 0)} JSON → {dol.get('html_dollar_count', 0)} HTML)"
+            if dol.get("checked")
+            else "Non vérifié (pas de `content/part*.json`)"
+        )
+        toc_val = (
+            f"{toc.get('truncated_entries_count', 0)} / {toc.get('entries_checked', 0)} entrée(s) tronquée(s)"
+            if toc.get("sommaire_found")
+            else "Sommaire non détecté"
+        )
+        acr_val = (
+            f"{acr.get('flagged_paragraphs_count', 0)} paragraphe(s) > {acr.get('threshold_per_paragraph', 5)} sigles nus "
+            f"(max {acr.get('max_bare_acronyms_in_paragraph', 0)} ; {acr.get('total_bare_acronyms_distinct', 0)} distincts)"
+        )
+        dom_val = (
+            f"{dom.get('underfilled_pages_count', 0)} page(s) < {dom.get('threshold_pct', 78.0):.0f} % "
+            f"(min {dom.get('min_interior_occupancy_pct')} %, moy. {dom.get('avg_interior_occupancy_pct')} %)"
+            if dom.get("layout_check_present")
+            else "Non vérifié (`layout_check.json` absent)"
+        )
+
+        lines.extend([
+            "## 4. Contrôles qualité automatisés (`v2`)",
+            "",
+            "| Contrôle `v2` | Mesure | Cible | Statut |",
+            "| --- | :---: | :---: | :---: |",
+            f"| (a) Intégrité des signes `$` (JSON → HTML) | {dol_val} | 0 `$` perdu | {badge(dol.get('passed', True))} |",
+            f"| (b) Troncature `...` / `…` au Sommaire | {toc_val} | 0 troncature | {badge(toc.get('passed', True))} |",
+            f"| (c) Densité d'acronymes nus par paragraphe narratif | {acr_val} | 0 paragraphe > 5 nus | {badge(acr.get('passed', True))} |",
+            f"| (d) Occupation DOM minimale (pages intérieures) | {dom_val} | 0 page < 78 % | {badge(dom.get('passed', True))} |",
+            "",
+        ])
+
+        if dol.get("lost_expressions"):
+            lines.append("**Expressions monétaires `$` perdues ou sous-représentées dans `magazine.html` :**")
+            for le in dol["lost_expressions"]:
+                lines.append(f"- `{le['expression']}` : {le['json_count']} dans JSON vs {le['html_count']} dans HTML (Δ −{le['missing_delta']})")
+            lines.append("")
+
+        if toc.get("truncated_entries"):
+            lines.append("**Entrées tronquées détectées au Sommaire :**")
+            for te in toc["truncated_entries"][:15]:
+                lines.append(f"- « {te} »")
+            lines.append("")
+
+        if acr.get("flagged_paragraphs"):
+            lines.append("**Paragraphes narratifs dépassant 5 sigles nus :**")
+            for fp in acr["flagged_paragraphs"][:15]:
+                lines.append(f"- Page {fp['page']:02d} ({fp['count']} sigles nus : `{', '.join(fp['acronyms'])}`) — « {fp['preview']}… »")
+            lines.append("")
+
+        if dom.get("underfilled_pages"):
+            lines.append("**Pages intérieures sous le seuil d'occupation DOM de 78 % (`layout_check.json`) :**")
+            for up in dom["underfilled_pages"]:
+                lines.append(f"- Page {up['page']:02d} (`{up['article_id']}`) : **{up['occupancy_pct']} %** ({up.get('used_h')}/{up.get('avail_h')} px)")
+            lines.append("")
+
     if pdf_d.get("pages"):
         lines.extend([
-            "## 4. Distribution page par page (PDF)",
+            "## 5. Distribution page par page (PDF)",
             "",
             "| Page | Mots | Images | Dessins | Blanc tournant est. | Remarque |",
             "| :---: | :---: | :---: | :---: | :---: | --- |",
@@ -1174,12 +1625,16 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("version_dir", help="Dossier de version contenant magazine.html et magazine.pdf (ex. magazine/v1)")
     ap.add_argument("--html", default=None, help="Chemin optionnel vers magazine.html")
     ap.add_argument("--pdf", default=None, help="Chemin optionnel vers magazine.pdf")
+    ap.add_argument("--out-dir", default=None, help="Dossier de sortie optionnel pour metrics.json/md (défaut: version_dir)")
     args = ap.parse_args(argv)
 
     vdir = Path(args.version_dir).resolve()
     if not vdir.exists():
         print(f"Erreur : dossier introuvable : {vdir}", file=sys.stderr)
         return 2
+
+    out_dir = Path(args.out_dir).resolve() if args.out_dir else vdir
+    out_dir.mkdir(parents=True, exist_ok=True)
 
     html_path = Path(args.html).resolve() if args.html else vdir / "magazine.html"
     pdf_path = Path(args.pdf).resolve() if args.pdf else vdir / "magazine.pdf"
@@ -1189,7 +1644,17 @@ def main(argv: list[str] | None = None) -> int:
         html_data = analyze_html(html_path)
     else:
         warnings.append(f"Fichier HTML introuvable : {html_path}")
-        html_data = {"html_exists": False, "page_count_html": 0, "total_words_html": 0, "narrative_paragraphs": {}, "readability": {}, "anchors": {}, "assets": {"all_valid": False}}
+        html_data = {
+            "html_exists": False,
+            "page_count_html": 0,
+            "total_words_html": 0,
+            "narrative_paragraphs": {},
+            "readability": {},
+            "bare_acronyms": {"threshold_per_paragraph": 5, "paragraphs_analyzed": 0, "flagged_paragraphs_count": 0, "flagged_paragraphs": [], "passed": True},
+            "sommaire_truncation": {"sommaire_found": False, "entries_checked": 0, "truncated_entries_count": 0, "truncated_entries": [], "passed": True},
+            "anchors": {},
+            "assets": {"all_valid": False},
+        }
 
     if pdf_path.exists():
         pdf_data = analyze_pdf(pdf_path)
@@ -1197,17 +1662,40 @@ def main(argv: list[str] | None = None) -> int:
         warnings.append(f"Fichier PDF introuvable : {pdf_path}")
         pdf_data = {"pdf_exists": False, "page_count_pdf": 0, "total_words_pdf": 0, "sparse_pages_count": 0, "overflow_pages_count": 0, "non_letter_pages": [], "pages": []}
 
-    scores = compute_scores(html_data, pdf_data)
+    # Contrôles automatisés v2
+    dollar_check = check_dollar_integrity(vdir, html_path)
+    dom_occ_check = check_dom_occupancy(vdir, threshold_pct=78.0)
+    sommaire_check = html_data.get("sommaire_truncation", {"sommaire_found": False, "truncated_entries_count": 0, "passed": True})
+    bare_acronyms_check = html_data.get("bare_acronyms", {"flagged_paragraphs_count": 0, "passed": True})
+
+    if dollar_check.get("checked") and not dollar_check.get("passed"):
+        warnings.append(f"Signes '$' perdus entre content/part*.json et magazine.html : {dollar_check['lost_dollar_count']}")
+    if sommaire_check.get("sommaire_found") and not sommaire_check.get("passed"):
+        warnings.append(f"Troncatures détectées au Sommaire : {sommaire_check['truncated_entries_count']} entrée(s)")
+    if not bare_acronyms_check.get("passed", True):
+        warnings.append(f"Densité d'acronymes nus (> 5/paragraphe) : {bare_acronyms_check['flagged_paragraphs_count']} paragraphe(s) signalé(s)")
+    if dom_occ_check.get("layout_check_present") and not dom_occ_check.get("passed", True):
+        warnings.append(f"Occupation DOM intérieure < 78 % : {dom_occ_check['underfilled_pages_count']} page(s) signalée(s)")
+
+    v2_checks = {
+        "dollar_integrity": dollar_check,
+        "sommaire_truncation": sommaire_check,
+        "bare_acronyms": bare_acronyms_check,
+        "dom_occupancy": dom_occ_check,
+    }
+
+    scores = compute_scores(html_data, pdf_data, v2_checks=v2_checks)
     report = {
         "version_dir": str(vdir),
         "warnings": warnings,
         "scores": scores,
+        "v2_checks": v2_checks,
         "html": html_data,
         "pdf": pdf_data,
     }
 
-    out_json = vdir / "metrics.json"
-    out_md = vdir / "metrics.md"
+    out_json = out_dir / "metrics.json"
+    out_md = out_dir / "metrics.md"
     out_json.write_text(json.dumps(report, ensure_ascii=False, indent=2), encoding="utf-8")
     out_md.write_text(render_markdown_report(report), encoding="utf-8")
 
@@ -1219,6 +1707,12 @@ def main(argv: list[str] | None = None) -> int:
     print(f"Lisibilité : {read.get('avg_sentence_words', 0)} mots/phrase | Kandel-Moles = {read.get('kandel_moles_score', 0)} | Moy. paragraphe = {np_d.get('avg_words', 0)} mots | Murs >180m = {len(np_d.get('uninterrupted_text_walls_gt_180', []))}")
     print(f"Ancrages : {html_data.get('anchors', {}).get('total_anchors', 0)} total ({scores['anchors_per_page']}/page) | Actifs valides : {html_data.get('assets', {}).get('all_valid', False)}")
     print(f"PDF : sparse={pdf_data.get('sparse_pages_count', 0)} | overflow={pdf_data.get('overflow_pages_count', 0)} | blanc tournant={pdf_data.get('avg_interior_open_whitespace_pct', 0)} %")
+    print(
+        f"Contrôles v2 : $_perdus={dollar_check.get('lost_dollar_count', 0)} | "
+        f"toc_tronques={sommaire_check.get('truncated_entries_count', 0)} | "
+        f"paras_>5_sigles={bare_acronyms_check.get('flagged_paragraphs_count', 0)} | "
+        f"dom_<78%={dom_occ_check.get('underfilled_pages_count', 0)}"
+    )
     print(f"Indice automatisé : {scores['automated_index_on_10']}/10 (après plafonds : {scores['automated_index_after_caps_on_10']}/10) | Cap={scores['cap_triggered']}")
     print(f"Écrit : {out_json} et {out_md}")
     return 0

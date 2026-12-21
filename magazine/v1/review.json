@@ -1,0 +1,124 @@
+{
+  "version": "v1",
+  "overall_score": 7.85,
+  "passed_threshold_9": false,
+  "caps_triggered": [
+    "cap_1_visual_or_render_defect: P18 lost both '$' symbols via build_magazine.py L70 regex ('9,2 milliards CAD (>2,4 G en 2025)'), plus mechanical mid-phrase truncation on all 11 TOC blurbs on P03",
+    "cap_2_factual_or_epistemic_defect: P19 omits 'GWP' ('Duck Creek rachète Send (>26 G$, 7 juill.)'), distorting handled gross written premiums into an apparent >$26B acquisition price; P21 sidebar titled 'Quatre verrous déjà actifs' has only 3 bullets and labels May 1, 2027 rules (BSIF E-23, AMF IA) as already active in Dec 2026"
+  ],
+  "axis_scores": {
+    "lisibilite": {
+      "score": 8.86,
+      "weight": 0.35,
+      "points": 3.1,
+      "max_points": 3.5,
+      "auto_part": 3.0,
+      "qualitative_part": 0.1
+    },
+    "retention": {
+      "score": 7.43,
+      "weight": 0.35,
+      "points": 2.6,
+      "max_points": 3.5,
+      "auto_part": 1.8,
+      "qualitative_part": 0.8
+    },
+    "style_visuel": {
+      "score": 7.17,
+      "weight": 0.3,
+      "points": 2.15,
+      "max_points": 3.0,
+      "auto_part": 0.8,
+      "qualitative_part": 1.35
+    }
+  },
+  "top_strengths": [
+    "Direction artistique unifiée et crédible en kiosque : palette ivoire/marine/sarcelle/cuivre/or cohérente et hiérarchie typographique Playfair Display + Inter + JetBrains Mono soignée (P01, P08, P15, P24, P27, P29).",
+    "Six illustrations éditoriales PNG sur mesure cohérentes, propres et totalement exemptes de texte généré parasite (P01, P06, P10, P13, P18, P25).",
+    "Huit infographies vectorielles SVG exactes, lisibles et sans aucun chevauchement de libellés (FIG. 1 à FIG. 8), avec une exactitude mathématique et factuelle irréprochable.",
+    "Discipline probatoire solide face aux 8 pièges de l'Annexe D (0/8 erreur réintroduite : UBS sans TRIO, Travelers sans 24/7/CAT, TELUS 25 professions, FHIR R4 pour CDex/PDex, Geneva Assoc. exact, namespaces OTel valides, exactement 9 assureurs IARD, distinction Canoe Intelligence vs Canoe Financial) et couverture complète des 9 chapitres sources.",
+    "Bonnes scènes d'ouverture concrètes en Partie II (RTR à 2 h 14 sur P10, bureau montréalais à 9 h sur P13, pharmacie vs télécopieur médical sur P16, orage de grêle sur P18) et zéro débordement ni image brisée."
+  ],
+  "blocking_defects": [
+    {
+      "severity": "high",
+      "pages": ["P18"],
+      "owner": "layout-engineer",
+      "issue": "La regex LaTeX générique de build_magazine.py ligne 70 (r\"\\$([^$]{1,24})\\$\") supprime les deux signes '$' sur P18, affichant '9,2 milliards CAD (>2,4 G en 2025)' au lieu de '9,2 milliards $ CAD (>2,4 G$ en 2025)'.",
+      "fix": "Restreindre la regex LaTeX aux seules expressions mathématiques explicites (contenant \\, ^, _ ou symbole grec) et ajouter un contrôle automatisé vérifiant la préservation intégrale des '$' entre JSON et HTML."
+    },
+    {
+      "severity": "high",
+      "pages": ["P09", "P14", "P17", "P11", "P12", "P20"],
+      "owner": "layout-engineer",
+      "issue": "Trois pages intérieures sont visuellement à moitié vides (P14 à 51,3 % d'occupation / 70,1 % de blanc, P09 à 52,4 %, P17 à 56,9 %) et plusieurs autres ont un tiers inférieur blanc (blanc tournant moyen 44,5 % vs cible 25–35 %).",
+      "fix": "Repaginer Ch. 2 (P06–P09), Patrimoine (P13–P15), Assurance de personnes (P16–P17, en ajoutant la boîte À retenir manquante) et Banque (P10–P12) afin que chaque page intérieure atteigne ≥ 78 % d'occupation DOM et un blanc tournant moyen entre 26 % et 36 %."
+    },
+    {
+      "severity": "high",
+      "pages": ["P19"],
+      "owner": "editor-sectors",
+      "issue": "Déformation factuelle par omission d'unité : 'Duck Creek rachète Send (>26 G$, 7 juill.)' omet 'GWP' (primes brutes souscrites), laissant croire à un prix d'acquisition supérieur à 26 milliards $.",
+      "fix": "Reformuler explicitement en 'Duck Creek rachète Send (7 juill., moteur soutenant > 26 G$ de primes brutes souscrites)'."
+    },
+    {
+      "severity": "high",
+      "pages": ["P09", "P11", "P12", "P16", "P19", "P22", "P24", "P28"],
+      "owner": "editor-tech, editor-sectors, editor-strategy",
+      "issue": "Soupe d'acronymes récurrente non décodée (~207 sigles distincts pour seulement 18 entrées de glossaire), particulièrement opaque sur P09 (SPIFFE/WIMSE/DID/RFC/CapProof/CDC/eBPF/LotAGuard/NovaFabric), P16 (NGDS/LDEx/APS/CPhAPCS/CDAnet/ITRANS), P19 (UWOS en intertitre non défini) et P22 (28 sigles/anglicismes non traduits en 2 paragraphes + 1 encadré).",
+      "fix": "Traduire ou expliciter chaque sigle clé en français dès sa première occurrence, limiter à ≤ 4 sigles techniques par paragraphe narratif, remplacer 'UWOS' nu dans l'intertitre P19 et élargir le glossaire P28 à 24 entrées."
+    },
+    {
+      "severity": "high",
+      "pages": ["P04", "P05", "P25", "P26"],
+      "owner": "editor-tech, editor-strategy",
+      "issue": "Doublons éditoriaux majeurs : le tableau L0–L5 de P05 répète FIG. 1 (P04), et FIG. 8 (P26 haut) répète la frise 3 Horizons de P25 puis est immédiatement répétée par les 3 cartes Scénarios sur la même page P26.",
+      "fix": "Remplacer le tableau redondant de P05 par un angle neuf (ex. 5 cas de bascule L2→L3 et garde-fous), et transformer les 3 cartes du bas de P26 en implications exécutives concrètes (budget/RH/IT par scénario) sans paraphraser FIG. 8."
+    },
+    {
+      "severity": "medium",
+      "pages": ["P21", "P23", "P15"],
+      "owner": "editor-strategy, editor-sectors",
+      "issue": "Contradiction temporelle et interne sur P21 ('Quatre verrous déjà actifs' ne comporte que 3 puces et inclut BSIF E-23 / AMF IA en vigueur seulement le 1er mai 2027) ; raccourci trompeur sur P23 ('−10 à −90 % refonte core' sans 'selon les étapes', alors que la baisse nette par police est −30 à −40 %) ; '3,2 G d'interactions' incorrect en français sur P15.",
+      "fix": "Corriger l'encadré P21 ('Trois verrous canadiens : déjà actifs et cap 1er mai 2027' ou 4 puces distinctes), préciser '−10 à −90 % d'effort selon les étapes (−30 à −40 % de coût par police après sortie mainframe)' sur P23 et écrire '3,2 milliards d'interactions' sur P15."
+    },
+    {
+      "severity": "medium",
+      "pages": ["P03"],
+      "owner": "layout-engineer, editor-tech, editor-sectors, editor-strategy",
+      "issue": "Toutes les 11 accroches du Sommaire sont coupées mécaniquement en milieu de phrase ('...sur des...', '...exact que...', '...un retour...'), et part1_tech.json indique encore '28 pages' dans verified_tag.",
+      "fix": "Ajouter un champ toc_blurb rédigé sur mesure (≤ 95 caractères, phrase complète sans '...') pour chaque article et harmoniser verified_tag à '29 pages'."
+    },
+    {
+      "severity": "medium",
+      "pages": ["P04", "P05", "P11", "P20", "P26"],
+      "owner": "layout-engineer",
+      "issue": "Cinq pages retombent en paragraphe narratif pleine largeur sur 1 seule colonne (~105 car./ligne), cassant le rythme magazine au profit d'une allure document Word.",
+      "fix": "Maintenir toute prose narrative dans la grille 2 colonnes (ou en tandem colonne texte + encadré/exergue), jamais en pleine largeur 1 colonne."
+    },
+    {
+      "severity": "medium",
+      "pages": ["P10", "P13", "P18", "P01"],
+      "owner": "art-director",
+      "issue": "Clonage mécanique des trois ouvertures sectorielles (P10/P13/P18 : même pile verticale et même quart inférieur vide) ; sur P01, quart supérieur gauche vide et contraste perfectible entre le titre blanc et les arêtes claires de l'arche.",
+      "fix": "Concevoir 3 gabarits d'ouverture distincts en Partie II (large, asymétrique, éditorial compact) et ajuster le cadrage/scrim de la couverture P01."
+    },
+    {
+      "severity": "medium",
+      "pages": ["P02", "P07", "P08", "P09", "P10", "P12", "P16", "P18", "P21", "P27", "P28"],
+      "owner": "layout-engineer, art-director, editor-sectors",
+      "issue": "Micro-défauts typographiques et finition : espacement excessif des lettrines (I/U/P), pilules grises de code inline dans la prose (P07/P28), césures/orphelins (MCP-/38, L3–/L4, 1–/4, '1' sur P10, '2026)' sur P16/P18), espaces manquants après '>'/'<' en Partie II et avant '%' sur l'axe Y de FIG. 3, pastille beige/or non documentée dans la légende P02.",
+      "fix": "Resserrer les lettrines en CSS, styler les variables mathématiques en italique sans fond gris, appliquer nowrap sur plages/sigles/dates, harmoniser les espaces français canadien (> 9, 100 %) et aligner la légende P02 sur les trois pastilles."
+    }
+  ],
+  "factual_audit": {
+    "checked_claims": 42,
+    "errors_found": [
+      "P19: 'Duck Creek rachète Send (>26 G$, 7 juill.)' omet 'GWP' (primes brutes souscrites sur la plateforme), déformant un volume de primes en prix d'acquisition apparent.",
+      "P18: '9,2 milliards CAD (>2,4 G en 2025)' perd ses deux signes '$' au rendu HTML/PDF à cause du bug regex de build_magazine.py ligne 70.",
+      "P21: l'encadré 'Quatre verrous déjà actifs' ne comporte que 3 puces et classe BSIF E-23 et AMF IA comme 'déjà actifs' fin 2026 alors qu'ils prennent effet le 1er mai 2027.",
+      "P23: '−10 à −90 % refonte core' omet la précision 'selon les étapes' (le gain net de coût par police après sortie mainframe est de −30 % à −40 %)."
+    ],
+    "audit_traps_found": []
+  }
+}

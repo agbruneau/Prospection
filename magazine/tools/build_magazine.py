@@ -1,12 +1,17 @@
 #!/usr/bin/env python3
 """
-HORIZON AGENTIQUE — Editorial Magazine Builder (HTML + CSS)
-Deterministic, kiosk-grade US Letter magazine generator with two-pass Chrome
-headless measurement, zero-overflow auto-repair, and automatic TOC page sync.
+HORIZON AGENTIQUE — Editorial Magazine Builder (HTML + CSS) — v2 Engine
+Deterministic, kiosk-grade US Letter magazine generator with:
+  - Two-pass Chrome headless exact-height measurement & zero-overflow auto-repair
+  - Dynamic Programming balanced pagination (eliminating half-empty trailing pages)
+  - 3 distinct dossier opener templates (hero-full, split-asymmetric, editorial-banner)
+  - Zero full-width 1-column narrative prose (balanced 2-column / split rail everywhere)
+  - Safe currency-preserving inline Markdown formatter + nowrap orphan/range guards
+  - Automatic Sommaire page synchronization using complete toc_blurb entries
 
 Usage:
-    python magazine/tools/build_magazine.py magazine/v1
-    python magazine/tools/build_magazine.py magazine/v1 --no-chrome
+    python magazine/tools/build_magazine.py magazine/v2
+    python magazine/tools/build_magazine.py magazine/v2 --no-chrome
 """
 
 from __future__ import annotations
@@ -21,24 +26,24 @@ import os
 import re
 import subprocess
 import sys
-import tempfile
 import threading
 from dataclasses import dataclass, field
 from pathlib import Path
-from typing import Any
+from typing import Any, Callable
 
 CHROME_PATH = r"C:\Program Files\Google\Chrome\Application\chrome.exe"
 
 # Exact US Letter at 96 DPI: 8.5in x 11in = 816px x 1056px
 PAGE_W = 816
 PAGE_H = 1056
-BODY_W = 720        # 816 - 2*48px inline padding (per style_guide.md)
-BODY_AVAIL_H = 928  # 1056 - top/bottom padding - header - footer
-BODY_BUDGET_H = 898 # Safe packing target leaving breathing room
+BODY_W = 732        # 816 - 2*42px inline padding
+COL_W = 354         # (732 - 24px gap) / 2
+BODY_AVAIL_H = 930  # 1056 - top/bottom padding - running header - running footer
+BODY_BUDGET_H = 908 # Safe packing ceiling inside 930px frame
 
 
 # ---------------------------------------------------------------------------
-# Text & Inline Formatting Helpers
+# Text & Inline Formatting Helpers (Zero-$ Loss, Clean Math, Nowrap Guards)
 # ---------------------------------------------------------------------------
 
 def esc(text: Any) -> str:
@@ -47,15 +52,81 @@ def esc(text: Any) -> str:
     return html.escape(str(text), quote=True)
 
 
+def _apply_to_text_nodes(html_str: str, fn: Callable[[str], str]) -> str:
+    """Apply a regex/string transform ONLY to text outside HTML tags."""
+    parts = re.split(r"(<[^>]+>)", html_str)
+    for i in range(0, len(parts), 2):
+        if parts[i]:
+            parts[i] = fn(parts[i])
+    return "".join(parts)
+
+
+_NOWRAP_PATTERNS: list[re.Pattern[str]] = [
+    # Autonomy / numeric ranges: L0–L5, L1–L2, L3–L4, (1–4), (5–8), (9–12), 2027–2031, 2001–2010
+    re.compile(r"\bL[0-5]\s*[–\-]\s*L?[0-5]\b"),
+    re.compile(r"\(\d+\s*[–\-]\s*\d+\)"),
+    re.compile(r"\b(?:19|20)\d{2}\s*[–\-]\s*(?:19|20)\d{2}\b"),
+    # Compound technical / regulatory codes: MCP-38, E-23, B-13, B-10, E-21, SR 26-2, 31-368, 11-348, C-27, C-36, 3LoD, T+1, 24/7
+    re.compile(r"\b(?:MCP-38|BSIF\s+E-23|E-23|B-13|B-10|E-21|SR\s+26-2|31-368|11-348|C-27|C-36|T\+[01]|24/7|3LoD|COBOL/DB2|COBOL/CICS)\b"),
+    # Short trailing pairs prone to orphans: jour 1, 1er mai 2027, 2 déc. 2027, 20 déc. 2026, (déc. 2026), (2025), (2026)
+    re.compile(r"\bjour\s+1\b", flags=re.IGNORECASE),
+    re.compile(r"\b(?:1er\s+mai\s+2027|2\s+déc\.\s+2027|11\s+oct\.\s+2027|20\s+déc\.\s+2026|9\s+nov\.\s+2026|20\s+nov\.\s+2026)\b"),
+    re.compile(r"\((?:déc\.|nov\.|oct\.|avr\.|juill\.|juin|mai|mars|févr\.|janv\.)\s+202[4-9]\)"),
+    re.compile(r"\(202[4-9]\)"),
+]
+
+
+def _protect_nowrap(text: str) -> str:
+    # Protect comparator + number (e.g. "> 4,77", "< 100", "≥ 5", ">26") from breaking between operator and digit
+    text = re.sub(r"(&gt;|&lt;|≥|≤|~)\s*(\d)", r"\1&nbsp;\2", text)
+    # Non-breaking space before French high punctuation & numeric units
+    text = text.replace(" :", "&nbsp;:").replace(" ;", "&nbsp;;")
+    text = text.replace(" !", "&nbsp;!").replace(" ?", "&nbsp;?")
+    text = text.replace("« ", "«&nbsp;").replace(" »", "&nbsp;»")
+    text = re.sub(
+        r"(\d)\s+(%|G\$|M\$|\$|CAD\b|US\b|ms\b|min\b|pts?\b|ans?\b|h\b|j\b|jours?\b|sem\.|mois\b)",
+        r"\1&nbsp;\2",
+        text,
+    )
+    # Apply nowrap spans on ranges/codes without nesting
+    def _wrap_matches(s: str) -> str:
+        for pat in _NOWRAP_PATTERNS:
+            s = _apply_to_text_nodes(s, lambda chunk: pat.sub(lambda m: f'<span class="nw">{m.group(0)}</span>', chunk))
+        return s
+
+    return _wrap_matches(text)
+
+
 def fmt_inline(text: Any) -> str:
-    """Safely escape HTML and render minimal inline Markdown (***bold-italic***, **bold**, *italic*, `code`)."""
+    """
+    Safely escape HTML and render editorial inline Markdown:
+      - ***bold italic***, **bold** (including nested *italic*), *italic*
+      - Inline math inside backticks (`p = 0,90`, `p^10`, `δ = 0,99`) -> clean italic math (no gray pill)
+      - Short role tokens (`sub`, `act`) -> clean italic (no gray pill)
+      - Technical identifiers (`gen_ai.agent.*`, `a2a.proto`) -> subtle monospace
+      - NEVER strips currency `$` signs!
+    """
     s = esc(text)
-    # Code spans first (protect their inner characters from italic/bold parsing)
+
+    # Stash backtick spans first so inner symbols are protected from bold/italic parsing
     code_stash: list[str] = []
+
     def _stash_code(m: re.Match[str]) -> str:
-        code_stash.append(f"<code>{m.group(1)}</code>")
+        inner = m.group(1).strip()
+        # Math expressions inside backticks (p = 0,90, p^10, δ = 0,99, k = 10) -> clean typographic italic
+        if re.match(r"^[pPkKrRnNδλ]\s*(?:[=<>≤≥≈]\s*[\d,.\-%]+|\^[A-Za-z0-9]+)$", inner):
+            formatted = re.sub(r"\^([A-Za-z0-9]+)", r"<sup>\1</sup>", inner)
+            code_stash.append(f'<span class="math-inline">{formatted}</span>')
+        elif inner in {"sub", "act"}:
+            code_stash.append(f'<em class="token-inline">{inner}</em>')
+        else:
+            code_stash.append(f'<code class="api-code">{inner}</code>')
         return f"\x00CODE{len(code_stash) - 1}\x00"
+
     s = re.sub(r"`([^`]+)`", _stash_code, s)
+
+    # Protect literal single-star dot-wildcards like gen_ai.agent.*, mcp.*, a2a.* (NEVER touch closing .**)
+    s = re.sub(r"([A-Za-z0-9_]\.)\*(?!\*)", "\\1\x00STAR\x00", s)
 
     # Bold+Italic (***text***) BEFORE bold and italic
     s = re.sub(r"\*\*\*(.+?)\*\*\*", r"<strong><em>\1</em></strong>", s)
@@ -63,19 +134,19 @@ def fmt_inline(text: Any) -> str:
     s = re.sub(r"\*\*(.+?)\*\*", r"<strong>\1</strong>", s)
     # Italic (*text*)
     s = re.sub(r"(?<!\*)\*([^*\n]+?)\*(?!\*)", r"<em>\1</em>", s)
-    # Clean inline math superscripts like $p^n$ or p^n
-    s = re.sub(r"\$([A-Za-z])\^([A-Za-z0-9]+)\$", r"<em>\1</em><sup>\2</sup>", s)
-    s = re.sub(r"\b([pP])\^([nNkK0-9]+)\b", r"<em>\1</em><sup>\2</sup>", s)
-    # Strip leftover stray LaTeX $ delimiters around short math like $95\%$
-    s = re.sub(r"\$([^$]{1,24})\$", lambda m: m.group(1).replace(r"\%", "%"), s)
-    # Restore code spans
+    # Restore protected dot-wildcards
+    s = s.replace("\x00STAR\x00", "*")
+
+    # Explicit LaTeX superscript math ONLY (e.g., $p^n$, $p^{10}$) — NEVER touch currency $!
+    s = re.sub(r"\$([A-Za-z])\^\{?([A-Za-z0-9]+)\}?(?!\d)\$", r'<span class="math-inline">\1<sup>\2</sup></span>', s)
+    s = re.sub(r"\b([pP])\^([nNkK0-9]+)\b", r'<span class="math-inline">\1<sup>\2</sup></span>', s)
+
+    # Apply French Canadian typographic spacing & nowrap orphan/range guards on text nodes ONLY
+    s = _apply_to_text_nodes(s, _protect_nowrap)
+
+    # Restore stashed code/math spans
     for idx, ch in enumerate(code_stash):
         s = s.replace(f"\x00CODE{idx}\x00", ch)
-    # French Canadian non-breaking spaces before high punctuation & numeric units
-    s = s.replace(" :", "&nbsp;:").replace(" ;", "&nbsp;;")
-    s = s.replace(" !", "&nbsp;!").replace(" ?", "&nbsp;?")
-    s = s.replace("« ", "«&nbsp;").replace(" »", "&nbsp;»")
-    s = re.sub(r"(\d)\s+(%|G\$|M\$|\$|ms\b|min\b|pts?\b|ans?\b|h\b|j\b|jours?\b)", r"\1&nbsp;\2", s)
     return s
 
 
@@ -91,7 +162,7 @@ def slugify(text: str) -> str:
 
 
 def resolve_asset_rel(version_dir: Path, asset_id: str | None) -> tuple[str | None, str]:
-    """Resolve an asset_id to a relative path from version_dir, plus asset kind ('png'|'svg'|'other')."""
+    """Resolve an asset_id to a relative path from version_dir, plus asset kind ('img'|'svg'|'other')."""
     if not asset_id:
         return None, "none"
     raw = str(asset_id).strip().replace("\\", "/")
@@ -116,7 +187,6 @@ def resolve_asset_rel(version_dir: Path, asset_id: str | None) -> tuple[str | No
             if (v1_dir / rel).is_file():
                 return f"../v1/{rel}", kind
 
-    # Default expected path even if asset not yet generated
     default_sub = "assets/charts" if ext == ".svg" else "assets/illustrations"
     return f"{default_sub}/{fname}", kind
 
@@ -127,7 +197,7 @@ def classify_verified_tag(tag: str | None) -> str:
         return "verified"
     low = tag.lower()
     has_v = any(k in low for k in ("vérifi", "verifi", "20 déc", "2026", "état de l'art"))
-    has_p = any(k in low for k in ("prospect", "2027", "2031", "scénario", "horizon"))
+    has_p = any(k in low for k in ("prospect", "2027", "2031", "scénario", "horizon", "cible"))
     if has_v and has_p:
         return "mixed"
     if has_p:
@@ -173,10 +243,13 @@ def render_prose_item(block: dict[str, Any]) -> str:
     btype = block.get("type", "paragraph")
     text = block.get("text") or block.get("body") or ""
     if btype == "lead_paragraph":
-        return f'<p class="lead-paragraph" data-block-type="lead_paragraph">{fmt_inline(text)}</p>'
+        # Add narrow-letter drop-cap class for crisp kerning on I, U, P, À, É, L
+        first_ch = str(text).lstrip()[:1].upper()
+        narrow_cls = " lead-paragraph--narrow-cap" if first_ch in {"I", "Î", "J", "L", "U", "P"} else ""
+        return f'<p class="lead-paragraph{narrow_cls}" data-block-type="lead_paragraph">{fmt_inline(text)}</p>'
     if btype == "subhead":
         return f'<h2 class="article-subhead" data-block-type="subhead">{fmt_inline(text)}</h2>'
-    if btype == "bullet_list" or btype == "list":
+    if btype in {"bullet_list", "list"}:
         items = normalize_list_items(block, ("items", "bullets", "points"))
         lis = "".join(f"<li>{fmt_inline(it)}</li>" for it in items)
         title = block.get("title")
@@ -203,7 +276,7 @@ def render_stat_strip(block: dict[str, Any]) -> str:
     items = normalize_list_items(block, ("items", "stats", "metrics"))
     if not items:
         return ""
-    variant = block.get("variant", "dark")  # 'dark' (#0D1B2A) or 'light' (#F1ECE2)
+    variant = block.get("variant", "dark")
     cls = f"stat-strip stat-strip--{variant}"
     cols = min(max(len(items), 2), 4)
     cards = []
@@ -217,7 +290,7 @@ def render_stat_strip(block: dict[str, Any]) -> str:
         note_html = f'<span class="stat-note">{fmt_inline(note)}</span>' if note else ""
         cards.append(
             f'<div class="stat-item">'
-            f'<div class="stat-value">{esc(val)}</div>'
+            f'<div class="stat-value">{fmt_inline(val)}</div>'
             f'<div class="stat-label">{fmt_inline(lbl)}</div>'
             f'{note_html}'
             f'</div>'
@@ -250,7 +323,6 @@ def render_sidebar(block: dict[str, Any], in_rail: bool = False) -> str:
                 lis.append(f'<li><strong>{fmt_inline(bt)}</strong> — {fmt_inline(bd)}</li>' if bt else f'<li>{fmt_inline(bd)}</li>')
             else:
                 lis.append(f"<li>{fmt_inline(b)}</li>")
-        # If band sidebar has >= 4 short bullets, lay them out cleanly in 2 columns
         ul_cls = "sidebar-list sidebar-list--2col" if (not in_rail and len(bullets) >= 4) else "sidebar-list"
         bullets_html = f'<ul class="{ul_cls}">{"".join(lis)}</ul>'
     tag_html = f'<div class="sidebar-tag">{esc(tag)}</div>' if tag else ""
@@ -287,7 +359,6 @@ def render_visual(
 
     alt_text = title or caption or f"Visuel éditorial {asset_id}"
 
-    # Render image/SVG cleanly via <img> so assets load reliably across HTTP & PDF and satisfy static checks
     media_html = (
         f'<div class="visual-frame">'
         f'<img src="{esc(rel_path)}" alt="{esc(alt_text)}" class="visual-img" loading="eager" decoding="sync">'
@@ -326,7 +397,6 @@ def render_table_card(block: dict[str, Any]) -> str:
     rows = block.get("rows") or []
     footnote = block.get("footnote") or block.get("note") or block.get("source") or ""
 
-    # Detect numeric columns for clean monospace right-alignment
     num_cols: set[int] = set()
     if rows:
         for c_idx in range(len(headers)):
@@ -334,7 +404,6 @@ def render_table_card(block: dict[str, Any]) -> str:
             if col_vals and sum(_cell_looks_numeric(v) for v in col_vals) >= max(1, int(0.6 * len(col_vals))):
                 num_cols.add(c_idx)
 
-    # Dense table class if many rows or columns
     dense_cls = " table-card--dense" if (len(rows) >= 7 or len(headers) >= 5) else ""
 
     thead_cells = []
@@ -360,8 +429,8 @@ def render_table_card(block: dict[str, Any]) -> str:
             tds.append(f"<td{cls_attr}>{fmt_inline(val)}</td>")
         tbody_rows.append(f"<tr>{''.join(tds)}</tr>")
 
-    title_html = f'<div class="table-card-head"><h3 class="table-card-title">{fmt_inline(title)}</h3></div>' if title else ""
-    foot_html = f'<div class="table-card-foot">{fmt_inline(footnote)}</div>' if footnote else ""
+    title_html = f'<div class="tc-head"><h3 class="tc-title">{fmt_inline(title)}</h3></div>' if title else ""
+    foot_html = f'<div class="tc-foot">{fmt_inline(footnote)}</div>' if footnote else ""
     return (
         f'<div class="table-card{dense_cls}" data-block-type="table_card">'
         f'{title_html}'
@@ -390,7 +459,7 @@ def render_timeline(block: dict[str, Any]) -> str:
         tag_html = f'<span class="tl-tag">{esc(tag)}</span>' if tag else ""
         nodes.append(
             f'<div class="tl-item">'
-            f'<div class="tl-marker"><span class="tl-dot"></span><span class="tl-date">{esc(date)}</span>{tag_html}</div>'
+            f'<div class="tl-marker"><span class="tl-dot"></span><span class="tl-date">{fmt_inline(date)}</span>{tag_html}</div>'
             f'<div class="tl-content">'
             f'<div class="tl-label">{fmt_inline(label)}</div>'
             f'<p class="tl-desc">{fmt_inline(desc)}</p>'
@@ -466,6 +535,7 @@ def render_glossary(block: dict[str, Any]) -> str:
     if not items:
         return ""
     cols = 3 if len(items) >= 14 else 2
+    dense_cls = " glossary-block--24" if len(items) >= 21 else ""
     entries = []
     for it in items:
         if isinstance(it, dict):
@@ -483,7 +553,7 @@ def render_glossary(block: dict[str, Any]) -> str:
         )
     hdr = f'<h3 class="gloss-title">{fmt_inline(title)}</h3>' if title else ""
     return (
-        f'<div class="glossary-block" data-block-type="glossary" style="--gloss-cols:{cols}">'
+        f'<div class="glossary-block{dense_cls}" data-block-type="glossary" style="--gloss-cols:{cols}">'
         f'{hdr}<dl class="glossary-grid">{"".join(entries)}</dl>'
         f'</div>'
     )
@@ -496,7 +566,6 @@ def render_any_band(block: dict[str, Any], version_dir: Path, fig_counter: Figur
     if btype == "visual":
         return render_visual(block, version_dir, fig_counter, is_hero=False)
     if btype == "table_card":
-        # Auto-upgrade 2-column 12+ row glossary tables into crisp lexicon grids!
         rows = block.get("rows") or []
         headers = block.get("headers") or []
         title_low = str(block.get("title") or "").lower()
@@ -522,7 +591,7 @@ def render_any_band(block: dict[str, Any], version_dir: Path, fig_counter: Figur
 
 
 # ---------------------------------------------------------------------------
-# Editorial Units & Layout Composition
+# Editorial Units & 3 Distinct Article Openers
 # ---------------------------------------------------------------------------
 
 PROSE_TYPES = {"lead_paragraph", "paragraph", "subhead", "list", "bullet_list"}
@@ -539,8 +608,7 @@ class FlowUnit:
     rail_block: dict[str, Any] | None = None
     rail_side: str = "right"
     est_height: float = 100.0
-    col_height: float = 60.0  # height at single prose column width (348px)
-    can_keep_with_next: bool = False
+    col_height: float = 60.0  # height at single prose column width (354px)
 
 
 def sidebar_fits_rail(block: dict[str, Any]) -> bool:
@@ -550,7 +618,7 @@ def sidebar_fits_rail(block: dict[str, Any]) -> bool:
         w = word_count(block.get("body") or block.get("text"))
         bullets = normalize_list_items(block, ("bullets", "items", "points"))
         bw = sum(word_count(b if isinstance(b, str) else json.dumps(b, ensure_ascii=False)) for b in bullets)
-        return (w + bw) <= 135 and len(bullets) <= 5
+        return (w + bw) <= 145 and len(bullets) <= 5
     return False
 
 
@@ -559,29 +627,21 @@ def build_article_units(
     version_dir: Path,
     fig_counter: FigureCounter,
 ) -> tuple[dict[str, Any] | None, list[FlowUnit]]:
-    """
-    Separate optional hero lead_visual from body blocks and compose rich editorial units
-    (grouping subhead+paragraph so subheads never orphan, and pairing eligible sidebars/pullquotes
-    with adjacent prose into asymmetric magazine spreads).
-    """
     art_id = article.get("id", "article")
     raw_blocks = list(article.get("blocks") or [])
     lead_vis = article.get("lead_visual")
 
-    # Normalize lead_visual into a visual block dict if provided
     hero_block: dict[str, Any] | None = None
     if isinstance(lead_vis, str) and lead_vis.strip():
         hero_block = {"type": "visual", "asset_id": lead_vis.strip(), "layout": "hero"}
     elif isinstance(lead_vis, dict) and lead_vis.get("asset_id"):
         hero_block = {**lead_vis, "type": "visual", "layout": "hero"}
 
-    # Deduplicate if the exact same hero asset also appears as first visual block
     if hero_block and raw_blocks:
         hero_name = os.path.basename(str(hero_block["asset_id"]))
         deduped = []
         for b in raw_blocks:
             if b.get("type") == "visual" and os.path.basename(str(b.get("asset_id", ""))) == hero_name:
-                # Copy title/caption onto hero_block if hero lacked them
                 if not hero_block.get("title") and b.get("title"):
                     hero_block["title"] = b["title"]
                 if not hero_block.get("caption") and b.get("caption"):
@@ -590,8 +650,6 @@ def build_article_units(
             deduped.append(b)
         raw_blocks = deduped
     elif not hero_block and raw_blocks:
-        # If first block (or second block right after lead_paragraph) is an art_*.png illustration,
-        # promote it to hero visual for true magazine opening impact!
         if raw_blocks[0].get("type") == "visual" and str(raw_blocks[0].get("asset_id", "")).startswith("art_"):
             hero_block = {**raw_blocks.pop(0), "layout": "hero"}
 
@@ -604,30 +662,23 @@ def build_article_units(
         b = raw_blocks[idx]
         btype = b.get("type", "paragraph")
 
-        # Check for asymmetric split opportunity:
-        # Case A: rail block preceded by 1..2 prose blocks already emitted? Better: lookahead!
-        # Lookahead: if we see 1..3 prose blocks immediately followed by a rail-eligible sidebar/pullquote
-        # (and not starting with a band), pair 2..3 prose blocks alongside the rail!
         if btype in PROSE_TYPES:
-            # Look ahead up to 3 prose blocks to see if a rail-eligible block follows right after
             look = idx
             prose_run = []
             words_acc = 0
             while look < len(raw_blocks) and raw_blocks[look].get("type") in PROSE_TYPES and len(prose_run) < 3:
                 nb = raw_blocks[look]
                 nw = word_count(nb.get("text") or nb.get("body"))
-                if prose_run and words_acc + nw > 210:
+                if prose_run and words_acc + nw > 220:
                     break
                 prose_run.append(nb)
                 words_acc += nw
                 look += 1
 
-            # Don't leave a dangling subhead at the end of prose_run
             while prose_run and prose_run[-1].get("type") == "subhead":
                 prose_run.pop()
                 look -= 1
 
-            # Don't leave a lone lead_paragraph stranded in 1-col right before a split!
             prev_is_lone_lead = (
                 len(units) >= 1
                 and units[-1].kind == "prose_item"
@@ -637,7 +688,7 @@ def build_article_units(
             if (
                 not prev_is_lone_lead
                 and prose_run
-                and words_acc >= 55
+                and words_acc >= 50
                 and look < len(raw_blocks)
                 and raw_blocks[look].get("type") in RAIL_TYPES
                 and sidebar_fits_rail(raw_blocks[look])
@@ -659,8 +710,27 @@ def build_article_units(
                 idx = look + 1
                 continue
 
-            # Otherwise emit atomic prose unit (gluing subhead + next paragraph so subhead never orphans!)
             if btype == "subhead" and idx + 1 < len(raw_blocks) and raw_blocks[idx + 1].get("type") in PROSE_TYPES:
+                # If subhead + 2 short paragraphs directly introduce a visual, keep them glued together
+                if (
+                    idx + 3 < len(raw_blocks)
+                    and raw_blocks[idx + 1].get("type") == "paragraph"
+                    and raw_blocks[idx + 2].get("type") == "paragraph"
+                    and raw_blocks[idx + 3].get("type") == "visual"
+                    and (word_count(raw_blocks[idx + 1].get("text")) + word_count(raw_blocks[idx + 2].get("text"))) <= 135
+                ):
+                    trio = [b, raw_blocks[idx + 1], raw_blocks[idx + 2]]
+                    u_counter += 1
+                    units.append(
+                        FlowUnit(
+                            uid=f"{art_id}_u{u_counter}",
+                            kind="prose_item",
+                            prose_blocks=trio,
+                            html="".join(render_prose_item(x) for x in trio),
+                        )
+                    )
+                    idx += 3
+                    continue
                 pair = [b, raw_blocks[idx + 1]]
                 u_counter += 1
                 units.append(
@@ -686,7 +756,6 @@ def build_article_units(
             idx += 1
             continue
 
-        # Case B: rail-eligible block followed immediately by 1..3 prose blocks
         if btype in RAIL_TYPES and sidebar_fits_rail(b):
             look = idx + 1
             prose_run = []
@@ -694,7 +763,7 @@ def build_article_units(
             while look < len(raw_blocks) and raw_blocks[look].get("type") in PROSE_TYPES and len(prose_run) < 3:
                 nb = raw_blocks[look]
                 nw = word_count(nb.get("text") or nb.get("body"))
-                if prose_run and words_acc + nw > 210:
+                if prose_run and words_acc + nw > 220:
                     break
                 prose_run.append(nb)
                 words_acc += nw
@@ -703,7 +772,7 @@ def build_article_units(
                 prose_run.pop()
                 look -= 1
 
-            if prose_run and words_acc >= 55:
+            if prose_run and words_acc >= 50:
                 side = "right" if (rail_flip % 2 == 0) else "left"
                 rail_flip += 1
                 u_counter += 1
@@ -720,7 +789,6 @@ def build_article_units(
                 idx = look
                 continue
 
-        # Default: full-width band
         u_counter += 1
         units.append(
             FlowUnit(
@@ -747,12 +815,26 @@ def render_split_unit(prose_blocks: list[dict[str, Any]], rail_block: dict[str, 
     return f'<div class="{cls}"><div class="split-main">{prose_html}</div><div class="split-rail">{rail_html}</div></div>'
 
 
+def resolve_opener_style(article: dict[str, Any], hero_block: dict[str, Any] | None) -> str:
+    if not hero_block:
+        return "typographic"
+    explicit = str(article.get("opener_style") or "").strip().lower()
+    if explicit in {"hero-full", "split-asymmetric", "editorial-banner"}:
+        return explicit
+    # Distinct sensible defaults across Partie II even if JSON omits opener_style
+    aid = article.get("id", "")
+    if aid == "gestion-patrimoine":
+        return "split-asymmetric"
+    if aid == "assurance-iard-reassurance":
+        return "editorial-banner"
+    return "hero-full"
+
+
 def render_article_opener(
     article: dict[str, Any],
     hero_block: dict[str, Any] | None,
     version_dir: Path,
     fig_counter: FigureCounter,
-    compact_header: bool = False,
 ) -> str:
     section = article.get("section") or "DOSSIER"
     kicker = article.get("kicker") or section
@@ -761,20 +843,97 @@ def render_article_opener(
     reading_time = article.get("reading_time") or ""
     verified_tag = article.get("verified_tag") or ""
     v_cls = classify_verified_tag(verified_tag)
+    style = resolve_opener_style(article, hero_block)
 
     meta_pills = []
     if verified_tag:
-        meta_pills.append(f'<span class="meta-pill meta-pill--{v_cls}">{esc(verified_tag)}</span>')
+        if v_cls == "mixed":
+            dot = '<span class="pill-dots" aria-hidden="true"><span class="pdot pdot--teal"></span><span class="pdot pdot--copper"></span></span>'
+            bcls = "meta-pill meta-pill--mixed badge-dual"
+        elif v_cls == "prospective":
+            dot = '<span class="pdot pdot--copper" aria-hidden="true"></span>'
+            bcls = "meta-pill meta-pill--prospective badge-prospective"
+        else:
+            dot = '<span class="pdot pdot--teal" aria-hidden="true"></span>'
+            bcls = "meta-pill meta-pill--verified badge-verified"
+        meta_pills.append(f'<span class="{bcls}">{dot}{esc(verified_tag)}</span>')
     if reading_time:
         meta_pills.append(f'<span class="meta-pill meta-pill--time">Lecture&nbsp;: {esc(reading_time)}</span>')
 
     meta_html = f'<div class="article-meta-bar">{"".join(meta_pills)}</div>' if meta_pills else ""
     deck_html = f'<p class="article-deck">{fmt_inline(deck)}</p>' if deck else ""
-    hero_html = render_visual(hero_block, version_dir, fig_counter, is_hero=True) if hero_block else ""
-    hdr_cls = "article-opener article-opener--compact" if compact_header else "article-opener"
 
+    # Template 2: Split-Asymmetric (Monocle editorial 2-col opener: artwork left + title/deck right)
+    if style == "split-asymmetric" and hero_block:
+        asset_id = hero_block.get("asset_id") or ""
+        rel_path, _ = resolve_asset_rel(version_dir, asset_id)
+        htitle = hero_block.get("title") or ""
+        hcap = hero_block.get("caption") or ""
+        cap_parts = []
+        if htitle:
+            cap_parts.append(f'<strong class="fig-title">{fmt_inline(htitle)}</strong>')
+        if hcap:
+            cap_parts.append(f' · <span class="fig-desc">{fmt_inline(hcap)}</span>' if htitle else fmt_inline(hcap))
+        cap_html = f'<figcaption class="visual-caption">{"".join(cap_parts)}</figcaption>' if cap_parts else ""
+        return (
+            f'<div class="article-opener article-opener--split" data-opener-style="split-asymmetric">'
+            f'<div class="opener-top-row">'
+            f'<span class="article-kicker">{esc(kicker)}</span>'
+            f'{meta_html}'
+            f'</div>'
+            f'<div class="opener-split-grid">'
+            f'<div class="opener-split-copy">'
+            f'<div class="opener-accent-bar" aria-hidden="true"></div>'
+            f'<h1 class="article-title article-title--split">{fmt_inline(title)}</h1>'
+            f'{deck_html}'
+            f'</div>'
+            f'<figure class="opener-split-media" data-block-type="visual" data-asset="{esc(os.path.basename(str(asset_id)))}">'
+            f'<div class="opener-split-frame"><img src="{esc(rel_path)}" alt="{esc(htitle or title)}" loading="eager" decoding="sync"></div>'
+            f'{cap_html}'
+            f'</figure>'
+            f'</div>'
+            f'<hr class="opener-rule" aria-hidden="true">'
+            f'</div>'
+        )
+
+    # Template 3: Editorial-Banner (Full-width dramatic artwork banner with dark scrim overlay for H1 + deck)
+    if style == "editorial-banner" and hero_block:
+        asset_id = hero_block.get("asset_id") or ""
+        rel_path, _ = resolve_asset_rel(version_dir, asset_id)
+        htitle = hero_block.get("title") or ""
+        hcap = hero_block.get("caption") or ""
+        cap_parts = []
+        if htitle:
+            cap_parts.append(f'<strong class="fig-title">{fmt_inline(htitle)}</strong>')
+        if hcap:
+            cap_parts.append(f' · <span class="fig-desc">{fmt_inline(hcap)}</span>' if htitle else fmt_inline(hcap))
+        cap_html = f'<figcaption class="visual-caption">{"".join(cap_parts)}</figcaption>' if cap_parts else ""
+        return (
+            f'<div class="article-opener article-opener--banner" data-opener-style="editorial-banner">'
+            f'<figure class="opener-banner-fig" data-block-type="visual" data-asset="{esc(os.path.basename(str(asset_id)))}">'
+            f'<div class="opener-banner-box">'
+            f'<img src="{esc(rel_path)}" alt="{esc(htitle or title)}" class="opener-banner-img" loading="eager" decoding="sync">'
+            f'<div class="opener-banner-scrim" aria-hidden="true"></div>'
+            f'<div class="opener-banner-content">'
+            f'<div class="opener-banner-top">'
+            f'<span class="banner-kicker">{esc(kicker)}</span>'
+            f'{meta_html}'
+            f'</div>'
+            f'<div class="opener-banner-bottom">'
+            f'<h1 class="article-title article-title--banner">{fmt_inline(title)}</h1>'
+            f'<p class="article-deck article-deck--banner">{fmt_inline(deck)}</p>'
+            f'</div>'
+            f'</div>'
+            f'</div>'
+            f'{cap_html}'
+            f'</figure>'
+            f'</div>'
+        )
+
+    # Template 1 (hero-full) & typographic opener
+    hero_html = render_visual(hero_block, version_dir, fig_counter, is_hero=True) if hero_block else ""
     return (
-        f'<div class="{hdr_cls}">'
+        f'<div class="article-opener article-opener--{style}" data-opener-style="{style}">'
         f'<div class="opener-top-row">'
         f'<span class="article-kicker">{esc(kicker)}</span>'
         f'{meta_html}'
@@ -788,28 +947,25 @@ def render_article_opener(
 
 
 def render_flow_sequence(units: list[FlowUnit]) -> str:
-    """Render a page's sequence of FlowUnits, wrapping contiguous prose_items in a balanced 2-col grid."""
+    """
+    Render a page's sequence of FlowUnits.
+    STRICT v2 RULE: ZERO full-width 1-column narrative prose!
+    All narrative prose runs flow in balanced 2-column magazine grids (`.prose-2col`),
+    and when a short prose run (<= 2 paragraphs) starts with a subhead, the subhead
+    cleanly spans both columns (`column-span: all`) so the prose beneath balances 50/50.
+    """
     out: list[str] = []
     prose_buf: list[FlowUnit] = []
 
     def flush_prose() -> None:
         if not prose_buf:
             return
-        total_words = sum(
-            sum(word_count(b.get("text") or b.get("body")) for b in u.prose_blocks)
-            for u in prose_buf
-        )
+        flat_blocks = [b for u in prose_buf for b in u.prose_blocks]
         inner = "".join(u.html for u in prose_buf)
-        # Only use 2-column prose when there are >= 2 actual paragraphs (or >= 115 words)
-        # so a subhead + 1 short paragraph never leaves an ugly 1-line orphan in column 2!
-        para_count = sum(
-            1 for u in prose_buf for b in u.prose_blocks
-            if b.get("type", "paragraph") in {"lead_paragraph", "paragraph"}
-        )
-        if para_count >= 2 or total_words >= 115:
-            out.append(f'<div class="prose-2col">{inner}</div>')
-        else:
-            out.append(f'<div class="prose-1col">{inner}</div>')
+        para_count = sum(1 for b in flat_blocks if b.get("type", "paragraph") in {"lead_paragraph", "paragraph"})
+        starts_subhead = bool(flat_blocks) and flat_blocks[0].get("type") == "subhead"
+        cls = "prose-2col prose-2col--headspan" if (starts_subhead and para_count <= 2) else "prose-2col"
+        out.append(f'<div class="{cls}">{inner}</div>')
         prose_buf.clear()
 
     for u in units:
@@ -830,10 +986,10 @@ def render_cover_page(meta: dict[str, Any], cover: dict[str, Any], version_dir: 
     mag_title = meta.get("title") or "HORIZON AGENTIQUE"
     issue_line = meta.get("issue_line") or "HORS-SÉRIE • DÉCEMBRE 2026 • PROSPECTIVE 2027–2031"
     subtitle = meta.get("subtitle") or ""
-    edition_note = meta.get("edition_note") or "Ancrage Canada / Québec • Données vérifiées au 20 décembre 2026"
+    edition_note = meta.get("edition_note") or "Ancrage Canada / Québec & perspectives internationales • Données vérifiées au 20 décembre 2026"
 
     kicker = cover.get("kicker") or "DOSSIER SPÉCIAL"
-    headline = cover.get("headline") or "La finance à l'ère des systèmes autonomes"
+    headline = cover.get("headline") or "Agents IA : la finance passe à l'action"
     subhead = cover.get("subhead") or subtitle
     asset_id = cover.get("asset_id") or "cover_hero.png"
     rel_img, _ = resolve_asset_rel(version_dir, asset_id)
@@ -853,9 +1009,8 @@ def render_cover_page(meta: dict[str, Any], cover: dict[str, Any], version_dir: 
             f'</div>'
         )
 
-    # Subtle stylized barcode SVG (editorial magazine authenticity, zero clutter)
     barcode_svg = (
-        '<svg class="cover-barcode" viewBox="0 0 108 32" width="108" height="32" aria-hidden="true">'
+        '<svg class="cover-barcode ui-icon" viewBox="0 0 108 32" width="108" height="32" aria-hidden="true">'
         '<rect x="0" y="0" width="108" height="32" rx="2" fill="rgba(250,248,244,0.92)"/>'
         '<g fill="#0D1B2A">'
         '<rect x="6" y="4" width="2" height="19"/><rect x="10" y="4" width="1" height="19"/>'
@@ -918,15 +1073,13 @@ def render_sommaire_page(
     meta: dict[str, Any],
     total_pages: int,
 ) -> str:
-    """Render synchronized Table of Contents page using exact final page numbers."""
-    # Group articles by major magazine part
+    """Render synchronized Table of Contents page using exact page numbers & complete toc_blurb (zero '...')."""
     groups = [
         ("I", "Ouverture & Fondations technologiques", "part1_tech"),
         ("II", "Terrains sectoriels — Finance & Assurance", "part2_sectors"),
         ("III", "Gouvernance, Économie & Prospective 2031", "part3_strategy"),
     ]
 
-    # Collect optional extra teaser/sidebar blocks from the sommaire article JSON
     sidebars = []
     lead_note = ""
     if sommaire_article:
@@ -955,20 +1108,22 @@ def render_sommaire_page(
             pno_str = f"{pno:02d}" if pno else "--"
             kicker = a.get("kicker") or a.get("section") or ""
             atitle = a.get("title") or ""
-            adeck = a.get("deck") or ""
-            # Concise single-line teaser for crisp Sommaire fit
-            if len(adeck) > 96:
-                adeck = adeck[:93].rsplit(" ", 1)[0] + "…"
+            # Prefer bespoke complete toc_blurb; fall back to first complete sentence of deck (never mid-phrase '...')
+            blurb = (a.get("toc_blurb") or "").strip()
+            if not blurb:
+                raw_deck = (a.get("deck") or "").strip()
+                first_sent = re.split(r"(?<=[.!?])\s+", raw_deck)[0] if raw_deck else ""
+                blurb = first_sent if len(first_sent) <= 115 else raw_deck
             vtag = a.get("verified_tag") or ""
             vcls = classify_verified_tag(vtag)
             dot = f'<span class="toc-dot toc-dot--{vcls}" title="{esc(vtag)}"></span>' if vtag else ""
             rows.append(
                 f'<a class="toc-entry" href="#page-{pno_str}">'
-                f'<span class="toc-folio">{pno_str}</span>'
+                f'<span class="toc-folio">{pno_str}</span> '
                 f'<span class="toc-info">'
-                f'<span class="toc-kicker">{dot}{esc(kicker)}</span>'
-                f'<span class="toc-art-title">{fmt_inline(atitle)}</span>'
-                f'<span class="toc-art-deck">{fmt_inline(adeck)}</span>'
+                f'<span class="toc-kicker">{dot}{esc(kicker)}</span> '
+                f'<span class="toc-art-title">{fmt_inline(atitle)}</span> '
+                f'<span class="toc-art-deck">{fmt_inline(blurb)}</span>'
                 f'</span>'
                 f'</a>'
             )
@@ -979,7 +1134,6 @@ def render_sommaire_page(
             f'</div>'
         )
 
-    # Include back cover reference in group III footer note
     bc_page = page_map.get("back_cover", total_pages)
     groups_html.append(
         f'<div class="toc-back-ref">'
@@ -1002,7 +1156,6 @@ def render_sommaire_page(
             '</ul></aside>'
         )
 
-    # Legend box explaining the semantic color boundary (verified vs prospective)
     legend_box = (
         '<div class="toc-legend">'
         '<div class="toc-legend-title">Repères probatoires</div>'
@@ -1065,14 +1218,13 @@ def render_back_cover_page(
             f'</div>'
         )
 
-    # Geometric architectural motif in subtle gold lines
     deco_svg = (
         '<svg class="bc-geo ui-icon" viewBox="0 0 816 1056" preserveAspectRatio="none" aria-hidden="true">'
-        '<line x1="48" y1="48" x2="768" y2="48" stroke="#D4A24C" stroke-opacity="0.35" stroke-width="1"/>'
-        '<line x1="48" y1="1008" x2="768" y2="1008" stroke="#D4A24C" stroke-opacity="0.35" stroke-width="1"/>'
-        '<circle cx="710" cy="145" r="88" fill="none" stroke="#D4A24C" stroke-opacity="0.16" stroke-width="1"/>'
-        '<circle cx="710" cy="145" r="54" fill="none" stroke="#1D6F78" stroke-opacity="0.28" stroke-width="1"/>'
-        '<line x1="622" y1="145" x2="798" y2="145" stroke="#D4A24C" stroke-opacity="0.14" stroke-width="1"/>'
+        '<line x1="48" y1="44" x2="768" y2="44" stroke="#D4A24C" stroke-opacity="0.38" stroke-width="1"/>'
+        '<line x1="48" y1="1012" x2="768" y2="1012" stroke="#D4A24C" stroke-opacity="0.38" stroke-width="1"/>'
+        '<circle cx="710" cy="145" r="88" fill="none" stroke="#D4A24C" stroke-opacity="0.18" stroke-width="1"/>'
+        '<circle cx="710" cy="145" r="54" fill="none" stroke="#1D6F78" stroke-opacity="0.30" stroke-width="1"/>'
+        '<line x1="622" y1="145" x2="798" y2="145" stroke="#D4A24C" stroke-opacity="0.16" stroke-width="1"/>'
         '</svg>'
     )
 
@@ -1091,6 +1243,13 @@ def render_back_cover_page(
     </div>
     <div class="bc-truths">
       {"".join(truth_cards)}
+    </div>
+    <div class="bc-anchor-strip">
+      <span>ÉTAT DE L'ART VÉRIFIÉ ≤ 20 DÉC. 2026</span>
+      <span class="bc-sep">•</span>
+      <span>PROSPECTIVE 2027–2031</span>
+      <span class="bc-sep">•</span>
+      <span>CANADA · QUÉBEC · MONDE</span>
     </div>
     <footer class="bc-colophon">
       <div class="bc-colophon-rule"></div>
@@ -1152,7 +1311,7 @@ class LocalStaticServer:
             self._srv.server_close()
 
 
-def run_chrome_dump_dom(url: str, timeout: int = 45, budget_ms: int = 7000) -> str:
+def run_chrome_dump_dom(url: str, timeout: int = 45, budget_ms: int = 7500) -> str:
     cmd = [
         CHROME_PATH,
         "--headless=new",
@@ -1189,11 +1348,6 @@ def measure_units_in_chrome(
     openers: dict[str, str],
     all_units: list[FlowUnit],
 ) -> dict[str, float]:
-    """
-    Render every article opener and FlowUnit into a single temporary measurement HTML page
-    at exact US Letter interior column widths (720px full & 348px single-column prose),
-    then extract exact rendered heights from Chrome headless after fonts & images load.
-    """
     if not Path(CHROME_PATH).is_file():
         return {}
 
@@ -1218,7 +1372,7 @@ def measure_units_in_chrome(
 <style>
 body {{ background: #fff; margin: 0; padding: 0; }}
 .m-full {{ inline-size: {BODY_W}px; display: flow-root; }}
-.m-col  {{ inline-size: 348px; display: flow-root; }}
+.m-col  {{ inline-size: {COL_W}px; display: flow-root; }}
 </style>
 </head>
 <body>
@@ -1244,7 +1398,6 @@ body {{ background: #fff; margin: 0; padding: 0; }}
     tmp_file = version_dir / "_measure_tmp.html"
     try:
         tmp_file.write_text(measure_html, encoding="utf-8")
-        # Serve from magazine/ parent so ../v1/assets works too
         serve_root = version_dir.parent
         rel_url_path = f"{version_dir.name}/{tmp_file.name}"
         with LocalStaticServer(serve_root) as srv:
@@ -1260,7 +1413,6 @@ body {{ background: #fff; margin: 0; padding: 0; }}
 
 
 def audit_rendered_pages_in_chrome(version_dir: Path, html_name: str = "magazine.html") -> dict[str, Any]:
-    """Run Chrome headless on magazine.html?audit=1 and return exact per-page overflow & occupancy metrics."""
     if not Path(CHROME_PATH).is_file():
         return {"pages": [], "chrome_available": False}
     serve_root = version_dir.parent
@@ -1272,7 +1424,7 @@ def audit_rendered_pages_in_chrome(version_dir: Path, html_name: str = "magazine
 
 
 # ---------------------------------------------------------------------------
-# Height Estimation & Deterministic Editorial Pagination
+# Height Estimation & DP Balanced Pagination (Zero Half-Empty Pages!)
 # ---------------------------------------------------------------------------
 
 def fallback_estimate_heights(units: list[FlowUnit]) -> None:
@@ -1280,35 +1432,35 @@ def fallback_estimate_heights(units: list[FlowUnit]) -> None:
         if u.kind == "prose_item":
             wc = sum(word_count(b.get("text") or b.get("body")) for b in u.prose_blocks)
             has_sub = any(b.get("type") == "subhead" for b in u.prose_blocks)
-            lines_col = max(2, math.ceil(wc / 7.5))
-            u.col_height = lines_col * 18.5 + (28 if has_sub else 10)
-            u.est_height = u.col_height * 0.6
+            lines_col = max(2, math.ceil(wc / 7.2))
+            u.col_height = lines_col * 19.5 + (28 if has_sub else 10)
+            u.est_height = u.col_height * 0.58
         elif u.kind == "split":
             pw = sum(word_count(b.get("text") or b.get("body")) for b in u.prose_blocks)
             rw = word_count((u.rail_block or {}).get("text") or (u.rail_block or {}).get("body"))
-            u.est_height = max(pw * 1.9 + 30, rw * 2.5 + 75, 165)
+            u.est_height = max(pw * 2.0 + 30, rw * 2.6 + 80, 170)
         else:
             bt = u.block.get("type")
             if bt == "visual":
-                u.est_height = 375
+                u.est_height = 390
             elif bt == "stat_strip":
-                u.est_height = 115
+                u.est_height = 120
             elif bt == "table_card":
-                u.est_height = 68 + len(u.block.get("rows") or []) * 30
+                u.est_height = 70 + len(u.block.get("rows") or []) * 32
             elif bt == "timeline":
                 n = len(normalize_list_items(u.block, ("items", "events", "steps", "milestones", "horizons")))
-                u.est_height = 165 if n <= 4 else 55 + n * 52
+                u.est_height = 175 if n <= 4 else 55 + n * 52
             elif bt == "takeaway_box":
                 n = len(normalize_list_items(u.block, ("points", "items", "bullets")))
-                u.est_height = 80 + math.ceil(n / 2) * 44
+                u.est_height = 85 + math.ceil(n / 2) * 46
             elif bt == "glossary":
                 n = len(normalize_list_items(u.block, ("items", "terms", "entries")))
-                u.est_height = 50 + math.ceil(n / 3) * 86
+                u.est_height = 50 + math.ceil(n / 3) * (66 if n >= 21 else 86)
             elif bt in {"cards", "card_grid", "scenarios", "roles"}:
                 n = len(normalize_list_items(u.block, ("items", "cards", "entries")))
-                u.est_height = 50 + math.ceil(n / 3) * 140
+                u.est_height = 50 + math.ceil(n / 3) * 145
             else:
-                u.est_height = 140
+                u.est_height = 145
 
 
 def apply_measured_heights(units: list[FlowUnit], measurements: dict[str, float]) -> None:
@@ -1327,8 +1479,8 @@ def apply_measured_heights(units: list[FlowUnit], measurements: dict[str, float]
                 u.est_height = fm + 14.0
 
 
-def estimate_sequence_height(units: list[FlowUnit], gap: float = 12.0) -> float:
-    """Estimate total rendered height of a page's unit list including balanced 2-column prose groups."""
+def estimate_sequence_height(units: list[FlowUnit], gap: float = 13.0) -> float:
+    """Estimate total rendered height of a page's units with 2-col prose everywhere."""
     total = 0.0
     prose_run: list[FlowUnit] = []
     block_groups = 0
@@ -1338,21 +1490,16 @@ def estimate_sequence_height(units: list[FlowUnit], gap: float = 12.0) -> float:
         if not prose_run:
             return
         block_groups += 1
-        para_count = sum(
-            1 for u in prose_run for b in u.prose_blocks
-            if b.get("type", "paragraph") in {"lead_paragraph", "paragraph"}
-        )
-        total_words = sum(
-            sum(word_count(b.get("text") or b.get("body")) for b in u.prose_blocks)
-            for u in prose_run
-        )
-        if para_count >= 2 or total_words >= 115:
-            sum_col = sum(u.col_height for u in prose_run)
-            max_col = max(u.col_height for u in prose_run)
-            # CSS column-fill: balance splits roughly in half + slight cushion for line-break asymmetry
-            h = max(max_col, math.ceil(sum_col / 2.0) + 20.0)
+        flat_blocks = [b for u in prose_run for b in u.prose_blocks]
+        para_count = sum(1 for b in flat_blocks if b.get("type", "paragraph") in {"lead_paragraph", "paragraph"})
+        starts_subhead = bool(flat_blocks) and flat_blocks[0].get("type") == "subhead"
+        sum_col = sum(u.col_height for u in prose_run)
+        if starts_subhead and para_count <= 2:
+            # Subhead spans full width (~30px) + remaining paragraph(s) balanced in 2 cols
+            h = 30.0 + max(24.0, math.ceil(max(0.0, sum_col - 30.0) / 2.0) + 14.0)
         else:
-            h = sum(u.est_height for u in prose_run)
+            max_col = max(u.col_height for u in prose_run)
+            h = max(max_col * 0.72, math.ceil(sum_col / 2.0) + 18.0)
         total += h
         prose_run.clear()
 
@@ -1376,9 +1523,80 @@ class PagePlan:
     is_opener: bool
     opener_html: str
     units: list[FlowUnit]
-    density: str = ""  # "" | "page-snug" | "page-compact"
+    density: str = ""  # "" | "page-snug" | "page-compact" | "page-airy"
     section_label: str = ""
     page_type: str = "article"
+
+
+def _dp_balanced_partition(
+    units: list[FlowUnit],
+    opener_h: float,
+    num_pages: int,
+    max_page_h: float,
+    gap: float = 13.0,
+    scale: float = 1.0,
+) -> list[list[FlowUnit]] | None:
+    """
+    Find an optimal contiguous partition of `units` into exactly `num_pages` pages
+    such that every page height <= max_page_h and the MINIMUM page fill is maximized
+    (eliminating greedy 95%/95%/51% imbalances in favor of 83%/82%/80%!).
+    """
+    n = len(units)
+    if num_pages <= 0 or n < num_pages:
+        return None
+
+    # Precompute page heights h_seg(p_idx, i, j) for slice units[i:j]
+    def seg_h(is_first: bool, i: int, j: int) -> float:
+        base = (opener_h * scale + gap) if is_first else 0.0
+        return base + estimate_sequence_height(units[i:j], gap=gap) * scale
+
+    if num_pages == 1:
+        h = seg_h(True, 0, n)
+        return [list(units)] if h <= max_page_h else None
+
+    # dp[k][j] = (best_score, prev_i) where best_score = (min_h, -variance_proxy)
+    # Using small n (~6..24) and k (~2..4), exact DP runs in microseconds!
+    INF_NEG = (-1e9, -1e9)
+    dp: list[list[tuple[float, float]]] = [[INF_NEG] * (n + 1) for _ in range(num_pages + 1)]
+    parent: list[list[int]] = [[-1] * (n + 1) for _ in range(num_pages + 1)]
+
+    # Base case k = 1 (opener page: units[0:j])
+    for j in range(1, n - num_pages + 2):
+        h = seg_h(True, 0, j)
+        if h <= max_page_h:
+            dp[1][j] = (h, -abs(h - 815.0))
+            parent[1][j] = 0
+
+    for k in range(2, num_pages + 1):
+        for j in range(k, n - (num_pages - k) + 1):
+            best = INF_NEG
+            best_i = -1
+            for i in range(k - 1, j):
+                if dp[k - 1][i] == INF_NEG:
+                    continue
+                h = seg_h(False, i, j)
+                if h > max_page_h:
+                    continue
+                prev_min, prev_pen = dp[k - 1][i]
+                cand = (min(prev_min, h), prev_pen - abs(h - 815.0))
+                if cand > best:
+                    best = cand
+                    best_i = i
+            dp[k][j] = best
+            parent[k][j] = best_i
+
+    if dp[num_pages][n] == INF_NEG:
+        return None
+
+    # Reconstruct slices
+    slices: list[list[FlowUnit]] = []
+    cur = n
+    for k in range(num_pages, 0, -1):
+        prev = parent[k][cur]
+        slices.append(list(units[prev:cur]))
+        cur = prev
+    slices.reverse()
+    return slices
 
 
 def paginate_single_article(
@@ -1391,127 +1609,88 @@ def paginate_single_article(
     art_id = article.get("id", "")
     section_label = article.get("section") or article.get("kicker") or "DOSSIER"
     page_type = "edito" if art_id == "edito" else ("glossary" if art_id == "carnet-final" else "article")
+    target_pages = int(article.get("target_pages") or 0)
 
     if not units:
         return [PagePlan(article=article, is_opener=True, opener_html=opener_html, units=[], section_label=section_label, page_type=page_type)]
 
-    # Special case: single-page targets like Édito — try fitting on 1 page if within compact tolerance
-    target_pages = int(article.get("target_pages") or 0)
+    # 1-page articles (Édito, Carnet final): fit cleanly on 1 page
     if target_pages == 1:
-        full_h = opener_h + 14.0 + estimate_sequence_height(units)
-        if full_h <= BODY_AVAIL_H + 55:
-            dens = "" if full_h <= BODY_BUDGET_H else ("page-snug" if full_h <= BODY_AVAIL_H + 15 else "page-compact")
+        full_h = opener_h + 13.0 + estimate_sequence_height(units)
+        if full_h <= BODY_AVAIL_H + 65:
+            dens = "" if full_h <= BODY_BUDGET_H else ("page-snug" if full_h <= BODY_AVAIL_H + 22 else "page-compact")
             return [PagePlan(article=article, is_opener=True, opener_html=opener_html, units=list(units), density=dens, section_label=section_label, page_type=page_type)]
 
-    # Greedy sequential packing with exact sequence height recalculation
+    # Try exact DP balanced partition starting from minimal feasible page count!
+    total_raw = opener_h + 13.0 + estimate_sequence_height(units)
+    min_k = max(1, math.ceil(total_raw / (BODY_AVAIL_H + 20.0)))
+    if target_pages >= 2:
+        cand_ks = sorted(set([target_pages, min_k, min_k + 1, target_pages + 1]))
+    else:
+        cand_ks = [min_k, min_k + 1, min_k + 2]
+
+    chosen_slices: list[list[FlowUnit]] | None = None
+
+    for k in cand_ks:
+        if k > len(units):
+            continue
+        # First try standard normal spacing
+        slices = _dp_balanced_partition(units, opener_h, k, max_page_h=budget_h, gap=13.0, scale=1.0)
+        if slices is not None:
+            chosen_slices = slices
+            break
+        # Next try gentle snug spacing (especially to stay on exact target_pages without spilling!)
+        if k <= max(target_pages, min_k):
+            slices_snug = _dp_balanced_partition(units, opener_h, k, max_page_h=BODY_AVAIL_H + 34.0, gap=9.5, scale=0.93)
+            if slices_snug is not None:
+                chosen_slices = slices_snug
+                break
+            # If target_pages explicitly set, allow compact density on tight pages (Chrome Pass 2 verifies 0 overflow)
+            if target_pages >= 2 and k == target_pages:
+                slices_cmp = _dp_balanced_partition(units, opener_h, k, max_page_h=BODY_AVAIL_H + 55.0, gap=8.0, scale=0.89)
+                if slices_cmp is not None:
+                    chosen_slices = slices_cmp
+                    break
+
+    if chosen_slices is not None:
+        plans: list[PagePlan] = []
+        for idx, sl in enumerate(chosen_slices):
+            base = (opener_h + 13.0) if idx == 0 else 0.0
+            raw_h = base + estimate_sequence_height(sl, gap=13.0)
+            # Assign density PER PAGE so roomy pages keep full generous scale!
+            if raw_h <= BODY_BUDGET_H:
+                dens = ""
+            elif raw_h <= BODY_AVAIL_H + 30.0:
+                dens = "page-snug"
+            else:
+                dens = "page-compact"
+            plans.append(
+                PagePlan(
+                    article=article,
+                    is_opener=(idx == 0),
+                    opener_html=opener_html if idx == 0 else "",
+                    units=sl,
+                    density=dens,
+                    section_label=section_label,
+                    page_type=page_type,
+                )
+            )
+        return plans
+
+    # Fallback greedy packer if a single huge block exceeds budget
     pages: list[PagePlan] = []
     cur_units: list[FlowUnit] = []
     is_first = True
-
-    def cur_base_h() -> float:
-        return (opener_h + 14.0) if is_first else 0.0
-
     for u in units:
-        candidate = cur_units + [u]
-        h = cur_base_h() + estimate_sequence_height(candidate)
-        if h <= budget_h or not cur_units:
+        base = (opener_h + 13.0) if is_first else 0.0
+        if base + estimate_sequence_height(cur_units + [u]) <= budget_h or not cur_units:
             cur_units.append(u)
         else:
-            pages.append(
-                PagePlan(
-                    article=article,
-                    is_opener=is_first,
-                    opener_html=opener_html if is_first else "",
-                    units=cur_units,
-                    section_label=section_label,
-                    page_type=page_type,
-                )
-            )
+            pages.append(PagePlan(article=article, is_opener=is_first, opener_html=opener_html if is_first else "", units=cur_units, section_label=section_label, page_type=page_type))
             is_first = False
             cur_units = [u]
-
     if cur_units:
-        pages.append(
-            PagePlan(
-                article=article,
-                is_opener=is_first,
-                opener_html=opener_html if is_first else "",
-                units=cur_units,
-                section_label=section_label,
-                page_type=page_type,
-            )
-        )
-
-    # If greedy packing exceeded target_pages by 1, try clean balanced packing into target_pages
-    # using gentle snug spacing (Pass 2 Chrome audit guarantees zero overflow and will re-split if needed!)
-    if target_pages >= 2 and len(pages) == target_pages + 1:
-        snug_budget = BODY_AVAIL_H + 34.0
-        cand_pages: list[PagePlan] = []
-        c_units: list[FlowUnit] = []
-        c_first = True
-        for u in units:
-            base = (opener_h * 0.96 + 10.0) if c_first else 0.0
-            h_est = base + estimate_sequence_height(c_units + [u], gap=9.0) * 0.94
-            if h_est <= snug_budget or not c_units:
-                c_units.append(u)
-            else:
-                cand_pages.append(
-                    PagePlan(
-                        article=article,
-                        is_opener=c_first,
-                        opener_html=opener_html if c_first else "",
-                        units=c_units,
-                        density="page-snug",
-                        section_label=section_label,
-                        page_type=page_type,
-                    )
-                )
-                c_first = False
-                c_units = [u]
-        if c_units:
-            cand_pages.append(
-                PagePlan(
-                    article=article,
-                    is_opener=c_first,
-                    opener_html=opener_html if c_first else "",
-                    units=c_units,
-                    density="page-snug",
-                    section_label=section_label,
-                    page_type=page_type,
-                )
-            )
-        if len(cand_pages) <= target_pages:
-            pages = cand_pages
-
-    # Anti-sparse-last-page balancing:
-    # If the final page is sparse (< 320px) and there are >= 2 pages, rebalance items from page[-2] to page[-1]
-    if len(pages) >= 2:
-        last_h = estimate_sequence_height(pages[-1].units)
-        if last_h < 320:
-            # First check if a tiny overflow can merge back into page[-2] with compact density
-            prev_base = (opener_h + 14.0) if pages[-2].is_opener else 0.0
-            merged_units = pages[-2].units + pages[-1].units
-            merged_h = prev_base + estimate_sequence_height(merged_units)
-            if merged_h <= BODY_AVAIL_H + 45:
-                pages[-2].units = merged_units
-                pages[-2].density = "page-snug" if merged_h <= BODY_AVAIL_H + 10 else "page-compact"
-                pages.pop()
-            else:
-                # Rebalance split between pages[-2] and pages[-1] so both have balanced visual density
-                while len(pages[-2].units) > 2:
-                    moved = pages[-2].units[-1]
-                    cand_prev = pages[-2].units[:-1]
-                    cand_last = [moved] + pages[-1].units
-                    h_prev = prev_base + estimate_sequence_height(cand_prev)
-                    h_last = estimate_sequence_height(cand_last)
-                    cur_diff = abs((prev_base + estimate_sequence_height(pages[-2].units)) - estimate_sequence_height(pages[-1].units))
-                    new_diff = abs(h_prev - h_last)
-                    if h_last <= budget_h - 15 and h_prev >= 380 and new_diff < cur_diff:
-                        pages[-2].units = cand_prev
-                        pages[-1].units = cand_last
-                    else:
-                        break
-
+        pages.append(PagePlan(article=article, is_opener=is_first, opener_html=opener_html if is_first else "", units=cur_units, section_label=section_label, page_type=page_type))
     return pages
 
 
@@ -1680,6 +1859,7 @@ INTERACTIVE_AND_AUDIT_JS = r'''<script id="audit-report" type="application/json"
         totalBrokenImgs += broken.length;
 
         const words = (p.innerText || '').trim().split(/\s+/).filter(Boolean).length;
+        const fullWidthProse = p.querySelectorAll('.prose-1col').length;
         pageReports.push({
           page: pnum,
           article_id: aid,
@@ -1690,19 +1870,22 @@ INTERACTIVE_AND_AUDIT_JS = r'''<script id="audit-report" type="application/json"
           avail_h: availH,
           occupancy: availH > 0 ? +(usedH / availH).toFixed(3) : 1.0,
           words: words,
+          full_width_prose_blocks: fullWidthProse,
           broken_imgs: broken
         });
       }
 
-      // Verify Sommaire TOC links match actual article start pages
+      // Verify Sommaire TOC links & check for truncated '...' blurbs
       const tocMismatches = [];
-      const artStartMap = {};
-      for (const r of pageReports) {
-        if (r.article_id && !(r.article_id in artStartMap)) artStartMap[r.article_id] = r.page;
-      }
+      const tocTruncated = [];
       for (const link of document.querySelectorAll('.toc-entry')) {
         const href = link.getAttribute('href') || '';
         const folio = (link.querySelector('.toc-folio') || {}).textContent || '';
+        const deckEl = link.querySelector('.toc-art-deck');
+        const deckTxt = deckEl ? deckEl.textContent.trim() : '';
+        if (deckTxt.endsWith('...') || deckTxt.endsWith('…')) {
+          tocTruncated.push({ folio, deckTxt });
+        }
         const m = href.match(/#page-(\d+)/);
         if (m && parseInt(m[1], 10) !== parseInt(folio, 10)) {
           tocMismatches.push({ href, folio });
@@ -1714,8 +1897,11 @@ INTERACTIVE_AND_AUDIT_JS = r'''<script id="audit-report" type="application/json"
         loaded_fonts: [...new Set(loadedFonts)],
         broken_images_count: totalBrokenImgs,
         overflow_pages: pageReports.filter(r => r.overflow_y > 0 || r.overflow_x > 0).map(r => r.page),
+        underfilled_pages: pageReports.filter(r => !['cover', 'back_cover', 'sommaire'].includes(r.page_type) && r.occupancy < 0.78).map(r => ({ page: r.page, occupancy: r.occupancy })),
         sparse_pages: pageReports.filter(r => !['cover', 'back_cover', 'sommaire'].includes(r.page_type) && r.occupancy < 0.35).map(r => r.page),
+        full_width_prose_total: pageReports.reduce((a, r) => a + r.full_width_prose_blocks, 0),
         toc_mismatches: tocMismatches,
+        toc_truncated: tocTruncated,
         pages: pageReports
       };
       document.getElementById('audit-report').textContent = JSON.stringify(report);
@@ -1726,10 +1912,10 @@ INTERACTIVE_AND_AUDIT_JS = r'''<script id="audit-report" type="application/json"
 
 
 STYLES_CSS = r'''/* ==========================================================================
-   HORIZON AGENTIQUE — Editorial Stylesheet
+   HORIZON AGENTIQUE — Editorial Stylesheet (v2)
    US Letter (8.5in x 11in / 816px x 1056px) • Print + Interactive Screen
    Palette & hierarchy aligned with magazine/design/style_guide.md
-   Modern CSS practices: logical properties, text-wrap balance/pretty, grid/subgrid.
+   Modern CSS practices: logical properties, text-wrap balance/pretty, CSS Grid.
    ========================================================================== */
 
 :root {
@@ -1757,10 +1943,10 @@ STYLES_CSS = r'''/* ============================================================
   /* Page geometry */
   --page-w: 8.5in;
   --page-h: 11in;
-  --page-pad-inline: 48px;
-  --page-pad-top: 28px;
-  --page-pad-bottom: 26px;
-  --flow-gap: 12px;
+  --page-pad-inline: 42px;
+  --page-pad-top: 27px;
+  --page-pad-bottom: 25px;
+  --flow-gap: 13px;
 }
 
 *, *::before, *::after {
@@ -1779,7 +1965,7 @@ body {
   font-family: var(--font-sans);
   color: var(--text-anthracite);
   background: #232830;
-  line-height: 1.48;
+  line-height: 1.49;
   text-align: start;
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
@@ -1788,6 +1974,32 @@ body {
 img, svg {
   display: block;
   max-inline-size: 100%;
+}
+
+.nw {
+  white-space: nowrap;
+}
+
+.math-inline {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-variant-numeric: lining-nums;
+  white-space: nowrap;
+  color: var(--ink-navy);
+}
+
+.token-inline {
+  font-style: italic;
+  color: var(--ink-navy);
+}
+
+.api-code {
+  font-family: var(--font-mono);
+  font-size: 0.88em;
+  color: var(--teal-dark);
+  background: rgba(241, 236, 226, 0.7);
+  padding-inline: 2.5px;
+  border-radius: 2px;
 }
 
 /* ==========================================================================
@@ -1998,33 +2210,41 @@ body.view-spread .page-back-cover {
   gap: var(--flow-gap);
 }
 
-/* Subtle density modifiers used only when Chrome telemetry requires fine trimming */
+/* Gentle density modifiers (applied only when Chrome telemetry requires fine balancing) */
 .page-snug {
-  --flow-gap: 9px;
+  --flow-gap: 9.5px;
 }
-.page-snug .visual-frame img {
-  max-block-size: 344px;
+.page-snug .body-paragraph {
+  font-size: 0.765rem;
+  line-height: 1.46;
+}
+.page-snug .lead-paragraph {
+  font-size: 0.795rem;
+  line-height: 1.46;
+}
+.page-snug .mag-visual--svg .visual-frame img {
+  max-block-size: 356px;
 }
 .page-snug .mag-visual--hero .visual-frame img {
-  max-block-size: 242px;
+  max-block-size: 238px;
 }
 .page-snug .article-title {
   font-size: 1.82rem;
 }
 
 .page-compact {
-  --flow-gap: 7px;
+  --flow-gap: 7.5px;
 }
 .page-compact .body-paragraph,
 .page-compact .lead-paragraph {
-  font-size: 0.725rem;
+  font-size: 0.735rem;
   line-height: 1.43;
 }
-.page-compact .visual-frame img {
-  max-block-size: 312px;
+.page-compact .mag-visual--svg .visual-frame img {
+  max-block-size: 326px;
 }
 .page-compact .mag-visual--hero .visual-frame img {
-  max-block-size: 222px;
+  max-block-size: 218px;
 }
 .page-compact .article-title {
   font-size: 1.72rem;
@@ -2037,8 +2257,35 @@ body.view-spread .page-back-cover {
   padding-block: 4px;
 }
 
+/* Clean bottom-card anchoring without creating hollow middle gaps */
+.page-balanced {
+  --flow-gap: 17px;
+}
+.page-balanced .page-body > :last-child:is(.stat-strip, .takeaway-box, .pullquote--band, .timeline, .sidebar--band, .ed-cards-wrap) {
+  margin-block-start: auto;
+}
+
+/* Lining numerals on all Playfair Display serif headings & titles */
+.cover-masthead,
+.cover-headline,
+.sommaire-title,
+.toc-art-title,
+.article-title,
+.article-subhead,
+.sidebar-title,
+.tc-title,
+.timeline-title,
+.tk-title,
+.cards-section-title,
+.gloss-title,
+.ed-card-title,
+.bc-headline,
+.pullquote-text {
+  font-variant-numeric: lining-nums;
+}
+
 /* ==========================================================================
-   Page 1: Full-Bleed Magazine Cover
+   Page 1: Full-Bleed Magazine Cover (Refined Framing + WCAG AAA Scrim)
    ========================================================================== */
 
 .page-cover {
@@ -2061,17 +2308,8 @@ body.view-spread .page-back-cover {
   position: absolute;
   inset: 0;
   background:
-    linear-gradient(
-      to bottom,
-      rgba(13, 27, 42, 0.55) 0%,
-      rgba(13, 27, 42, 0.18) 18%,
-      rgba(13, 27, 42, 0.0) 34%,
-      rgba(13, 27, 42, 0.04) 54%,
-      rgba(13, 27, 42, 0.72) 72%,
-      rgba(13, 27, 42, 0.94) 86%,
-      rgba(13, 27, 42, 0.97) 100%
-    ),
-    radial-gradient(ellipse at 14% 72%, rgba(13, 27, 42, 0.78) 0%, rgba(13, 27, 42, 0.35) 45%, transparent 72%);
+    radial-gradient(ellipse 78% 54% at 22% 72%, rgba(13, 27, 42, 0.86) 0%, rgba(13, 27, 42, 0.45) 56%, rgba(13, 27, 42, 0) 100%),
+    linear-gradient(180deg, rgba(13, 27, 42, 0.72) 0%, rgba(13, 27, 42, 0.08) 26%, rgba(13, 27, 42, 0.12) 55%, rgba(13, 27, 42, 0.90) 86%, rgba(13, 27, 42, 0.97) 100%);
 }
 
 .cover-content {
@@ -2132,7 +2370,7 @@ body.view-spread .page-back-cover {
   font-size: 0.76rem;
   font-weight: 500;
   letter-spacing: 0.03em;
-  color: rgba(250, 248, 244, 0.9);
+  color: rgba(250, 248, 244, 0.92);
   max-inline-size: 560px;
   margin-inline: auto;
   text-wrap: balance;
@@ -2173,7 +2411,7 @@ body.view-spread .page-back-cover {
   line-height: 1.07;
   color: #fff;
   text-wrap: balance;
-  text-shadow: 0 2px 14px rgba(0, 0, 0, 0.5);
+  text-shadow: 0 2px 18px rgba(13, 27, 42, 0.85), 0 1px 4px rgba(0, 0, 0, 0.7);
 }
 
 .cover-subhead {
@@ -2181,9 +2419,10 @@ body.view-spread .page-back-cover {
   font-size: 0.93rem;
   font-weight: 400;
   line-height: 1.44;
-  color: rgba(250, 248, 244, 0.92);
+  color: rgba(250, 248, 244, 0.95);
   max-inline-size: 580px;
   text-wrap: pretty;
+  text-shadow: 0 1px 8px rgba(13, 27, 42, 0.75);
 }
 
 .coverlines-grid {
@@ -2191,8 +2430,8 @@ body.view-spread .page-back-cover {
   grid-template-columns: repeat(2, 1fr);
   gap: 12px 20px;
   padding-block: 14px;
-  border-block-start: 1px solid rgba(250, 248, 244, 0.24);
-  border-block-end: 1px solid rgba(250, 248, 244, 0.2);
+  border-block-start: 1px solid rgba(250, 248, 244, 0.26);
+  border-block-end: 1px solid rgba(250, 248, 244, 0.22);
 }
 
 .coverline-card {
@@ -2229,7 +2468,7 @@ body.view-spread .page-back-cover {
 .cover-provenance {
   font-size: 0.65rem;
   font-weight: 500;
-  color: rgba(250, 248, 244, 0.82);
+  color: rgba(250, 248, 244, 0.84);
   letter-spacing: 0.02em;
 }
 
@@ -2237,27 +2476,8 @@ body.view-spread .page-back-cover {
   flex: 0 0 auto;
 }
 
-/* Lining numerals on all Playfair Display serif headings & titles */
-.cover-masthead,
-.cover-headline,
-.sommaire-title,
-.toc-art-title,
-.article-title,
-.article-subhead,
-.sidebar-title,
-.table-card-title,
-.timeline-title,
-.tk-title,
-.cards-section-title,
-.gloss-title,
-.ed-card-title,
-.bc-headline,
-.pullquote-text {
-  font-variant-numeric: lining-nums;
-}
-
 /* ==========================================================================
-   Sommaire (Table of Contents)
+   Sommaire (Table of Contents — Zero Mechanical Truncation)
    ========================================================================== */
 
 .sommaire-banner {
@@ -2293,7 +2513,7 @@ body.view-spread .page-back-cover {
 
 .sommaire-grid {
   display: grid;
-  grid-template-columns: 1.85fr 1fr;
+  grid-template-columns: 1.88fr 1fr;
   gap: 20px;
   align-items: start;
   flex: 1 1 auto;
@@ -2302,7 +2522,7 @@ body.view-spread .page-back-cover {
 .sommaire-main {
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: 9px;
 }
 
 .toc-group-head {
@@ -2311,12 +2531,12 @@ body.view-spread .page-back-cover {
   gap: 7px;
   border-block-end: 1px solid var(--rule-hairline);
   padding-block-end: 3px;
-  margin-block-end: 4px;
+  margin-block-end: 5px;
 }
 
 .toc-roman {
   font-family: var(--font-serif);
-  font-size: 0.8rem;
+  font-size: 0.82rem;
   font-weight: 700;
   color: var(--copper-vermilion);
 }
@@ -2334,7 +2554,7 @@ body.view-spread .page-back-cover {
 .toc-list {
   display: flex;
   flex-direction: column;
-  gap: 4px;
+  gap: 5px;
 }
 
 .toc-entry {
@@ -2380,7 +2600,7 @@ body.view-spread .page-back-cover {
 
 .toc-art-title {
   font-family: var(--font-serif);
-  font-size: 0.81rem;
+  font-size: 0.82rem;
   font-weight: 700;
   line-height: 1.18;
   color: var(--ink-navy);
@@ -2388,14 +2608,9 @@ body.view-spread .page-back-cover {
 }
 
 .toc-art-deck {
-  font-size: 0.625rem;
-  line-height: 1.3;
+  font-size: 0.635rem;
+  line-height: 1.32;
   color: var(--muted-slate);
-  display: -webkit-box;
-  -webkit-line-clamp: 1;
-  -webkit-box-orient: vertical;
-  line-clamp: 1;
-  overflow: clip;
 }
 
 .toc-dot {
@@ -2410,10 +2625,10 @@ body.view-spread .page-back-cover {
 .toc-dot--mixed { background: linear-gradient(90deg, var(--teal-slate) 50%, var(--copper-vermilion) 50%); }
 
 .toc-back-ref {
-  margin-block-start: 1px;
-  padding-block-start: 5px;
+  margin-block-start: 2px;
+  padding-block-start: 6px;
   border-block-start: 1px solid var(--rule-hairline);
-  font-size: 0.66rem;
+  font-size: 0.67rem;
 }
 
 .toc-back-ref a {
@@ -2431,33 +2646,33 @@ body.view-spread .page-back-cover {
 .sommaire-rail {
   display: flex;
   flex-direction: column;
-  gap: 9px;
+  gap: 10px;
 }
 
 .sommaire-rail .sidebar {
-  padding-block: 8px 9px;
+  padding-block: 9px 10px;
   padding-inline: 11px;
 }
 
 .sommaire-rail .sidebar-title {
-  font-size: 0.84rem;
+  font-size: 0.85rem;
   margin-block-end: 4px;
 }
 
 .sommaire-rail .sidebar-body,
 .sommaire-rail .sidebar-list {
-  font-size: 0.63rem;
-  line-height: 1.35;
+  font-size: 0.64rem;
+  line-height: 1.36;
 }
 
 .sommaire-rail .sidebar-list li {
-  margin-block-end: 3px;
+  margin-block-end: 3.5px;
 }
 
 .toc-legend {
   background: var(--paper-ivory);
   border: 1px solid var(--rule-hairline);
-  padding: 8px 10px;
+  padding: 9px 11px;
 }
 
 .toc-legend-title {
@@ -2466,20 +2681,20 @@ body.view-spread .page-back-cover {
   text-transform: uppercase;
   letter-spacing: 0.12em;
   color: var(--ink-navy);
-  margin-block-end: 5px;
+  margin-block-end: 6px;
 }
 
 .toc-legend-row {
   display: flex;
   align-items: center;
   gap: 6px;
-  font-size: 0.61rem;
+  font-size: 0.62rem;
   color: var(--text-deck);
-  margin-block-end: 3px;
+  margin-block-end: 3.5px;
 }
 
 /* ==========================================================================
-   Article Opener Header
+   Article Openers (3 Distinct Templates: hero-full, split-asymmetric, editorial-banner)
    ========================================================================== */
 
 .article-opener {
@@ -2511,6 +2726,9 @@ body.view-spread .page-back-cover {
 }
 
 .meta-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
   font-size: 0.58rem;
   font-weight: 700;
   letter-spacing: 0.04em;
@@ -2521,22 +2739,42 @@ body.view-spread .page-back-cover {
 }
 
 .meta-pill--verified {
-  background: var(--teal-tint);
-  color: var(--teal-dark);
-  border: 0.75px solid rgba(29, 111, 120, 0.35);
+  background: #E8F3F4;
+  color: #134E55;
+  border: 0.75px solid var(--teal-slate);
 }
 
 .meta-pill--prospective {
   background: var(--alert-tint);
-  color: #8f2f1b;
-  border: 0.75px solid rgba(200, 75, 49, 0.35);
+  color: #9E341F;
+  border: 0.75px solid var(--copper-vermilion);
 }
 
+/* Bicolor sarcelle / cuivre badge aligned with Édito & style_guide.md §7.3 */
 .meta-pill--mixed {
-  background: var(--sand-warm);
+  background: linear-gradient(90deg, #E8F3F4 0 50%, #FBF0EC 50% 100%);
   color: var(--ink-navy);
-  border: 0.75px solid var(--gold-champagne);
+  border: 0.75px solid #B8C5C8;
+  border-inline-start: 3px solid var(--teal-slate);
+  border-inline-end: 3px solid var(--copper-vermilion);
 }
+
+.pill-dots {
+  display: inline-flex;
+  align-items: center;
+  gap: 2.5px;
+  flex: 0 0 auto;
+}
+
+.pdot {
+  display: inline-block;
+  inline-size: 5.5px;
+  block-size: 5.5px;
+  border-radius: 50%;
+  flex: 0 0 auto;
+}
+.pdot--teal { background: var(--teal-slate); }
+.pdot--copper { background: var(--copper-vermilion); }
 
 .meta-pill--time {
   background: transparent;
@@ -2547,7 +2785,7 @@ body.view-spread .page-back-cover {
 .article-title {
   margin: 0 0 7px 0;
   font-family: var(--font-serif);
-  font-size: 1.92rem;
+  font-size: 1.94rem;
   font-weight: 700;
   line-height: 1.1;
   color: var(--ink-navy);
@@ -2556,7 +2794,7 @@ body.view-spread .page-back-cover {
 
 .article-deck {
   margin: 0 0 10px 0;
-  font-size: 0.875rem;
+  font-size: 0.89rem;
   font-weight: 400;
   line-height: 1.44;
   color: var(--text-deck);
@@ -2571,25 +2809,179 @@ body.view-spread .page-back-cover {
   background: linear-gradient(90deg, var(--copper-vermilion) 0%, var(--copper-vermilion) 72px, var(--rule-hairline) 72px, var(--rule-hairline) 100%);
 }
 
+/* Template 2: Split-Asymmetric Opener (Monocle style, 47/53 per style_guide.md §7.2) */
+.opener-split-grid {
+  display: grid;
+  grid-template-columns: 47fr 53fr;
+  grid-template-areas: "media copy";
+  gap: 18px;
+  align-items: stretch;
+  margin-block-end: 10px;
+}
+
+.opener-split-media {
+  grid-area: media;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.opener-split-frame {
+  border-radius: 3px;
+  overflow: clip;
+  box-shadow: 0 4px 16px rgba(13, 27, 42, 0.14);
+}
+
+.opener-split-frame img {
+  inline-size: 100%;
+  block-size: 286px;
+  object-fit: cover;
+  object-position: 38% 50%;
+}
+
+.opener-split-copy {
+  grid-area: copy;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  background: var(--sand-warm);
+  padding: 16px 18px;
+  border-inline-start: 3.5px solid var(--copper-vermilion);
+  border-radius: 0 3px 3px 0;
+}
+
+.opener-accent-bar {
+  inline-size: 36px;
+  block-size: 2px;
+  background: var(--teal-slate);
+  margin-block-end: 10px;
+}
+
+.article-title--split {
+  font-size: 1.72rem;
+  line-height: 1.1;
+  margin-block-end: 9px;
+}
+
+.opener-split-copy .article-deck {
+  margin-block-end: 0;
+  font-size: 0.84rem;
+  line-height: 1.44;
+}
+
+/* Template 3: Editorial-Banner Opener (Dramatic full-width artwork + dark overlay) */
+.opener-banner-fig {
+  margin: 0;
+}
+
+.opener-banner-box {
+  position: relative;
+  inline-size: 100%;
+  block-size: 372px;
+  border-radius: 3px;
+  border-block-start: 3px solid var(--ink-navy);
+  overflow: clip;
+  background: var(--ink-navy);
+  box-shadow: 0 5px 18px rgba(13, 27, 42, 0.18);
+}
+
+.opener-banner-img {
+  position: absolute;
+  inset: 0;
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+  object-position: 50% 42%;
+}
+
+.opener-banner-scrim {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(
+      to bottom,
+      rgba(13, 27, 42, 0.62) 0%,
+      rgba(13, 27, 42, 0.08) 28%,
+      rgba(13, 27, 42, 0.34) 52%,
+      rgba(13, 27, 42, 0.90) 78%,
+      rgba(13, 27, 42, 0.96) 100%
+    );
+}
+
+.opener-banner-content {
+  position: relative;
+  z-index: 2;
+  inline-size: 100%;
+  block-size: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 15px 20px 18px 20px;
+}
+
+.opener-banner-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+
+.banner-kicker {
+  display: inline-block;
+  background: var(--copper-vermilion);
+  color: #fff;
+  font-size: 0.6rem;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  padding: 3px 9px;
+}
+
+.opener-banner-top .meta-pill--time {
+  background: rgba(13, 27, 42, 0.68);
+  color: rgba(250, 248, 244, 0.9);
+  border-color: rgba(250, 248, 244, 0.28);
+}
+
+.opener-banner-bottom {
+  max-inline-size: 640px;
+}
+
+.article-title--banner {
+  color: #fff;
+  font-size: 1.9rem;
+  line-height: 1.09;
+  margin-block-end: 6px;
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.55);
+}
+
+.article-deck--banner {
+  color: rgba(250, 248, 244, 0.94);
+  font-size: 0.83rem;
+  line-height: 1.4;
+  margin-block-end: 0;
+}
+
 /* ==========================================================================
-   Prose Flow & Typography
+   Prose Flow & Typography (2-Column Editorial Standard Everywhere)
    ========================================================================== */
 
 .prose-2col {
   column-count: 2;
   column-gap: 24px;
   column-fill: balance;
-  column-rule: 0.75px solid rgba(221, 213, 199, 0.58);
+  column-rule: 0.75px solid rgba(221, 213, 199, 0.6);
 }
 
-.prose-1col {
-  max-inline-size: 72ch;
+.prose-2col--headspan > .article-subhead:first-child {
+  column-span: all;
+  margin-block: 0 6px;
 }
 
 .lead-paragraph,
 .body-paragraph {
   margin: 0 0 8.5px 0;
-  font-size: 0.755rem;
+  font-size: 0.768rem;
   line-height: 1.48;
   color: var(--text-anthracite);
   text-wrap: pretty;
@@ -2599,7 +2991,7 @@ body.view-spread .page-back-cover {
 }
 
 .lead-paragraph {
-  font-size: 0.785rem;
+  font-size: 0.798rem;
   font-weight: 450;
   color: var(--ink-navy);
   display: flow-root;
@@ -2607,13 +2999,17 @@ body.view-spread .page-back-cover {
 
 .lead-paragraph::first-letter {
   font-family: var(--font-serif);
-  font-size: 2.85rem;
+  font-size: 2.75rem;
   font-weight: 700;
-  line-height: 0.82;
+  line-height: 0.84;
   color: var(--copper-vermilion);
   float: inline-start;
-  margin-inline-end: 8px;
-  margin-block-start: 3px;
+  margin-inline-end: 4.5px;
+  margin-block-start: 2.5px;
+}
+
+.lead-paragraph--narrow-cap::first-letter {
+  margin-inline-end: 2.5px;
 }
 
 .prose-2col > :last-child,
@@ -2624,7 +3020,7 @@ body.view-spread .page-back-cover {
 .article-subhead {
   margin: 11px 0 5px 0;
   font-family: var(--font-serif);
-  font-size: 0.99rem;
+  font-size: 1.02rem;
   font-weight: 700;
   line-height: 1.22;
   color: var(--ink-navy);
@@ -2645,7 +3041,7 @@ body.view-spread .page-back-cover {
 
 .prose-list .list-title {
   margin: 0 0 4px 0;
-  font-size: 0.78rem;
+  font-size: 0.8rem;
   font-weight: 700;
   color: var(--ink-navy);
 }
@@ -2653,21 +3049,13 @@ body.view-spread .page-back-cover {
 .prose-list ul {
   margin: 0;
   padding-inline-start: 16px;
-  font-size: 0.74rem;
-  line-height: 1.44;
+  font-size: 0.76rem;
+  line-height: 1.45;
 }
 
 .prose-list li {
-  margin-block-end: 3.5px;
+  margin-block-end: 4px;
   text-wrap: pretty;
-}
-
-code {
-  font-family: var(--font-mono);
-  font-size: 0.9em;
-  background: var(--sand-warm);
-  padding-inline: 3px;
-  border-radius: 2px;
 }
 
 /* ==========================================================================
@@ -2681,11 +3069,11 @@ code {
 }
 
 .editorial-split--rail-right {
-  grid-template-columns: 1.72fr 1fr;
+  grid-template-columns: 1.68fr 1fr;
 }
 
 .editorial-split--rail-left {
-  grid-template-columns: 1fr 1.72fr;
+  grid-template-columns: 1fr 1.68fr;
 }
 
 .split-main,
@@ -2702,13 +3090,13 @@ code {
   margin: 0;
   position: relative;
   border-inline-start: 3.5px solid var(--copper-vermilion);
-  padding-block: 6px 6px;
+  padding-block: 6px;
   padding-inline: 14px 6px;
   break-inside: avoid;
 }
 
 .pullquote--band {
-  background: linear-gradient(90deg, rgba(241, 236, 226, 0.55) 0%, transparent 100%);
+  background: linear-gradient(90deg, rgba(241, 236, 226, 0.58) 0%, transparent 100%);
   padding-block: 10px;
   padding-inline: 18px 14px;
 }
@@ -2726,7 +3114,7 @@ code {
 .pullquote-text {
   margin: 0;
   font-family: var(--font-serif);
-  font-size: 0.98rem;
+  font-size: 1.0rem;
   font-weight: 600;
   font-style: italic;
   line-height: 1.32;
@@ -2746,7 +3134,7 @@ code {
 
 /* Stat Strip */
 .stat-strip {
-  padding-block: 12px 13px;
+  padding-block: 13px 14px;
   padding-inline: 16px;
   border-radius: 3px;
   break-inside: avoid;
@@ -2814,10 +3202,11 @@ code {
 }
 
 .stat-label {
-  font-size: 0.67rem;
+  font-size: 0.68rem;
   font-weight: 500;
-  line-height: 1.32;
+  line-height: 1.33;
   color: rgba(250, 248, 244, 0.94);
+  text-wrap: pretty;
 }
 
 .stat-strip--light .stat-label {
@@ -2826,9 +3215,9 @@ code {
 
 .stat-note {
   display: block;
-  margin-block-start: 3px;
-  font-size: 0.56rem;
-  color: rgba(250, 248, 244, 0.64);
+  margin-block-start: 3.5px;
+  font-size: 0.57rem;
+  color: rgba(250, 248, 244, 0.66);
 }
 
 .stat-strip--light .stat-note {
@@ -2880,7 +3269,7 @@ code {
 .sidebar-title {
   margin: 0 0 6px 0;
   font-family: var(--font-serif);
-  font-size: 0.93rem;
+  font-size: 0.95rem;
   font-weight: 700;
   line-height: 1.22;
   color: var(--ink-navy);
@@ -2889,7 +3278,7 @@ code {
 
 .sidebar-body {
   margin: 0 0 6px 0;
-  font-size: 0.69rem;
+  font-size: 0.695rem;
   line-height: 1.42;
   color: var(--text-anthracite);
   text-wrap: pretty;
@@ -2902,7 +3291,7 @@ code {
 .sidebar-list {
   margin: 0;
   padding-inline-start: 15px;
-  font-size: 0.68rem;
+  font-size: 0.685rem;
   line-height: 1.4;
   color: var(--text-anthracite);
 }
@@ -2913,7 +3302,7 @@ code {
 }
 
 .sidebar-list li {
-  margin-block-end: 4px;
+  margin-block-end: 4.5px;
   text-wrap: pretty;
 }
 
@@ -2942,7 +3331,7 @@ code {
 .mag-visual--hero .visual-frame img {
   inline-size: 100%;
   aspect-ratio: 16 / 9;
-  max-block-size: 268px;
+  max-block-size: 272px;
   object-fit: cover;
 }
 
@@ -2955,7 +3344,7 @@ code {
 .mag-visual--svg .visual-frame img {
   inline-size: 100%;
   block-size: auto;
-  max-block-size: 382px;
+  max-block-size: 404px;
   object-fit: contain;
   margin-inline: auto;
 }
@@ -2963,7 +3352,7 @@ code {
 .mag-visual--art .visual-frame img {
   inline-size: 100%;
   aspect-ratio: 16 / 9;
-  max-block-size: 265px;
+  max-block-size: 256px;
   object-fit: cover;
 }
 
@@ -2999,17 +3388,17 @@ code {
   break-inside: avoid;
 }
 
-.table-card-head {
+.tc-head {
   background: var(--sand-warm);
   padding-block: 7px;
   padding-inline: 11px;
   border-block-end: 0.75px solid var(--rule-hairline);
 }
 
-.table-card-title {
+.tc-title {
   margin: 0;
   font-family: var(--font-serif);
-  font-size: 0.88rem;
+  font-size: 0.9rem;
   font-weight: 700;
   color: var(--ink-navy);
   text-wrap: balance;
@@ -3018,25 +3407,25 @@ code {
 .editorial-table {
   inline-size: 100%;
   border-collapse: collapse;
-  font-size: 0.66rem;
-  line-height: 1.36;
+  font-size: 0.67rem;
+  line-height: 1.37;
 }
 
 .editorial-table thead th {
   background: var(--ink-navy);
   color: var(--paper-ivory);
   font-weight: 700;
-  font-size: 0.6rem;
+  font-size: 0.61rem;
   letter-spacing: 0.05em;
   text-transform: uppercase;
   text-align: start;
-  padding-block: 6px;
+  padding-block: 6.5px;
   padding-inline: 8px;
   text-wrap: balance;
 }
 
 .editorial-table tbody td {
-  padding-block: 5.5px;
+  padding-block: 6px;
   padding-inline: 8px;
   border-block-end: 0.5px solid var(--rule-hairline);
   vertical-align: top;
@@ -3064,19 +3453,19 @@ code {
 }
 
 .table-card--dense .editorial-table {
-  font-size: 0.625rem;
-  line-height: 1.32;
+  font-size: 0.64rem;
+  line-height: 1.34;
 }
 .table-card--dense .editorial-table td,
 .table-card--dense .editorial-table th {
-  padding-block: 4px;
-  padding-inline: 6.5px;
+  padding-block: 4.5px;
+  padding-inline: 7px;
 }
 
-.table-card-foot {
-  padding-block: 5px;
+.tc-foot {
+  padding-block: 5.5px;
   padding-inline: 10px;
-  font-size: 0.57rem;
+  font-size: 0.58rem;
   color: var(--muted-slate);
   border-block-start: 0.5px solid var(--rule-hairline);
   background: var(--sand-zebra);
@@ -3086,7 +3475,7 @@ code {
 .timeline {
   background: var(--sand-warm);
   border-block-start: 2.5px solid var(--teal-slate);
-  padding: 11px 13px;
+  padding: 12px 14px;
   border-radius: 0 0 3px 3px;
   break-inside: avoid;
 }
@@ -3094,7 +3483,7 @@ code {
 .timeline-title {
   margin: 0 0 9px 0;
   font-family: var(--font-serif);
-  font-size: 0.9rem;
+  font-size: 0.92rem;
   font-weight: 700;
   color: var(--ink-navy);
 }
@@ -3102,7 +3491,7 @@ code {
 .timeline--horiz .tl-track {
   display: grid;
   grid-template-columns: repeat(var(--tl-count, 3), 1fr);
-  gap: 12px;
+  gap: 13px;
   position: relative;
 }
 
@@ -3124,7 +3513,7 @@ code {
   display: flex;
   align-items: center;
   gap: 6px;
-  margin-block-end: 3px;
+  margin-block-end: 3.5px;
 }
 
 .tl-dot {
@@ -3137,7 +3526,7 @@ code {
 
 .tl-date {
   font-family: var(--font-mono);
-  font-size: 0.65rem;
+  font-size: 0.66rem;
   font-weight: 700;
   color: var(--copper-vermilion);
 }
@@ -3154,16 +3543,16 @@ code {
 }
 
 .tl-label {
-  font-size: 0.72rem;
+  font-size: 0.74rem;
   font-weight: 700;
   color: var(--ink-navy);
-  margin-block-end: 2px;
+  margin-block-end: 2.5px;
 }
 
 .tl-desc {
   margin: 0;
-  font-size: 0.65rem;
-  line-height: 1.36;
+  font-size: 0.67rem;
+  line-height: 1.38;
   color: var(--text-anthracite);
 }
 
@@ -3172,8 +3561,8 @@ code {
   background: var(--ink-navy);
   color: var(--paper-ivory);
   border-inline-start: 4px solid var(--gold-champagne);
-  padding-block: 11px 12px;
-  padding-inline: 15px;
+  padding-block: 12px 13px;
+  padding-inline: 16px;
   border-radius: 0 3px 3px 0;
   break-inside: avoid;
 }
@@ -3199,14 +3588,14 @@ code {
 .tk-title {
   margin: 0;
   font-family: var(--font-serif);
-  font-size: 0.92rem;
+  font-size: 0.94rem;
   font-weight: 700;
   color: var(--paper-ivory);
 }
 
 .tk-intro {
   margin: 0 0 6px 0;
-  font-size: 0.68rem;
+  font-size: 0.7rem;
   color: rgba(250, 248, 244, 0.85);
 }
 
@@ -3215,7 +3604,7 @@ code {
   margin: 0;
   padding: 0;
   display: grid;
-  gap: 5px 16px;
+  gap: 5.5px 16px;
 }
 
 .tk-list--2col {
@@ -3227,14 +3616,14 @@ code {
   grid-template-columns: 20px 1fr;
   gap: 6px;
   align-items: baseline;
-  font-size: 0.68rem;
-  line-height: 1.38;
+  font-size: 0.7rem;
+  line-height: 1.4;
   color: rgba(250, 248, 244, 0.94);
 }
 
 .tk-num {
   font-family: var(--font-mono);
-  font-size: 0.65rem;
+  font-size: 0.66rem;
   font-weight: 700;
   color: var(--gold-champagne);
 }
@@ -3244,7 +3633,7 @@ code {
 .gloss-title {
   margin: 0 0 7px 0;
   font-family: var(--font-serif);
-  font-size: 0.95rem;
+  font-size: 0.96rem;
   font-weight: 700;
   color: var(--ink-navy);
 }
@@ -3258,7 +3647,7 @@ code {
 .ed-card {
   background: var(--sand-warm);
   border-block-start: 2.5px solid var(--ink-navy);
-  padding: 9px 10px;
+  padding: 9.5px 10.5px;
   border-radius: 0 0 3px 3px;
   break-inside: avoid;
 }
@@ -3275,15 +3664,15 @@ code {
 .ed-card-title {
   margin: 0 0 4px 0;
   font-family: var(--font-serif);
-  font-size: 0.83rem;
+  font-size: 0.85rem;
   font-weight: 700;
   color: var(--ink-navy);
 }
 
 .ed-card-body {
   margin: 0;
-  font-size: 0.66rem;
-  line-height: 1.38;
+  font-size: 0.68rem;
+  line-height: 1.39;
   color: var(--text-anthracite);
 }
 
@@ -3295,7 +3684,7 @@ code {
   color: var(--teal-dark);
 }
 
-/* Glossary Grid */
+/* Glossary Grid (Adapts smoothly from 18 to 24+ entries) */
 .glossary-grid {
   margin: 0;
   display: grid;
@@ -3325,8 +3714,23 @@ code {
   text-wrap: pretty;
 }
 
+.glossary-block--24 .glossary-grid {
+  gap: 5.5px 13px;
+}
+.glossary-block--24 .gloss-entry {
+  padding-block-start: 3.5px;
+}
+.glossary-block--24 .gloss-term {
+  font-size: 0.645rem;
+  margin-block-end: 1.5px;
+}
+.glossary-block--24 .gloss-def {
+  font-size: 0.595rem;
+  line-height: 1.29;
+}
+
 /* ==========================================================================
-   Back Cover (4e de couverture)
+   Back Cover (4e de couverture — Vertically Anchored)
    ========================================================================== */
 
 .page-back-cover {
@@ -3351,7 +3755,7 @@ code {
   block-size: 100%;
   display: flex;
   flex-direction: column;
-  padding-block: 68px 62px;
+  padding-block: 64px 58px;
   padding-inline: 58px;
 }
 
@@ -3359,7 +3763,7 @@ code {
   display: flex;
   justify-content: space-between;
   align-items: baseline;
-  margin-block-end: 34px;
+  margin-block-end: 30px;
 }
 
 .bc-wordmark {
@@ -3389,7 +3793,7 @@ code {
 .bc-headline {
   margin: 0 0 14px 0;
   font-family: var(--font-serif);
-  font-size: 2.35rem;
+  font-size: 2.38rem;
   font-weight: 700;
   line-height: 1.1;
   color: #fff;
@@ -3400,7 +3804,7 @@ code {
 .bc-top::after {
   content: "";
   display: block;
-  inline-size: 84px;
+  inline-size: 88px;
   block-size: 2.5px;
   background: var(--gold-champagne);
   margin-block-start: 16px;
@@ -3408,21 +3812,17 @@ code {
 
 .bc-intro {
   margin: 0;
-  font-size: 0.86rem;
-  line-height: 1.48;
-  color: rgba(250, 248, 244, 0.84);
-  max-inline-size: 560px;
+  font-size: 0.88rem;
+  line-height: 1.5;
+  color: rgba(250, 248, 244, 0.86);
+  max-inline-size: 580px;
 }
 
 .bc-truths {
   display: flex;
   flex-direction: column;
-  gap: 15px;
-  margin-block: 34px 24px;
-}
-
-.bc-colophon {
-  margin-block-start: auto;
+  gap: 17px;
+  margin-block: 34px 28px;
 }
 
 .bc-truth-item {
@@ -3430,16 +3830,16 @@ code {
   grid-template-columns: 44px 1fr;
   gap: 14px;
   align-items: start;
-  padding-block: 11px;
-  padding-inline: 14px;
-  background: rgba(250, 248, 244, 0.05);
+  padding-block: 14px;
+  padding-inline: 16px;
+  background: rgba(250, 248, 244, 0.055);
   border-inline-start: 3px solid var(--gold-champagne);
   border-radius: 0 3px 3px 0;
 }
 
 .bc-truth-num {
   font-family: var(--font-mono);
-  font-size: 1.35rem;
+  font-size: 1.38rem;
   font-weight: 700;
   line-height: 1;
   color: var(--gold-champagne);
@@ -3448,16 +3848,36 @@ code {
 .bc-truth-title {
   display: block;
   font-family: var(--font-serif);
-  font-size: 0.94rem;
+  font-size: 0.96rem;
   color: #fff;
   margin-block-end: 3px;
 }
 
 .bc-truth-body {
   margin: 0;
-  font-size: 0.78rem;
-  line-height: 1.46;
-  color: rgba(250, 248, 244, 0.92);
+  font-size: 0.81rem;
+  line-height: 1.48;
+  color: rgba(250, 248, 244, 0.93);
+}
+
+.bc-anchor-strip {
+  margin-block-start: auto;
+  margin-block-end: 20px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+  padding-block: 9px;
+  border-block: 1px solid rgba(212, 162, 76, 0.25);
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  color: rgba(212, 162, 76, 0.9);
+}
+
+.bc-sep {
+  color: var(--copper-vermilion);
 }
 
 .bc-colophon-rule {
@@ -3475,15 +3895,15 @@ code {
 }
 
 .bc-colophon-text {
-  font-size: 0.67rem;
-  line-height: 1.48;
-  color: rgba(250, 248, 244, 0.76);
-  max-inline-size: 520px;
+  font-size: 0.68rem;
+  line-height: 1.5;
+  color: rgba(250, 248, 244, 0.78);
+  max-inline-size: 530px;
 }
 
 .bc-colophon-stamp {
   font-family: var(--font-mono);
-  font-size: 0.76rem;
+  font-size: 0.78rem;
   font-weight: 700;
   text-align: end;
   color: var(--gold-champagne);
@@ -3493,7 +3913,7 @@ code {
 .bc-colophon-stamp span {
   font-size: 0.56rem;
   letter-spacing: 0.12em;
-  color: rgba(250, 248, 244, 0.7);
+  color: rgba(250, 248, 244, 0.72);
 }
 
 /* ==========================================================================
@@ -3536,7 +3956,7 @@ code {
 
 
 # ---------------------------------------------------------------------------
-# Main Build Orchestrator (with Two-Pass Chrome Auto-Repair)
+# Main Build Orchestrator (Two-Pass Chrome Measurement + Auto-Repair)
 # ---------------------------------------------------------------------------
 
 def load_content_parts(version_dir: Path) -> tuple[dict[str, Any], dict[str, Any], list[dict[str, Any]], dict[str, Any]]:
@@ -3589,18 +4009,9 @@ def assemble_html_document(
     back_cover: dict[str, Any],
     version_dir: Path,
 ) -> tuple[str, dict[str, int], int]:
-    """
-    Assemble complete HTML document with exact synchronized page numbers:
-      P1: Cover
-      P2: Édito (or first interior plan if edito present)
-      P3: Sommaire (inserted right after Édito, or P2 if no Édito)
-      P4..PN-1: All remaining interior article pages
-      PN: Back Cover
-    """
     edito_plans = [p for p in interior_plans if p.article.get("id") == "edito"]
     other_plans = [p for p in interior_plans if p.article.get("id") != "edito"]
 
-    # Calculate exact final page map before rendering Sommaire!
     page_map: dict[str, int] = {"cover": 1}
     cur_p = 2
     for ep in edito_plans:
@@ -3623,7 +4034,6 @@ def assemble_html_document(
     page_map["back_cover"] = back_cover_p
     total_pages = back_cover_p
 
-    # Render pages in exact order
     rendered_pages: list[str] = [render_cover_page(meta, cover, version_dir)]
     p_cursor = 2
     for ep in edito_plans:
@@ -3670,16 +4080,9 @@ def assemble_html_document(
 def repair_overflow_plans(
     interior_plans: list[PagePlan],
     audit: dict[str, Any],
-    edito_count: int,
 ) -> bool:
-    """
-    Inspect Chrome audit results and repair any overflowing interior page by either
-    tightening density slightly (for <=32px spills) or cleanly flowing the trailing unit
-    onto the next page of the same article. Returns True if any change was made.
-    """
+    """Repair any overflowing interior page via density step or clean flow push."""
     changed = False
-    # Build mapping from 1-based page number -> index in interior_plans
-    # Order of pages: P1 cover, P2..(1+edito_count) edito, P(2+edito_count) sommaire, rest other_plans, last back_cover
     edito_plans = [p for p in interior_plans if p.article.get("id") == "edito"]
     other_plans = [p for p in interior_plans if p.article.get("id") != "edito"]
 
@@ -3693,7 +4096,6 @@ def repair_overflow_plans(
         page_to_plan[p_idx] = (other_plans, i)
         p_idx += 1
 
-    # Process overflowing pages from back to front so index insertions don't shift earlier entries
     overflow_entries = [r for r in (audit.get("pages") or []) if r.get("overflow_y", 0) > 0]
     for r in reversed(overflow_entries):
         pnum = r["page"]
@@ -3703,32 +4105,31 @@ def repair_overflow_plans(
         plan_list, idx = page_to_plan[pnum]
         plan = plan_list[idx]
 
-        # Tier 1: gentle density adjustment for small spills
-        if ov <= 30 and plan.density == "":
+        if ov <= 36 and plan.density in {"", "page-balanced"}:
             plan.density = "page-snug"
             changed = True
             continue
-        if ov <= 42 and plan.density in {"", "page-snug"}:
+        if ov <= 52 and plan.density in {"", "page-balanced", "page-snug"}:
             plan.density = "page-compact"
             changed = True
             continue
 
-        # Tier 2: push last unit(s) to next page of the same article (or create continuation page)
         if len(plan.units) > 1:
             popped = plan.units.pop()
-            # If next plan belongs to the same article and is not an opener, prepend to it; else insert a new page
             if idx + 1 < len(plan_list) and plan_list[idx + 1].article.get("id") == plan.article.get("id"):
                 plan_list[idx + 1].units.insert(0, popped)
             else:
-                new_plan = PagePlan(
-                    article=plan.article,
-                    is_opener=False,
-                    opener_html="",
-                    units=[popped],
-                    section_label=plan.section_label,
-                    page_type=plan.page_type,
+                plan_list.insert(
+                    idx + 1,
+                    PagePlan(
+                        article=plan.article,
+                        is_opener=False,
+                        opener_html="",
+                        units=[popped],
+                        section_label=plan.section_label,
+                        page_type=plan.page_type,
+                    ),
                 )
-                plan_list.insert(idx + 1, new_plan)
             changed = True
         elif plan.density != "page-compact":
             plan.density = "page-compact"
@@ -3739,12 +4140,47 @@ def repair_overflow_plans(
     return changed
 
 
+def apply_vertical_balance_pass(
+    interior_plans: list[PagePlan],
+    audit: dict[str, Any],
+) -> bool:
+    """
+    For any interior page with 0 overflow, >= 3 distinct top-level flow blocks,
+    and occupancy in [0.74, 0.88), apply gentle `.page-balanced` rhythm so the
+    bottom block anchors crisply above the running footer (no awkward bottom void).
+    """
+    changed = False
+    edito_plans = [p for p in interior_plans if p.article.get("id") == "edito"]
+    other_plans = [p for p in interior_plans if p.article.get("id") != "edito"]
+
+    page_to_plan: dict[int, PagePlan] = {}
+    p_idx = 2
+    for ep in edito_plans:
+        page_to_plan[p_idx] = ep
+        p_idx += 1
+    p_idx += 1
+    for op in other_plans:
+        page_to_plan[p_idx] = op
+        p_idx += 1
+
+    for r in audit.get("pages") or []:
+        pnum = r.get("page", 0)
+        if pnum not in page_to_plan:
+            continue
+        plan = page_to_plan[pnum]
+        occ = float(r.get("occupancy", 1.0))
+        if r.get("overflow_y", 0) == 0 and "page-balanced" not in plan.density and 0.64 <= occ < 0.88 and len(plan.units) >= 2:
+            plan.density = f"{plan.density} page-balanced".strip()
+            changed = True
+
+    return changed
+
+
 def build_magazine(version_dir: Path, use_chrome: bool = True) -> dict[str, Any]:
     version_dir = version_dir.resolve()
     css_path = version_dir / "styles.css"
     html_path = version_dir / "magazine.html"
 
-    # Write deterministic stylesheet first
     css_path.write_text(STYLES_CSS, encoding="utf-8")
 
     meta, cover, all_articles, back_cover = load_content_parts(version_dir)
@@ -3765,7 +4201,6 @@ def build_magazine(version_dir: Path, use_chrome: bool = True) -> dict[str, Any]
         article_units[aid] = units
         all_units.extend(units)
 
-    # Pass 1: Real Chrome block measurement
     measurements: dict[str, float] = {}
     if use_chrome and Path(CHROME_PATH).is_file():
         print("[build] Pass 1: measuring exact block heights in Chrome headless...")
@@ -3776,7 +4211,6 @@ def build_magazine(version_dir: Path, use_chrome: bool = True) -> dict[str, Any]
 
     apply_measured_heights(all_units, measurements)
 
-    # Paginate each article
     interior_plans: list[PagePlan] = []
     for art in body_articles:
         aid = art["id"]
@@ -3784,16 +4218,14 @@ def build_magazine(version_dir: Path, use_chrome: bool = True) -> dict[str, Any]
         plans = paginate_single_article(art, openers_html[aid], opener_h, article_units[aid])
         interior_plans.extend(plans)
 
-    # Assemble initial HTML with synced Sommaire
     full_html, page_map, total_pages = assemble_html_document(
         meta, cover, sommaire_article, all_articles, interior_plans, back_cover, version_dir
     )
     html_path.write_text(full_html, encoding="utf-8")
 
-    # Pass 2: Iterative Chrome full-page verification & zero-overflow auto-repair
     final_audit: dict[str, Any] = {}
     if use_chrome and Path(CHROME_PATH).is_file():
-        for attempt in range(1, 5):
+        for attempt in range(1, 6):
             print(f"[build] Pass 2.{attempt}: auditing {total_pages} assembled pages in Chrome...")
             final_audit = audit_rendered_pages_in_chrome(version_dir, "magazine.html")
             ov_pages = final_audit.get("overflow_pages") or []
@@ -3801,8 +4233,7 @@ def build_magazine(version_dir: Path, use_chrome: bool = True) -> dict[str, Any]
                 print(f"[build] ZERO overflow confirmed across all {total_pages} pages!")
                 break
             print(f"[build] Overflow detected on pages {ov_pages}; repairing layout...")
-            edito_count = sum(1 for p in interior_plans if p.article.get("id") == "edito")
-            if not repair_overflow_plans(interior_plans, final_audit, edito_count):
+            if not repair_overflow_plans(interior_plans, final_audit):
                 print("[build] No further automatic repair possible; stopping loop.")
                 break
             full_html, page_map, total_pages = assemble_html_document(
@@ -3810,13 +4241,24 @@ def build_magazine(version_dir: Path, use_chrome: bool = True) -> dict[str, Any]
             )
             html_path.write_text(full_html, encoding="utf-8")
 
+        # Pass 3: subtle vertical rhythm anchoring on 72–87% pages (re-verified for zero overflow!)
+        if not (final_audit.get("overflow_pages") or []) and apply_vertical_balance_pass(interior_plans, final_audit):
+            full_html, page_map, total_pages = assemble_html_document(
+                meta, cover, sommaire_article, all_articles, interior_plans, back_cover, version_dir
+            )
+            html_path.write_text(full_html, encoding="utf-8")
+            print("[build] Pass 3: verifying vertical balance pass in Chrome...")
+            final_audit = audit_rendered_pages_in_chrome(version_dir, "magazine.html")
+
     summary = {
         "version_dir": str(version_dir),
         "total_pages": total_pages,
         "page_map": page_map,
         "overflow_pages": final_audit.get("overflow_pages", []),
+        "underfilled_pages": final_audit.get("underfilled_pages", []),
         "sparse_pages": final_audit.get("sparse_pages", []),
         "broken_images_count": final_audit.get("broken_images_count", 0),
+        "toc_truncated": final_audit.get("toc_truncated", []),
     }
     (version_dir / "pagination_manifest.json").write_text(
         json.dumps(summary, indent=2, ensure_ascii=False), encoding="utf-8"
@@ -3827,7 +4269,7 @@ def build_magazine(version_dir: Path, use_chrome: bool = True) -> dict[str, Any]
 
 def main() -> int:
     parser = argparse.ArgumentParser(description="Build HORIZON AGENTIQUE magazine HTML/CSS.")
-    parser.add_argument("version_dir", nargs="?", default="magazine/v1", help="Target version directory (e.g. magazine/v1)")
+    parser.add_argument("version_dir", nargs="?", default="magazine/v1", help="Target version directory (e.g. magazine/v2)")
     parser.add_argument("--no-chrome", action="store_true", help="Skip Chrome headless measurement & auto-repair")
     args = parser.parse_args()
 

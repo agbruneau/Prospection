@@ -1,0 +1,82 @@
+{
+  "version": "v2",
+  "overall_score": 9.35,
+  "passed_threshold_9": true,
+  "caps_triggered": [],
+  "axis_scores": {
+    "lisibilite": {
+      "score": 3.35,
+      "weight": 0.35,
+      "auto_part": 3.0,
+      "qualitative_part": 0.35
+    },
+    "retention": {
+      "score": 3.35,
+      "weight": 0.35,
+      "auto_part": 1.8,
+      "qualitative_part": 1.55
+    },
+    "style_visuel": {
+      "score": 2.65,
+      "weight": 0.30,
+      "auto_part": 0.8,
+      "qualitative_part": 1.85
+    }
+  },
+  "top_strengths": [
+    "Discipline probatoire exemplaire : code bicolore sarcelle (Vérifié <= 20 déc. 2026) vs cuivre (Prospective 2027-2031) cohérent sur 29 pages, 50/50 faits audités exacts, 0 piège de l'Annexe D réintroduit et 0 signe $ perdu.",
+    "Couverture P01 et 4e de couverture P29 de calibre kiosque : visuel pleine page sans texte parasite, contraste WCAG AAA, hiérarchie typographique statutaire et charte unifiée sur les 6 illustrations PNG.",
+    "Huit infographies vectorielles SVG (FIG. 1 à FIG. 8) remarquables : 0 chevauchement de libellés, exactitude mathématique et réglementaire complète (notamment FIG. 3 fiabilité composée, FIG. 5 calendrier 3 couloirs et FIG. 6 défense OWASP).",
+    "Prose journalistique fluide en français canadien (16,49 mots/phrase, Kandel-Moles 68,1, 0 mur > 180 mots) portée par des accroches terrain vivantes (P10, P13, P16, P18) et 4 gabarits d'ouverture variés.",
+    "Finition technique PDF/HTML propre : 29/29 pages US Letter sans débordement ni troncature, 14/14 actifs valides et 12/12 entrées du Sommaire exactement synchronisées aux folios réels."
+  ],
+  "blocking_defects": [
+    {
+      "severity": "medium",
+      "pages": ["P18", "P13", "P14", "P20", "P10", "P02"],
+      "owner": "Direction artistique / Maquette CSS",
+      "issue": "La règle .page-balanced (margin-block-start: auto sur le dernier bloc) pousse le bandeau de bas de page et crée un couloir blanc intermédiaire trop marqué sur P18 (~25-28 % de la hauteur) et modéré sur P13/P14/P20 (~18 %), portant le blanc tournant moyen à 37,8 % (vs cible 25-35 %).",
+      "fix": "Étoffer légèrement le texte d'ouverture de P18 (un 3e court paragraphe ou un exergue) et plafonner l'écart vertical introduit par .page-balanced pour maintenir un équilibre naturel sans vide interne excessif."
+    },
+    {
+      "severity": "medium",
+      "pages": ["P07", "P09", "P22", "P25", "P27"],
+      "owner": "Rédaction / Révision éditoriale",
+      "issue": "Cinq sigles ou références techniques/juridiques spécialisés ne sont explicités ni à leur première apparition ni au glossaire : RTT (bandeau P07), WIMSE (P07/P09/P26), SCHUFA (P22), CAISI / NIST CAISI (P22/P27) et RTGS (P25).",
+      "fix": "Ajouter une glose concise de 3 à 6 mots à la première occurrence de chacun de ces cinq termes (ex. 'allers-retours (RTT)', 'arrêt européen SCHUFA sur le score de crédit automatisé', 'règlement brut en temps réel (RTGS)')."
+    },
+    {
+      "severity": "low",
+      "pages": ["P09"],
+      "owner": "Rédaction / Vérification factuelle",
+      "issue": "Dans le tableau 'Quatre patrons d'intégration', la cellule de preuve de Scaffold-Fill-Verify regroupe '-49,3 à -74,2 %' (étude Scaffold-Fill-Verify) et '3,5x moins de jetons' (étude sœur d'orchestration COBOL déterministe), pourtant bien séparées dans la prose juste au-dessus.",
+      "fix": "Dissocier l'attribution dans la cellule (ex. préciser 'orchestration déterministe : 3,5x moins de jetons') ou déplacer ce repère sur la ligne Strangler Fig."
+    },
+    {
+      "severity": "low",
+      "pages": ["P25", "P26"],
+      "owner": "Rédaction / Secrétariat de rédaction",
+      "issue": "Répétition consécutive du découpage en trois horizons (H1/H2/H3) entre la frise de bas de page P25 et la partie supérieure de FIG. 8 en haut de P26.",
+      "fix": "Recentrer la frise de P25 sur les conditions de bascule d'un horizon à l'autre afin que FIG. 8 apporte une lecture complémentaire plutôt que redondante."
+    },
+    {
+      "severity": "low",
+      "pages": ["P02", "P04", "P05", "P10", "P13", "P21", "P23"],
+      "owner": "Typographie / Maquette CSS",
+      "issue": "Léger jour visuel à droite des lettrines étroites (I, U) et légère hétérogénéité d'écriture monétaire entre '9,2 milliards $' et '9,2 G$ CAD'.",
+      "fix": "Resserrer légèrement la marge droite de .lead-paragraph--narrow-cap::first-letter et unifier la convention des montants en prose."
+    },
+    {
+      "severity": "low",
+      "pages": ["P04", "P07", "P21"],
+      "owner": "Infographie SVG",
+      "issue": "Corps légèrement fin (~6,5-7 pt équivalent) pour les mentions de sources en pied des SVG les plus denses (FIG. 1, FIG. 2, FIG. 5).",
+      "fix": "Augmenter de +0,5 à +1 px la taille des lignes Sources dans ces trois SVG pour maximiser le confort de lecture imprimée."
+    }
+  ],
+  "factual_audit": {
+    "checked_claims": 50,
+    "errors_found": [],
+    "audit_traps_found": []
+  }
+}

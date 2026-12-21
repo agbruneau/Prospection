@@ -1,0 +1,648 @@
+{
+  "version_dir": "C:\\Github\\Prospection\\magazine\\v2",
+  "html_page_count": 29,
+  "pdf_page_count": 29,
+  "page_count_match": true,
+  "dollar_integrity": {
+    "json_currency_dollars": 29,
+    "html_currency_dollars": 29,
+    "lost_dollars": 0,
+    "ok": true
+  },
+  "critical_errors": [],
+  "dom_audit": {
+    "page_count": 29,
+    "loaded_fonts": [
+      "Inter:400",
+      "Inter:500",
+      "Inter:600",
+      "Inter:700",
+      "Inter:800",
+      "JetBrains Mono:600",
+      "JetBrains Mono:700",
+      "Playfair Display:600",
+      "Playfair Display:700",
+      "Playfair Display:800"
+    ],
+    "broken_images_count": 0,
+    "overflow_pages": [],
+    "underfilled_pages": [],
+    "sparse_pages": [],
+    "full_width_prose_total": 0,
+    "toc_mismatches": [],
+    "toc_truncated": [],
+    "pages": [
+      {
+        "page": 1,
+        "article_id": "cover",
+        "page_type": "cover",
+        "overflow_y": 0,
+        "overflow_x": 0,
+        "used_h": 1056,
+        "avail_h": 1056,
+        "occupancy": 1,
+        "words": 137,
+        "full_width_prose_blocks": 0,
+        "broken_imgs": []
+      },
+      {
+        "page": 2,
+        "article_id": "edito",
+        "page_type": "edito",
+        "overflow_y": 0,
+        "overflow_x": 0,
+        "used_h": 934,
+        "avail_h": 934,
+        "occupancy": 1,
+        "words": 483,
+        "full_width_prose_blocks": 0,
+        "broken_imgs": []
+      },
+      {
+        "page": 3,
+        "article_id": "sommaire",
+        "page_type": "sommaire",
+        "overflow_y": 0,
+        "overflow_x": 0,
+        "used_h": 934,
+        "avail_h": 934,
+        "occupancy": 1,
+        "words": 551,
+        "full_width_prose_blocks": 0,
+        "broken_imgs": []
+      },
+      {
+        "page": 4,
+        "article_id": "ouverture-autonomie",
+        "page_type": "article",
+        "overflow_y": 0,
+        "overflow_x": 0,
+        "used_h": 836,
+        "avail_h": 934,
+        "occupancy": 0.895,
+        "words": 251,
+        "full_width_prose_blocks": 0,
+        "broken_imgs": []
+      },
+      {
+        "page": 5,
+        "article_id": "ouverture-autonomie",
+        "page_type": "article",
+        "overflow_y": 0,
+        "overflow_x": 0,
+        "used_h": 934,
+        "avail_h": 934,
+        "occupancy": 1,
+        "words": 528,
+        "full_width_prose_blocks": 0,
+        "broken_imgs": []
+      },
+      {
+        "page": 6,
+        "article_id": "dossier-technologie",
+        "page_type": "article",
+        "overflow_y": 0,
+        "overflow_x": 0,
+        "used_h": 843,
+        "avail_h": 934,
+        "occupancy": 0.903,
+        "words": 357,
+        "full_width_prose_blocks": 0,
+        "broken_imgs": []
+      },
+      {
+        "page": 7,
+        "article_id": "dossier-technologie",
+        "page_type": "article",
+        "overflow_y": 0,
+        "overflow_x": 0,
+        "used_h": 830,
+        "avail_h": 934,
+        "occupancy": 0.889,
+        "words": 347,
+        "full_width_prose_blocks": 0,
+        "broken_imgs": []
+      },
+      {
+        "page": 8,
+        "article_id": "dossier-technologie",
+        "page_type": "article",
+        "overflow_y": 0,
+        "overflow_x": 0,
+        "used_h": 800,
+        "avail_h": 934,
+        "occupancy": 0.857,
+        "words": 238,
+        "full_width_prose_blocks": 0,
+        "broken_imgs": []
+      },
+      {
+        "page": 9,
+        "article_id": "dossier-technologie",
+        "page_type": "article",
+        "overflow_y": 0,
+        "overflow_x": 0,
+        "used_h": 833,
+        "avail_h": 934,
+        "occupancy": 0.892,
+        "words": 459,
+        "full_width_prose_blocks": 0,
+        "broken_imgs": []
+      },
+      {
+        "page": 10,
+        "article_id": "banque-temps-reel",
+        "page_type": "article",
+        "overflow_y": 0,
+        "overflow_x": 0,
+        "used_h": 934,
+        "avail_h": 934,
+        "occupancy": 1,
+        "words": 320,
+        "full_width_prose_blocks": 0,
+        "broken_imgs": []
+      },
+      {
+        "page": 11,
+        "article_id": "banque-temps-reel",
+        "page_type": "article",
+        "overflow_y": 0,
+        "overflow_x": 0,
+        "used_h": 857,
+        "avail_h": 934,
+        "occupancy": 0.918,
+        "words": 654,
+        "full_width_prose_blocks": 0,
+        "broken_imgs": []
+      },
+      {
+        "page": 12,
+        "article_id": "banque-temps-reel",
+        "page_type": "article",
+        "overflow_y": 0,
+        "overflow_x": 0,
+        "used_h": 836,
+        "avail_h": 934,
+        "occupancy": 0.895,
+        "words": 480,
+        "full_width_prose_blocks": 0,
+        "broken_imgs": []
+      },
+      {
+        "page": 13,
+        "article_id": "gestion-patrimoine",
+        "page_type": "article",
+        "overflow_y": 0,
+        "overflow_x": 0,
+        "used_h": 934,
+        "avail_h": 934,
+        "occupancy": 1,
+        "words": 335,
+        "full_width_prose_blocks": 0,
+        "broken_imgs": []
+      },
+      {
+        "page": 14,
+        "article_id": "gestion-patrimoine",
+        "page_type": "article",
+        "overflow_y": 0,
+        "overflow_x": 0,
+        "used_h": 934,
+        "avail_h": 934,
+        "occupancy": 1,
+        "words": 491,
+        "full_width_prose_blocks": 0,
+        "broken_imgs": []
+      },
+      {
+        "page": 15,
+        "article_id": "gestion-patrimoine",
+        "page_type": "article",
+        "overflow_y": 0,
+        "overflow_x": 0,
+        "used_h": 908,
+        "avail_h": 934,
+        "occupancy": 0.972,
+        "words": 576,
+        "full_width_prose_blocks": 0,
+        "broken_imgs": []
+      },
+      {
+        "page": 16,
+        "article_id": "assurance-personnes",
+        "page_type": "article",
+        "overflow_y": 0,
+        "overflow_x": 0,
+        "used_h": 793,
+        "avail_h": 934,
+        "occupancy": 0.849,
+        "words": 492,
+        "full_width_prose_blocks": 0,
+        "broken_imgs": []
+      },
+      {
+        "page": 17,
+        "article_id": "assurance-personnes",
+        "page_type": "article",
+        "overflow_y": 0,
+        "overflow_x": 0,
+        "used_h": 825,
+        "avail_h": 934,
+        "occupancy": 0.883,
+        "words": 484,
+        "full_width_prose_blocks": 0,
+        "broken_imgs": []
+      },
+      {
+        "page": 18,
+        "article_id": "assurance-iard-reassurance",
+        "page_type": "article",
+        "overflow_y": 0,
+        "overflow_x": 0,
+        "used_h": 934,
+        "avail_h": 934,
+        "occupancy": 1,
+        "words": 296,
+        "full_width_prose_blocks": 0,
+        "broken_imgs": []
+      },
+      {
+        "page": 19,
+        "article_id": "assurance-iard-reassurance",
+        "page_type": "article",
+        "overflow_y": 0,
+        "overflow_x": 0,
+        "used_h": 858,
+        "avail_h": 934,
+        "occupancy": 0.919,
+        "words": 604,
+        "full_width_prose_blocks": 0,
+        "broken_imgs": []
+      },
+      {
+        "page": 20,
+        "article_id": "assurance-iard-reassurance",
+        "page_type": "article",
+        "overflow_y": 0,
+        "overflow_x": 0,
+        "used_h": 934,
+        "avail_h": 934,
+        "occupancy": 1,
+        "words": 267,
+        "full_width_prose_blocks": 0,
+        "broken_imgs": []
+      },
+      {
+        "page": 21,
+        "article_id": "reglementation-securite",
+        "page_type": "article",
+        "overflow_y": 0,
+        "overflow_x": 0,
+        "used_h": 855,
+        "avail_h": 934,
+        "occupancy": 0.915,
+        "words": 269,
+        "full_width_prose_blocks": 0,
+        "broken_imgs": []
+      },
+      {
+        "page": 22,
+        "article_id": "reglementation-securite",
+        "page_type": "article",
+        "overflow_y": 0,
+        "overflow_x": 0,
+        "used_h": 822,
+        "avail_h": 934,
+        "occupancy": 0.88,
+        "words": 379,
+        "full_width_prose_blocks": 0,
+        "broken_imgs": []
+      },
+      {
+        "page": 23,
+        "article_id": "economie-finops-metiers",
+        "page_type": "article",
+        "overflow_y": 0,
+        "overflow_x": 0,
+        "used_h": 873,
+        "avail_h": 934,
+        "occupancy": 0.935,
+        "words": 307,
+        "full_width_prose_blocks": 0,
+        "broken_imgs": []
+      },
+      {
+        "page": 24,
+        "article_id": "economie-finops-metiers",
+        "page_type": "article",
+        "overflow_y": 0,
+        "overflow_x": 0,
+        "used_h": 844,
+        "avail_h": 934,
+        "occupancy": 0.904,
+        "words": 472,
+        "full_width_prose_blocks": 0,
+        "broken_imgs": []
+      },
+      {
+        "page": 25,
+        "article_id": "prospective-2031",
+        "page_type": "article",
+        "overflow_y": 0,
+        "overflow_x": 0,
+        "used_h": 934,
+        "avail_h": 934,
+        "occupancy": 1,
+        "words": 339,
+        "full_width_prose_blocks": 0,
+        "broken_imgs": []
+      },
+      {
+        "page": 26,
+        "article_id": "prospective-2031",
+        "page_type": "article",
+        "overflow_y": 0,
+        "overflow_x": 0,
+        "used_h": 934,
+        "avail_h": 934,
+        "occupancy": 1,
+        "words": 293,
+        "full_width_prose_blocks": 0,
+        "broken_imgs": []
+      },
+      {
+        "page": 27,
+        "article_id": "prospective-2031",
+        "page_type": "article",
+        "overflow_y": 0,
+        "overflow_x": 0,
+        "used_h": 845,
+        "avail_h": 934,
+        "occupancy": 0.905,
+        "words": 493,
+        "full_width_prose_blocks": 0,
+        "broken_imgs": []
+      },
+      {
+        "page": 28,
+        "article_id": "carnet-final",
+        "page_type": "glossary",
+        "overflow_y": 0,
+        "overflow_x": 0,
+        "used_h": 934,
+        "avail_h": 934,
+        "occupancy": 1,
+        "words": 580,
+        "full_width_prose_blocks": 0,
+        "broken_imgs": []
+      },
+      {
+        "page": 29,
+        "article_id": "back_cover",
+        "page_type": "back_cover",
+        "overflow_y": 0,
+        "overflow_x": 0,
+        "used_h": 1056,
+        "avail_h": 1056,
+        "occupancy": 1,
+        "words": 275,
+        "full_width_prose_blocks": 0,
+        "broken_imgs": []
+      }
+    ]
+  },
+  "pdf_pages": [
+    {
+      "page": 1,
+      "png": "pages/page-01.png",
+      "width_px": 1224,
+      "height_px": 1584,
+      "pdf_words": 213,
+      "non_bg_coverage": 0.9903
+    },
+    {
+      "page": 2,
+      "png": "pages/page-02.png",
+      "width_px": 1224,
+      "height_px": 1584,
+      "pdf_words": 484,
+      "non_bg_coverage": 0.3554
+    },
+    {
+      "page": 3,
+      "png": "pages/page-03.png",
+      "width_px": 1224,
+      "height_px": 1584,
+      "pdf_words": 569,
+      "non_bg_coverage": 0.301
+    },
+    {
+      "page": 4,
+      "png": "pages/page-04.png",
+      "width_px": 1224,
+      "height_px": 1584,
+      "pdf_words": 530,
+      "non_bg_coverage": 0.2477
+    },
+    {
+      "page": 5,
+      "png": "pages/page-05.png",
+      "width_px": 1224,
+      "height_px": 1584,
+      "pdf_words": 528,
+      "non_bg_coverage": 0.4287
+    },
+    {
+      "page": 6,
+      "png": "pages/page-06.png",
+      "width_px": 1224,
+      "height_px": 1584,
+      "pdf_words": 358,
+      "non_bg_coverage": 0.3866
+    },
+    {
+      "page": 7,
+      "png": "pages/page-07.png",
+      "width_px": 1224,
+      "height_px": 1584,
+      "pdf_words": 717,
+      "non_bg_coverage": 0.3526
+    },
+    {
+      "page": 8,
+      "png": "pages/page-08.png",
+      "width_px": 1224,
+      "height_px": 1584,
+      "pdf_words": 510,
+      "non_bg_coverage": 0.3475
+    },
+    {
+      "page": 9,
+      "png": "pages/page-09.png",
+      "width_px": 1224,
+      "height_px": 1584,
+      "pdf_words": 459,
+      "non_bg_coverage": 0.3888
+    },
+    {
+      "page": 10,
+      "png": "pages/page-10.png",
+      "width_px": 1224,
+      "height_px": 1584,
+      "pdf_words": 321,
+      "non_bg_coverage": 0.4786
+    },
+    {
+      "page": 11,
+      "png": "pages/page-11.png",
+      "width_px": 1224,
+      "height_px": 1584,
+      "pdf_words": 655,
+      "non_bg_coverage": 0.313
+    },
+    {
+      "page": 12,
+      "png": "pages/page-12.png",
+      "width_px": 1224,
+      "height_px": 1584,
+      "pdf_words": 481,
+      "non_bg_coverage": 0.4133
+    },
+    {
+      "page": 13,
+      "png": "pages/page-13.png",
+      "width_px": 1224,
+      "height_px": 1584,
+      "pdf_words": 336,
+      "non_bg_coverage": 0.474
+    },
+    {
+      "page": 14,
+      "png": "pages/page-14.png",
+      "width_px": 1224,
+      "height_px": 1584,
+      "pdf_words": 491,
+      "non_bg_coverage": 0.3394
+    },
+    {
+      "page": 15,
+      "png": "pages/page-15.png",
+      "width_px": 1224,
+      "height_px": 1584,
+      "pdf_words": 577,
+      "non_bg_coverage": 0.5677
+    },
+    {
+      "page": 16,
+      "png": "pages/page-16.png",
+      "width_px": 1224,
+      "height_px": 1584,
+      "pdf_words": 495,
+      "non_bg_coverage": 0.364
+    },
+    {
+      "page": 17,
+      "png": "pages/page-17.png",
+      "width_px": 1224,
+      "height_px": 1584,
+      "pdf_words": 484,
+      "non_bg_coverage": 0.3926
+    },
+    {
+      "page": 18,
+      "png": "pages/page-18.png",
+      "width_px": 1224,
+      "height_px": 1584,
+      "pdf_words": 308,
+      "non_bg_coverage": 0.5101
+    },
+    {
+      "page": 19,
+      "png": "pages/page-19.png",
+      "width_px": 1224,
+      "height_px": 1584,
+      "pdf_words": 604,
+      "non_bg_coverage": 0.3991
+    },
+    {
+      "page": 20,
+      "png": "pages/page-20.png",
+      "width_px": 1224,
+      "height_px": 1584,
+      "pdf_words": 583,
+      "non_bg_coverage": 0.345
+    },
+    {
+      "page": 21,
+      "png": "pages/page-21.png",
+      "width_px": 1224,
+      "height_px": 1584,
+      "pdf_words": 570,
+      "non_bg_coverage": 0.3373
+    },
+    {
+      "page": 22,
+      "png": "pages/page-22.png",
+      "width_px": 1224,
+      "height_px": 1584,
+      "pdf_words": 669,
+      "non_bg_coverage": 0.3015
+    },
+    {
+      "page": 23,
+      "png": "pages/page-23.png",
+      "width_px": 1224,
+      "height_px": 1584,
+      "pdf_words": 621,
+      "non_bg_coverage": 0.3451
+    },
+    {
+      "page": 24,
+      "png": "pages/page-24.png",
+      "width_px": 1224,
+      "height_px": 1584,
+      "pdf_words": 472,
+      "non_bg_coverage": 0.521
+    },
+    {
+      "page": 25,
+      "png": "pages/page-25.png",
+      "width_px": 1224,
+      "height_px": 1584,
+      "pdf_words": 340,
+      "non_bg_coverage": 0.4984
+    },
+    {
+      "page": 26,
+      "png": "pages/page-26.png",
+      "width_px": 1224,
+      "height_px": 1584,
+      "pdf_words": 619,
+      "non_bg_coverage": 0.3473
+    },
+    {
+      "page": 27,
+      "png": "pages/page-27.png",
+      "width_px": 1224,
+      "height_px": 1584,
+      "pdf_words": 494,
+      "non_bg_coverage": 0.48
+    },
+    {
+      "page": 28,
+      "png": "pages/page-28.png",
+      "width_px": 1224,
+      "height_px": 1584,
+      "pdf_words": 580,
+      "non_bg_coverage": 0.3156
+    },
+    {
+      "page": 29,
+      "png": "pages/page-29.png",
+      "width_px": 1224,
+      "height_px": 1584,
+      "pdf_words": 302,
+      "non_bg_coverage": 0.9975
+    }
+  ]
+}
