@@ -1,8 +1,0 @@
-arXiv API Terms of Use & License Notification
-Timestamp: 2026-12-20T17:48:00Z
-Skill: literature-search-arxiv
-
-Notice to user:
-Please review the arXiv API Terms of Use at https://info.arxiv.org/help/api/index.html
-Always check the individual license of every paper retrieved from arXiv for redistribution, modification, or reuse restrictions.
-Rate limiting (maximum 1 request per 3 seconds) is enforced via the official skill utility scripts.
