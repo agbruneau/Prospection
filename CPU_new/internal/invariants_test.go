@@ -18,7 +18,7 @@ import (
 	"unicode/utf8"
 )
 
-const minModuleSymbols = 5
+const minModuleSymbols = 20
 
 func TestRepoInvariants(t *testing.T) {
 	root := findRepoRoot(t)

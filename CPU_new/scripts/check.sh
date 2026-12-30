@@ -15,7 +15,7 @@
 set -euo pipefail
 
 COVERAGE_FLOOR=90.0
-MIN_MODULE_SYMBOLS=5
+MIN_MODULE_SYMBOLS=20
 
 # Run from repo root regardless of the caller's cwd.
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"

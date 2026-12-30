@@ -99,7 +99,7 @@ $RepoRoot = Split-Path -Parent $PSScriptRoot
 Set-Location $RepoRoot
 
 $CoverageFloor = 90.0
-$MinModuleSymbols = 5
+$MinModuleSymbols = 20
 $CoverageFile = Join-Path ([System.IO.Path]::GetTempPath()) ("fibcpu-coverage-" + [System.Guid]::NewGuid().ToString("N") + ".out")
 $ZmmBinFile = Join-Path ([System.IO.Path]::GetTempPath()) ("fibcalc-zmm-" + [System.Guid]::NewGuid().ToString("N") + ".exe")
 
