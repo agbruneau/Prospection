@@ -170,3 +170,20 @@ func TestParseBoolEnv(t *testing.T) {
 		t.Fatal("expected parseBoolEnv error for invalid string")
 	}
 }
+
+func TestUsageHonorsMachineAndQuietEnv(t *testing.T) {
+	t.Setenv(EnvPrefix+"MACHINE_OUTPUT", "1")
+	var errBuf bytes.Buffer
+	_, _ = ParseConfig("fibcalc", []string{"-h"}, &errBuf, nil)
+	if strings.Contains(errBuf.String(), "\033[") {
+		t.Errorf("FIBCALC_MACHINE_OUTPUT=1 emitted ANSI in Usage:\n%q", errBuf.String())
+	}
+
+	t.Setenv(EnvPrefix+"MACHINE_OUTPUT", "")
+	t.Setenv(EnvPrefix+"QUIET", "true")
+	errBuf.Reset()
+	_, _ = ParseConfig("fibcalc", []string{"-h"}, &errBuf, nil)
+	if strings.Contains(errBuf.String(), "\033[") {
+		t.Errorf("FIBCALC_QUIET=true emitted ANSI in Usage:\n%q", errBuf.String())
+	}
+}

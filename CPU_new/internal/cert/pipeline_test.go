@@ -868,6 +868,29 @@ func TestVerifyAndCompareComprehensiveRejections(t *testing.T) {
 	if _, vErr := VerifyFile(VerifyFileConfig{Path: pairFile, ChallengePrimes: 5}); vErr == nil {
 		t.Error("expected invalid challenge primes count rejection")
 	}
+	for _, badPrec := range []int{-1, fibc.MaxSciPrecision + 1} {
+		if _, vErr := VerifyFile(VerifyFileConfig{Path: pairFile, Precision: badPrec}); !errors.Is(vErr, fibc.ErrInvalidPrecision) {
+			t.Errorf("VerifyFile(Precision=%d) err=%v, want fibc.ErrInvalidPrecision", badPrec, vErr)
+		}
+	}
+	vrValidPair, err := VerifyFile(VerifyFileConfig{Path: pairFile})
+	if err != nil {
+		t.Fatalf("VerifyFile(pairFile): %v", err)
+	}
+	badExtPrec := *pLeft
+	badExtPrec.SciPrecision = 0
+	if _, cErr := CompareResult(vrValidPair, &badExtPrec); cErr == nil {
+		t.Error("expected CompareResult to propagate FormatScientific61 error on invalid ext.SciPrecision")
+	}
+	badExtLucasOnly := *pLeft
+	badExtLucasOnly.SciPrecision = 0
+	vrLucasOnly := *vrValidPair
+	vrLucasOnly.Summary = nil
+	vrLucasOnly.Sequence = SequenceLucas
+	vrLucasOnly.Items = 1
+	if _, cErr := CompareResult(&vrLucasOnly, &badExtLucasOnly); cErr == nil {
+		t.Error("expected CompareResult to propagate FormatScientific61 error for lucas_sci")
+	}
 	if _, vErr := VerifyFile(VerifyFileConfig{Path: pairFile, MerkleChunkBytes: 3 << 20}); vErr == nil {
 		t.Error("expected invalid merkle chunk rejection")
 	}

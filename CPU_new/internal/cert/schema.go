@@ -11,6 +11,7 @@ import (
 	"hash"
 	"io"
 	"strconv"
+	"strings"
 
 	"github.com/agbruneau/Fib/CPU/internal/fibc"
 )
@@ -229,17 +230,28 @@ func validateRawJSONKeys(raw []byte, c *TitanCertificate) error {
 	if err := json.Unmarshal(raw, &rawMap); err != nil {
 		return fmt.Errorf("cert: inspect certificate JSON keys: %w", err)
 	}
+	if rawMap == nil {
+		return errors.New("cert: certificate JSON must be a non-null object")
+	}
+	lowerKeys := make(map[string]struct{}, len(rawMap))
+	for k := range rawMap {
+		lower := strings.ToLower(k)
+		if k != lower {
+			return fmt.Errorf("cert: non-canonical JSON key %q", k)
+		}
+		lowerKeys[lower] = struct{}{}
+	}
 	switch c.CertVersion {
 	case VersionV1, VersionV11:
 		for _, k := range v12OnlyJSONKeys {
-			if _, exists := rawMap[k]; exists {
+			if _, exists := lowerKeys[k]; exists {
 				return fmt.Errorf("cert: v1.2 key %q is forbidden on %s", k, c.CertVersion)
 			}
 		}
 	case VersionV12:
 		if c.Sequence == SequenceLucas {
 			for _, k := range fibOnlyJSONKeys {
-				if _, exists := rawMap[k]; exists {
+				if _, exists := lowerKeys[k]; exists {
 					return fmt.Errorf("cert: fibonacci key %q is forbidden when sequence is %q", k, SequenceLucas)
 				}
 			}

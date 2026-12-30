@@ -44,9 +44,11 @@ func defaultHostAvailableMemory(estTotalBytes uint64) (uint64, error) {
 	if err != nil {
 		return goLimit, nil
 	}
-	avail := kib * 1024
+	var avail uint64
 	if kib > math.MaxUint64/1024 {
 		avail = math.MaxUint64
+	} else {
+		avail = kib * 1024
 	}
 	if goLimit > 0 && goLimit < avail {
 		return goLimit, nil

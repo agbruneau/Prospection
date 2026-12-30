@@ -221,15 +221,32 @@ func TestNTTKernelsParity20(t *testing.T) {
 		t.Fatal("garnerCarry1 parity mismatch")
 	}
 
-	// Zero-carry Garner check against exact math/big CRT reconstruction.
+	// Zero-carry Garner check against exact math/big CRT congruences mod P1, P2, and P3.
 	z1 := slices.Clone(r1)
 	clo, chi := native.garnerCarry1(z1, x2Nat, r3, 0, 0)
 	fullOut := append(append([]uint64(nil), z1...), clo, chi)
 	rebuilt := natToBig(Nat(fullOut))
-	modP123 := new(big.Int).Mul(new(big.Int).SetUint64(nttP1), new(big.Int).SetUint64(nttP2))
-	modP123.Mul(modP123, new(big.Int).SetUint64(nttP3))
-	// Check low coeff CRT: for i=0, verify reconstructed mod P1/P2/P3 matches when summed by 2^64.
-	if rebuilt.Sign() == 0 && r1[0] != 0 {
-		t.Fatal("garner CRT unexpectedly zero")
+	radix := new(big.Int).Lsh(big.NewInt(1), 64)
+	crtChecks := []struct {
+		name string
+		p    uint64
+		res  []uint64
+	}{
+		{"P1", nttP1, r1},
+		{"P2", nttP2, r2},
+		{"P3", nttP3, r3},
+	}
+	for _, tc := range crtChecks {
+		bigP := new(big.Int).SetUint64(tc.p)
+		want := new(big.Int)
+		for i := len(tc.res) - 1; i >= 0; i-- {
+			want.Mul(want, radix)
+			want.Add(want, new(big.Int).SetUint64(tc.res[i]))
+			want.Mod(want, bigP)
+		}
+		got := new(big.Int).Mod(rebuilt, bigP)
+		if got.Cmp(want) != 0 {
+			t.Fatalf("garner CRT congruence mod %s mismatch: got=%s want=%s", tc.name, got, want)
+		}
 	}
 }

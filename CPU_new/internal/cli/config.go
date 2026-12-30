@@ -382,9 +382,10 @@ func registerFlags(fs *flag.FlagSet, config *AppConfig, availableAlgos []string)
 	fs.StringVar(&config.CompareCertPath, "compare-cert", "", "Compare the generated or verified TitanCert against an external certificate file.")
 }
 
-func setCustomUsage(fs *flag.FlagSet) {
+func setCustomUsage(fs *flag.FlagSet, args []string) {
 	fs.Usage = func() {
-		pal := newPalette(isFlagSet(fs, "machine", "quiet", "q"))
+		noColor := isFlagSet(fs, "machine", "quiet", "q") || HasMachineOutput(args) || hasQuietOutput(args)
+		pal := newPalette(noColor)
 		out := fs.Output()
 
 		_, _ = fmt.Fprintf(out, "\n%sFibonacci Calculator%s\n", pal.bold, pal.reset)
@@ -424,7 +425,7 @@ func ParseConfig(programName string, args []string, errorWriter io.Writer, avail
 
 	config := AppConfig{}
 	registerFlags(fs, &config, availableAlgos)
-	setCustomUsage(fs)
+	setCustomUsage(fs, args)
 
 	if err := fs.Parse(args); err != nil {
 		return AppConfig{}, err
@@ -538,38 +539,46 @@ func fallbackBuildField(v, def string) string {
 // HasMachineOutput reports whether machine-readable stderr output is enabled via
 // -machine / --machine (before "--") or FIBCALC_MACHINE_OUTPUT.
 func HasMachineOutput(args []string) bool {
+	return hasBoolFlagOrEnv(args, "MACHINE_OUTPUT", "-machine", "--machine")
+}
+
+func hasQuietOutput(args []string) bool {
+	return hasBoolFlagOrEnv(args, "QUIET", "-q", "--q", "-quiet", "--quiet")
+}
+
+func hasBoolFlagOrEnv(args []string, envKey string, names ...string) bool {
 	flagSet := false
 	flagVal := false
 	for _, arg := range args {
 		if arg == "--" {
 			break
 		}
-		if arg == "-machine" || arg == "--machine" {
+		if matched, val := matchBoolArg(arg, names...); matched {
 			flagSet = true
-			flagVal = true
-			continue
-		}
-		var rawVal string
-		var matched bool
-		if v, ok := strings.CutPrefix(arg, "-machine="); ok {
-			rawVal, matched = v, true
-		} else if v, ok := strings.CutPrefix(arg, "--machine="); ok {
-			rawVal, matched = v, true
-		}
-		if matched {
-			if b, err := strconv.ParseBool(rawVal); err == nil {
-				flagSet = true
-				flagVal = b
-			}
+			flagVal = val
 		}
 	}
 	if flagSet {
 		return flagVal
 	}
-	if envVal := envLookup("MACHINE_OUTPUT"); envVal != "" {
+	if envVal := envLookup(envKey); envVal != "" {
 		if b, err := parseBoolEnv(envVal); err == nil {
 			return b
 		}
 	}
 	return false
+}
+
+func matchBoolArg(arg string, names ...string) (matched, val bool) {
+	for _, name := range names {
+		if arg == name {
+			return true, true
+		}
+		if rawVal, ok := strings.CutPrefix(arg, name+"="); ok {
+			if b, err := strconv.ParseBool(rawVal); err == nil {
+				return true, b
+			}
+		}
+	}
+	return false, false
 }

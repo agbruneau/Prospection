@@ -435,6 +435,14 @@ func (a *binaryStreamAccumulator) acceptLucas(s *fibc.LucasFrameSummary, allModu
 }
 
 func verifyBinaryStream(r io.Reader, cfg VerifyFileConfig, start time.Time) (*VerifyResult, error) {
+	prec := cfg.Precision
+	if prec == 0 {
+		prec = fibc.DefaultSciPrecision
+	}
+	if prec < fibc.MinSciPrecision || prec > fibc.MaxSciPrecision {
+		return nil, fmt.Errorf("%w: precision %d not in [%d,%d]", fibc.ErrInvalidPrecision, prec, fibc.MinSciPrecision, fibc.MaxSciPrecision)
+	}
+
 	primeCount := cfg.ChallengePrimes
 	if primeCount == 0 {
 		primeCount = DefaultChallengePrimes
@@ -451,11 +459,6 @@ func verifyBinaryStream(r io.Reader, cfg VerifyFileConfig, start time.Time) (*Ve
 	tap, err := newMerkleTapReader(r, cfg.MerkleChunkBytes)
 	if err != nil {
 		return nil, err
-	}
-
-	prec := cfg.Precision
-	if prec < fibc.MinSciPrecision {
-		prec = fibc.DefaultSciPrecision
 	}
 
 	var acc binaryStreamAccumulator

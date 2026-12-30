@@ -30,7 +30,7 @@ ensure_go_toolchain() {
         case "$v" in
             go1.*)
                 local rest="${v#go1.}"
-                local min="${rest%%.*}"
+                local min="${rest%%[^0-9]*}"
                 [ -n "$min" ] && [ "$min" -ge 26 ] 2>/dev/null
                 ;;
             go[2-9].*)

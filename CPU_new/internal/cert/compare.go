@@ -134,9 +134,11 @@ func CompareResult(vr *VerifyResult, ext *TitanCertificate) (*CompareReport, err
 		synth.Sci = vr.Sci
 		synth.Residues = vr.Residues
 		synth.MerkleRootSHA256 = vr.MerkleRootSHA256
-		if derived, err := fibc.FormatScientific61(vr.Summary.Bitlen, vr.Summary.TopLimbs, vr.Summary.Limbs <= fibc.BoundaryLimbWindow, ext.SciPrecision); err == nil {
-			synth.Sci = derived
+		derived, err := fibc.FormatScientific61(vr.Summary.Bitlen, vr.Summary.TopLimbs, vr.Summary.Limbs <= fibc.BoundaryLimbWindow, ext.SciPrecision)
+		if err != nil {
+			return nil, fmt.Errorf("cert: reformat sci for comparison: %w", err)
 		}
+		synth.Sci = derived
 	}
 	if vr.LucasSummary != nil {
 		synth.CertVersion = VersionV12
@@ -151,9 +153,11 @@ func CompareResult(vr *VerifyResult, ext *TitanCertificate) (*CompareReport, err
 		synth.LucasResidues = vr.LucasResidues
 		synth.LucasMerkleRootSHA256 = vr.LucasMerkleRootSHA256
 		synth.LucasIdentityOK = &okTrue
-		if derived, err := fibc.FormatScientific61(vr.LucasSummary.Bitlen, vr.LucasSummary.TopLimbs, vr.LucasSummary.Limbs <= fibc.BoundaryLimbWindow, ext.SciPrecision); err == nil {
-			synth.LucasSci = derived
+		derived, err := fibc.FormatScientific61(vr.LucasSummary.Bitlen, vr.LucasSummary.TopLimbs, vr.LucasSummary.Limbs <= fibc.BoundaryLimbWindow, ext.SciPrecision)
+		if err != nil {
+			return nil, fmt.Errorf("cert: reformat lucas_sci for comparison: %w", err)
 		}
+		synth.LucasSci = derived
 	}
 	return Compare(synth, ext)
 }

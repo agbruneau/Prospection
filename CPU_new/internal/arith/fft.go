@@ -85,13 +85,8 @@ func valueSize(k, m int) (int, error) {
 // configured combined limbs exceed Engine.NTTThresholdLimbs), bypassing the
 // Tier 1 FFT bit-length threshold.
 func (e *Engine) MulFFT(ctx context.Context, dst, x, y Nat) (Nat, error) {
-	if e == nil || e.closed.Load() {
-		return nil, ErrEngineClosed
-	}
-	if ctx != nil && ctx != context.Background() && ctx.Done() != nil {
-		if err := ctx.Err(); err != nil {
-			return nil, err
-		}
+	if err := e.checkEntry(ctx); err != nil {
+		return nil, err
 	}
 	x = Trim(x)
 	y = Trim(y)
@@ -108,13 +103,8 @@ func (e *Engine) MulFFT(ctx context.Context, dst, x, y Nat) (Nat, error) {
 // configured combined limbs exceed Engine.NTTThresholdLimbs), bypassing the
 // Tier 1 FFT bit-length threshold.
 func (e *Engine) SqrFFT(ctx context.Context, dst, x Nat) (Nat, error) {
-	if e == nil || e.closed.Load() {
-		return nil, ErrEngineClosed
-	}
-	if ctx != nil && ctx != context.Background() && ctx.Done() != nil {
-		if err := ctx.Err(); err != nil {
-			return nil, err
-		}
+	if err := e.checkEntry(ctx); err != nil {
+		return nil, err
 	}
 	x = Trim(x)
 	if len(x) == 0 {

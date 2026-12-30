@@ -322,4 +322,23 @@ func TestStrictUint64ValidateRulesAndAdaptiveThresholds(t *testing.T) {
 			t.Errorf("Timeout = %v, want 5m", cfg.Timeout)
 		}
 	})
+
+	t.Run("Usage suppresses ANSI regardless of -machine/-q flag order", func(t *testing.T) {
+		t.Parallel()
+		for _, args := range [][]string{
+			{"-h", "-machine"},
+			{"-h", "-q"},
+			{"--tui", "-machine"},
+			{"--tui", "--quiet"},
+		} {
+			var errBuf bytes.Buffer
+			_, err := ParseConfig("fibcalc", args, &errBuf, nil)
+			if err == nil {
+				t.Fatalf("ParseConfig(%v) expected error", args)
+			}
+			if strings.Contains(errBuf.String(), "\033[") {
+				t.Errorf("ParseConfig(%v) emitted ANSI escapes in Usage:\n%q", args, errBuf.String())
+			}
+		}
+	})
 }

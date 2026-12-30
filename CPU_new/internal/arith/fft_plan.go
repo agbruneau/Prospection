@@ -252,7 +252,8 @@ func NewLocalFFTCache(plan FermatPlan, bump *Bump) LocalFFTCache {
 }
 
 // Get returns a cached read-only forward transform of x, computing and caching
-// it on a miss. Callers must not pass the returned view to *InPlace methods.
+// it on a miss. Callers must treat the input slice x as immutable for the
+// lifetime of the cache and must not pass the returned view to *InPlace methods.
 func (c *LocalFFTCache) Get(ctx context.Context, x Nat) (*PolValues, error) {
 	if c == nil {
 		return nil, ErrInvalidFFTParams

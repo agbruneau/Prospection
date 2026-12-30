@@ -94,10 +94,7 @@ func (r *Runner) calculateFibConsecutivePairCore(ctx context.Context, n uint64, 
 	defer r.releaseFastState(s)
 
 	numBits := bits.Len64(n)
-	fkU64, fk1U64, startBit, done := advanceUint64Prefix(n, numBits, false)
-	if done {
-		return uint64ToNat(fkU64), uint64ToNat(fk1U64), nil
-	}
+	fkU64, fk1U64, startBit, _ := advanceUint64Prefix(n, numBits, false)
 
 	s.fk = setNatUint64PreserveCap(s.fk, fkU64)
 	s.fk1 = setNatUint64PreserveCap(s.fk1, fk1U64-fkU64)
@@ -396,10 +393,17 @@ func (c *indexCursor) seedNearby(seq Sequence, target uint64, fa, fb arith.Nat) 
 }
 
 func isNextIndexNearby(indices []uint64, i int, target uint64) bool {
-	return i+1 < len(indices) &&
-		indices[i+1] > target &&
-		indices[i+1]-target <= opportunisticAddMaxDelta &&
-		target < math.MaxUint64
+	if target == math.MaxUint64 {
+		return false
+	}
+	for j := i + 1; j < len(indices); j++ {
+		next := indices[j]
+		if next == target {
+			continue
+		}
+		return next > target && next-target <= opportunisticAddMaxDelta
+	}
+	return false
 }
 
 // StreamIndices computes F(n), L(n), or both for each index in indices in

@@ -186,17 +186,16 @@ func (e *Engine) SqrNTT(ctx context.Context, dst, x Nat, freeX func()) (Nat, err
 	if err := e.checkEntry(ctx); err != nil {
 		return nil, err
 	}
-	cancel, stop, err := bindCancelToken(ctx)
-	if err != nil {
-		return nil, err
-	}
-	defer stop()
-
 	x = Trim(x)
 	if len(x) == 0 {
 		invokeFreeOnce(freeX)
 		return dst[:0], nil
 	}
+	cancel, stop, err := bindCancelToken(ctx)
+	if err != nil {
+		return nil, err
+	}
+	defer stop()
 	if aliases(dst, x) {
 		dst = nil
 	}
@@ -270,12 +269,6 @@ func (e *Engine) MulNTTFinal(ctx context.Context, dst, x, y Nat, freeX, freeY fu
 	if err := e.checkEntry(ctx); err != nil {
 		return nil, err
 	}
-	cancel, stop, err := bindCancelToken(ctx)
-	if err != nil {
-		return nil, err
-	}
-	defer stop()
-
 	x = Trim(x)
 	y = Trim(y)
 	if len(x) == 0 || len(y) == 0 {
@@ -283,6 +276,11 @@ func (e *Engine) MulNTTFinal(ctx context.Context, dst, x, y Nat, freeX, freeY fu
 		invokeFreeOnce(freeY)
 		return dst[:0], nil
 	}
+	cancel, stop, err := bindCancelToken(ctx)
+	if err != nil {
+		return nil, err
+	}
+	defer stop()
 	if aliases(dst, x) || aliases(dst, y) {
 		dst = nil
 	}

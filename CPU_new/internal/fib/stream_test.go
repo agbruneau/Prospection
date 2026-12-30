@@ -176,6 +176,32 @@ func TestStreamIndices_UnifiedCursor(t *testing.T) {
 	r := NewRunner(arith.NewEngine(arith.EngineConfig{Workers: 2}))
 	defer func() { _ = r.Engine().Close() }()
 
+	// Duplicates followed by a nearby index must preserve consecutive state and advance additively.
+	if !isNextIndexNearby([]uint64{1000, 1000, 1005}, 0, 1000) {
+		t.Fatal("isNextIndexNearby must look past consecutive duplicates")
+	}
+	if isNextIndexNearby([]uint64{1000, 1000, 2000}, 0, 1000) {
+		t.Fatal("isNextIndexNearby must return false when next distinct index exceeds delta")
+	}
+	if isNextIndexNearby([]uint64{math.MaxUint64, math.MaxUint64}, 0, math.MaxUint64) {
+		t.Fatal("isNextIndexNearby must return false at MaxUint64")
+	}
+	var cursor indexCursor
+	dupNearby := []uint64{1000, 1000, 1005}
+	for i, target := range dupNearby {
+		fVal, lVal, resolveErr := cursor.resolve(context.Background(), r, target, isNextIndexNearby(dupNearby, i, target), normalizeOptions(Options{Sequence: SequencePair}))
+		if resolveErr != nil {
+			t.Fatalf("cursor.resolve(%d): %v", target, resolveErr)
+		}
+		if !cursor.hasNext {
+			t.Fatalf("expected cursor.hasNext=true at step %d (target=%d)", i, target)
+		}
+		wantF, wantL := iterOracleBig(target)
+		if natToBigInt(fVal).Cmp(wantF) != 0 || natToBigInt(lVal).Cmp(wantL) != 0 {
+			t.Fatalf("cursor.resolve(%d) value mismatch", target)
+		}
+	}
+
 	// Empty list -> nil
 	if err := r.StreamIndices(context.Background(), nil, Options{}, nil); err != nil {
 		t.Fatalf("empty StreamIndices: %v", err)
