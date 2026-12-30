@@ -95,12 +95,17 @@ func (j *nttJobDesc) runRange(tile []uint64, lo, hi int) {
 	switch j.kind {
 	case nttJobColFwd:
 		e.nttColForwardStripRange(j.buf1, j.src, j.plan, tile, lo, hi)
+	case nttJobColFwdPair:
+		e.nttColForwardStripRange(j.buf1, j.src, j.plan, tile, lo, hi)
+		e.nttColForwardStripRange(j.buf2, j.src2, j.plan, tile, lo, hi)
 	case nttJobRowSqr:
 		e.nttRowSqrFusedRange(j.buf1, j.plan, lo, hi)
 	case nttJobRowFwd:
 		e.nttRowForwardRange(j.buf1, j.plan, lo, hi)
 	case nttJobRowFwdMulInv:
 		e.nttRowFwdMulInvRange(j.buf1, j.buf2, j.plan, lo, hi)
+	case nttJobRowFwdBothMulInv:
+		e.nttRowFwdBothMulInvRange(j.buf1, j.buf2, j.plan, lo, hi)
 	case nttJobColInv:
 		e.nttColInverseStripRange(j.buf1, j.outLen, j.plan, tile, lo, hi)
 	case nttJobStoreR1:
@@ -350,6 +355,20 @@ func (e *Engine) nttRowSqrFusedRange(buf []uint64, plan *nttPlan, lo, hi int) {
 	}
 }
 
+func (e *Engine) nttColForwardPairMined(buf1, buf2, src1, src2 []uint64, plan *nttPlan, cancel *atomic.Bool) {
+	numStrips := plan.cols / nttColStripWidth
+	tileLen := nttColStripWidth * nttTileStride(plan.rows)
+	e.runNTTJob(numStrips, 2*nttColStripWidth*plan.rows, 4, nttJobDesc{
+		kind:    nttJobColFwdPair,
+		plan:    plan,
+		buf1:    buf1,
+		buf2:    buf2,
+		src:     src1,
+		src2:    src2,
+		tileLen: tileLen,
+	}, cancel)
+}
+
 func (e *Engine) nttRowSqrFusedL2(buf []uint64, plan *nttPlan, cancel *atomic.Bool) {
 	e.runNTTJob(plan.rows, plan.cols, 4, nttJobDesc{
 		kind: nttJobRowSqr,
@@ -389,6 +408,29 @@ func (e *Engine) nttRowFwdMulInvRange(buf1, buf2 []uint64, plan *nttPlan, lo, hi
 func (e *Engine) nttRowFwdMulInvFusedL2(buf1, buf2 []uint64, plan *nttPlan, cancel *atomic.Bool) {
 	e.runNTTJob(plan.rows, plan.cols, 4, nttJobDesc{
 		kind: nttJobRowFwdMulInv,
+		plan: plan,
+		buf1: buf1,
+		buf2: buf2,
+	}, cancel)
+}
+
+func (e *Engine) nttRowFwdBothMulInvRange(buf1, buf2 []uint64, plan *nttPlan, lo, hi int) {
+	cols := plan.cols
+	pIdx := plan.primeIdx
+	for r := lo; r < hi; r++ {
+		off := r * cols
+		row1 := buf1[off : off+cols]
+		row2 := buf2[off : off+cols]
+		e.nttRowForward(row1, plan)
+		e.nttRowForward(row2, plan)
+		e.nttPointwiseMul(pIdx, row1, row2)
+		e.nttRowInverse(row1, plan)
+	}
+}
+
+func (e *Engine) nttRowFwdBothMulInvFusedL2(buf1, buf2 []uint64, plan *nttPlan, cancel *atomic.Bool) {
+	e.runNTTJob(plan.rows, 2*plan.cols, 4, nttJobDesc{
+		kind: nttJobRowFwdBothMulInv,
 		plan: plan,
 		buf1: buf1,
 		buf2: buf2,

@@ -296,10 +296,8 @@ func (e *Engine) nttMulPrime1And2Pass(ctx context.Context, buf1 []uint64, buf2Pt
 	if nttCanceled(ctx, cancel) {
 		return false
 	}
-	e.nttColForwardStripMined(buf1, x, plan, cancel)
-	e.nttRowForwardL2Cancel(buf1, plan, cancel)
-	e.nttColForwardStripMined(*buf2, y, plan, cancel)
-	e.nttRowFwdMulInvFusedL2(buf1, *buf2, plan, cancel)
+	e.nttColForwardPairMined(buf1, *buf2, x, y, plan, cancel)
+	e.nttRowFwdBothMulInvFusedL2(buf1, *buf2, plan, cancel)
 	if dropBuf2 && outLen64 > nttPoolMaxLimbs {
 		e.releaseNTTBuf(buf2Ptr, buf2)
 		if !nttCanceled(ctx, cancel) {
@@ -316,6 +314,19 @@ func (e *Engine) nttMulPrime1And2Pass(ctx context.Context, buf1 []uint64, buf2Pt
 func (e *Engine) nttMulPrime3Pass(ctx context.Context, buf1 []uint64, buf2Ptr **[]uint64, buf2 *[]uint64, x, y *Nat, freeX, freeY func(), n, outLen64 int, plan *nttPlan, cancel *atomic.Bool) bool {
 	if nttCanceled(ctx, cancel) {
 		return false
+	}
+	if *buf2 != nil && outLen64 <= nttPoolMaxLimbs {
+		e.nttColForwardPairMined(buf1, *buf2, *x, *y, plan, cancel)
+		*x = nil
+		*y = nil
+		invokeFreeOnce(freeX)
+		invokeFreeOnce(freeY)
+		if nttCanceled(ctx, cancel) {
+			return false
+		}
+		e.nttRowFwdBothMulInvFusedL2(buf1, *buf2, plan, cancel)
+		e.nttColInverseStripMined(buf1, outLen64, plan, cancel)
+		return !nttCanceled(ctx, cancel)
 	}
 	e.nttColForwardStripMined(buf1, *x, plan, cancel)
 	*x = nil
@@ -441,6 +452,22 @@ func (e *Engine) assembleNTTKaratsuba(dst, z0, zMid, z2 Nat, half, totalLimbs in
 	return Trim(out)
 }
 
+func (e *Engine) copyCompactHigh(view Nat) (ptr *[]uint64, buf []uint64, out Nat) {
+	ptr, buf = e.acquireNTTBuf(len(view))
+	copy(buf, view)
+	return ptr, buf, Trim(Nat(buf[:len(view)]))
+}
+
+func (e *Engine) compactFreeFunc(totalLimbs int, ptr **[]uint64, buf *[]uint64, view *Nat) func() {
+	if totalLimbs <= nttPoolMaxLimbs {
+		return nil
+	}
+	return func() {
+		e.releaseNTTBuf(ptr, buf)
+		*view = nil
+	}
+}
+
 func (e *Engine) mulNTTCompactTo(ctx context.Context, cancel *atomic.Bool, dst, x, y Nat, freeX, freeY func()) (Nat, error) {
 	half := (max(len(x), len(y)) + 1) / 2
 	if half < nttCompactMinHalfLimbs || len(x) <= half || len(y) <= half {
@@ -460,18 +487,14 @@ func (e *Engine) mulNTTCompactTo(ctx context.Context, cancel *atomic.Bool, dst, 
 
 	sxPtr, sxBuf, sx := e.addCompactHalves(x0, x1View)
 	defer e.releaseNTTBuf(&sxPtr, &sxBuf)
-	x1Ptr, x1Buf := e.acquireNTTBuf(len(x1View))
+	x1Ptr, x1Buf, x1 := e.copyCompactHigh(x1View)
 	defer e.releaseNTTBuf(&x1Ptr, &x1Buf)
-	copy(x1Buf, x1View)
-	x1 := Trim(Nat(x1Buf[:len(x1View)]))
 	invokeFreeOnce(freeX)
 
 	syPtr, syBuf, sy := e.addCompactHalves(y0, y1View)
 	defer e.releaseNTTBuf(&syPtr, &syBuf)
-	y1Ptr, y1Buf := e.acquireNTTBuf(len(y1View))
+	y1Ptr, y1Buf, y1 := e.copyCompactHigh(y1View)
 	defer e.releaseNTTBuf(&y1Ptr, &y1Buf)
-	copy(y1Buf, y1View)
-	y1 := Trim(Nat(y1Buf[:len(y1View)]))
 	invokeFreeOnce(freeY)
 
 	if nttCanceled(ctx, cancel) {
@@ -479,32 +502,29 @@ func (e *Engine) mulNTTCompactTo(ctx context.Context, cancel *atomic.Bool, dst, 
 	}
 	nttMaybeGC(totalLimbs)
 
+	freeSX := e.compactFreeFunc(totalLimbs, &sxPtr, &sxBuf, &sx)
+	freeSY := e.compactFreeFunc(totalLimbs, &syPtr, &syBuf, &sy)
+	freeX1 := e.compactFreeFunc(totalLimbs, &x1Ptr, &x1Buf, &x1)
+	freeY1 := e.compactFreeFunc(totalLimbs, &y1Ptr, &y1Buf, &y1)
+
 	z1Ptr, z1Buf := e.acquireNTTBuf(2*half + 2)
 	defer e.releaseNTTBuf(&z1Ptr, &z1Buf)
-	z1, err := e.mulNTTDirectTo(ctx, cancel, z1Buf, sx, sy, func() {
-		e.releaseNTTBuf(&sxPtr, &sxBuf)
-		sx = nil
-	}, func() {
-		e.releaseNTTBuf(&syPtr, &syBuf)
-		sy = nil
-	})
+	z1, err := e.mulNTTDirectTo(ctx, cancel, z1Buf, sx, sy, freeSX, freeSY)
 	if err != nil {
 		return nil, err
 	}
+	e.releaseNTTBuf(&sxPtr, &sxBuf)
+	e.releaseNTTBuf(&syPtr, &syBuf)
 	z1 = e.subNatInPlace(z1, z0)
 
 	z2Ptr, z2Buf := e.acquireNTTBuf(len(x1) + len(y1))
 	defer e.releaseNTTBuf(&z2Ptr, &z2Buf)
-	z2, err := e.mulNTTDirectTo(ctx, cancel, z2Buf, x1, y1, func() {
-		e.releaseNTTBuf(&x1Ptr, &x1Buf)
-		x1 = nil
-	}, func() {
-		e.releaseNTTBuf(&y1Ptr, &y1Buf)
-		y1 = nil
-	})
+	z2, err := e.mulNTTDirectTo(ctx, cancel, z2Buf, x1, y1, freeX1, freeY1)
 	if err != nil {
 		return nil, err
 	}
+	e.releaseNTTBuf(&x1Ptr, &x1Buf)
+	e.releaseNTTBuf(&y1Ptr, &y1Buf)
 	zMid := e.subNatInPlace(z1, z2)
 	return e.assembleNTTKaratsuba(dst, z0, zMid, z2, half, totalLimbs), nil
 }

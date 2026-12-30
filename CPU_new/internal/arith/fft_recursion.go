@@ -33,9 +33,11 @@ type nttJobKind uint8
 
 const (
 	nttJobColFwd nttJobKind = iota
+	nttJobColFwdPair
 	nttJobRowSqr
 	nttJobRowFwd
 	nttJobRowFwdMulInv
+	nttJobRowFwdBothMulInv
 	nttJobColInv
 	nttJobStoreR1
 	nttJobGarnerStage1
@@ -49,6 +51,7 @@ type nttJobDesc struct {
 	buf1    []uint64
 	buf2    []uint64
 	src     []uint64
+	src2    []uint64
 	carryLo []uint64
 	carryHi []uint64
 	outLen  int
