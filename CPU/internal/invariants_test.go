@@ -1,0 +1,67 @@
+package internal_test
+
+import (
+	"os"
+	"os/exec"
+	"strings"
+	"testing"
+)
+
+// Note: module invariant tests depend on the monorepo root ../../scripts/verify_invariants.go;
+// run go test with -count=1 locally so the test cache does not hide external file edits.
+
+func runVerifyInvariants(t *testing.T, args ...string) {
+	t.Helper()
+	cmdArgs := make([]string, 0, 2+len(args))
+	cmdArgs = append(cmdArgs, "run", "../../scripts/verify_invariants.go")
+	cmdArgs = append(cmdArgs, args...)
+	cmd := exec.CommandContext(t.Context(), "go", cmdArgs...)
+	cmd.Env = envWithLocalToolchain()
+	out, err := cmd.CombinedOutput()
+	if err != nil {
+		t.Fatalf("go %s failed: %v\n%s", strings.Join(cmdArgs, " "), err, string(out))
+	}
+}
+
+func envWithLocalToolchain() []string {
+	base := os.Environ()
+	env := make([]string, 0, len(base)+1)
+	for _, entry := range base {
+		if key, _, ok := strings.Cut(entry, "="); ok && strings.EqualFold(key, "GOTOOLCHAIN") {
+			continue
+		}
+		env = append(env, entry)
+	}
+	return append(env, "GOTOOLCHAIN=local")
+}
+
+// TestRepoInvariants enforces repository-wide hygiene, safety, and portability
+// invariants across CPU/ via the unified root checker.
+func TestRepoInvariants(t *testing.T) {
+	t.Parallel()
+
+	checks := []string{
+		"EncodingAndLF",
+		"PowerShell51Rules",
+		"NoNeighborInternalImports",
+		"NoBase10Residuals",
+		"NoUnsafeImports",
+		"NoUnjustifiedNolint",
+		"ZeroCUAndNoColab",
+		"MarkdownLinksValid",
+		"DockerfileMakefileLdflagsParity",
+	}
+	for _, check := range checks {
+		t.Run(check, func(t *testing.T) {
+			t.Parallel()
+			runVerifyInvariants(t, "--module", "cpu", "--check", check)
+		})
+	}
+}
+
+// TestInvariantCheckersRejectViolations proves every invariant guard can fail
+// on crafted violations (negative witness tests).
+func TestInvariantCheckersRejectViolations(t *testing.T) {
+	t.Parallel()
+	runVerifyInvariants(t, "--module", "cpu", "--self-test")
+}
