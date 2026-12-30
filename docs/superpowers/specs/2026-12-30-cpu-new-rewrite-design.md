@@ -4,7 +4,7 @@
 - **Régime** : Production
 - **Emplacement de développement** : `c:\Github\Prospection\CPU_new\` (côte à côte avec `CPU/` pour benchmarks ABBA et parité cryptographique avant bascule finale)
 - **Référence d'audit** : analyse exhaustive de `CPU/` au commit `6cab795` (`go1.27.5 windows/amd64`, Intel Core Ultra 9 275HX 24T)
-- **Statut** : spécification consolidée après 4 audits `/grill-me` autonomes (**60 décisions tranchées**, cf. §8) — prête pour `writing-plans`
+- **Statut** : révision 2 — 4 audits `/grill-me` autonomes (60 décisions) puis audit manuel de cohérence contre `CPU/` (13 décisions `Q-REV-*`), cf. §9 — prête pour `writing-plans`
 
 ---
 
@@ -29,7 +29,7 @@ L'objectif est de **réécrire `CPU/` de zéro en Go** dans `CPU_new/` pour obte
 3. **Rester en 7 packages de production stricts** (+ 2 packages de test transversaux), vérifiés par allowlist bijective dans `internal/arch_test.go`.
 4. **Éliminer les dépendances tierces lourdes** : seules dépendances directes en production = `golang.org/x/sync` et `golang.org/x/sys` (plus `pgregory.net/rapid` uniquement en test).
 5. **Conserver 100 % des percées algorithmiques et de la compatibilité wire** : Fast Doubling de Takahashi (2 carrés + préfixe `uint64` + 1 produit final / combinaison fusionnée en place pour `pair`), Matrix symétrique (3 produits / 2 carrés + Strassen-Winograd sur `signedNat`), Karatsuba → FFT Fermat récursive Schönhage-Strassen → NTT 4-step 3×64 bits `5-smooth` (Direct + Compact) avec **31 noyaux ASM `amd64`** (BMI2/ADX) et **30 noyaux ASM `arm64`**, séquences `fib`/`lucas`/`pair`, `-list`/`-range` en streaming $O(B)$, `"FIBC"` v1, `"LUCC"` v1, Merkle RFC 6962, notation scientifique $O(1)$ et `TitanCert v1/v1.1/v1.2` + Ed25519.
-6. **Atteindre ou battre la baseline `CPU/`** mesurée en protocole ABBA froid-vs-froid (`FastDoubling` `100K/1M/10M`, `MatrixExp` `100K/1M/10M`, `NTT` `4K/32K/128K_words`), en réduisant nettement les allocations sur NTT (`< 100 allocs/op` — cible `~15–45` — sur `32K_words` même en Compact 24T contre `418–1 096` dans `CPU/`) grâce au `nttPlanCache`, au pooling des tuiles colonnes et des tampons NTT `<= 16M` limbs, et à Garner direct sur `[]uint64`.
+6. **Atteindre ou battre la baseline `CPU/`** mesurée en protocole ABBA froid-vs-froid (`BenchmarkFibonacci/{FastDoubling,MatrixExp}/{100K,1M,10M,100M}`, `BenchmarkNTT/*/{4K,32K,128K}_words` ; critère d'acceptation exact en §6), en réduisant nettement les allocations sur NTT (`< 100 allocs/op` — cible `~15–45` — sur `32K_words` même en Compact 24T contre `418–1 096` dans `CPU/`) grâce au `nttPlanCache`, au pooling des tuiles colonnes et des tampons NTT `<= 16M` limbs, et à Garner direct sur `[]uint64`.
 
 ### Non-objectifs (explicitement retirés — Choix 1)
 - Pas de TUI Bubble Tea (`-tui`, `-tui-theme`) ni de `gopsutil`.
@@ -41,7 +41,7 @@ L'objectif est de **réécrire `CPU/` de zéro en Go** dans `CPU_new/` pour obte
 
 ### Anti-objectifs (conditions d'échec même si les tests passent)
 - Toute divergence de `SHA-256` sur `"FIBC"` v1, `"LUCC"` v1, `BoundarySHA256`, `LucasBoundarySHA256`, Merkle RFC 6962, ou `ComputeSHA256`/signature Ed25519 sur un même JSON `TitanCertificate` de référence par rapport à `CPU/` (rupture de compatibilité `GPU/fibtitan`).
-- Réintroduction d'un `unsafe`, d'un `//go:linkname`, d'un `//nolint`, d'un `#nosec`, d'un `func init()` métier, d'un `runtime.ReadMemStats`, d'une instruction AVX-512 `zmm` dans les symboles du module, ou d'une régression de latence `> 2 %` sur `FastDoubling/{100K,1M,10M}`.
+- Réintroduction d'un `unsafe`, d'un `//go:linkname`, d'un `//nolint`, d'un `#nosec`, d'un `func init()` métier, d'un `runtime.ReadMemStats`, d'une instruction AVX-512 `zmm` dans les symboles du module, ou d'une régression de performance qui viole le critère ABBA bloquant de §6.
 - Copier-coller des fichiers de `CPU/` en renommant simplement les packages au lieu de réécrire une conception propre et unifiée sur `[]uint64`.
 
 ---
@@ -55,6 +55,8 @@ L'objectif est de **réécrire `CPU/` de zéro en Go** dans `CPU_new/` pour obte
 | **C — Moteur `[]uint64` 100 % pur Go (sans `.s`)** | Identique à A sans les 4 fichiers assembleur Plan 9. | Maintenabilité maximale, mais abandonne `~2,3×` sur les noyaux NTT/Garner et `~30 %` sur NTT bout en bout. | Écartée |
 
 **Emplacement retenu et migration `ldflags`** : développement complet dans `c:\Github\Prospection\CPU_new\` avec `module github.com/agbruneau/Fib/CPU` dans `CPU_new/go.mod`, prêt à remplacer `CPU/` sans changer aucun chemin d'import. En revanche, puisque `internal/app` est supprimé au profit de `cmd/fibcalc`, `Makefile` et `Dockerfile` migrent les 3 symboles d'injection `-X` de `github.com/agbruneau/Fib/CPU/internal/app.{Version,Commit,BuildDate}` vers **`main.{Version,Commit,BuildDate}`** (passés à `cli.BuildInfo`, vérifiés pour parité par `invariants_test.go`).
+
+*Limite connue, héritée de `CPU/`* : le chemin de module `github.com/agbruneau/Fib/CPU` ne correspond pas au dépôt `agbruneau/Prospection`, donc `go install …@latest` à distance est impossible. Le changer casserait l'échange transparent `CPU_new/` → `CPU/` ; c'est hors portée.
 
 ---
 
@@ -211,6 +213,9 @@ type Engine struct {
   2. 4 sites de décalage (`fermat.go`) : `shlVU`/`shrVU` et `divByPow2` prennent **`s int`** (masqué `s &= 63`, ABI ASM 8 octets identique).
   3. 2+1 sites de niveau FFT/NTT : niveau typé **`k int`** (validé `0 <= k <= maxLevel`, 0 cast `uint → int`).
   4. 2 sites de `memory_est.go` : supprimés avec `memory_est.go` via `WarmForProductLimbs(int)`.
+
+#### Attribution BSD-3-Clause (`remyoudompheng/bigfft`)
+Six fichiers de `CPU/internal/bigfft` (`doc.go`, `fermat.go`, `fft.go`, `fft_core.go`, `fft_poly.go`, `fft_recursion.go`) dérivent de l'amont `github.com/remyoudompheng/bigfft` (BSD-3-Clause). Le Palier 2 de `internal/arith` en reprend la structure (type `fermat`, `poly`/`PolValues`, récursion `fourier`, table `fftSizeThreshold`) : c'est une œuvre dérivée même réécrite sur `[]uint64`. Les fichiers correspondants portent donc l'en-tête « Derived from github.com/remyoudompheng/bigfft (BSD 3-Clause; see LICENSE in this directory) » suivi des modifications, et `internal/arith/LICENSE` reprend `CPU/internal/bigfft/LICENSE`. Contrôlé au Go/No-Go (§8).
 
 ---
 
@@ -378,7 +383,7 @@ Fusionne `CPU/internal/oracle` et la logique métier de `CPU/internal/cli/cert*.
 - **Pipeline `Build`, `Verify`, `VerifyFile`, `Compare` et frontière d'écriture atomique** :
   - **Séparation sans duplication avec `internal/cli`** : `cert.Build(cfg BuildConfig) (*TitanCertificate, error)` accepte un `BinOut io.Writer` optionnel (`nil` hors `-format bin -o`) et **n'écrit aucun fichier sur disque** ; `internal/cli` possède l'unique `writeAtomicFile` (passe le `*os.File` temporaire de `-o` à `cert.Build` pour le streaming 1 passe, et écrit atomiquement la sortie de `cert.EncodeJSON` dans `-cert-out`).
   - **Ordre strict fail-closed dans `Build`** : (1) validation entrées + chargement `SignKeyPath`, (2) `ExactBitlen`/`ExactBitlenLucas` + `ExtractBoundaryLimbs` + `sci`, (3) **vérification complète des témoins `M1`, `M2`, Cassini, Pell et défis premiers AVANT d'écrire le moindre octet dans `BinOut`**, (4) streaming 1 passe vers `BinOut` + SHA-256 + Merkle, (5) `Seal` (`ComputeSHA256`) + `SignEd25519`. En cas d'erreur aux étapes 1–5, `cli.writeAtomicFile` supprime le fichier temporaire avant tout `Rename`.
-  - **Champs télémétrie** : `Engine` = `"fibcalc-fast"` | `"fibcalc-matrix"` | `"fibcalc"` (si vide), `Regime = "CPU"`, `RAMPeakBytes` = snapshot non-STW `runtime/metrics` `/memory/classes/total:bytes` (`0` si `Kind != KindUint64`), `PeakDiskBytes = &0`, `LocalCUCost = &0`, `ElapsedMS = max(0, duration.Milliseconds())` (4 pointeurs toujours non-nil).
+  - **Champs télémétrie** : `Engine` = `"fibcalc-"` + nom d'affichage de l'algorithme normalisé (minuscules, espaces → `-`), soit **`"fibcalc-fast-doubling"`** | **`"fibcalc-matrix-exponentiation"`** | `"fibcalc"` (algo vide) — parité exacte avec `CPU/internal/cli/cert.go:225-227`, les noms d'affichage `Fast Doubling` et `Matrix Exponentiation` étant conservés pour le tableau de comparaison (`Engine` est haché par `ComputeSHA256` mais ignoré par `Compare`), `Regime = "CPU"`, `RAMPeakBytes` = snapshot non-STW `runtime/metrics` `/memory/classes/total:bytes` (`0` si `Kind != KindUint64`), `PeakDiskBytes = &0`, `LocalCUCost = &0`, `ElapsedMS = max(0, duration.Milliseconds())` (4 pointeurs toujours non-nil).
   - **`Verify(c *TitanCertificate, opts VerifyOptions) error`** : point d'entrée unifié `v1`/`v1.1`/`v1.2`, 1 seule passe `ComputeSHA256` + Ed25519, incluant la vérification de `Sci`/`LucasSci` via `fibc.FormatScientific61`.
   - **`VerifyFile(cfg VerifyFileConfig) (*VerifyResult, error)`** : ouverture via `filepath.Abs` + `os.OpenRoot`, **auto-détection stricte par les 4 magic bytes** (`"FIBC"` ou `"LUCC"` rejoués par `io.MultiReader` → `VERIFIED_END_TO_END`, sinon JSON `<= 64 KiB` → `CERT_CONSISTENT_NOT_E2E_PROOF`, jamais par extension). **1 seule passe Merkle** (suppression du double hachage sur mono-trame : la racine de la 1re trame est le `Sum()` de `wholeMB` à sa frontière ; un 2e `MerkleBuilder` indépendant ne démarre que si une 2e trame `LUCC` arrive en `pair`). Flux mixtes `pair` : mono-paire (`count == 2`, strictement `FIBC(N)` suivi de `LUCC(N)`, Pell mod tous moduli) et multi-termes (`count > 2` pair issu de `-list`/`-range -sequence pair`, alternance stricte `(FIBC(N_i), LUCC(N_i))` + Pell par paire ; rejet de `LUCC` avant `FIBC` et des flux impairs). `VerifyResult` conserve `ChallengePrimes`, `Residues` (tranche `[2:]` hors `M1`/`M2` pour `fib`/`pair`, `nil` pour `lucas`) et **`LucasResidues`** (tranche `[2:]` hors `M1`/`M2` pour `lucas`/`pair`, `nil` pour `fib`).
   - **`Compare(a, b)` & `CompareResult(vr, ext)`** : fail-closed cross-sequence, interdit sur flux multi-termes (`Items != 1` en `fib`/`lucas` ou `Items != 2` en `pair`), ignore `Engine`/`Regime`/`ElapsedMS`/`RAMPeakBytes`/`CertSHA256`/`Ed25519*`, vérifie `M1`/`M2` + intersection `SharedChallengePrimes`, émet les noms canoniques `Diff.Field`. `CompareResult` construit un certificat synthétique (`Engine: vr.TargetKind + "-stream"`, `Regime: strings.ToUpper(vr.TargetKind)`, `Sci`/`LucasSci` reformatés à `ext.SciPrecision` via `FormatScientific61`, et `ChallengePrimes`, `Residues`, `LucasResidues` repris de `VerifyResult` selon la séquence afin de satisfaire l'invariant `len(ChallengePrimes) == len(Residues)` / `len(LucasResidues)` exigé par `Compare`). Le formatage texte des rapports (`WriteVerifyReport`/`WriteCompareReport`) vit dans `internal/cli`.
@@ -448,8 +453,8 @@ Absorbe `app`, `config`, `orchestration`, `cli`, `format`, `metrics`, `ui`, `clo
 
 #### Preflight sans `gopsutil`, horloge, atomic I/O, profiling, `slog`, signaux et ANSI
 - **Sondes preflight `0 unsafe`, `0 gopsutil`, `0 #nosec`** (injectées via `preflightProbes` sans variables globales pour tests `t.Parallel()` ; garder `fib.Options.MemoryLimitBytes == 0` quand `--memory-limit` est omis pour ne pas forcer NTT Compact) :
-  - **Espace disque (`ERR_PREFLIGHT_DISK`)** : `windows.GetDiskFreeSpaceEx` (Windows), `unix.Statfs` dans des fichiers séparés `preflight_linux.go` et `preflight_darwin.go` (évite tout G115/`unconvert` sur `st.Bsize`), no-op sur autres OS. Espace requis estimé via `fib.EstimateFIBCBytes` (`fib`), `fib.EstimateLUCCBytes` (`lucas`), somme `FIBC + LUCC` (`pair`), `fib.EstimateFIBCRangeBytes` / somme par terme (`-list`/`-range` en `bin`), ou `4096 B` pour `-format none`/`sci` simple.
-  - **RAM hôte sans `--memory-limit` (`ERR_PREFLIGHT_RAM`)** : Linux → `/proc/meminfo` (`MemAvailable`, repli `MemTotal`) via `os.OpenRoot("/proc")` (`< 50 µs`, 0 G304) ; Darwin → `unix.SysctlUint64("hw.memsize")` (`< 10 µs`) ; Windows → (a) `debug.SetMemoryLimit(-1)` (`GOMEMLIMIT`, `0 µs`), (b) aucun appel OS si `est.TotalBytes < 4 GiB` (`N < ~250M`, `0 µs`), (c) si `est.TotalBytes >= 4 GiB`, sonde paresseuse bornée (timeout `2s`, constantes littérales → `0 G204`, `0 noctx`) : `exec.CommandContext(ctx, "powershell.exe", "-NoProfile", "-NonInteractive", "-Command", "(Get-CimInstance Win32_OperatingSystem).FreePhysicalMemory")` (KiB libres, invariant de locale, dégradation gracieuse si indisponible).
+  - **Espace disque (`ERR_PREFLIGHT_DISK`)** : `windows.GetDiskFreeSpaceEx` (Windows), `unix.Statfs` dans des fichiers séparés `preflight_linux.go` et `preflight_darwin.go` (évite tout G115/`unconvert` sur `st.Bsize`), no-op sur autres OS. Espace requis estimé via `fib.EstimateFIBCBytes` (`fib`), `fib.EstimateLUCCBytes` (`lucas`), somme `FIBC + LUCC` (`pair`), `fib.EstimateFIBCRangeBytes` / somme par terme (`-list`/`-range` en `bin`), `count × (precision + 16)` octets, doublé en `pair` (`-list`/`-range` en `sci`), ou `4096 B` pour `-format none`/`sci` simple — parité `CPU/internal/config/validator.go:176-206`. Seul `-o` déclenche la sonde ; une sonde en échec (erreur OS, aucun répertoire parent existant) ne bloque jamais le calcul.
+  - **RAM hôte sans `--memory-limit` (`ERR_PREFLIGHT_RAM`)** : refus si `fib.EstimateMemory(maxN).TotalBytes` dépasse la RAM disponible sondée (`maxN` = plus grand indice en liste/plage), parité `CPU/internal/config/validator.go:139-152` ; une sonde en échec n'entraîne aucun refus. Linux → `/proc/meminfo` (`MemAvailable`, repli `MemTotal`) via `os.OpenRoot("/proc")` (`< 50 µs`, 0 G304) ; Darwin → `unix.SysctlUint64("hw.memsize")` (`< 10 µs`) ; Windows (`golang.org/x/sys/windows` v0.47.0 n'expose pas `GlobalMemoryStatusEx` — vérifié — et un appel via `NewProc` exigerait `unsafe`) → (a) `debug.SetMemoryLimit(-1)` (`GOMEMLIMIT`, `0 µs`), (b) aucun appel OS si `est.TotalBytes < 4 GiB` (`N < ~250M`, `0 µs`), (c) si `est.TotalBytes >= 4 GiB`, sonde paresseuse bornée (timeout `2s`, constantes littérales → `0 G204`, `0 noctx`) : `exec.CommandContext(ctx, "powershell.exe", "-NoProfile", "-NonInteractive", "-Command", "(Get-CimInstance Win32_OperatingSystem).FreePhysicalMemory")` (KiB libres, invariant de locale, dégradation gracieuse si indisponible).
 - **Horloge `clockStamp` (`0 unsafe`, `0` global `origin`)** : `clock_windows.go` utilise `windows.GetSystemTimePreciseAsFileTime(&ft)` stocké en `uint64` (`bits.Mul64(now-s.ticks, uint64(time.Second)) / 10_000_000`, clamp `math.MaxInt64`, 0 cast signé/non-signé) ; `clock_other.go` utilise `time.Time` + `time.Since(s.t)`.
 - **Unique `writeAtomicFile`** (dans `internal/cli/atomicfile.go`) : `os.MkdirAll(dir, 0o700)` → `os.CreateTemp(dir, ".fibcalc-out-*")` → `tmp.Chmod(0o600)` → `write(tmp)` → **`tmp.Sync()`** → `tmp.Close()` → `os.Rename(tmpName, path)` (nettoyage `defer os.Remove` en erreur, `0 G304`). Utilisé pour `-o` (y compris 1 passe avec `cert.Build`) et `-cert-out` (`cert.EncodeJSON`).
 - **Profiling, `slog`, signaux, progression et palette ANSI locale** :
@@ -491,7 +496,12 @@ Absorbe `app`, `config`, `orchestration`, `cli`, `format`, `metrics`, `ui`, `clo
    11. `DependencyCeiling` (directs `go.mod` limités à `golang.org/x/sync`, `golang.org/x/sys`, `pgregory.net/rapid`)
 4. `golangci-lint` v2 strict (`0` constat) + `go run $GOSEC -tags purego ./...` (`0` constat, miroir de `make security`)
 5. `govulncheck ./...` (`0` vulnérabilité)
-6. **Suites de tests** : `internal/fib/testdata/fibonacci_golden.json` (26 indices `0..200_000`), propriétés `rapid`, **8 fuzzers** (`arith`: `FuzzMul`, `FuzzSqr`, `FuzzNTTMulSqr` ; `fib`: `FuzzFastDoublingConsistency`, `FuzzMatrixConsistency`, `FuzzFibonacciIdentities`, `FuzzProgressMonotonicity` ; `fibc`: `FuzzInspectStream`), et `test/e2e` adapté au Choix 1 (incluant les tests de rejet `exit 4` sur `--tui`, `--calibrate`, `--completion`, `--algo fft`).
+6. **Suites de tests** :
+   - `internal/fib/testdata/fibonacci_golden.json` : 26 indices (`0..5`, `10`, `20`, `50`, `92`, `93`, `94`, `100`, `128`, `256`, `512`, `1000`, `1024`, `2000`, `2048`, `5000`, `8192`, `10000`, `50000`, `100000`, `200000`), champs `n`, `bitlen`, `fibc_sha256`, `hex_le` ; régénéré par `cmd/generate-golden` et **identique octet pour octet** à `CPU/internal/fibonacci/testdata/fibonacci_golden.json`.
+   - Propriétés `rapid`.
+   - **10 fuzzers** : `arith` (`FuzzMul`, `FuzzSqr`, `FuzzNTTMulSqr`), `fib` (`FuzzFastDoublingConsistency`, `FuzzMatrixConsistency`, `FuzzFibonacciIdentities`, `FuzzProgressMonotonicity`), `fibc` (`FuzzInspectStream`), `cert` (`FuzzDecodeJSON` — entrée non fiable de `-verify` et `-compare-cert`), `cli` (`FuzzParseListSpec`).
+   - **Intégration NTT à seuil abaissé** : `EngineConfig{NTTThresholdLimbs: 2048}` sur `fast`, `matrix` et `StreamRange`, en Direct et en Compact, contre le golden. C'est le seul moyen de couvrir le Palier 3 en CI, puisque le seuil réel (`192M` limbs ≈ `F(18,56B)`) n'est atteint que par les oracles `50B`/`100B` (parité `CPU/internal/fibonacci/ntt_integration_test.go`).
+   - `test/e2e` adapté au Choix 1, y compris les rejets `exit 4` sur `--tui`, `--calibrate`, `--completion`, `--algo fft`.
 
 ### Qualification différentielle `CPU/` vs `CPU_new/` et protocole ABBA
 - **Matrice différentielle binaire & cryptographique** :
@@ -499,15 +509,57 @@ Absorbe `app`, `config`, `orchestration`, `cli`, `format`, `metrics`, `ui`, `clo
     1. **Exécutions fraîches** : parité bit-à-bit 64/64 de `FIBCSHA256`, `LUCCSHA256`, `BoundarySHA256`, `LucasBoundarySHA256`, `MerkleRootSHA256`, `LucasMerkleRootSHA256` sur `-format bin`, égalité exacte `-format sci -precision {1, 7, 17, 34}`, parité `-list`/`-range`.
     2. **JSON de référence fixe** : parité bit-à-bit de `ComputeSHA256` et signature/vérification Ed25519 sur un même JSON `TitanCertificate` de référence (puisque `CertSHA256` sur exécutions fraîches varie avec les défis CSPRNG, `ElapsedMS`, `RAMPeakBytes` et `Engine`).
     3. **Croisement bidirectionnel** : `TitanCert v1.1/v1.2` + Ed25519 + Merkle `16M` généré par `CPU/` vérifié et comparé (`MATCH`) par `CPU_new/`, et inversement.
+    4. **Oracles externes à grande échelle** : SHA-256 `"FIBC"` v1 publiés dans `CPU/docs/adr/0017-hybrid-fermat-ntt-scale-100b.md` (parité 64/64 avec `FibCPUGPU` CUDA), indépendants de toute exécution de `CPU/`, vérifiés sur le fichier produit par `-format bin -o` :
+
+       | `N` | SHA-256 `"FIBC"` v1 | Statut | Budget (même session, même station) |
+       |---|---|---|---|
+       | `1B` | `c084099bdc04b4394a368707c8cc549d5a891822891b00066ecd3a0be9290092` | obligatoire | calc `<= CPU/ + 2 %`, `gc_cycles = 0` |
+       | `10B` | `725499faec5be51a9b92be7583ddbc1103573e68a5b6ce07b095bbf93d3d4217` | obligatoire | calc `<= CPU/ + 2 %`, pic mémoire `<= CPU/ + 5 %`, `gc_cycles = 0` |
+       | `50B` | `684aaf382834a8290e0cc0ced5f13830e0d2fee9043d357d6f32c45d930e0f15` | recommandé avant bascule | Direct, pic `<= 41 GiB` |
+       | `100B` | `a958718e6c54be3e160dd7deefd93bbda9337995213bda187f0e7400ff3f0f05` | recommandé avant bascule | Direct pic `<= 41 GiB` ; Compact `-memory-limit 44G` pic `<= 32 GiB` |
+
+       `50B` et `100B` sont les seuls points qui exercent le Palier 3 NTT et la transition mémoire Fermat → NTT sur données réelles.
+
+    *Le dépôt `Prospection` ne contient pas `GPU/` : la compatibilité `fibtitan` s'établit transitivement, par la parité avec `CPU/` et par ces hashes publiés.*
 - **Protocole ABBA équitable (`benchstat`)** :
   - Noms de benchmarks strictement identiques : `BenchmarkFibonacci/{FastDoubling,MatrixExp}/{100K,1M,10M,100M}` (seuils alignés `16_384`/`220_000`/`1_024`) et `BenchmarkNTT/{SqrNTTTo,MulNTTFinalTo_Direct,MulNTTFinalTo_Compact}/{4K_words,32K_words,128K_words}`.
   - **Équité froid-vs-froid sur `MatrixExp/{1M,10M}`** : désactiver `globalTransformCache` côté `CPU/` (ou comparer en runs CLI froids) afin de ne pas biaiser la mesure par des cache hits inter-itérations `b.N`.
-  - 1 warm-up jeté (`-benchtime=1x -count=1`) + 4 blocs alternés **A→B→B→A** (`-count=2 -benchtime=3x`, 8 échantillons), analysés via `go run $BENCHSTAT -ignore pkg cpu.txt cpu_new.txt` (`<= +2 %` latence, NTT `32K_words < 100 allocs/op`).
+  - 1 warm-up jeté (`-benchtime=1x -count=1`) + 4 blocs alternés **A→B→B→A** (`-count=2 -benchtime=3x`, 8 échantillons), analysés via `go run $BENCHSTAT -ignore pkg cpu.txt cpu_new.txt`.
+  - **Critère d'acceptation bloquant** : aucun benchmark avec un delta `sec/op` `> +2 %` **significatif** (`p < 0,05`) ; un delta non significatif (`~`) est accepté ; `allocs/op < 100` sur les 3 variantes `BenchmarkNTT/*/32K_words` ; `B/op` non borné. **Cible non bloquante** : geomean `sec/op` `<= 0 %` par famille (`FastDoubling`, `MatrixExp`, `NTT`). Un échec déclenche le plan de repli du risque concerné (§7) avant tout jalon suivant.
 - **Régénération `default.pgo`** : générer depuis `CPU_new/` via `make pgo-profile` (profil `./internal/fib/` + profil CLI `fibcalc` `10M` fusionnés via `go tool pprof -proto` si pertinent), puis valider ABBA `-pgo=auto` vs `-pgo=off` + contrôle `0 zmm` (ne jamais copier le `.pgo` de `CPU/`).
 
 ---
 
-## 7. Répartition des décisions et bascule `CPU_new/` → `CPU/`
+## 7. Jalons, registre des risques et plans de repli
+
+### Jalons ordonnés par retrait de risque
+Chaque jalon se ferme sur une porte vérifiable ; le suivant ne démarre pas avant qu'elle soit verte. `arith` et `fibc` étant des feuilles, `J3` peut avancer en parallèle de `J1`–`J2`.
+
+| Jalon | Contenu | Porte de sortie |
+|---|---|---|
+| `J0` Squelette | `CPU_new/go.mod`, 7 packages vides, `arch_test.go`, `invariants_test.go` (11 contrôles + témoins), `.golangci.yml`, `scripts/check.{ps1,sh}`, `tools.env` | `check.ps1` vert ; chaque témoin négatif échoue comme prévu |
+| `J1` Palier 1 `arith` | `Nat`, opérations linéaires, noyaux `arith_*.s` + `arith_ref.go`, schoolbook, `basicSqr`, Karatsuba, `Engine` minimal | Parité `ForcePureGo` vs ASM ; `FuzzMul`/`FuzzSqr` contre `math/big` (tests seulement) ; **micro-benchmark Palier 1 vs `math/big.Int.Mul` sur les tailles d'opérande d'un calcul `F(100K)` (jusqu'à ~543 limbs) : `<= +2 %`** (risque `R1`) |
+| `J2` Paliers 2–3 `arith` | Fermat FFT, `FermatPlan`, `LocalFFTCache`, NTT 4-step, Garner direct, 20 noyaux NTT, pools, `nttPlanCache` | `FuzzNTTMulSqr` ; `BenchmarkNTT` conforme au critère ABBA de §6, `allocs/op` inclus |
+| `J3` `fibc` | Codecs, Boundary, Merkle, `ReduceModPrimes`, `sci61` | `fibc_sha256` des 26 entrées golden identiques ; trames `"FIBC"`/`"LUCC"` identiques octet pour octet à `CPU/` |
+| `J4` `fib` | `Runner`, `fast`, `matrix`, streaming, arène, budget, `GCController` | Golden, `rapid`, intégration NTT à seuil abaissé ; `BenchmarkFibonacci` conforme au critère ABBA de §6 |
+| `J5` `cert` | Oracle, `TitanCertificate`, Ed25519, `Build`/`Verify`/`VerifyFile`/`Compare` | `ComputeSHA256` + Ed25519 identiques sur JSON de référence ; croisement bidirectionnel `MATCH` |
+| `J6` `cli` + `cmd` | Flags, env, matrice de sortie, preflight, `writeAtomicFile`, `test/e2e` | `test/e2e` vert ; matrice différentielle de §6 (points 1–3) |
+| `J7` Qualification | Oracles `1B`/`10B` (+ `50B`/`100B`), 6 cibles, `default.pgo` | Go/No-Go de §8 |
+| `J8` Bascule | Procédure de §8 | Accord explicite de l'utilisateur |
+
+### Registre des risques
+
+| ID | Risque | Probabilité / impact | Détection | Repli, dans l'ordre |
+|---|---|---|---|---|
+| `R1` | Karatsuba `[]uint64` plus lent que `math/big` sous `220 000` bits, où s'exécutent tout `F(100K)` et les premiers pas de chaque calcul jusqu'à `F(k)` ≈ 220 000 bits (`k` ≈ 633 790) | Moyenne / élevé | Porte `J1` | (1) balayer les seuils en partant des valeurs de `math/big` (`karatsubaThreshold`, `basicSqrThreshold`, `karatsubaSqrThreshold`) ; (2) ajouter Toom-3 ; (3) **dernier recours, sur décision de l'utilisateur** : déléguer le Palier 1 à `math/big` sur 64 bits par copie `[]uint64 → []big.Word` (coût `O(n)`, négligeable devant `O(n^1,585)`), ce qui lève l'exclusion `math/big` de `internal/arith` pour ce seul chemin. |
+| `R2` | Divergence silencieuse du Fermat FFT réécrit | Faible / critique | `FuzzMul`/`FuzzSqr`, golden, oracles `1B`/`10B` | Portage ligne à ligne de `CPU/internal/bigfft` avec `[]uint64` substitué à `[]big.Word` (représentation identique sur 64 bits), puis refactorisation sous tests. |
+| `R3` | Régression du pic mémoire à `50B`/`100B` (transition Fermat → NTT, pools, `nttPlanCache`) | Moyenne / élevé | Oracles `50B`/`100B` | (1) désactiver `nttPlanCache` au-delà de `64M` limbs ; (2) reproduire exactement la séquence `CPU/` (`releaseArenaBeforeGiantFinal`, `FreeX`/`FreeY`, `FreeOSMemory`) ; (3) sinon, documenter la régression et ne pas basculer. |
+| `R4` | Ampleur (~34 000 LOC de production) et enlisement | Élevée / moyen | Avancement des jalons | Jalons livrables séparément ; `CPU/` reste la production jusqu'à `J8`. |
+| `R5` | Bruit ABBA sur CPU hybride P/E-cores sous Windows | Moyenne / faible | Variance `benchstat` | `-count` porté à 16, secteur branché, priorité haute ; contre-mesure sous WSL2 si le doute persiste. |
+
+---
+
+## 8. Répartition des décisions et bascule `CPU_new/` → `CPU/`
 
 ### Décidé par l'utilisateur
 - Réécriture complète *from scratch* en Go orientée refactoring et optimisation (régime Production).
@@ -524,8 +576,8 @@ Absorbe `app`, `config`, `orchestration`, `cli`, `format`, `metrics`, `ui`, `clo
 
 ### Critères Go/No-Go et procédure réversible de bascule `CPU_new/` → `CPU/`
 `CPU/` demeure intact tout au long de l'implémentation. La bascule ne se fait qu'après **accord explicite de l'utilisateur** et validation de tous les jalons bloquants :
-- **Go/No-Go** : `check.ps1` (Windows `-race` + `0 zmm` + `gosec -tags purego`) + `check.sh` (WSL/Linux `-race` + `0 zmm` + `gosec -tags purego`) PASS, couverture `>= 90 %`, `golangci-lint` + `gosec` + `govulncheck` à `0` constat, 6 cibles cross-compile PASS, qualification différentielle `SHA-256`/`TitanCert` 100 % PASS, `benchstat -ignore pkg` ABBA dans le budget (`<= +2 %`, NTT `32K_words < 100 allocs/op`), `default.pgo` régénéré et validé.
-- **Procédure** : (1) créer une référence git d'archive sur `CPU/` actuel → (2) transférer obligatoirement `LICENSE`, `NOTICE` (requis par la clause 2 BSD-3-Clause de `bigfft` et copié par `Dockerfile`), `.gitattributes` (LF), `.gitignore`, `.dockerignore` dans `CPU_new/` → (3) actualiser `Makefile`, `Dockerfile`, `.env.example`, `README.md`, `CHANGELOG.md`, `docs/audits/bench-baseline.txt` → (4) remplacer `CPU/` par `CPU_new/` → (5) relancer `scripts/check.ps1` et `wsl bash scripts/check.sh` depuis le `CPU/` final.
+- **Go/No-Go** : `check.ps1` (Windows `-race` + `0 zmm` + `gosec -tags purego`) + `check.sh` (WSL/Linux `-race` + `0 zmm` + `gosec -tags purego`) PASS, couverture `>= 90 %`, `golangci-lint` + `gosec` + `govulncheck` à `0` constat, 6 cibles cross-compile PASS, qualification différentielle `SHA-256`/`TitanCert` 100 % PASS, critère ABBA bloquant de §6 respecté, oracles `1B` et `10B` conformes (§6), attribution BSD-3-Clause en place dans `internal/arith`, `default.pgo` régénéré et validé.
+- **Procédure** : (1) créer une référence git d'archive sur `CPU/` actuel → (2) transférer obligatoirement `LICENSE`, `NOTICE` (copié par `Dockerfile`), `internal/bigfft/LICENSE` → `internal/arith/LICENSE` (BSD-3-Clause amont, clause 2), `.gitattributes` (LF), `.gitignore`, `.dockerignore`, `.devcontainer/devcontainer.json` et `CONTRIBUTING.md` (à réviser) dans `CPU_new/` → (3) actualiser `Makefile`, `Dockerfile`, `.env.example` (retirer les 6 `FIBCALC_*` supprimées), `README.md`, `CHANGELOG.md`, `docs/audits/bench-baseline.txt`, puis la documentation : conserver `docs/adr/0000`–`0018` intacts (historique), ajouter **`ADR-0019` « Réécriture `[]uint64` sans état global »** qui déclare caduques les décisions structurelles remplacées (notamment `ADR-0003` globaux vs contexte, `ADR-0007` pools, `ADR-0016 D5` cache LRU de transformées ; liste exhaustive établie à la rédaction), réécrire `ARCH.md`, `BUILD.md`, `TESTING.md`, `PERFORMANCE.md` et `architecture/` pour la topologie à 7 packages, supprimer `TUI_GUIDE.md`, `CALIBRATION.md`, `algorithms/GMP.md` et `architecture/flows/tui-flow.md`, et vérifier qu'aucun lien Markdown n'est mort → (4) remplacer `CPU/` par `CPU_new/` → (5) relancer `scripts/check.ps1` et `wsl bash scripts/check.sh` depuis le `CPU/` final.
 
 ### Laissé au bâtisseur (lors du plan d'implémentation)
 - Découpage fin des fichiers `.go` internes à chaque package (dans le respect strict du DAG de §4 et de `funlen`/`gocyclo`).
@@ -533,84 +585,43 @@ Absorbe `app`, `config`, `orchestration`, `cli`, `format`, `metrics`, `ui`, `clo
 
 ---
 
-## 8. Journal des décisions Grill-Me
+## 9. Journal des décisions
 
-### `internal/arith` (`Q-ARITH-1`..`Q-ARITH-14`)
+Les sections §2 à §8 sont la seule source de vérité : ce journal n'en recopie pas le contenu, il indique où chaque décision est appliquée.
 
-| ID | Sujet | Résolution retenue |
-|---|---|---|
-| `Q-ARITH-1` | `Trim` et zéro canonique | Zéro = `len(x) == 0` (`IsZero()`), jamais `nil` ; `Trim(x)` et toutes ops in-place retournent `x[:0]` en préservant `cap`. |
-| `Q-ARITH-2` | Aliasing, immutabilité et `SubAbs` | Entrées `x, y` read-only ; linéaires alias-safe sur recouvrement exact (`Sub` précondition `x >= y`, ajout `SubAbs(dst, x, y) (Nat, bool)`) ; multiplicatifs/NTT détachent `dst` si `aliases(dst, x/y)` (pure-Go via dernier élément de `cap`) + 3-index slicing dans arènes/`Bump`. |
-| `Q-ARITH-3` | Portabilité `GOARCH=386` | `limbBits = 64` (`bits.*64` et `bits.Reverse64` partout) distinct de `bits.UintSize` (`largeWordPoolEnabled = bits.UintSize == 64`) ; plafond octets `<= math.MaxInt/8` dans `next5Smooth`/`valueSize`. |
-| `Q-ARITH-4` | Zéro global et retrait `memory_est.go` | Tous les pools (incluant `parallelSteal`, `fourierAsync`, warming) vivent dans `Engine.pools` ; `PolValues`/`Bump` (et `poly` interne) portent `pools *scratchPools` ; `WarmForProductLimbs(int)` remplace `PreWarmPools(n)` et supprime `memory_est.go`. |
-| `Q-ARITH-5` | `EngineConfig` tri-état & `MulOpts` | Seuils `EngineConfig` : `0` défaut, `-1` (`< 0`) désactivé, `> 0` override (`Workers <= 0` → `max(1, GOMAXPROCS(0))`) ; `MulOpts{FFTThresholdBits, CompactNTT, ForceFFT, ForceNTT, FreeX, FreeY}` sans plancher caché `1800` mots. |
-| `Q-ARITH-6` | Anti-deadlock & cycle de vie `Close()` | Remplacement de `sem chan struct{}` par `workersInUse atomic.Int64` lock-free non bloquant (`Parallel2`/`Parallel3`/`ParallelFor` + `TryAcquireWorker`/`ReleaseWorker`, repli inline) ; 1 seul `*Engine` partagé en `-algo all` ; `Close()` idempotent → `ErrEngineClosed`. |
-| `Q-ARITH-7` | Palier 1 `100K` (`<= +2 %`) | Retrait `sqrAddVVW` et Toom-3 (hors v1) ; ajout obligatoire dès v1 de `addMulVVWBMI2` (8× BMI2/ADX `amd64`) + `mulAddVWW` (`amd64`/`arm64`) + `basicSqr` en place + `karatsuba`/`karatsubaSqr` à scratch plat + pavage asymétrique. |
-| `Q-ARITH-8` | `LocalFFTCache` & ABBA `MatrixExp` | `LocalFFTCache` stack `[14]` entrées, 0 verrou, vues `*PolValues` read-only, `defer cache.Release()` ; ABBA `MatrixExp/{1M,10M}` obligatoirement froid-vs-froid (`TransformCache` désactivé sur `CPU/`). |
-| `Q-ARITH-9` | Paniques, annulation & `gocyclo <= 15` | `0 defer recover()` hors transport workers (`parallelSteal`/`fourierAsyncWorker`) ; erreurs typées sur préconditions ; `cancel *atomic.Bool` propagé en pointwise + récursion négacyclique (`0 panic(err)`) ; extraction `fourierBase` + `fourierRecursiveStep`. |
-| `Q-ARITH-10` | Garner direct & `< 100 allocs/op` | `r1` directement dans `dst[:outLen64]` (0 `ntt_words_{32,64}.go`) + `nttPlanCache` + pooling tuiles colonnes + pooling tampons NTT `<= 16M` limbs → cible `~15–45 allocs/op` sur `32K_words` (même en Compact 24T). |
-| `Q-ARITH-11` | Budget `nttPlanCache` | Clé `{r0, k, primeIdx}`, `maxEntries = 18`, `maxBytes = 64 MiB`, LRU sous `sync.Mutex`, `newNTTPlan` calculé hors verrou puis dédupliqué à l'insertion (`~24 MiB` cumulés à `F(100B)`). |
-| `Q-ARITH-12` | `nttMaybeGC`, `FreeX`/`FreeY`, `AfterFunc` | 3 paliers : `<= 16M` pool (`0 GC`), `(16M, 64M)` `make`+`GC()`, `>= 64M` `FreeOSMemory()` ; `FreeX`/`FreeY` best-effort ; `bindCancelToken` retourne directement `context.AfterFunc` (0 closure wrapper, 0 alloc si `ctx == nil`). |
-| `Q-ARITH-13` | Inventaire ASM & dispatch runtime | **31 noyaux `amd64` / 30 `arm64`** ; `arith_ref.go`/`ntt_ref.go` sans build tag ; tags uniquement sur `kernels_{amd64,arm64,purego}.go` ; tableaux `[3]` dans `nttOps` + gardes de bornes centralisées sur `*Engine`. |
-| `Q-ARITH-14` | Élimination des 14 `#nosec G115` | 6 buckets en recherche binaire `int`, 4 shifts `shlVU`/`shrVU`/`divByPow2` en `s int` (`s &= 63`), 2+1 niveaux `k int`, 2 supprimés avec `memory_est.go`. |
+### Audits `/grill-me` autonomes (60 décisions)
 
-### `internal/fib` (`Q-FIB-1`..`Q-FIB-16`)
+| Branche | Décisions | Sujets | Appliquées en |
+|---|---|---|---|
+| `internal/arith` | `Q-ARITH-1`..`3` | Zéro canonique et `Trim`, aliasing et `SubAbs`, `limbBits = 64` vs `bits.UintSize` | §5.1 « Représentation `Nat` » |
+| | `Q-ARITH-4`..`6` | Pools dans `Engine`, retrait de `memory_est.go`, `EngineConfig` tri-état, `MulOpts`, concurrence non bloquante, `Close()` | §5.1 « `Engine` » |
+| | `Q-ARITH-7`..`9` | Palier 1 (`addMulVVWBMI2`, `mulAddVWW`), `LocalFFTCache`, paniques et annulation | §5.1 « Trois paliers », §6 ABBA |
+| | `Q-ARITH-10`..`12` | Garner direct, `nttPlanCache`, `nttMaybeGC`, `FreeX`/`FreeY` | §5.1 « Palier 3 » |
+| | `Q-ARITH-13`..`14` | 31/30 noyaux ASM, dispatch pré-résolu, 14 `#nosec G115` | §5.1 « Noyaux assembleur », §6 |
+| `internal/fib` | `Q-FIB-1`..`4` | `*Runner`, anti-deadlock, seuils et `Options`, erreurs typées, `ProgressFunc` | §5.2 « API publique » |
+| | `Q-FIB-5`..`8` | Préfixe `uint64`, formules `lucas`/`pair`, combineurs, transitions NTT | §5.2 « `fast` » |
+| | `Q-FIB-9`..`11` | `signedNat`, `FermatPlan`, matrice finale et fenêtre `(1M, 4M]` | §5.2 « `matrix` » |
+| | `Q-FIB-12`..`13` | `StreamRange`, `StreamIndices` | §5.2 « Streaming » |
+| | `Q-FIB-14`..`16` | `Arena`, `EstimateMemory`, `GCController` | §5.2 « `Arena`, budget » |
+| `internal/fibc`, `internal/cert` | `Q-CRYPTO-1`..`7` | API `[]uint64`, en-têtes et sentinelles, flux mixtes, Boundary, Merkle, `ReduceModPrimes`, `sci61` | §5.3 |
+| | `Q-CRYPTO-8`..`16` | JSON v1.2, transcript `ComputeSHA256`, Binet, Ed25519, `Build` fail-closed, `VerifyFile`, `Engine`, `Compare`, anti-stutter | §5.4, §4 |
+| `internal/cli`, outillage | `Q-CLI-1`..`9` | Flags et `FIBCALC_*`, seuils adaptatifs, validations croisées, matrice de sortie, `-algo all`, codes `ERR_*`, `clockStamp`, preflight, I/O atomique | §5.5, §3 |
+| | `Q-CLI-10`..`14` | `0 #nosec`, `golangci-lint`, invariants, différentiel et ABBA, bascule | §6, §8 |
 
-| ID | Sujet | Résolution retenue |
-|---|---|---|
-| `Q-FIB-1` | API `*Runner` sans pool global | Type concret unique `*Runner` (`NewRunner(eng)`), possédant `fastCache atomic.Pointer[fastState]`, `fastPool`, `matrixPool` ; thread-safe, `0` pool global. |
-| `Q-FIB-2` | Partage concurrence anti-deadlock | Aucun sémaphore dans `internal/fib` ; utilise `eng.Parallel2`/`Parallel3`/`ParallelFor` non bloquants (harmonisé avec `Q-ARITH-6`). |
-| `Q-FIB-3` | Seuils, `Options`, `Result` à `F(0)` | `ThresholdDisabled = -1` sur `ParallelThreshold`/`FFTThreshold` seulement (`StrassenThreshold < 0` rejeté) ; `DefaultFFTThreshold = 220_000` constant 32/64b ; `Options.FFTThreshold` autorité unique via `MulOpts` ; suppression `FFTCache*` ; validation stricte `InvalidOptionError` ; `Result` présence par `Sequence` (`F(0)` a `len == 0`). |
-| `Q-FIB-4` | Erreurs, `ctx`, `ProgressFunc`, `revive` | `MemoryError{Requested, Available, Limit, Unaddressable}` + `InvalidOptionError` dans `fib` ; ordre entrée (options → `CanCalculate` → `ctx.Err()` → calcul) ; `ProgressFunc` $4$-adique `nil`-safe ; zéro stutter (`GrowthFactor`, `MaxFibUint64`, `MaxLucasUint64`). |
-| `Q-FIB-5` | Chemin rapide `uint64` & préfixe MSB | `n <= 93` (`fib`), `n <= 92` (`lucas`/`pair`, `L(93)` = 65b) ; `advanceUint64Prefix` intérieur `<= 92`, final `<= 93`/`92`, `c = fk1 - fk`, `signMinus` exact. |
-| `Q-FIB-6` | Formules `lucas`/`pair` dans `fast` | Bit `i == 0` depuis $(a, c) = (F(k), F(k-1))$ : `lucas` = $(a+2c)^2-2(-1)^k$ (1 carré) / $(a+2c)(3a+c)-(-1)^k$ (1 produit) ; `pair` = 2 carrés $(sa, sc)$ détachés + combinaison fusionnée en place ($3sa-2sc+2(-1)^k, 5sa+2(-1)^k$ pair ; $4sa-sc+2(-1)^k, 10sa-5sc+6(-1)^k$ impair). |
-| `Q-FIB-7` | Combineurs, non-aliasing `0 unsafe` | Combineurs `[]uint64` parallèles 2 passes (`>= 65_536` limbs) via `eng.ParallelFor` ; `arith.Trim` préserve `cap` ; toutes sorties hors arène + `clearStateAliases` + tests comportementaux (`0 unsafe`). |
-| `Q-FIB-8` | Préchauffage, `ReserveLargeCap`, NTT | `WarmForProductLimbs` paresseux au 1er pas Fermat ; `defer eng.ReserveLargeCap(...)()` en tête ; `Discard` bump + `PurgeLargePools` + `GC`/`FreeOSMemory` à l'entrée NTT ; `releaseArenaBeforeGiantFinal` + `compact` si `< 48 GiB`. |
-| `Q-FIB-9` | `signedNat`, FibSym & `dest.c` | `signedNat{neg, abs}` interne (~60 LOC) pour Strassen/2×2 signés ; zéro coût sur court-circuit `isFibSymMatrix` (3 produits / 2 carrés) ; copie obligatoire dans `dest.c.abs` (zéro aliasing). |
-| `Q-FIB-10` | `FermatPlan` + `SqrInverseInPlace` | `eng.NewFermatPlan` + `arith.NewLocalFFTCache` (`[14]`) ; `SqrInverseInPlace` sur tous carrés FFT matriciels ; `compactNTT bool` explicite (0 `context.WithValue`). |
-| `Q-FIB-11` | `lucas`/`pair` `matrix`, `(1M, 4M]` | $Q^{n-1} = (F(n), F(n-1), F(n-2))$, $L(n) = F(n)+2F(n-1)$ (2 produits finaux `fib`, 3 produits `lucas`/`pair`) ; fenêtre `(1M, 4M]` uniquement si `minOpBits > FFTThreshold` ; anti-bloat `cap(abs) > 781_250` limbs. |
-| `Q-FIB-12` | `StreamRange`, 32b & `calculateFibConsecutivePair` | Contrat `emit` lecture seule éphémère ; 2/4 tampons `capLimbs = max(limbsEnd+2, 4)` ; budget `uint64` saturant avant cast `int` (fix 32b) ; boucle sans wrap + `ctx.Err()` / `1024` ; `calculateFibConsecutivePair` sous `GCController` avec `Nat` détachés + `releaseArenaBeforeGiantFinal`. |
-| `Q-FIB-13` | `StreamIndices` unifié `pair` | `indexCursor` étendu à `pair` (doublons $O(1)$, delta `<= 64`, 2/4 tampons) ; pré-check `maxN` + `ReserveLargeCap` ; `GCController` par calcul lourd. |
-| `Q-FIB-14` | `Arena` & `ArenaSizingForN` | Division toujours par `64.0` ; seuil unifié `n <= 1000` ; `MaxReasonableLimbs = 1 << (bits.UintSize-4)` ; `Alloc` 3-index ; bornes `4M` / `50M` limbs. |
-| `Q-FIB-15` | `EstimateMemory`, `EstimateLUCCBytes` | Maintien bit-à-bit de `CacheBytes` (`MatrixExp/10M`, `F(10B)`, `F(100B)`) ; ajout `EstimateLUCCBytes` (`L(0) = 32 B`) ; `0` syscall OS dans `fib`. |
-| `Q-FIB-16` | `GCController` `WithGC`-only | Refcount process-wide allowlisté ; `begin`/`end` non exportés (seul `WithGC` public) ; `runtime/metrics` exclusif (AST bannit `ReadMemStats`) ; saturation sans G115 ; `GC()` final uniquement si `gcAggressivePending`. |
+### Révision 2 — audit manuel contre `CPU/` (13 décisions)
 
-### `internal/fibc` et `internal/cert` (`Q-CRYPTO-1`..`Q-CRYPTO-16`)
-
-| ID | Sujet | Résolution retenue |
-|---|---|---|
-| `Q-CRYPTO-1` | API `[]uint64`, trim, 0 `sync.Pool` global | API publique 100 % `[]uint64` (0 `limbs_32/64`), trim défensif, suppression des 2 `sync.Pool` globaux : stack `[32768]byte` (`<= 4096` limbs) / chunk `256 KiB` 4× déroulé ; `StreamWriter` avec `bufio.Writer` `256 KiB` + struct `[32768]byte`. |
-| `Q-CRYPTO-2` | En-tête 24 B, `topLimb`, sentinelles | Layout 24 B LE + invariants `bitlen`/`topLimb` ; `ErrTrailingBytes` enveloppe `ErrInvalidFormat` ; flux vide, troncature et `r == nil` → `ErrInvalidFormat` ; erreur I/O → `ErrReadIO` ; `assertEOF` via `io.ReadFull`. |
-| `Q-CRYPTO-3` | Flux mixtes `pair` mono vs multi | `InspectMixedFrameStreamWithMerkle` agnostique $O(1)$ RAM ; `cert.VerifyFile` accepte mono-paire (`count == 2`) et multi-paires alternées `(FIBC(N_i), LUCC(N_i))` + Pell par paire (rejet `LUCC` avant `FIBC`) ; `Compare` autorisé en mono-terme / mono-paire seul. |
-| `Q-CRYPTO-4` | `BoundarySHA256` & `F(0)` non-nil | Format binaire exact `domain || u64_le(...)` (64 hex min) ; `ExtractBoundaryLimbs` retourne `[]uint64{}` non-nil pour `F(0)` ; invariants de recouvrement `L <= 8` et `8 < L < 16`. |
-| `Q-CRYPTO-5` | `MerkleBuilder` & 1 passe `VerifyFile` | Feuille inclut `chunkIdx` + `len(chunk)` ; `Sum()` non-mutant ; flux vide = `SHA256("")` ; API `BuildMerkleProof`/`VerifyMerkleProof` ; correction du double hachage Merkle sur mono-trame dans `VerifyFile`. |
-| `Q-CRYPTO-6` | `ReduceModPrimes` | Rejet `p < 2` ; Montgomery 2-way (`montMul63`) uniquement pour `p` impair `∈ [2^62, 2^63)`, repli `bits.Div64` sinon ; parallélisé `>= 65_536` limbs (stateless). |
-| `Q-CRYPTO-7` | `sci61` strict vs `FormatScientific` clampé | `pow10U128` tableau littéral statique ; `FormatScientific61` strict (`cert`) vs `FormatScientific`/`AppendScientific` clampé + `numDigits` pré-retenue + `e+00..e+09` (`cli`) ; `math/big` privé autorisé uniquement en Stage 2 avec `limbsToBigInt` portable `386`. |
-| `Q-CRYPTO-8` | `TitanCert v1.2` JSON strict | Ajout `"FIBTITAN-CERT-V1.2"`, `MaxPairJSONBytes = 6144`, `MarshalJSON` custom (`lucasWire`/`fullWire`, pas d'`omitempty` sur `bitlen`/`limbs`), rejet clés interdites sur map brute, `DisallowUnknownFields`, rejet trailing JSON. |
-| `Q-CRYPTO-9` | Transcript exact `ComputeSHA256` | Ordre figé des 17 + 6 + 11 champs : `str(strconv.Itoa(SciPrecision))` en ASCII, Merkle avant les 4 stats (pointeurs non-nil obligatoires), champs Fib zéro hachés en `v1.2 lucas`, exclusion `CertSHA256`/`Ed25519*`. |
-| `Q-CRYPTO-10` | Oracle Binet `OnceValue` & `mont64` | `sync.OnceValue` immuable pour les 3 `*big.Float` 832b Binet ; `IsPrime64` sur `mont64` 64b complet ; `MaxSupportedIndex = 2.5e18` ; nom exact `CheckPellIdentityMod`. |
-| `Q-CRYPTO-11` | Ed25519 79 B & `Verify` unifié | Message 79 B bruts `"FIBTITAN-SIG-V1" || pub32 || sha32` (rejeté sur `v1`) ; 4 formats privés / 2 publics ; `filepath.Abs` + `os.OpenRoot` + POSIX `0077` ; `Verify` unifié `v1/v1.1/v1.2`, 1 passe Ed25519 + vérif `sci61` intégrée. |
-| `Q-CRYPTO-12` | Fail-closed `Build` & frontière atomique | Ordre strict : témoins `M1`/`M2`/Cassini/Pell + défis vérifiés **avant** toute écriture dans `BinOut` ; **arbitrage inter-branches (`Q-CRYPTO-12` ↔ `Q-CLI-5`)** : `cert.Build` prend `BinOut io.Writer` et ne touche pas au disque, `cli` possède l'unique `writeAtomicFile` (`tmp.Sync()` + `Rename`) pour `-o` et `-cert-out` (`cert.EncodeJSON`). |
-| `Q-CRYPTO-13` | Auto-détection `VerifyFile` | Détection stricte par les 4 magic bytes (`"FIBC"`/`"LUCC"` rejoués via `io.MultiReader`), jamais par extension. |
-| `Q-CRYPTO-14` | `Engine`, `RAMPeakBytes` & parité §6 | `Engine = "fibcalc-fast" | "fibcalc-matrix" | "fibcalc"` ; `RAMPeakBytes` via `/memory/classes/total:bytes` non-STW ; §6 distingue parité exécutions fraîches (`FIBC`/`LUCC`/Boundary/Merkle) et parité `ComputeSHA256`/Ed25519 sur JSON de référence fixe. |
-| `Q-CRYPTO-15` | Contrat `Compare` & `CompareResult` | Fail-closed cross-sequence, ignore télémétrie/`Engine`/`CertSHA256`/`Ed25519*`, certificat synthétique reformaté à `ext.SciPrecision`, conservation `ChallengePrimes`, `Residues` (`[2:]` `fib`/`pair`) et `LucasResidues` (`[2:]` `lucas`/`pair`) dans `VerifyResult` repris selon la séquence, rendu texte dans `cli`. |
-| `Q-CRYPTO-16` | Anti-stutter `cert` & `0 #nosec` | Zéro préfixe `Cert*` ni `Certificate` (`TitanCertificate`, `VersionV1`, `BuildConfig`, `Diff`...) ; déduplication via `cert -> fibc` ; checklist G115/G304/G306 sans `#nosec`. |
-
-### `internal/cli`, outillage, qualité et bascule (`Q-CLI-1`..`Q-CLI-14`)
-
-| ID | Sujet | Résolution retenue |
-|---|---|---|
-| `Q-CLI-1` | Surface CLI & `FIBCALC_*` (Choix 1) | **37 noms FlagSet** (32 options + 5 alias) + 2 hors-FlagSet (`--version`/`-V`, `-h`/`--help`) ; 7 flags + `-algo fft` + `-tags gmp` + 6 `FIBCALC_*` supprimés (exit `4`) ; 21 `FIBCALC_*` retenues (`TestEnvOverridesIntegrity`). |
-| `Q-CLI-2` | `ApplyAdaptiveThresholds` | Suppression `hardware.go` et `x/sys/cpu` dans `cli` ; `Threshold` (`0`/`16_384`/`32_768`), `FFTThreshold = 220_000` constant 32/64b, `StrassenThreshold` (`1_024`/`2_048`). |
-| `Q-CLI-3` | Validations croisées & `ldflags` | 7 règles croisées complètes (5 existantes `-list`/`-range`/`-sign-key`/`-verify-pubkey`/`-require-ed25519`/`-merkle-root` + `-verify` incompatible avec `-cert-out`/`-sign-key`/`-list`/`-range`/`-o` + `ChallengePrimesExplicit` rejetant `0`) ; migration des 3 `-X` `ldflags` de `internal/app.*` vers `main.{Version,Commit,BuildDate}` (`cli.BuildInfo`). |
-| `Q-CLI-4` | Matrice `stdout` / `-o` simple | Matrice normative incluant `FormatExplicit` sur `-q`/`-q -o` (`-q` sans `-format` émet `sci\n`, `-q -format none` reste vide, `-q -format bin -o` reste vide). |
-| `Q-CLI-5` | Liste, 1 passe `-cert-out`, `-compare-cert` | Liste `-o` `none -> bin` ; `cli` détient l'unique `writeAtomicFile` et passe `w` à `cert.Build` ; `suppressStdout = rawStdout` (corrige pollution `-format sci -compare-cert`) ; `-verify` toute erreur → exit `3`. |
-| `Q-CLI-6` | `-algo all` & codes `ERR_*` | 1 `*arith.Engine` partagé ; copie `best` avant tri ; `hasResultMismatch` sur `Fib`+`Lucas` ; `firstRootError` non-`Canceled` + `Diagnostic:` ; ajout **`ERR_PREFLIGHT_DISK`** ; `HasMachineOutput` avant `ParseConfig`. |
-| `Q-CLI-7` | `clockStamp` sans global ni G115 | Windows `uint64` via `GetSystemTimePreciseAsFileTime` + `bits.Mul64`/`10_000_000` ; `!windows` `time.Time` sans global `origin`. |
-| `Q-CLI-8` | Preflight `0 unsafe` / `0 gopsutil` | Disque via `windows.GetDiskFreeSpaceEx` / `unix.Statfs` (`preflight_{linux,darwin}.go`) ; RAM hôte via `/proc/meminfo` (`os.OpenRoot`), `unix.SysctlUint64`, et sur Windows `SetMemoryLimit(-1)` + sonde CIM paresseuse `2s` uniquement si `est >= 4 GiB` ; injection `preflightProbes` (`t.Parallel()`). |
-| `Q-CLI-9` | Atomic I/O, pprof, `slog`, ANSI | `writeAtomicFile` avec `tmp.Sync()` ; `createScopedFile` via `os.OpenRoot` (`0 G304`) ; `slog` sans `SetDefault` (`JSONHandler` sans `TimeKey` sous `-machine`) ; `signal.NotifyContext` racine ; `palette` locale (`NO_COLOR` même vide). |
-| `Q-CLI-10` | `0 #nosec` & `gosec -tags purego` | `os.OpenRoot` sur tout accès fichier variable ; `cmd/generate-golden` vers `internal/fib/testdata` ; retrait preset `common-false-positives` dans `.golangci.yml` ; `check.ps1`, `check.sh` et `make security` exécutent `go run $GOSEC -tags purego ./...` (`GOSEC` dans `tools.env`). |
-| `Q-CLI-11` | `golangci-lint` v2 (`0` exclusion prod) | `Validate` scindé en 4 helpers (`<= 12`), `fourierRecursive` scindé (`<= 15`), `0` stutter `revive`, seul `_test.go` exempté. |
-| `Q-CLI-12` | `invariants_test.go` & `arch_test.go` | 11 contrôles autonomes + témoins négatifs (incluant `NoBusinessInitAndGlobalSync`, `ZeroAVX512ZMM` via `go tool objdump` sur Windows/Linux et `NoReadMemStats`) + allowlist bijective 7 prod + 2 test. |
-| `Q-CLI-13` | Différentiel, ABBA & `default.pgo` | Matrice `N × sequence × algo` + cross-verify bidirectionnel ; `BenchmarkFibonacci` (`16_384`/`220_000`/`1_024`) & `BenchmarkNTT` en ABBA (`benchstat -ignore pkg`, 8 échantillons) ; régénération `default.pgo` frais. |
-| `Q-CLI-14` | Bascule `CPU_new/` → `CPU/` | Go/No-Go 6 cibles + ABBA + accord utilisateur ; archive git ; transfert obligatoire `LICENSE`, `NOTICE`, `.gitattributes`, `.gitignore`, `.dockerignore` ; re-validation `check.ps1` + `check.sh` post-bascule. |
+| ID | Constat | Résolution | Section |
+|---|---|---|---|
+| `Q-REV-1` | **Erreur factuelle** : la spec fixait `Engine = "fibcalc-fast"`, alors que `CPU/` produit `"fibcalc-" + nom d'affichage normalisé`. | `"fibcalc-fast-doubling"` / `"fibcalc-matrix-exponentiation"` / `"fibcalc"` (vérifié dans `CPU/internal/cli/cert.go:225-227`). | §5.4 |
+| `Q-REV-2` | Critère ABBA ambigu (« `<= +2 %` » sans périmètre ni seuil statistique). | Bloquant : aucun delta `> +2 %` significatif (`p < 0,05`) par benchmark, `allocs/op < 100` sur `NTT/*/32K_words` ; geomean `<= 0 %` visé sans bloquer. | §6 |
+| `Q-REV-3` | Aucun contrôle au-delà de `100M` : le Palier 3 et la transition Fermat → NTT n'étaient jamais exercés sur données réelles. | Oracles externes ADR-0017 : `1B` et `10B` obligatoires, `50B` et `100B` recommandés avant bascule, avec budgets mémoire. | §6 |
+| `Q-REV-4` | Couverture du Palier 3 en CI non spécifiée. | Intégration à `NTTThresholdLimbs = 2048` sur `fast`, `matrix`, `StreamRange`, Direct et Compact. | §6 |
+| `Q-REV-5` | Entrées non fiables (`-verify`, `-compare-cert`, `-list`) non fuzzées. | `FuzzDecodeJSON` et `FuzzParseListSpec` (10 fuzzers). | §6 |
+| `Q-REV-6` | Format du golden non figé. | 26 indices listés, 4 champs, identique octet pour octet à `CPU/`. | §6 |
+| `Q-REV-7` | Aucun ordonnancement : le risque principal (`R1`) aurait été découvert tard. | Jalons `J0`–`J8`, porte de performance du Palier 1 dès `J1`. | §7 |
+| `Q-REV-8` | Aucun plan de repli. | Registre `R1`–`R5` ; le repli `math/big` du Palier 1 exige une décision de l'utilisateur. | §7 |
+| `Q-REV-9` | Obligation BSD-3-Clause de l'amont `bigfft` absente (6 fichiers dérivés, `internal/bigfft/LICENSE`). | En-têtes de dérivation et `internal/arith/LICENSE`, contrôlés au Go/No-Go. | §5.1, §8 |
+| `Q-REV-10` | Sort de `docs/` (19 ADR, guides, diagrammes de l'ancienne topologie) non traité à la bascule. | ADR historiques conservés, `ADR-0019` ajouté, guides réécrits ou supprimés, liens vérifiés. | §8 |
+| `Q-REV-11` | Preflight incomplet : règle de refus RAM implicite, estimation `sci` en liste absente, sonde Windows non justifiée. | Règle de refus et non-blocage sur sonde en échec explicités, estimation `count × (precision + 16)`, absence de `GlobalMemoryStatusEx` dans `x/sys/windows` v0.47.0 documentée. | §5.5 |
+| `Q-REV-12` | `.devcontainer/` et `CONTRIBUTING.md` omis de la procédure de bascule. | Ajoutés à la liste de transfert. | §8 |
+| `Q-REV-13` | Le journal recopiait §5–§8 (deux sources de vérité ; l'erreur `Q-REV-1` y figurait deux fois). | Journal réduit à cet index ; limite connue du chemin de module consignée. | §9, §3 |
