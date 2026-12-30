@@ -36,6 +36,8 @@ type Engine struct {
 	workersInUse        atomic.Int64
 	closed              atomic.Bool
 	arithOps            arithKernelTable
+	nttOps              nttKernelTable
+	nttPlans            *nttPlanCache
 	pools               *scratchPools
 }
 
@@ -47,6 +49,8 @@ func NewEngine(cfg EngineConfig) *Engine {
 		cfg:                 norm,
 		maxParallelFFTDepth: depth,
 		arithOps:            resolveArithKernels(norm.ForcePureGo),
+		nttOps:              resolveNTTKernels(norm.ForcePureGo),
+		nttPlans:            newNTTPlanCache(norm.NTTPlanCacheMaxBytes),
 		pools:               newScratchPools(),
 	}
 }
@@ -107,6 +111,7 @@ func (e *Engine) Close() error {
 	if e.closed.Swap(true) {
 		return nil
 	}
+	e.nttPlans.clear()
 	e.pools.drain()
 	return nil
 }
@@ -383,16 +388,36 @@ func bindCancelToken(ctx context.Context) (*atomic.Bool, func() bool, error) {
 	return &canceled, stop, nil
 }
 
-// Mul computes dst = x * y using Tier 1 schoolbook/Karatsuba multiplication.
-// FreeX and FreeY, if provided, are invoked at most once.
-func (e *Engine) Mul(ctx context.Context, dst, x, y Nat, opts MulOpts) (Nat, error) {
+func (e *Engine) resolveFFTThresholdBits(opts MulOpts) int {
+	if opts.FFTThresholdBits == 0 {
+		return e.cfg.FFTThresholdBits
+	}
+	if opts.FFTThresholdBits < 0 {
+		return ThresholdDisabled
+	}
+	return opts.FFTThresholdBits
+}
+
+func (e *Engine) checkEntry(ctx context.Context) error {
 	if e == nil || e.closed.Load() {
-		return nil, ErrEngineClosed
+		return ErrEngineClosed
 	}
 	if ctx != nil && ctx != context.Background() && ctx.Done() != nil {
-		if err := ctx.Err(); err != nil {
-			return nil, err
-		}
+		return ctx.Err()
+	}
+	return nil
+}
+
+func (e *Engine) nttShouldActivate(combinedLimbs int) bool {
+	return e.cfg.NTTThresholdLimbs > 0 && combinedLimbs >= e.cfg.NTTThresholdLimbs
+}
+
+// Mul computes dst = x * y using Tier 1 schoolbook/Karatsuba, Tier 2 Fermat
+// FFT, or Tier 3 3-prime NTT according to opts and EngineConfig.
+// FreeX and FreeY, if provided, are invoked at most once.
+func (e *Engine) Mul(ctx context.Context, dst, x, y Nat, opts MulOpts) (Nat, error) {
+	if err := e.checkEntry(ctx); err != nil {
+		return nil, err
 	}
 	x = Trim(x)
 	y = Trim(y)
@@ -404,22 +429,31 @@ func (e *Engine) Mul(ctx context.Context, dst, x, y Nat, opts MulOpts) (Nat, err
 	if aliases(dst, x) || aliases(dst, y) {
 		dst = nil
 	}
+	if opts.ForceNTT || e.nttShouldActivate(len(x)+len(y)) {
+		return e.MulNTTFinal(ctx, dst, x, y, opts.FreeX, opts.FreeY, opts.CompactNTT)
+	}
+	thresh := e.resolveFFTThresholdBits(opts)
+	if opts.ForceFFT || (thresh > 0 && x.BitLen() > thresh && y.BitLen() > thresh) {
+		res, err := e.fftmulTo(ctx, dst, x, y, opts.CompactNTT)
+		if err != nil {
+			return nil, err
+		}
+		invokeFreeOnce(opts.FreeX)
+		invokeFreeOnce(opts.FreeY)
+		return res, nil
+	}
 	res := e.mulTier1(dst, x, y)
 	invokeFreeOnce(opts.FreeX)
 	invokeFreeOnce(opts.FreeY)
 	return res, nil
 }
 
-// Sqr computes dst = x * x using Tier 1 squaring/Karatsuba.
+// Sqr computes dst = x * x using Tier 1 squaring/Karatsuba, Tier 2 Fermat FFT,
+// or Tier 3 3-prime NTT according to opts and EngineConfig.
 // FreeX and FreeY, if provided, are invoked at most once.
 func (e *Engine) Sqr(ctx context.Context, dst, x Nat, opts MulOpts) (Nat, error) {
-	if e == nil || e.closed.Load() {
-		return nil, ErrEngineClosed
-	}
-	if ctx != nil && ctx != context.Background() && ctx.Done() != nil {
-		if err := ctx.Err(); err != nil {
-			return nil, err
-		}
+	if err := e.checkEntry(ctx); err != nil {
+		return nil, err
 	}
 	x = Trim(x)
 	if len(x) == 0 {
@@ -429,6 +463,24 @@ func (e *Engine) Sqr(ctx context.Context, dst, x Nat, opts MulOpts) (Nat, error)
 	}
 	if aliases(dst, x) {
 		dst = nil
+	}
+	if opts.ForceNTT || e.nttShouldActivate(2*len(x)) {
+		res, err := e.SqrNTT(ctx, dst, x, opts.FreeX)
+		if err != nil {
+			return nil, err
+		}
+		invokeFreeOnce(opts.FreeY)
+		return res, nil
+	}
+	thresh := e.resolveFFTThresholdBits(opts)
+	if opts.ForceFFT || (thresh > 0 && x.BitLen() > thresh) {
+		res, err := e.fftsqrTo(ctx, dst, x)
+		if err != nil {
+			return nil, err
+		}
+		invokeFreeOnce(opts.FreeX)
+		invokeFreeOnce(opts.FreeY)
+		return res, nil
 	}
 	res := e.sqrTier1(dst, x)
 	invokeFreeOnce(opts.FreeX)

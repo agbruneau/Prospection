@@ -104,3 +104,104 @@ func basicSqrCrossNative(t, x []uint64, bmi2 bool) {
 		t[i+n] = addMulVVW(t[2*i+1:i+n], x[i+1:n], x[i])
 	}
 }
+
+//go:noescape
+func nttPointwiseSqrP1BMI2(a []uint64)
+
+//go:noescape
+func nttPointwiseSqrP2BMI2(a []uint64)
+
+//go:noescape
+func nttPointwiseSqrP3BMI2(a []uint64)
+
+//go:noescape
+func nttPointwiseMulP1BMI2(dst, src []uint64)
+
+//go:noescape
+func nttPointwiseMulP2BMI2(dst, src []uint64)
+
+//go:noescape
+func nttPointwiseMulP3BMI2(dst, src []uint64)
+
+//go:noescape
+func nttDIFSmallStagesP1BMI2(a []uint64, w4 uint64)
+
+//go:noescape
+func nttDIFSmallStagesP2BMI2(a []uint64, w4 uint64)
+
+//go:noescape
+func nttDIFSmallStagesP3BMI2(a []uint64, w4 uint64)
+
+//go:noescape
+func nttDITSmallStagesP1BMI2(a []uint64, w4Inv uint64)
+
+//go:noescape
+func nttDITSmallStagesP2BMI2(a []uint64, w4Inv uint64)
+
+//go:noescape
+func nttDITSmallStagesP3BMI2(a []uint64, w4Inv uint64)
+
+//go:noescape
+func nttDIFRadix4StageP1BMI2(a []uint64, step int, tw1, tw2, tw3 []uint64, w4 uint64)
+
+//go:noescape
+func nttDIFRadix4StageP2BMI2(a []uint64, step int, tw1, tw2, tw3 []uint64, w4 uint64)
+
+//go:noescape
+func nttDIFRadix4StageP3BMI2(a []uint64, step int, tw1, tw2, tw3 []uint64, w4 uint64)
+
+//go:noescape
+func nttDITRadix4StageP1BMI2(a []uint64, step int, tw1, tw2, tw3 []uint64, w4Inv uint64)
+
+//go:noescape
+func nttDITRadix4StageP2BMI2(a []uint64, step int, tw1, tw2, tw3 []uint64, w4Inv uint64)
+
+//go:noescape
+func nttDITRadix4StageP3BMI2(a []uint64, step int, tw1, tw2, tw3 []uint64, w4Inv uint64)
+
+//go:noescape
+func garnerStage1X2BMI2(x2Out, r1, r2 []uint64)
+
+//go:noescape
+func garnerCarryPass1ChunkWithCarryBMI2(r1InOut, x2, r3 []uint64, carryLo, carryHi uint64) (outCarryLo, outCarryHi uint64)
+
+func resolveNTTKernels(forcePureGo bool) nttKernelTable {
+	if forcePureGo || !cpu.X86.HasBMI2 || !cpu.X86.HasADX {
+		return pureGoNTTKernels()
+	}
+	return nttKernelTable{
+		bmi2ADX: true,
+		pointwiseSqr: [3]func(a []uint64){
+			nttPointwiseSqrP1BMI2,
+			nttPointwiseSqrP2BMI2,
+			nttPointwiseSqrP3BMI2,
+		},
+		pointwiseMul: [3]func(dst, src []uint64){
+			nttPointwiseMulP1BMI2,
+			nttPointwiseMulP2BMI2,
+			nttPointwiseMulP3BMI2,
+		},
+		difSmall4: [3]func(a []uint64, w4 uint64){
+			nttDIFSmallStagesP1BMI2,
+			nttDIFSmallStagesP2BMI2,
+			nttDIFSmallStagesP3BMI2,
+		},
+		ditSmall4: [3]func(a []uint64, w4Inv uint64){
+			nttDITSmallStagesP1BMI2,
+			nttDITSmallStagesP2BMI2,
+			nttDITSmallStagesP3BMI2,
+		},
+		difRadix4: [3]func(a []uint64, step int, tw1, tw2, tw3 []uint64, w4 uint64){
+			nttDIFRadix4StageP1BMI2,
+			nttDIFRadix4StageP2BMI2,
+			nttDIFRadix4StageP3BMI2,
+		},
+		ditRadix4: [3]func(a []uint64, step int, tw1, tw2, tw3 []uint64, w4Inv uint64){
+			nttDITRadix4StageP1BMI2,
+			nttDITRadix4StageP2BMI2,
+			nttDITRadix4StageP3BMI2,
+		},
+		garnerStage1: garnerStage1X2BMI2,
+		garnerCarry1: garnerCarryPass1ChunkWithCarryBMI2,
+	}
+}

@@ -83,6 +83,22 @@ func TestEngineNonBlockingAntiDeadlock(t *testing.T) {
 	if e1.TryAcquireWorker() {
 		t.Fatal("Workers=1 must never allow TryAcquireWorker")
 	}
+	var seqCnt atomic.Int32
+	if err := e1.Parallel3(
+		func() error { seqCnt.Add(1); return nil },
+		func() error { seqCnt.Add(1); return nil },
+		func() error { seqCnt.Add(1); return nil },
+	); err != nil || seqCnt.Load() != 3 {
+		t.Fatalf("Workers=1 Parallel3 err=%v cnt=%d", err, seqCnt.Load())
+	}
+	boom2 := errors.New("boom2")
+	if err := e1.Parallel3(
+		func() error { return nil },
+		func() error { return boom2 },
+		func() error { return nil },
+	); !errors.Is(err, boom2) {
+		t.Fatalf("Workers=1 Parallel3 err2 = %v", err)
+	}
 
 	// 4-level nesting with Workers=2 must complete without deadlock.
 	e2 := NewEngine(EngineConfig{Workers: 2})
@@ -248,6 +264,8 @@ func TestPoolsBinarySearchAndLifecycle(t *testing.T) {
 	if got := eng.pools.largeWordHintCap.Load(); got != 0 {
 		t.Fatalf("after releasing all ReserveLargeCap = %d, want 0", got)
 	}
+	eng.WarmForProductLimbs(1_500_000)
+	eng.PurgeLargePools()
 
 	// Borrowed slices remain valid during concurrent PurgeLargePools.
 	sp, s := eng.pools.acquireWordSlicePtr(2000)

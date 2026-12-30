@@ -4,7 +4,7 @@
 
 // Native amd64 multi-word arithmetic kernels for internal/arith.
 // Uses baseline x86-64 integer instructions plus an opt-in BMI2/ADX kernel
-// (addMulVVWBMI2), with zero AVX-512 (zmm) instructions, zero unsafe imports,
+// (addMulVVWBMI2), with zero AVX-512 512-bit vector instructions, zero unsafe imports,
 // and zero go:linkname bindings.
 
 // func addVV(z, x, y []uint64) (c uint64)

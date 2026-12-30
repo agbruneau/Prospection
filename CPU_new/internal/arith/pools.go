@@ -65,9 +65,15 @@ type largeWordHintEntry struct {
 }
 
 type scratchPools struct {
-	wordPools      [len(wordSizes)]sync.Pool
-	largeWordPools [len(largeWordSizes)]sync.Pool
-	fermatPools    [len(fermatSizes)]sync.Pool
+	wordPools            [len(wordSizes)]sync.Pool
+	largeWordPools       [len(largeWordSizes)]sync.Pool
+	fermatPools          [len(fermatSizes)]sync.Pool
+	natSlicePools        [len(sliceSizes)]sync.Pool
+	fermatSlicePools     [len(sliceSizes)]sync.Pool
+	bumpFermatSlicePools [len(sliceSizes)]sync.Pool
+	bumpPools            [len(bumpTierCaps)]sync.Pool
+	parallelStealPool    sync.Pool
+	fourierAsyncPool     sync.Pool
 
 	largeWordHintMu     sync.Mutex
 	largeWordHintNextID uint64
@@ -227,18 +233,159 @@ func (p *scratchPools) purgeLargePools() {
 	}
 }
 
+func (p *scratchPools) acquireFermatPtrInternal(size int, zero bool) (fp *fermat, f fermat) {
+	if size <= 0 {
+		return nil, nil
+	}
+	if idx := bucketIndex(fermatSizes[:], size); idx >= 0 {
+		if raw := p.fermatPools[idx].Get(); raw != nil {
+			if ptr, ok := raw.(*fermat); ok && ptr != nil {
+				f = (*ptr)[:size]
+				if zero {
+					clear(f)
+				}
+				*ptr = f
+				return ptr, f
+			}
+		}
+		miss := make(fermat, fermatSizes[idx])[:size]
+		return &miss, miss
+	}
+	return nil, make(fermat, size)
+}
+
+func (p *scratchPools) acquireFermatUnsafePtr(size int) (fp *fermat, f fermat) {
+	return p.acquireFermatPtrInternal(size, false)
+}
+
+func (p *scratchPools) releaseFermatPtr(fp *fermat) {
+	if p == nil || fp == nil {
+		return
+	}
+	f := *fp
+	if f == nil {
+		return
+	}
+	c := cap(f)
+	if idx := bucketIndex(fermatSizes[:], c); idx >= 0 && fermatSizes[idx] == c {
+		*fp = f[:c]
+		p.fermatPools[idx].Put(fp)
+	}
+}
+
+func (p *scratchPools) acquireNatSlicePtr(size int) (sp *[]Nat, s []Nat) {
+	if size <= 0 {
+		return nil, nil
+	}
+	if idx := bucketIndex(sliceSizes[:], size); idx >= 0 {
+		if raw := p.natSlicePools[idx].Get(); raw != nil {
+			if ptr, ok := raw.(*[]Nat); ok && ptr != nil {
+				s = (*ptr)[:size]
+				*ptr = s
+				return ptr, s
+			}
+		}
+		miss := make([]Nat, sliceSizes[idx])[:size]
+		return &miss, miss
+	}
+	return nil, make([]Nat, size)
+}
+
+func (p *scratchPools) releaseNatSlicePtr(sp *[]Nat) {
+	if p == nil || sp == nil {
+		return
+	}
+	s := *sp
+	if s == nil {
+		return
+	}
+	c := cap(s)
+	s = s[:c]
+	clear(s)
+	if idx := bucketIndex(sliceSizes[:], c); idx >= 0 && sliceSizes[idx] == c {
+		*sp = s
+		p.natSlicePools[idx].Put(sp)
+	}
+}
+
+func acquireFermatSliceFrom(pools *[len(sliceSizes)]sync.Pool, size int) (sp *[]fermat, s []fermat) {
+	if size <= 0 {
+		return nil, nil
+	}
+	if idx := bucketIndex(sliceSizes[:], size); idx >= 0 {
+		if raw := pools[idx].Get(); raw != nil {
+			if ptr, ok := raw.(*[]fermat); ok && ptr != nil {
+				s = (*ptr)[:size]
+				*ptr = s
+				return ptr, s
+			}
+		}
+		miss := make([]fermat, sliceSizes[idx])[:size]
+		return &miss, miss
+	}
+	return nil, make([]fermat, size)
+}
+
+func releaseFermatSliceTo(pools *[len(sliceSizes)]sync.Pool, sp *[]fermat) {
+	if sp == nil {
+		return
+	}
+	s := *sp
+	if s == nil {
+		return
+	}
+	c := cap(s)
+	s = s[:c]
+	clear(s)
+	if idx := bucketIndex(sliceSizes[:], c); idx >= 0 && sliceSizes[idx] == c {
+		*sp = s
+		pools[idx].Put(sp)
+	}
+}
+
+func (p *scratchPools) acquireFermatSlicePtr(size int) (sp *[]fermat, s []fermat) {
+	return acquireFermatSliceFrom(&p.fermatSlicePools, size)
+}
+
+func (p *scratchPools) releaseFermatSlicePtr(sp *[]fermat) {
+	if p == nil {
+		return
+	}
+	releaseFermatSliceTo(&p.fermatSlicePools, sp)
+}
+
+func (p *scratchPools) acquireBumpFermatSlice(count int) (fp *[]fermat, s []fermat) {
+	return acquireFermatSliceFrom(&p.bumpFermatSlicePools, count)
+}
+
+func (p *scratchPools) releaseBumpFermatSlice(fp *[]fermat) {
+	if p == nil {
+		return
+	}
+	releaseFermatSliceTo(&p.bumpFermatSlicePools, fp)
+}
+
+func drainSyncPoolSlice(pools []sync.Pool) {
+	for i := range pools {
+		for pools[i].Get() != nil {
+		}
+	}
+}
+
 func (p *scratchPools) drain() {
 	if p == nil {
 		return
 	}
-	for i := range p.wordPools {
-		for p.wordPools[i].Get() != nil {
-		}
-	}
+	drainSyncPoolSlice(p.wordPools[:])
 	p.purgeLargePools()
-	for i := range p.fermatPools {
-		for p.fermatPools[i].Get() != nil {
-		}
+	drainSyncPoolSlice(p.fermatPools[:])
+	drainSyncPoolSlice(p.natSlicePools[:])
+	drainSyncPoolSlice(p.fermatSlicePools[:])
+	drainSyncPoolSlice(p.bumpFermatSlicePools[:])
+	drainSyncPoolSlice(p.bumpPools[:])
+	for p.parallelStealPool.Get() != nil {
+	}
+	for p.fourierAsyncPool.Get() != nil {
 	}
 }
 

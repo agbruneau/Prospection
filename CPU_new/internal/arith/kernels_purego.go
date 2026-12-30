@@ -37,3 +37,8 @@ func resolveArithKernels(forcePureGo bool) arithKernelTable {
 	_ = forcePureGo
 	return pureGoArithKernels()
 }
+
+func resolveNTTKernels(forcePureGo bool) nttKernelTable {
+	_ = forcePureGo
+	return pureGoNTTKernels()
+}
