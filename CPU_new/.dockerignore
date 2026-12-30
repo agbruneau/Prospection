@@ -1,0 +1,34 @@
+# Build context filter.
+
+# Version control and CI metadata
+.git
+.gitignore
+.gitattributes
+.github
+
+# Build outputs and generated profiles
+build/
+dist/
+fibcalc
+coverage.out
+coverage.html
+*.prof
+*.test
+*.exe
+
+# Documentation and audit trail (not compiled)
+docs/
+*.md
+# LICENSE and NOTICE stay in the context: the image ships them.
+
+# Local tooling and agent state
+.claude/
+.devcontainer/
+.vscode/
+.idea/
+.env
+.understand-anything/
+
+# Container definitions themselves
+Dockerfile
+.dockerignore

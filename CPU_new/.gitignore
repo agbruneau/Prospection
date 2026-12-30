@@ -1,0 +1,104 @@
+# Binaries for programs and plugins
+*.exe
+*.exe~
+*.dll
+*.so
+*.dylib
+/fibcalc
+/fibcalc-*
+/fibcalc_*
+
+# Build directory
+build/
+dist/
+
+# Test binary, built with `go test -c`
+*.test
+
+# Code coverage profiles and other test artifacts
+*.out
+*.prof
+/coverage.*
+*.coverprofile
+profile.cov
+test_results.txt
+rapid-*.fail
+
+# Go profile-guided optimization files
+*.pgo
+!cmd/fibcalc/default.pgo
+
+# Go workspace file
+go.work
+go.work.sum
+
+# env file
+.env
+
+# Editor/IDE
+.idea/
+.vscode/
+.cursor/
+.jules/
+
+# Coverage files (non-standard extensions)
+cover
+coverage
+coverage_new
+/coverage_*
+
+# Worktrees
+.worktrees/
+
+# OS Files
+.DS_Store
+Thumbs.db
+
+# Binary calculation outputs (FIBC / LUCC frames) and TitanCert attestations
+*.fibc
+*.lucc
+*.pair
+*.cert.json
+
+# Cryptographic keys
+*.key
+*.pem
+*.seed
+*.pub
+
+# Temporary files
+*.bak
+*.swp
+*.tmp
+*.log
+
+# Runtime artifacts
+__pycache__/
+*.pyc
+
+# Documentation artifacts
+doc/
+godoc.log
+
+# Benchmarking artifacts
+lru_benchmark.png
+
+# Development logs and test binaries
+*_err.txt
+*_out.txt
+*.test.exe
+fibonacci.test.exe
+build_err.txt
+test_err.txt
+test_out.txt
+e2e_rich_out.txt
+
+# Audit-loop work artifacts
+bench_*.txt
+/bench-gmp.txt
+benchstat_*.txt
+lint_*.txt
+coverage_by_pkg.txt
+
+# understand-anything tool working dir
+.understand-anything/
